@@ -1,6 +1,6 @@
 <p align="center">
     <a href="https://codendot.com" target="_blank">
-        <img src="https://codendot.com/public/images/logo.png" height="100px">
+        <img src="https://codendot.com/public/images/logo.png" height="55px">
     </a>
     <h1 align="center">Codendot Website</h1>
     <br>
