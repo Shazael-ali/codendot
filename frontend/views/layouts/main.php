@@ -79,21 +79,27 @@ $menuItems = [
             </div>
         </div>
     </header>
-    <?= $content ?>
+    <section class="body-wrapper">
+        <?= $content ?>
+    </section>
     <footer class="footer-wrapper">
-        <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
         <div class="container">
+            <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
             <div class="row">
-                <div class="footer-copyright col-lg-6 col-sm-12">
-                    © <?= date('Y') ?> <span>Codendot</span>. All rights reserved.
+                <div class="col-lg-6 col-sm-12">
+                    <div class="copyright">
+                        <span class="middle">© <?= date('Y') ?> <span class="name">Codendot</span>. All rights reserved.</span>
+                    </div>
                 </div>
-                <div class="footer-social col-lg-6 col-sm-12">
+                <div class="col-lg-6 col-sm-12">
+                    <div class="social">
                     <ul>
                         <li><a href="https://www.facebook.com/CodenDot" target="_blank" class="facebook"><i
                                         class="fa fa-facebook hvr-icon-buzz-out"></i></a></li>
                         <li><a href="http://www.twitter.com/#!/codendot/" target="_blank" class="twitter"><i
                                         class="fa fa-twitter hvr-icon-buzz-out"></i></a></li>
                     </ul>
+                    </div>
                 </div>
             </div>
         </div>

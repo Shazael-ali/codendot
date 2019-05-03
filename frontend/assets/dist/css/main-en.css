@@ -248,7 +248,19 @@ body {
   font-family: "Raleway", sans-serif; }
 
 .app-root {
-  position: relative; }
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-direction: normal;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -moz-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  min-height: 100vh; }
   .app-root .header-wrapper {
     min-height: 100px;
     position: relative;
@@ -395,5 +407,63 @@ body {
       .app-root .header-wrapper .navbar-nav .dropdown:hover .dropdown-menu {
         display: block;
         margin-top: 0; }
+  .app-root .body-wrapper {
+    position: relative;
+    z-index: 5;
+    -webkit-box-flex: auto;
+    -webkit-flex: auto;
+    -moz-box-flex: auto;
+    -moz-flex: auto;
+    -ms-flex: auto;
+    flex: auto; }
+  .app-root .footer-wrapper {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 25px; }
+    .app-root .footer-wrapper .logo {
+      min-height: 100px;
+      background: url("../images/logo-footer.png") no-repeat center;
+      display: block;
+      border-bottom: 1px solid #222; }
+    .app-root .footer-wrapper .copyright {
+      height: 50px;
+      line-height: 50px;
+      color: #222;
+      font-size: 14px;
+      font-size: 1.4rem; }
+      .app-root .footer-wrapper .copyright .name {
+        font-weight: 500; }
+    .app-root .footer-wrapper .social {
+      position: relative;
+      height: 50px; }
+      .app-root .footer-wrapper .social:after {
+        content: "";
+        display: block;
+        clear: both; }
+      .app-root .footer-wrapper .social > ul {
+        margin: 0;
+        padding: 0;
+        height: 50px;
+        float: right;
+        border-radius: 15px;
+        overflow: hidden; }
+        .app-root .footer-wrapper .social > ul:after {
+          content: "";
+          display: block;
+          clear: both; }
+        .app-root .footer-wrapper .social > ul > li {
+          list-style: none;
+          float: left; }
+          .app-root .footer-wrapper .social > ul > li > a {
+            display: block;
+            height: 50px;
+            line-height: 50px;
+            width: 50px;
+            color: #222;
+            text-align: center;
+            font-size: 20px;
+            font-size: 2rem; }
+            .app-root .footer-wrapper .social > ul > li > a:hover, .app-root .footer-wrapper .social > ul > li > a:focus {
+              color: #008ecd; }
 
 /*# sourceMappingURL=main-en.css.map */
