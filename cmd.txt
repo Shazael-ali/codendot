@@ -1,0 +1,5 @@
+sass -r sass-globbing --watch ./frontend/assets/src/scss:./frontend/assets/dist/css
+
+yii message/config --languages=en --messagePath=@frontend/messages/ @frontend/messages/config.php
+
+yii message --languages=en --messagePath=@frontend/messages/ --sourcePath=@frontend @frontend/messages/config.php
