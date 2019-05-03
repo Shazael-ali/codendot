@@ -2,10 +2,17 @@
 
 /* @var $this yii\web\View */
 
+use frontend\widgets\Intro;
+
 $this->title = 'Codendot';
+
 ?>
 <div class="page-home">
-    <div id="slider">Slider</div>
+    <?php
+    try{
+        echo Intro::widget();
+    }catch(Throwable $t){}
+    ?>
     <div id="about-us">About</div>
     <div id="services">Services</div>
     <div id="portfolio">Portfolio</div>
