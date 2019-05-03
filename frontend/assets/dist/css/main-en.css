@@ -1,28 +1,4 @@
-html, body {
-  direction: ltr; }
-
-html {
-  height: 100%; }
-
-body {
-  overflow-x: hidden;
-  overflow-y: auto;
-  height: 100%;
-  min-height: 100%;
-  background: #fff; }
-
-.app-root {
-  position: relative; }
-  .app-root .header-wrapper {
-    min-height: 100px;
-    position: relative;
-    z-index: 9; }
-    .app-root .header-wrapper .logo {
-      height: 100px;
-      background: url("../images/logo.png") no-repeat center;
-      display: block;
-      width: 100%; }
-
+@import url("https://fonts.googleapis.com/css?family=Raleway:400,500");
 /* No files to import found in classes**\/** */
 /* ==========================================================================
    Chrome Frame prompt
@@ -257,5 +233,167 @@ body {
     /* IE 9 */
     transform: rotate(360deg);
     /* Firefox 16+, IE 10+, Opera */ } }
+html, body {
+  direction: ltr; }
+
+html {
+  height: 100%; }
+
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: 100%;
+  min-height: 100%;
+  background: #fff;
+  font-family: "Raleway", sans-serif; }
+
+.app-root {
+  position: relative; }
+  .app-root .header-wrapper {
+    min-height: 100px;
+    position: relative;
+    z-index: 9;
+    padding: 0 100px; }
+    .app-root .header-wrapper .logo {
+      height: 100px;
+      background: url("../images/logo.png") no-repeat left center;
+      display: block;
+      width: 100%; }
+    .app-root .header-wrapper .btn-navbar {
+      display: none;
+      /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .app-root .header-wrapper .btn-navbar {
+          display: block;
+          position: fixed;
+          top: 65px;
+          right: 0;
+          width: 36px;
+          height: 36px;
+          padding: 0;
+          margin: 0;
+          line-height: 36px;
+          text-align: center;
+          border-radius: 0;
+          font-size: 24px;
+          font-size: 2.4rem;
+          z-index: 9999;
+          background: #222;
+          color: #fff;
+          border: none; } }
+    .app-root .header-wrapper .navbar-nav {
+      margin-right: 0;
+      margin-left: 0;
+      /* Custom, iPhone Retina */ }
+      .app-root .header-wrapper .navbar-nav > li, .app-root .header-wrapper .navbar-nav > li.open {
+        position: relative;
+        float: left;
+        /*&:last-child {
+          padding-left: 30px;
+          &:before {
+            content: "";
+            display: block;
+            width: 1px;
+            height: 12px;
+            background: $gray;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            margin-top: -6px;
+            @include phone{display:none;}
+          }
+        }
+        &:nth-last-child(2) {
+          padding-right: 30px;
+        }*/
+        /* Custom, iPhone Retina */ }
+        .app-root .header-wrapper .navbar-nav > li > a, .app-root .header-wrapper .navbar-nav > li.open > a {
+          height: 100px;
+          line-height: 100px;
+          padding: 0 18px;
+          color: #222;
+          font-size: 15px;
+          font-size: 1.5rem;
+          background: transparent;
+          position: relative;
+          z-index: 0;
+          font-weight: 500;
+          /* Custom, iPhone Retina */ }
+          .app-root .header-wrapper .navbar-nav > li > a:hover, .app-root .header-wrapper .navbar-nav > li > a:focus, .app-root .header-wrapper .navbar-nav > li > a:active, .app-root .header-wrapper .navbar-nav > li.open > a:hover, .app-root .header-wrapper .navbar-nav > li.open > a:focus, .app-root .header-wrapper .navbar-nav > li.open > a:active {
+            background: transparent;
+            color: #008ecd; }
+          .app-root .header-wrapper .navbar-nav > li > a > .sub-a-link-over, .app-root .header-wrapper .navbar-nav > li.open > a > .sub-a-link-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: block; }
+          @media only screen and (min-width: 320px) and (max-width: 767px) {
+            .app-root .header-wrapper .navbar-nav > li > a, .app-root .header-wrapper .navbar-nav > li.open > a {
+              height: auto;
+              line-height: 1;
+              padding: 5px 25px; }
+              .app-root .header-wrapper .navbar-nav > li > a .caret, .app-root .header-wrapper .navbar-nav > li.open > a .caret {
+                display: none; } }
+        .app-root .header-wrapper .navbar-nav > li.active > a, .app-root .header-wrapper .navbar-nav > li.open.active > a {
+          color: #008ecd; }
+        .app-root .header-wrapper .navbar-nav > li > ul, .app-root .header-wrapper .navbar-nav > li.open > ul {
+          border-top: 2px solid #008ecd;
+          top: 70px;
+          /* Custom, iPhone Retina */ }
+          .app-root .header-wrapper .navbar-nav > li > ul > li > a, .app-root .header-wrapper .navbar-nav > li.open > ul > li > a {
+            padding: 0 15px;
+            height: 40px;
+            line-height: 40px;
+            color: #222;
+            text-transform: uppercase;
+            background: transparent;
+            /* Custom, iPhone Retina */ }
+            .app-root .header-wrapper .navbar-nav > li > ul > li > a:hover, .app-root .header-wrapper .navbar-nav > li > ul > li > a:focus, .app-root .header-wrapper .navbar-nav > li > ul > li > a:active, .app-root .header-wrapper .navbar-nav > li.open > ul > li > a:hover, .app-root .header-wrapper .navbar-nav > li.open > ul > li > a:focus, .app-root .header-wrapper .navbar-nav > li.open > ul > li > a:active {
+              background: transparent;
+              color: #008ecd; }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              .app-root .header-wrapper .navbar-nav > li > ul > li > a, .app-root .header-wrapper .navbar-nav > li.open > ul > li > a {
+                padding: 10px 25px;
+                height: auto;
+                line-height: 1;
+                text-align: left;
+                position: relative; } }
+          @media only screen and (min-width: 320px) and (max-width: 767px) {
+            .app-root .header-wrapper .navbar-nav > li > ul, .app-root .header-wrapper .navbar-nav > li.open > ul {
+              display: block !important;
+              position: relative;
+              top: 0;
+              border: none;
+              width: 100%;
+              box-shadow: none !important;
+              background: #fafafa;
+              margin: 10px 0; } }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .app-root .header-wrapper .navbar-nav > li, .app-root .header-wrapper .navbar-nav > li.open {
+            margin: 0;
+            padding: 10px 0 !important;
+            height: auto;
+            line-height: 1;
+            float: none; } }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .app-root .header-wrapper .navbar-nav {
+          position: fixed;
+          top: 0;
+          right: 0;
+          width: 0;
+          height: 100%;
+          background: #222;
+          box-shadow: 0 0 5px #222;
+          margin: 0;
+          padding: 0;
+          overflow-x: hidden;
+          overflow-y: auto;
+          z-index: 99999; } }
+      .app-root .header-wrapper .navbar-nav .dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0; }
 
 /*# sourceMappingURL=main-en.css.map */

@@ -2,9 +2,101 @@ html, body {
   direction: $direction;
 }
 html{height:100%;}
-body{overflow-x: hidden; overflow-y: auto;height:100%;min-height:100%;background:$white;}
+body{overflow-x: hidden; overflow-y: auto;height:100%;min-height:100%;background:$white;font-family: $font-family, sans-serif;}
 .app-root{position:relative;
-  .header-wrapper{min-height:100px;position:relative;z-index:9;
-    .logo{height:100px;background:url('#{$images}/logo.png') no-repeat center;display:block;width:100%;}
+  .header-wrapper{min-height:$header-height;position:relative;z-index:9;padding:0 100px;
+    .logo{height:$header-height;background:url('#{$images}/logo.png') no-repeat left center;display:block;width:100%;}
+    .btn-navbar{display:none;
+      @include phone{display:block;position:fixed;top:65px;#{$right}:0;width:36px;height:36px;padding:0;margin:0;line-height:36px;text-align:center;border-radius:0;@include font-size(2.4);z-index:9999;background:$black; color:$white;border:none;}
+    }
+    .navbar-nav {
+      margin-#{$right}: 0;
+      margin-#{$left}: 0;
+      > li, > li.open {
+        position: relative;
+        float: $left;
+        > a {
+          height: $header-height;
+          line-height: $header-height;
+          padding: 0 18px;
+          color: $black;
+          @include font-size(1.5);
+          background: transparent;
+          position:relative;
+          z-index:0;
+          font-weight: 500;
+          &:hover, &:focus, &:active {
+            background: transparent;
+            color: $blue;
+          }
+          > .sub-a-link-over{
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            z-index:10;
+            display:block;
+          }
+          @include phone{
+            height: auto; line-height:1; padding:5px 25px;
+            .caret{display:none;}
+          }
+        }
+        &.active {
+          > a {
+            color: $blue;
+          }
+        }
+        > ul {
+          border-top: 2px solid $blue;
+          top: ($header-height / 2) + 20px;
+          > li {
+            > a {
+              padding: 0 15px;
+              height: 40px;
+              line-height: 40px;
+              color: $black;
+              text-transform: uppercase;
+              background: transparent;
+              &:hover, &:focus, &:active {
+                background: transparent;
+                color: $blue;
+              }
+              @include phone{padding:10px 25px;height:auto; line-height:1; text-align:#{$left};position:relative;}
+            }
+          }
+          @include phone{display: block !important; position:relative; top:0;border:none;width:100%; box-shadow:none !important;background:#fafafa; margin:10px 0;}
+        }
+        /*&:last-child {
+          padding-#{$left}: 30px;
+          &:before {
+            content: "";
+            display: block;
+            width: 1px;
+            height: 12px;
+            background: $gray;
+            position: absolute;
+            #{$left}: 0;
+            top: 50%;
+            margin-top: -6px;
+            @include phone{display:none;}
+          }
+        }
+        &:nth-last-child(2) {
+          padding-#{$right}: 30px;
+        }*/
+        @include phone{
+          margin:0; padding:10px 0 !important;height:auto; line-height:1; float:none;
+        }
+      }
+      @include phone{
+        position:fixed;top:0; #{$right}:0; width:0; height:100%; background:$black; box-shadow:0 0 5px $black;margin:0;padding:0; overflow-x: hidden; overflow-y: auto;z-index:99999;
+      }
+      .dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0; // remove the gap so it doesn't close
+      }
+    }
   }
 }

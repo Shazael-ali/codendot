@@ -6,12 +6,21 @@
 
 use yii\helpers\Html;
 use yii\bootstrap\Nav;
-use yii\bootstrap\NavBar;
-use yii\widgets\Breadcrumbs;
 use frontend\assets\AppAsset;
-use common\widgets\Alert;
+use frontend\assets\FontAwesomeAsset;
 
 AppAsset::register($this);
+FontAwesomeAsset::register($this);
+
+$menuItems = [
+    ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl],
+    ['label' => Yii::t('app', 'About'), 'url' => Yii::$app->homeUrl . '#about-us'],
+    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services'],
+    ['label' => Yii::t('app', 'Portfolio'), 'url' => Yii::$app->homeUrl . '#portfolio'],
+    ['label' => Yii::t('app', 'Team'), 'url' => Yii::$app->homeUrl . '#team'],
+    ['label' => Yii::t('app', 'Contact'), 'url' => Yii::$app->homeUrl . '#contact'],
+];
+
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -55,11 +64,40 @@ AppAsset::register($this);
                 <div class="col-md-4">
                     <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
                 </div>
-                <div class="col-md-8"></div>
+                <div class="col-md-8">
+                    <?php
+                    try {
+                        echo Nav::widget([
+                            'options' => ['class' => 'navbar-nav navbar-nav-header navbar-' . (Yii::$app->language == 'ar' ? 'left' : 'right')],
+                            'items' => $menuItems,
+                        ]);
+                        echo '<button type="button" class="btn btn-default btn-navbar btn-navbar-' . (Yii::$app->language == 'ar' ? 'left' : 'right') . '"><i class="fa fa-bars" aria-hidden="true"></i></button>';
+                    } catch (\Throwable $t) {
+                    }
+                    ?>
+                </div>
             </div>
         </div>
     </header>
     <?= $content ?>
+    <footer class="footer-wrapper">
+        <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
+        <div class="container">
+            <div class="row">
+                <div class="footer-copyright col-lg-6 col-sm-12">
+                    © <?= date('Y') ?> <span>Codendot</span>. All rights reserved.
+                </div>
+                <div class="footer-social col-lg-6 col-sm-12">
+                    <ul>
+                        <li><a href="https://www.facebook.com/CodenDot" target="_blank" class="facebook"><i
+                                        class="fa fa-facebook hvr-icon-buzz-out"></i></a></li>
+                        <li><a href="http://www.twitter.com/#!/codendot/" target="_blank" class="twitter"><i
+                                        class="fa fa-twitter hvr-icon-buzz-out"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
 </div>
 <?php $this->endBody() ?>
 </body>
