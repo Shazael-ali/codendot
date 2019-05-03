@@ -49,6 +49,16 @@ AppAsset::register($this);
     <div class="loader-section section-right"></div>
 </div>
 <div class="app-root">
+    <header class="header-wrapper">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4">
+                    <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
+                </div>
+                <div class="col-md-8"></div>
+            </div>
+        </div>
+    </header>
     <?= $content ?>
 </div>
 <?php $this->endBody() ?>
