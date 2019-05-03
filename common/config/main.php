@@ -10,7 +10,7 @@ return [
     'bootstrap' => [
         'cnd\core\Bootstrap',
         'cnd\cms\CommonBootstrap',
-        //'common\components\Bootstrap',
+        'common\components\Bootstrap',
         [
             'class' => 'cnd\core\BootstrapLanguage',
             'supportedLanguages' => [

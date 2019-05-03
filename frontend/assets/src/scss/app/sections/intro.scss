@@ -26,9 +26,11 @@
     z-index: 2;
   }
   .content{position:relative;z-index:3;@include flexbox;@include flex-direction(column);height:100%;@include justify-content(center);
-    .container{padding-right:40%;
-      .title{margin:0;padding:0;}
-      .text{color:lighten($black,20%);padding:20px 0;@include font-size(1.4);}
+    .container{
+      .title{margin:0;padding:0;text-transform:uppercase;
+        .intro-word{color:$blue;}
+      }
+      .text{color:lighten($black,20%);padding:20px 0;@include font-size(1.4);padding-right:40%;}
     }
   }
 }

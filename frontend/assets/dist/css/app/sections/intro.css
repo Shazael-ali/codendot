@@ -11,8 +11,8 @@ Error: Undefined variable: "$images".
 26:     z-index: 2;
 27:   }
 28:   .content{position:relative;z-index:3;@include flexbox;@include flex-direction(column);height:100%;@include justify-content(center);
-29:     .container{padding-right:40%;
-30:       .title{margin:0;padding:0;}
+29:     .container{
+30:       .title{margin:0;padding:0;text-transform:uppercase;
 
 Backtrace:
 ./frontend/assets/src/scss/app/sections/intro.scss:25
@@ -94,4 +94,4 @@ D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-listen-4.0.0/lib/sass-li
 body:before {
   white-space: pre;
   font-family: monospace;
-  content: "Error: Undefined variable: \"$images\".\A         on line 25 of ./frontend/assets/src/scss/app/sections/intro.scss\A \A 20:     position: absolute;\A 21:     top: 0;\A 22:     left: 0;\A 23:     height: 100%;\A 24:     width: 100%;\A 25:     background: url('#{$images}/intro-bg.jpg') no-repeat center;\A 26:     z-index: 2;\A 27:   }\A 28:   .content{position:relative;z-index:3;@include flexbox;@include flex-direction(column);height:100%;@include justify-content(center);\A 29:     .container{padding-right:40%;\A 30:       .title{margin:0;padding:0;}"; }
+  content: "Error: Undefined variable: \"$images\".\A         on line 25 of ./frontend/assets/src/scss/app/sections/intro.scss\A \A 20:     position: absolute;\A 21:     top: 0;\A 22:     left: 0;\A 23:     height: 100%;\A 24:     width: 100%;\A 25:     background: url('#{$images}/intro-bg.jpg') no-repeat center;\A 26:     z-index: 2;\A 27:   }\A 28:   .content{position:relative;z-index:3;@include flexbox;@include flex-direction(column);height:100%;@include justify-content(center);\A 29:     .container{\A 30:       .title{margin:0;padding:0;text-transform:uppercase;"; }

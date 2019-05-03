@@ -1,0 +1,54 @@
+#services {
+  position:relative;
+  background:$blue;
+  .services {
+    min-height: 380px;
+    @include flexbox;
+    @include flex-direction(row);
+    width:100%;
+    .service {
+      .icon {
+        display:block;
+        background-repeat: no-repeat;
+        background-position: center;
+        height:50px;
+      }
+
+
+      &.collapse{
+        width: 50px;
+        position:relative;
+        @include flexbox;
+        @include flex-direction(column-reverse);
+        border-left:1px solid rgba(0,0,0,0.5);
+        border-right:1px solid rgba(0,0,0,0.5);
+        &:hover{background:darken($blue, 5%);}
+        .title {
+          writing-mode: vertical-lr;
+          text-orientation: use-glyph-orientation;
+          white-space: nowrap;
+          //height:380px;
+          @include font-size(1.5);
+          margin:0; padding:0;
+          line-height:50px;
+          transform: rotate(180deg);
+          padding:10px 0;
+          color:$white;
+        }
+
+        .excerpt {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+      &.expand{
+        @include flex(auto);
+        background:#daeaf0;
+        width:auto;
+        .title{
+          text-orientation: unset;
+        }
+      }
+    }
+  }
+}
