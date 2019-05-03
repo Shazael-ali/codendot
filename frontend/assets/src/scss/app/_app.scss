@@ -19,7 +19,8 @@ body {
   position: relative;
   @include flexbox;
   @include flex-direction(column);
-  min-height:100vh;
+  min-height: 100vh;
+
   .header-wrapper {
     min-height: $header-height;
     position: relative;
@@ -194,9 +195,9 @@ body {
     }
   }
 
-  .body-wrapper{
-    position:relative;
-    z-index:5;
+  .body-wrapper {
+    position: relative;
+    z-index: 5;
     @include flex(auto);
   }
 
