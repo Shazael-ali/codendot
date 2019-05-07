@@ -13,7 +13,7 @@
       transition: all 0.5s ease;
 
       * {
-        transition: all 0.5s cubic-bezier(0, 0, 0.58, 1);
+        transition: all 0.5s ease;
       }
 
       .number {
@@ -32,11 +32,15 @@
           border-right: 1px solid transparent;
         }
 
+        .section-title {
+          display: none;
+        }
+
         .number {
           height: 50px;
           line-height: 50px;
           text-align: center;
-          color: $darkBlue;
+          color: rgba(255, 255, 255, 0.7);
           @include font-size(1.6);
           position: absolute;
           top: 0;
@@ -119,7 +123,6 @@
           height: 50px;
           width: 50px;
           position: relative;
-          top: 10px;
         }
 
         .title {
@@ -129,8 +132,9 @@
           padding: 5px 15px 30px 15px;
           @include font-size(2.5);
           text-transform: uppercase;
-          font-weight: 500;
           position: relative;
+          font-family: 'Roboto Slab', serif;
+          font-weight: bold;
 
           &:after {
             content: "";
@@ -142,9 +146,6 @@
             height: 3px;
             background: $darkBlue;
           }
-
-          font-family: 'Roboto Slab', serif;
-          font-weight: bold;
         }
 
         .excerpt {
@@ -163,9 +164,10 @@
           border-radius: 100%;
           text-align: center;
           position: absolute;
-          right: 50px;
-          bottom: 50px;
+          right: 20px;
+          bottom: 30px;
           @include font-size(3.6);
+          transition: all 0.1s ease;
 
           .fa {
             left: 2px;
@@ -181,6 +183,19 @@
 
         + .collapse {
           border-left: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .section-title {
+          position: absolute;
+          top: 0;
+          left: 0;
+          display: block;
+          text-align: center;
+          width: 100%;
+          font-family: 'Roboto Slab', serif;
+          font-weight: bold;
+          color: $white;
+          @include font-size(3.6);
         }
       }
     }

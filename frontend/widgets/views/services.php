@@ -20,6 +20,7 @@ $services = array_merge($services, $services, $services, $services, $services, $
             foreach ($services as $i => $service) {
                 ?>
                 <div class="service <?= $i != 0?'collapse':'expand' ?> ">
+                    <h2 class="section-title">Our Services</h2>
                     <span style="background-image:url(<?= $service->cover ?>)" class="icon"></span>
                     <h2 class="title"><?= $service->title ?></h2>
                     <p class="excerpt"><?= $service->excerpt ?></p>
