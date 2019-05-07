@@ -10,7 +10,7 @@
     right: 0;
     height: 100%;
     width: 50%;
-    background: #daeaf0;
+    background: $lightBlue;
     z-index: 1;
   }
 
@@ -25,12 +25,35 @@
     background: url('#{$images}/intro-bg.jpg') no-repeat center;
     z-index: 2;
   }
-  .content{position:relative;z-index:3;@include flexbox;@include flex-direction(column);height:100%;@include justify-content(center);
-    .container{
-      .title{margin:0;padding:0;text-transform:uppercase;
-        .intro-word{color:$blue;}
+
+  .content {
+    position: relative;
+    z-index: 3;
+    @include flexbox;
+    @include flex-direction(column);
+    height: 100%;
+    @include justify-content(center);
+
+    .container {
+      .title {
+        margin: 0;
+        padding: 0;
+        text-transform: uppercase;
+        font-family: 'Roboto Slab', serif;
+        font-weight: bold;
+
+        .intro-word {
+          color: $blue;
+        }
       }
-      .text{color:lighten($black,20%);padding:20px 0;@include font-size(1.4);padding-right:40%;}
+
+      .text {
+        color: lighten($black, 20%);
+        padding: 20px 0;
+        @include font-size(1.4);
+        width:500px;
+        max-width:90%;
+      }
     }
   }
 }

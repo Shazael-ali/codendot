@@ -5,3 +5,11 @@
   -o-filter: unquote($filter-type+unquote('(#{$filter-amount})'));
   filter: unquote($filter-type+unquote('(#{$filter-amount})'));
 }
+
+@mixin filters($args){
+  -webkit-filter: $args;
+  -moz-filter: $args;
+  -ms-filter: $args;
+  -o-filter: $args;
+  filter: $args;
+}

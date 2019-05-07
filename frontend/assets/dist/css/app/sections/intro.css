@@ -1,36 +1,22 @@
 /*
-Error: Undefined variable: "$images".
-        on line 25 of ./frontend/assets/src/scss/app/sections/intro.scss
+Error: Undefined variable: "$lightBlue".
+        on line 13 of ./frontend/assets/src/scss/app/sections/intro.scss
 
-20:     position: absolute;
-21:     top: 0;
-22:     left: 0;
-23:     height: 100%;
-24:     width: 100%;
-25:     background: url('#{$images}/intro-bg.jpg') no-repeat center;
-26:     z-index: 2;
-27:   }
-28:   .content{position:relative;z-index:3;@include flexbox;@include flex-direction(column);height:100%;@include justify-content(center);
-29:     .container{
-30:       .title{margin:0;padding:0;text-transform:uppercase;
+8:     position: absolute;
+9:     top: 0;
+10:     right: 0;
+11:     height: 100%;
+12:     width: 50%;
+13:     background: $lightBlue;
+14:     z-index: 1;
+15:   }
+16: 
+17:   &:after {
+18:     content: "";
 
 Backtrace:
-./frontend/assets/src/scss/app/sections/intro.scss:25
+./frontend/assets/src/scss/app/sections/intro.scss:13
 D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/variable.rb:49:in `_perform'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/node.rb:50:in `perform'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/string_interpolation.rb:93:in `_perform'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/node.rb:50:in `perform'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/funcall.rb:182:in `perform_arg'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/funcall.rb:129:in `block in _perform'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/funcall.rb:129:in `each'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/funcall.rb:129:in `each_with_index'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/funcall.rb:129:in `each'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/funcall.rb:129:in `map'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/funcall.rb:129:in `_perform'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/node.rb:50:in `perform'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/list_literal.rb:75:in `block in _perform'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/list_literal.rb:75:in `map'
-D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/list_literal.rb:75:in `_perform'
 D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/script/tree/node.rb:50:in `perform'
 D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/tree/visitors/perform.rb:398:in `visit_prop'
 D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-3.7.2/lib/sass/tree/visitors/base.rb:36:in `visit'
@@ -94,4 +80,4 @@ D:/jawdat/apps/Ruby25-x64/lib/ruby/gems/2.5.0/gems/sass-listen-4.0.0/lib/sass-li
 body:before {
   white-space: pre;
   font-family: monospace;
-  content: "Error: Undefined variable: \"$images\".\A         on line 25 of ./frontend/assets/src/scss/app/sections/intro.scss\A \A 20:     position: absolute;\A 21:     top: 0;\A 22:     left: 0;\A 23:     height: 100%;\A 24:     width: 100%;\A 25:     background: url('#{$images}/intro-bg.jpg') no-repeat center;\A 26:     z-index: 2;\A 27:   }\A 28:   .content{position:relative;z-index:3;@include flexbox;@include flex-direction(column);height:100%;@include justify-content(center);\A 29:     .container{\A 30:       .title{margin:0;padding:0;text-transform:uppercase;"; }
+  content: "Error: Undefined variable: \"$lightBlue\".\A         on line 13 of ./frontend/assets/src/scss/app/sections/intro.scss\A \A 8:     position: absolute;\A 9:     top: 0;\A 10:     right: 0;\A 11:     height: 100%;\A 12:     width: 50%;\A 13:     background: $lightBlue;\A 14:     z-index: 1;\A 15:   }\A 16: \A 17:   &:after {\A 18:     content: \"\";"; }
