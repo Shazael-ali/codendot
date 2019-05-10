@@ -1,6 +1,9 @@
 #intro {
   height: 597px;
   position: relative;
+  * {
+    @include selection(none);
+  }
 
   &:before {
     content: "";

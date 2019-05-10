@@ -33,7 +33,7 @@ $menuItems = [
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
 </head>
-<body class="loader-init">
+<body class="loader-init" itemscope itemtype="http://schema.org/WebSite">
 <?php $this->beginBody() ?>
 <!--[if lt IE 10]>
 <div class="outdaded-browser">
@@ -57,7 +57,7 @@ $menuItems = [
     <div class="loader-section section-left"></div>
     <div class="loader-section section-right"></div>
 </div>
-<div class="app-root">
+<main class="app-root" itemscope itemtype="https://schema.org/WebPage">
     <header class="header-wrapper">
         <div class="container-fluid">
             <div class="row">
@@ -104,7 +104,7 @@ $menuItems = [
             </div>
         </div>
     </footer>
-</div>
+</main>
 <?php $this->endBody() ?>
 </body>
 </html>

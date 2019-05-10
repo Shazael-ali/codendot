@@ -1,0 +1,60 @@
+#about-us {
+  position: relative;
+  background: $lightBlue;
+  * {
+    @include selection(none);
+  }
+
+  &:before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    #{$left}: 0;
+    width: 0;
+    height: 0;
+    background: $white;
+    border-top: 150px solid $white;
+    border-#{$right}: 320px solid $lightBlue;
+  }
+
+  .about {
+    position: relative;
+    z-index: 3;
+    width: 600px;
+    max-width: 90%;
+    position: relative;
+    margin: 0 auto;
+
+    .title {
+      font-family: 'Roboto Slab', serif;
+      font-weight: bold;
+      color: $blue;
+      @include font-size(3.6);
+      padding:50px 0 30px;
+      position:relative;
+      &:after {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 20px;
+        height: 3px;
+        background: $blue;
+      }
+    }
+
+    .excerpt{
+      font-family: 'Roboto Slab', serif;
+      color:$green;
+      padding:10px 0 15px;
+    }
+
+    .text{
+      position:relative; padding-bottom:50px;color:lighten($black, 15%); text-align:justify;@include font-size(1.5);line-height:25px;
+      p{position:relative; padding:10px 0;}
+      strong{color:$red;}
+    }
+  }
+}

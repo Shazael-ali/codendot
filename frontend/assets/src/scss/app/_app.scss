@@ -20,12 +20,15 @@ body {
   @include flexbox;
   @include flex-direction(column);
   min-height: 100vh;
+  padding-top:100px;
+  box-sizing: border-box;
 
   .header-wrapper {
     min-height: $header-height;
-    position: relative;
+    position: fixed;
     z-index: 9;
     padding: 0 100px;
+    width:100%; top:0; left:0;background:$white;
 
     .logo {
       height: $header-height;

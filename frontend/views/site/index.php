@@ -2,6 +2,7 @@
 
 /* @var $this yii\web\View */
 
+use frontend\widgets\About;
 use frontend\widgets\Intro;
 use frontend\widgets\Services;
 
@@ -14,10 +15,12 @@ $this->title = 'Codendot';
         echo Intro::widget();
     }catch(Throwable $t){}
     try{
+        echo About::widget();
+    }catch(Throwable $t){}
+    try{
         echo Services::widget();
     }catch(Throwable $t){}
     ?>
-    <div id="about-us">About</div>
     <div id="portfolio">Portfolio</div>
     <div id="team">Team</div>
 </div>
