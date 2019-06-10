@@ -1,0 +1,128 @@
+#services-2 {
+  background: $blue;
+  overflow: hidden;
+  position: relative;
+
+  &:before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    #{$left}: 0;
+    width: 50%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .services {
+    position: relative;
+    padding: 50px 0;
+    background: $blue;
+    overflow: hidden;
+
+    &:before {
+      content: "";
+      display: block;
+      position: absolute;
+      height: 500vh;
+      top: 0;
+      #{$left}: calc(-508px);
+      width: 500px;
+      background: rgba(0, 0, 0, 0.2);
+      transform: rotate(-15deg);
+      transform-origin: center top 0;
+      z-index: 1;
+    }
+
+    &:after {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      #{$left}: 0;
+      width: 5px;
+      height: 120%;
+      background: $white;
+      transform: rotate(-15deg);
+      transform-origin: left top 0;
+      z-index: 2;
+    }
+
+    .inner-list {
+      position: relative;
+      transform: skewX(15deg) translateX(35px);
+      z-index: 3;
+
+      * {
+        transition: all 0.3s ease-in-out;
+        @include selection(none);
+      }
+
+      .service {
+        position: relative;
+        display: block;
+        text-decoration: none;
+
+        .icon {
+          display: block;
+          width: 48px;
+          height: 48px;
+          position: absolute;
+          background: $white;
+          background-size: auto 70%;
+          background-repeat: no-repeat;
+          background-position: center;
+          transform: /*skewX(15deg)*/
+                  translateX(-50%);
+          transition: border-radius 0.8s ease-in-out;
+        }
+
+        .title {
+          position: relative;
+          padding-#{$left}: 36px;
+          text-transform: uppercase;
+          color: $darkBlue;
+          font-family: 'Roboto Slab', serif;
+          font-weight: bold;
+          @include font-size(2.2);
+
+          &:after {
+            content: "";
+            display: block;
+            position: absolute;
+            bottom: -15px;
+            left: 36px;
+            width: 20px;
+            height: 3px;
+            background: $darkBlue;
+            transition: all 0.8s ease-in-out;
+          }
+        }
+
+        .excerpt {
+          position: relative;
+          color: $lightBlue;
+          padding: 15px 0 10px;
+          padding-#{$left}: 36px;
+        }
+
+        &:hover, &:focus {
+          transform: skewX(-15deg);
+          .icon {
+            transform: skewX(0deg) translateX(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 3px;
+          }
+
+          .title {
+            color: $white;
+            &:after {
+              width:40px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -367,6 +367,17 @@
     background: #fff;
     border-top: 150px solid #fff;
     border-right: 320px solid #daeaf0; }
+  #about-us:after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    background: #fff;
+    border-bottom: 150px solid #008ecd;
+    border-left: 320px solid #daeaf0; }
   #about-us .about {
     position: relative;
     z-index: 3;
@@ -476,6 +487,112 @@
       width: 500px;
       max-width: 90%; }
 
+#services-2 {
+  background: #008ecd;
+  overflow: hidden;
+  position: relative; }
+  #services-2:before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2); }
+  #services-2 .services {
+    position: relative;
+    padding: 50px 0;
+    background: #008ecd;
+    overflow: hidden; }
+    #services-2 .services:before {
+      content: "";
+      display: block;
+      position: absolute;
+      height: 500vh;
+      top: 0;
+      left: calc(-508px);
+      width: 500px;
+      background: rgba(0, 0, 0, 0.2);
+      transform: rotate(-15deg);
+      transform-origin: center top 0;
+      z-index: 1; }
+    #services-2 .services:after {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 120%;
+      background: #fff;
+      transform: rotate(-15deg);
+      transform-origin: left top 0;
+      z-index: 2; }
+    #services-2 .services .inner-list {
+      position: relative;
+      transform: skewX(15deg) translateX(35px);
+      z-index: 3; }
+      #services-2 .services .inner-list * {
+        transition: all 0.3s ease-in-out;
+        -webkit-user-select: none;
+        /* Chrome all / Safari all */
+        -moz-user-select: none;
+        /* Firefox all */
+        -ms-user-select: none;
+        /* IE 10+ */
+        user-select: none; }
+      #services-2 .services .inner-list .service {
+        position: relative;
+        display: block;
+        text-decoration: none; }
+        #services-2 .services .inner-list .service .icon {
+          display: block;
+          width: 48px;
+          height: 48px;
+          position: absolute;
+          background: #fff;
+          background-size: auto 70%;
+          background-repeat: no-repeat;
+          background-position: center;
+          transform: translateX(-50%);
+          transition: border-radius 0.8s ease-in-out; }
+        #services-2 .services .inner-list .service .title {
+          position: relative;
+          padding-left: 36px;
+          text-transform: uppercase;
+          color: #006b9a;
+          font-family: 'Roboto Slab', serif;
+          font-weight: bold;
+          font-size: 22px;
+          font-size: 2.2rem; }
+          #services-2 .services .inner-list .service .title:after {
+            content: "";
+            display: block;
+            position: absolute;
+            bottom: -15px;
+            left: 36px;
+            width: 20px;
+            height: 3px;
+            background: #006b9a;
+            transition: all 0.8s ease-in-out; }
+        #services-2 .services .inner-list .service .excerpt {
+          position: relative;
+          color: #daeaf0;
+          padding: 15px 0 10px;
+          padding-left: 36px; }
+        #services-2 .services .inner-list .service:hover, #services-2 .services .inner-list .service:focus {
+          transform: skewX(-15deg); }
+          #services-2 .services .inner-list .service:hover .icon, #services-2 .services .inner-list .service:focus .icon {
+            transform: skewX(0deg) translateX(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 3px; }
+          #services-2 .services .inner-list .service:hover .title, #services-2 .services .inner-list .service:focus .title {
+            color: #fff; }
+            #services-2 .services .inner-list .service:hover .title:after, #services-2 .services .inner-list .service:focus .title:after {
+              width: 40px; }
+
 #services {
   position: relative;
   background: #008ecd; }
@@ -501,7 +618,7 @@
       z-index: 2;
       background: #008ecd; }
       #services .services .service * {
-        transition: all 0.5s ease;
+        transition: all 0.5s ease-in-out;
         -webkit-user-select: none;
         /* Chrome all / Safari all */
         -moz-user-select: none;

@@ -4,7 +4,7 @@
 
 use frontend\widgets\About;
 use frontend\widgets\Intro;
-use frontend\widgets\Services;
+use frontend\widgets\Services2;
 
 $this->title = 'Codendot';
 
@@ -17,9 +17,9 @@ $this->title = 'Codendot';
     try{
         echo About::widget();
     }catch(Throwable $t){}
-    try{
-        echo Services::widget();
-    }catch(Throwable $t){}
+    //try{
+        echo Services2::widget();
+    //}catch(Throwable $t){}
     ?>
     <div id="portfolio">Portfolio</div>
     <div id="team">Team</div>
