@@ -31,7 +31,9 @@ $services = call_user_func_array('array_merge', $services);
                         foreach ($services as $i => $service) {
                             ob_start();
                             ?>
-                            <span style="background-image:url(<?= $service->cover ?>)" class="icon"></span>
+                            <span class="icon">
+                                <span class="inner-icon" style="background-image:url(<?= $service->cover ?>)"></span>
+                            </span>
                             <h2 class="title"><?= $service->title ?></h2>
                             <p class="excerpt">
                                 <?= $service->excerpt ?>

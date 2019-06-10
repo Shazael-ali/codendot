@@ -12,6 +12,7 @@ $about = Yii::$app->cms->getContent()->publishedAndHotest()->one('cms.content.ab
 
 ?>
 <div id="about-us">
+    <div class="about-bg"></div>
     <div class="about" itemprop="hasPart" itemscope itemtype="http://schema.org/AboutPage">
         <h2 class="title"><?= $about->title ?></h2>
         <h3 class="excerpt"><?= $about->excerpt ?></h3>

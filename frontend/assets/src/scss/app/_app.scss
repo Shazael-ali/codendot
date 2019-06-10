@@ -22,6 +22,7 @@ body {
   min-height: 100vh;
   padding-top:100px;
   box-sizing: border-box;
+  transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
 
   .header-wrapper {
     min-height: $header-height;
@@ -29,12 +30,14 @@ body {
     z-index: 9;
     padding: 0 100px;
     width:100%; top:0; left:0;background:$white;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
 
     .logo {
       height: $header-height;
       background: url('#{$images}/logo.png') no-repeat left center;
       display: block;
       width: 100%;
+      transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
     }
 
     .btn-navbar {
@@ -269,6 +272,20 @@ body {
               color: $blue;
             }
           }
+        }
+      }
+    }
+  }
+}
+
+body.header-min{
+  .app-root{
+    padding-top:50px;
+    .header-wrapper{min-height:50px;box-shadow:0 0 2px $black;
+      .logo{height:50px;background-size:auto 40px;}
+      .navbar-nav{
+        > li, > li.open {
+          a{height:50px; line-height:50px;}
         }
       }
     }

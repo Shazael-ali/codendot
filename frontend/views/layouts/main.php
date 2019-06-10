@@ -15,7 +15,7 @@ FontAwesomeAsset::register($this);
 $menuItems = [
     ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl],
     ['label' => Yii::t('app', 'About'), 'url' => Yii::$app->homeUrl . '#about-us'],
-    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services'],
+    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services-2'],
     ['label' => Yii::t('app', 'Portfolio'), 'url' => Yii::$app->homeUrl . '#portfolio'],
     ['label' => Yii::t('app', 'Team'), 'url' => Yii::$app->homeUrl . '#team'],
     ['label' => Yii::t('app', 'Contact'), 'url' => Yii::$app->homeUrl . '#contact'],
