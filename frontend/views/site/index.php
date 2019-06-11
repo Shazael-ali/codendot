@@ -6,6 +6,7 @@ use frontend\widgets\About;
 use frontend\widgets\Intro;
 use frontend\widgets\Portfolio;
 use frontend\widgets\Services2;
+use frontend\widgets\Team;
 use frontend\widgets\WorkProcess;
 
 $this->title = 'Codendot';
@@ -28,6 +29,8 @@ $this->title = 'Codendot';
     try{
         echo Portfolio::widget();
     }catch(Throwable $t){}
+    try{
+        echo Team::widget();
+    }catch(Throwable $t){}
     ?>
-    <div id="team">Team</div>
 </div>

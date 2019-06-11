@@ -1,0 +1,179 @@
+#team {
+  position: relative;
+  padding: 50px 0 0 0;
+
+  * {
+    transition: all 0.5s ease-in-out;
+  }
+
+  .big-title {
+    font-family: 'Roboto Slab', serif;
+    color: $black;
+    font-size: 14px;
+    padding: 10px 0 50px 0;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .big-title b {
+    color: $blue;
+    font-size: 26px;
+    font-family: 'Roboto Slab', serif;
+    font-weight: bold;
+    @include font-size(3.6);
+  }
+
+  .inner-team {
+    position: relative;
+    overflow:hidden;
+    .team-scroller {
+      height: 329px;
+      @include flexbox;
+      @include flex-direction(row);
+      width: auto;
+      min-width:100%;
+      position: relative;
+      overflow:hidden;
+
+      .employee {
+        overflow: hidden;
+        width: 135px;
+        min-width: 135px;
+        @include flex-wrap(nowrap);
+        padding: 2px;
+        position: relative;
+        z-index: 1;
+        cursor: pointer;
+
+        .inner-employee {
+          width: 500px;
+          height: 100%;
+          @include flexbox;
+          @include flex-direction(row);
+
+          .image {
+            width: 50%;
+
+            .test{display:block;position:absolute;z-index:10;top:15px;left:15px;color:$red;}
+
+            img {
+              display: block;
+              width: 100%;
+              @extend .brightness;
+            }
+          }
+
+          .info {
+            width: 50%;
+            height: 100%;
+            @include flexbox;
+            @include flex-direction(column);
+            @include justify-content(center);
+            @include align-items(center);
+
+            .name {
+              margin: 0;
+              padding: 0;
+              height: 80px;
+              line-height: 80px;
+              text-align: center;
+              font-family: 'Roboto Slab', serif;
+              color: $black;
+              @include font-size(2.0);
+              position: relative;
+
+              &:before {
+                content: "";
+                display: block;
+                position: absolute;
+                bottom: 5px;
+                width: 30%;
+                height: 1px;
+                background: $black;
+                transform: translateX(-50%);
+                #{$left}: 50%;
+              }
+
+              &:after {
+                content: "";
+                display: block;
+                position: absolute;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: $black;
+                bottom: 2px;
+                transform: translateX(-50%);
+                #{$left}: 50%;
+              }
+            }
+
+            .role {
+              margin: 0;
+              padidng: 0;
+              height: 40px;
+              line-height: 40px;
+              text-align: center;
+              color: $blue;
+              @include font-size(1.4);
+            }
+          }
+        }
+
+        &:hover {
+          width: 250px;
+          min-width: 250px;
+          z-index: 2;
+
+          .inner-employee {
+            .image {
+              img {
+                @include filter(none);
+              }
+            }
+          }
+        }
+
+        &.active {
+          width: 500px;
+          min-width: 500px;
+          //box-shadow: 0 0 2px $black;
+          z-index: 3;
+
+          .inner-employee {
+            .image {
+              img {
+                @include filter(none);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .btn-prev, .btn-next {
+      display: block;
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      line-height: 70px;
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.4);
+      color: $white;
+      @include font-size(3.6);
+      text-align: center;
+      z-index: 25;
+      &:hover, &:focus{background:$blue;}
+    }
+
+    .btn-prev {
+      #{$left}: 25px;
+    }
+
+    .btn-next {
+      #{$right}: 25px;
+    }
+  }
+}
