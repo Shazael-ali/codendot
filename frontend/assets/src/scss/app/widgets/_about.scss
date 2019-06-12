@@ -1,7 +1,10 @@
 #about-us {
   position: relative;
   background: $lightBlue;
-  padding: 50px 0;
+  padding: 50px;
+
+  @include flexbox;
+  @include flex-direction(row);
 
   * {
     @include selection(none);
@@ -22,10 +25,10 @@
   .about {
     position: relative;
     z-index: 3;
-    width: 600px;
-    max-width: 90%;
+    width: 50%;
+    max-width: 100%;
     position: relative;
-    margin: 0 auto;
+    //margin: 0 auto;
     background: rgba(255, 255, 255, 0.7);
     padding: 0 25px;
 
@@ -71,6 +74,39 @@
       strong {
         color: $red;
       }
+    }
+  }
+
+  .process-video{
+    position: relative;
+    z-index: 3;
+    width: 50%;
+    max-width: 100%;
+    position: relative;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 0 25px;
+    .title {
+      font-family: 'Roboto Slab', serif;
+      font-weight: bold;
+      color: $blue;
+      @include font-size(3.6);
+      padding: 50px 0 30px;
+      position: relative;
+
+      &:after {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 20px;
+        height: 3px;
+        background: $blue;
+      }
+    }
+
+    .video {
+      padding: 10px 0 15px;
     }
   }
 }

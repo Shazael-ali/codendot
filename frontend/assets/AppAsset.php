@@ -18,10 +18,16 @@ class AppAsset extends AssetBundle
     public $js = [
         'js/main.js',
         'js/typer.min.js',
+        'js/jssor.core.js',
+        'js/jssor.utils.js',
+        'js/jssor.slider.js',
     ];
     public $depends = [
         'yii\web\YiiAsset',
         'yii\bootstrap\BootstrapAsset',
+        'yii\bootstrap\BootstrapAsset',
+        'yii\bootstrap\BootstrapPluginAsset',
+        //'yii\jui\JuiAsset',
     ];
 
     public function __construct($config = [])
