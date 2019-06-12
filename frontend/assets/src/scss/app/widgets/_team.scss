@@ -4,6 +4,7 @@
 
   * {
     transition: all 0.5s ease-in-out;
+    @include selection(none);
   }
 
   .big-title {
@@ -25,21 +26,24 @@
 
   .inner-team {
     position: relative;
-    overflow:hidden;
+    overflow: hidden;
+
     .team-scroller {
       height: 329px;
       @include flexbox;
       @include flex-direction(row);
       width: auto;
-      min-width:100%;
+      min-width: 100%;
       position: relative;
-      overflow:hidden;
+      overflow-y: hidden;
+      overflow-x: hidden;
+      @include flex-wrap(nowrap);
 
       .employee {
         overflow: hidden;
         width: 135px;
         min-width: 135px;
-        @include flex-wrap(nowrap);
+
         padding: 2px;
         position: relative;
         z-index: 1;
@@ -53,14 +57,7 @@
 
           .image {
             width: 50%;
-
-            .test{display:block;position:absolute;z-index:10;top:15px;left:15px;color:$red;}
-
-            img {
-              display: block;
-              width: 100%;
-              @extend .brightness;
-            }
+            @extend .brightness;
           }
 
           .info {
@@ -127,9 +124,7 @@
 
           .inner-employee {
             .image {
-              img {
-                @include filter(none);
-              }
+              @include filter(none);
             }
           }
         }
@@ -137,43 +132,15 @@
         &.active {
           width: 500px;
           min-width: 500px;
-          //box-shadow: 0 0 2px $black;
           z-index: 3;
 
           .inner-employee {
             .image {
-              img {
-                @include filter(none);
-              }
+              @include filter(none);
             }
           }
         }
       }
-    }
-
-    .btn-prev, .btn-next {
-      display: block;
-      position: absolute;
-      width: 70px;
-      height: 70px;
-      line-height: 70px;
-      border-radius: 50%;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(0, 0, 0, 0.4);
-      color: $white;
-      @include font-size(3.6);
-      text-align: center;
-      z-index: 25;
-      &:hover, &:focus{background:$blue;}
-    }
-
-    .btn-prev {
-      #{$left}: 25px;
-    }
-
-    .btn-next {
-      #{$right}: 25px;
     }
   }
 }

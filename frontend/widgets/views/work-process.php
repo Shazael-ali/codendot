@@ -53,3 +53,13 @@ use yii\web\View;
         </div>
     </div>
 </div>
+<?php
+$ready = <<< JS
+$('#work-process .home-process-box').hover(function(){
+    $(this).prevAll().addClass("active");
+}, function(){
+    $(this).prevAll().removeClass("active");
+});
+JS;
+$this->registerJs($ready);
+

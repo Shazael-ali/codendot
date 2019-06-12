@@ -13,4 +13,10 @@ $(document).ready(function () {
             $('body').removeClass('header-min');
         }
     });
+    // prevent showing the ghost preview by showing empty/transparent image
+    document.addEventListener("dragstart", function( event ) {
+        var img = new Image();
+        img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=';
+        event.dataTransfer.setDragImage(img, 0, 0);
+    }, false);
 });

@@ -23,9 +23,8 @@ use yii\web\View;
                     ?>
                     <div class="employee">
                         <div class="inner-employee">
-                            <div class="image">
-                                <span class="test"><?= $i + 1 ?></span>
-                                <img src="<?= Url::base(true) ?>/cnd-static/public/media/team/man-standing.png">
+                            <div class="image"
+                                 style="background:url(<?= Url::base(true) ?>/cnd-static/public/media/team/man-standing.png)no-repeat top center; background-size:100% auto;">
                             </div>
                             <div class="info">
                                 <h3 class="name"><span class="middle">Johny English</span></h3>
@@ -37,84 +36,66 @@ use yii\web\View;
                 }
                 ?>
             </div>
-            <a href="javascript://" class="btn-prev">
-                <i class="fa fa-arrow-left"></i>
-            </a>
-            <a href="javascript://" class="btn-next">
-                <i class="fa fa-arrow-right"></i>
-            </a>
         </div>
     </div>
 <?php
 $ready = <<< JS
-$('#team .team-scroller').scrollLeft(0);
-$(document).on('click', '#team .employee', function(){
-    if($(this).hasClass('active')){
-        $(this).removeClass('active');
-    }else{
-        $('#team .employee.active').removeClass('active');
-        $(this).addClass('active');
+$('#team .team-scroller').scrollLeft($('#team .team-scroller').scrollLeft());
+let flag = 0;
+$('#team .employee').on('click', function(){
+    if(flag === 0){
+        if($(this).hasClass('active')){
+            $(this).removeClass('active');
+        }else{
+            $('#team .employee.active').removeClass('active');
+            $(this).addClass('active');
+            let offsetLeft = $(this).offset().left;
+            let screenWidth = $(window).width();
+            console.log(offsetLeft, ':', screenWidth);
+            if(offsetLeft + 500 > screenWidth){
+                $('#team .team-scroller').animate({scrollLeft: $('#team .team-scroller')[0].scrollLeft + 500},800);
+            }
+        }
     }
 });
-$(document).on('click','#team .btn-prev', function(){
-    teamPrev();
-});
-$(document).on('click', '#team .btn-next', function(){
-    teamNext();
+
+$('#team .team-scroller').mousedown(function (event) {
+    flag = 0;
+  $(this)
+      .data('down', true)
+      .data('x', event.clientX)
+      .data('scrollLeft', this.scrollLeft)
+      .addClass("dragging");
+  $('#team .team-scroller .employee').css('cursor', 'move');
+
+  return false;
+}).mouseup(function (event) {
+    if(flag === 1){
+        $(this).removeClass("dragging");
+    }
+    $(this).data('down', false);
+    $('#team .team-scroller .employee').css('cursor', 'pointer');
+  
+}).mousemove(function (event) {
+  if ($(this).data('down') == true) {
+      flag = 1;
+      this.scrollLeft = $(this).data('scrollLeft') + $(this).data('x') - event.clientX;
+  }
+})/*.mousewheel(function (event, delta) {
+  this.scrollLeft -= (delta * 30);
+})*/;
+$(window).mouseout(function (event) {
+if ($('#team .team-scroller').data('down')) {
+  try {
+      if (event.originalTarget.nodeName == 'BODY' || event.originalTarget.nodeName == 'HTML') {
+          $('#team .team-scroller').data('down', false);
+      }
+  } catch (e) {}
+}
 });
 JS;
 $script = <<< JS
-function teamPrev(){
-    scrollTeam(false);
-}
-function teamNext(){
-    scrollTeam(true);
-}
-function scrollTeam(toNext){
-    let container = $('#team .team-scroller');
-    let width = container.get(0).scrollWidth;
-    let viewWidth = $(window).width();
-    let x = container.scrollLeft();
-    if(toNext){
-        let half = null;
-        if(viewWidth + x >= width){
-            half = container.find('.employee:visible');
-            half = half.slice(0, Math.floor(half.length/2));
-            half.each(function(index, item){
-                let clone = $(item).clone();
-                container.find('.employee:last').after(clone);
-            });
-            x = container.scrollLeft();
-        }
-        container.animate({scrollLeft: viewWidth + x}, 800);
-        if(half){
-            setTimeout(function(){
-                half.each(function(index, item){
-                    $(item).remove();
-                });
-            }, 800);
-        }
-    }else{
-        let half = null;
-        if(x <= 0){
-            half = container.find('.employee:visible');
-            half = half.slice(Math.floor(half.length/2) - 1, half.length);
-            half.each(function(index, item){
-                let clone = $(item).clone();
-                container.find('.employee:first').before(clone);
-            });
-            x = container.scrollLeft();
-        }
-        container.animate({scrollLeft: -1 * (viewWidth - x)}, 800);
-        if(half){
-            setTimeout(function(){
-                half.each(function(index, item){
-                    $(item).remove();
-                });
-            }, 800);
-        }
-    }
-}
+
 JS;
 $this->registerJs($ready);
 $this->registerJs($script, View::POS_END);

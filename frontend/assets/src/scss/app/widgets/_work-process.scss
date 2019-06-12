@@ -25,14 +25,17 @@
     margin: 20px 0;
 
     &:after {
-      content: '';
+      content: '•••';
       position: absolute;
       width: 76px;
       height: 100px;
-      background: url(#{$images}/process-arrow.png) no-repeat center;
+      line-height:100px;
       right: -30px;
       top: 43px;
       z-index: 1;
+      @include font-size(5.0);
+      text-align:center;
+      color: $lightBlue;
     }
 
     a {
@@ -82,7 +85,7 @@
       font-size: 16px;
     }
 
-    &:hover {
+    &.active, &:hover {
       .process-number {
         -webkit-transform: rotateZ(360deg);
         transform: rotateZ(360deg);
@@ -95,11 +98,11 @@
         background: url(#{$images}/home-research-icon.png) no-repeat center;
       }
 
-      &:after {
-        background-color: $blue;
+      &.active:after {
+        color: $blue;
       }
 
-      &:hover {
+      &.active, &:hover {
         .process-icon {
           border: 3px solid $blue;
           transition-duration: 1.5s;
@@ -114,11 +117,11 @@
         background: url(#{$images}/home-design-icon.png) no-repeat center;
       }
 
-      &:after {
-        background-color: $green;
+      &.active:after {
+        color: $green;
       }
 
-      &:hover {
+      &.active, &:hover {
         .process-icon {
           border: 3px solid $green;
           transition-duration: 1.5s;
@@ -133,11 +136,11 @@
         background: url(#{$images}/home-dev-icon.png) no-repeat center;
       }
 
-      &:after {
-        background-color: $yellow;
+      &.active:after {
+        color: $yellow;
       }
 
-      &:hover {
+      &.active, &:hover {
         .process-icon {
           border: 3px solid $yellow;
           transition-duration: 1.5s;
