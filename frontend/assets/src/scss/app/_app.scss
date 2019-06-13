@@ -24,7 +24,7 @@ body {
   box-sizing: border-box;
   transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
   @include phone {
-    padding-top:0;
+    padding-top: 0;
   }
 
   .header-wrapper {
@@ -38,8 +38,8 @@ body {
     background: $white;
     transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
     @include phone {
-      position:relative;
-      padding:0;
+      position: relative;
+      padding: 0;
       background-color: $lightBlue;
     }
 
@@ -51,7 +51,7 @@ body {
       transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
       @include phone {
         background-position: center;
-        background-size:auto 50%;
+        background-size: auto 50%;
       }
     }
 
@@ -71,11 +71,11 @@ body {
         border-radius: 0;
         @include font-size(2.4);
         z-index: 9999;
-        background: rgba($blue,0.5);
+        background: rgba($blue, 0.5);
         color: $white;
         border: none;
-        border-top-#{$right}-radius:3px;
-        border-bottom-#{$right}-radius:3px;
+        border-top-#{$right}-radius: 3px;
+        border-bottom-#{$right}-radius: 3px;
       }
     }
 
@@ -101,6 +101,9 @@ body {
           &:hover, &:focus, &:active {
             background: transparent;
             color: $blue;
+            @include phone {
+              background: $white;
+            }
           }
 
           > .sub-a-link-over {
@@ -118,14 +121,45 @@ body {
             height: auto;
             line-height: 1;
             padding: 0 25px;
-            text-align:center;
-            border-bottom:1px solid $lightBlue;
+            text-align: center;
+            border-bottom: 1px solid $lightBlue;
+            border-radius: 5px;
             @include justify-content(center);
             @include flexbox;
             @include flex-direction(column);
-            @include font-size(2.2);
+            @include font-size(1.6);
+            background: $white;
+            width: 80%;
+            position: relative;
+            margin: 0 auto;
+            font-family: 'Roboto Slab', serif;
+            text-transform: uppercase;
+            color:darken($lightBlue, 25%);
             .caret {
               display: none;
+            }
+            &:before {
+              content: "";
+              display: block;
+              position: absolute;
+              bottom: 0;
+              #{$left}: 50%;
+              transform: translateX(-50%);
+              width: 10%;
+              height: 2px;
+              background: $lightBlue;
+            }
+
+            &:after {
+              content: "";
+              display: block;
+              position: absolute;
+              top: 0;
+              #{$left}: 50%;
+              transform: translateX(-50%);
+              width: 10%;
+              height: 2px;
+              background: $lightBlue;
             }
           }
         }
@@ -205,15 +239,34 @@ body {
         }*/
         @include phone {
           margin: 0;
-          padding: 0!important;
+          padding: 0 5px !important;
           height: auto;
           line-height: 1;
           float: none;
           @include flexbox;
           @include flex-direction(column);
           @include flex(1);
-          &:last-child{
-            > a{border-bottom:none;}
+          background: $white;
+          max-height: 50px;
+          &:first-child {
+            padding-top: 5px !important;
+
+            > a {
+              &:after {
+                display: none;
+              }
+            }
+          }
+          &:last-child {
+            padding-bottom: 5px !important;
+
+            > a {
+              border-bottom: none;
+
+              &:before {
+                display: none;
+              }
+            }
           }
         }
       }
@@ -233,6 +286,7 @@ body {
         z-index: 99999;
         @include flexbox;
         @include flex-direction(column);
+        @include justify-content(center);
       }
 
       .dropdown:hover .dropdown-menu {
@@ -357,7 +411,7 @@ body {
         }
 
         @include phone {
-          float:none;
+          float: none;
         }
       }
 
@@ -374,23 +428,23 @@ body.header-min {
   .app-root {
     padding-top: 50px;
     @include phone {
-      padding-top:0;
+      padding-top: 0;
     }
 
     .header-wrapper {
       min-height: 50px;
       box-shadow: 0 0 2px $black;
       @include phone {
-        min-height:$header-height;
-        box-shadow:none;
+        min-height: $header-height;
+        box-shadow: none;
       }
 
       .logo {
         height: 50px;
         background-size: auto 40px;
         @include phone {
-          height:$header-height;
-          background-size:auto 50%;
+          height: $header-height;
+          background-size: auto 50%;
         }
       }
 
@@ -402,8 +456,8 @@ body.header-min {
             @include phone {
               height: $header-height;
               line-height: $header-height;
-              height:auto !important;
-              line-height:1 !important;
+              height: auto !important;
+              line-height: 1 !important;
             }
           }
         }
