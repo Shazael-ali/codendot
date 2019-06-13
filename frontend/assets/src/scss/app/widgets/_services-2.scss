@@ -12,6 +12,9 @@
     width: 50%;
     height: 100%;
     background: rgba(0, 0, 0, 0.2);
+    @include phone {
+      display:none;
+    }
   }
 
   .services {
@@ -32,6 +35,9 @@
       transform: rotate(-15deg);
       transform-origin: center top 0;
       z-index: 1;
+      @include phone {
+        display:none;
+      }
     }
 
     &:after {
@@ -46,6 +52,9 @@
       transform: rotate(-15deg);
       transform-origin: left top 0;
       z-index: 2;
+      @include phone {
+        display:none;
+      }
     }
 
     .inner-list {
@@ -81,6 +90,13 @@
             width: 48px;
             height: 48px;
           }
+
+          @include phone {
+            position:relative;
+            transform: translateX(0);
+            border-radius:3px;
+          }
+
         }
 
         .title {
@@ -97,11 +113,19 @@
             display: block;
             position: absolute;
             bottom: -15px;
-            left: 36px;
+            #{$left}: 36px;
             width: 20px;
             height: 3px;
             background: $darkBlue;
             transition: all 0.8s ease-in-out;
+
+            @include phone {
+              #{$left}: 0;
+            }
+          }
+
+          @include phone {
+            padding-#{$left}: 0;
           }
         }
 
@@ -110,6 +134,10 @@
           color: $lightBlue;
           padding: 15px 0 10px;
           padding-#{$left}: 36px;
+
+          @include phone {
+            padding-#{$left}: 0;
+          }
         }
 
         &:hover, &:focus {
@@ -130,6 +158,9 @@
             }
           }
         }
+      }
+      @include phone {
+        transform: skewX(0) translateX(0) !important;
       }
     }
   }

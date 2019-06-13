@@ -20,6 +20,10 @@
     height: 100%;
     opacity:0.2;
     z-index:0;
+
+    @include phone{
+      display:none;
+    }
   }
 
   .about {
@@ -50,11 +54,17 @@
         height: 3px;
         background: $blue;
       }
+
+      @include phone {
+        padding: 0 0 30px;
+        @include font-size(2.4);
+      }
+
     }
 
     .excerpt {
       font-family: 'Roboto Slab', serif;
-      color: $green;
+      color: $black;
       padding: 10px 0 15px;
     }
 
@@ -72,8 +82,13 @@
       }
 
       strong {
-        color: $red;
+        color: $black;
       }
+    }
+
+    @include phone {
+      width:100%;
+      padding: 0 15px;
     }
   }
 
@@ -103,10 +118,24 @@
         height: 3px;
         background: $blue;
       }
+
+      @include phone {
+        padding: 0 0 30px;
+        @include font-size(2.4);
+      }
     }
 
     .video {
       padding: 10px 0 15px;
     }
+
+    @include phone {
+      width:100%;
+      padding: 0 15px;
+    }
+  }
+  @include phone {
+    @include flex-direction(column);
+    padding:0;
   }
 }

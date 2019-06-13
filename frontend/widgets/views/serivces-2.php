@@ -56,5 +56,10 @@ $css = <<< CSS
 #services-2 .services .inner-list {
     transform: skewX(15deg) translateX({$count}px) !important;
 }
+@media only screen and (min-width: 320px) and (max-width: 767px) {
+    #services-2 .services .inner-list {
+        transform: skewX(0) translateX(0) !important;
+    }
+}
 CSS;
 $this->registerCss($css);
