@@ -202,5 +202,8 @@ return [
                 },
             ],
         ],
+        'mobileDetect' => [
+            'class' => 'common\components\MobileDetect',
+        ],
     ],
 ];

@@ -34,6 +34,7 @@ use yii\web\View;
                         <a href="#" data-toggle="tooltip" data-placement="bottom" title="Client <?= ($i + 1) ?>">
                             <img src="http://www.jawdat/codendot.com/assets/cache/resizeInto/2c5a0966877255f2108133db6d5f889e/homeClient_170x80/test6.jpg"
                              alt="Client"/>
+                            <span class="name">Client <?= ($i + 1) ?></span>
                         </a>
                     </div>
                     <?php
@@ -43,7 +44,8 @@ use yii\web\View;
         </div>
     </div>
 <?php
-$ready = <<< JS
+if(!Yii::$app->mobileDetect->isMobile()) {
+    $ready = <<< JS
 
 var options = {
     \$AutoPlay: false,                                    
@@ -86,9 +88,10 @@ setTimeout(function(){
 JS;
 
 
-$script = <<< JS
+    $script = <<< JS
 
 JS;
-$this->registerJs($ready);
-$this->registerJs($script, View::POS_END);
+    $this->registerJs($ready);
+    $this->registerJs($script, View::POS_END);
+}
 

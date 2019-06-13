@@ -89,6 +89,9 @@
             display:block;
             width: 48px;
             height: 48px;
+            @include phone {
+              transform: skewX(0);
+            }
           }
 
           @include phone {
@@ -149,6 +152,9 @@
             .inner-icon{
               transform: skewX(0deg);
             }
+            @include phone {
+              transform: skewX(0deg) translateX(0);
+            }
           }
 
           .title {
@@ -156,6 +162,10 @@
             &:after {
               width:40px;
             }
+          }
+
+          @include phone {
+            transform: skewX(0deg);
           }
         }
       }

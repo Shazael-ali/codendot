@@ -33,7 +33,7 @@ $menuItems = [
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
 </head>
-<body class="loader-init" itemscope itemtype="http://schema.org/WebSite">
+<body class="loader-init <?= Yii::$app->mobileDetect->isMobile()?'mobile':'' ?>" itemscope itemtype="http://schema.org/WebSite">
 <?php $this->beginBody() ?>
 <!--[if lt IE 10]>
 <div class="outdaded-browser">
@@ -86,12 +86,12 @@ $menuItems = [
         <div class="container">
             <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
             <div class="row">
-                <div class="col-lg-6 col-sm-12">
+                <div class="col-lg-6 col-sm-12 col-xs-12">
                     <div class="copyright">
                         <span class="middle">© <?= date('Y') ?> <span class="name">Codendot</span>. All rights reserved.</span>
                     </div>
                 </div>
-                <div class="col-lg-6 col-sm-12">
+                <div class="col-lg-6 col-sm-12 col-xs-12">
                     <div class="social">
                     <ul>
                         <li><a href="https://www.facebook.com/CodenDot" target="_blank" class="facebook"><i

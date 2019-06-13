@@ -35,7 +35,7 @@ $(document).ready(function () {
         }
     });
     $(document).mouseup(function (e) {
-        if($(window).width() <= 767) {
+        if($('body').hasClass('mobile')/* || $(window).width() <= 767*/) {
             var container = $('.header-wrapper .navbar-nav');
             var container2 = $('.btn-navbar');
 

@@ -494,19 +494,29 @@
     font-size: 14px;
     padding: 10px 0 50px 0;
     text-transform: uppercase;
-    text-align: center; }
+    text-align: center;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #clients .big-title {
+        padding: 0 0 30px; } }
   #clients .big-title b {
     color: #008ecd;
     font-size: 26px;
     font-family: 'Roboto Slab', serif;
     font-weight: bold;
     font-size: 36px;
-    font-size: 3.6rem; }
+    font-size: 3.6rem;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #clients .big-title b {
+        font-size: 24px;
+        font-size: 2.4rem; } }
   #clients #clients_slider_container {
     position: relative;
     width: 82%;
     height: 80px;
-    margin: 0 auto; }
+    margin: 0 auto;
+    /* Custom, iPhone Retina */ }
     #clients #clients_slider_container .loading {
       position: absolute;
       top: 0px;
@@ -518,18 +528,26 @@
       top: 0px;
       width: 100%;
       height: 120px;
-      overflow: hidden; }
+      overflow: hidden;
+      /* Custom, iPhone Retina */ }
       #clients #clients_slider_container .slides .client-box {
-        width: 20% !important; }
+        width: 20% !important;
+        /* Custom, iPhone Retina */ }
         #clients #clients_slider_container .slides .client-box a {
           display: block;
           position: relative;
-          padding: 0 0 40px; }
+          padding: 0 0 40px;
+          text-decoration: none;
+          /* Custom, iPhone Retina */ }
           #clients #clients_slider_container .slides .client-box a img {
             display: block;
             position: relative;
             margin: 0 auto;
-            box-shadow: 0 0 2px #ccc; }
+            box-shadow: 0 0 2px #ccc;
+            /* Custom, iPhone Retina */ }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              #clients #clients_slider_container .slides .client-box a img {
+                width: 100%; } }
           #clients #clients_slider_container .slides .client-box a + .tooltip {
             left: 50% !important;
             bottom: 0 !important;
@@ -537,11 +555,57 @@
             z-index: 999;
             transform: translateX(-50%);
             font-size: 22px;
-            font-size: 2.2rem; }
+            font-size: 2.2rem;
+            /* Custom, iPhone Retina */ }
             #clients #clients_slider_container .slides .client-box a + .tooltip .tooltip-arrow {
               border-bottom-color: #222; }
             #clients #clients_slider_container .slides .client-box a + .tooltip .tooltip-inner {
               background: #222; }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              #clients #clients_slider_container .slides .client-box a + .tooltip {
+                display: block; } }
+          #clients #clients_slider_container .slides .client-box a .name {
+            display: none;
+            /* Custom, iPhone Retina */ }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              #clients #clients_slider_container .slides .client-box a .name {
+                display: block;
+                text-align: center;
+                background: #222;
+                color: #fff;
+                font-size: 16px;
+                font-size: 1.6rem;
+                padding: 3px 0; } }
+          @media only screen and (min-width: 320px) and (max-width: 767px) {
+            #clients #clients_slider_container .slides .client-box a {
+              width: 90%;
+              margin: 0 auto; } }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          #clients #clients_slider_container .slides .client-box {
+            width: 50% !important; } }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        #clients #clients_slider_container .slides {
+          height: auto;
+          position: relative;
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -moz-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-direction: normal;
+          -webkit-box-orient: horizontal;
+          -webkit-flex-direction: row;
+          -moz-flex-direction: row;
+          -ms-flex-direction: row;
+          flex-direction: row;
+          -webkit-flex-wrap: wrap;
+          -moz-flex-wrap: wrap;
+          -ms-flex-wrap: wrap;
+          flex-wrap: wrap; } }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #clients #clients_slider_container {
+        height: auto;
+        width: 100%; } }
 
 #intro {
   height: 597px;
@@ -623,8 +687,8 @@
           color: #008ecd; }
         @media only screen and (min-width: 320px) and (max-width: 767px) {
           #intro .content .container .title {
-            font-size: 22px;
-            font-size: 2.2rem; } }
+            font-size: 20px;
+            font-size: 2rem; } }
       #intro .content .container .text {
         color: #555555;
         padding: 20px;
@@ -860,7 +924,11 @@
             background-position: center;
             display: block;
             width: 48px;
-            height: 48px; }
+            height: 48px;
+            /* Custom, iPhone Retina */ }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              #services-2 .services .inner-list .service .icon .inner-icon {
+                transform: skewX(0); } }
           @media only screen and (min-width: 320px) and (max-width: 767px) {
             #services-2 .services .inner-list .service .icon {
               position: relative;
@@ -902,17 +970,25 @@
             #services-2 .services .inner-list .service .excerpt {
               padding-left: 0; } }
         #services-2 .services .inner-list .service:hover, #services-2 .services .inner-list .service:focus {
-          transform: skewX(-15deg); }
+          transform: skewX(-15deg);
+          /* Custom, iPhone Retina */ }
           #services-2 .services .inner-list .service:hover .icon, #services-2 .services .inner-list .service:focus .icon {
             transform: skewX(0deg) translateX(-50%);
             width: 48px;
-            height: 48px; }
+            height: 48px;
+            /* Custom, iPhone Retina */ }
             #services-2 .services .inner-list .service:hover .icon .inner-icon, #services-2 .services .inner-list .service:focus .icon .inner-icon {
               transform: skewX(0deg); }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              #services-2 .services .inner-list .service:hover .icon, #services-2 .services .inner-list .service:focus .icon {
+                transform: skewX(0deg) translateX(0); } }
           #services-2 .services .inner-list .service:hover .title, #services-2 .services .inner-list .service:focus .title {
             color: #fff; }
             #services-2 .services .inner-list .service:hover .title:after, #services-2 .services .inner-list .service:focus .title:after {
               width: 40px; }
+          @media only screen and (min-width: 320px) and (max-width: 767px) {
+            #services-2 .services .inner-list .service:hover, #services-2 .services .inner-list .service:focus {
+              transform: skewX(0deg); } }
       @media only screen and (min-width: 320px) and (max-width: 767px) {
         #services-2 .services .inner-list {
           transform: skewX(0) translateX(0) !important; } }
@@ -1127,14 +1203,23 @@
     font-size: 14px;
     padding: 10px 0 50px 0;
     text-transform: uppercase;
-    text-align: center; }
+    text-align: center;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #team .big-title {
+        padding: 0 0 30px; } }
   #team .big-title b {
     color: #008ecd;
     font-size: 26px;
     font-family: 'Roboto Slab', serif;
     font-weight: bold;
     font-size: 36px;
-    font-size: 3.6rem; }
+    font-size: 3.6rem;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #team .big-title b {
+        font-size: 24px;
+        font-size: 2.4rem; } }
   #team .inner-team {
     position: relative;
     overflow: hidden; }
@@ -1159,7 +1244,8 @@
       -webkit-flex-wrap: nowrap;
       -moz-flex-wrap: nowrap;
       -ms-flex-wrap: none;
-      flex-wrap: nowrap; }
+      flex-wrap: nowrap;
+      /* Custom, iPhone Retina */ }
       #team .inner-team .team-scroller .employee {
         overflow: hidden;
         width: 135px;
@@ -1167,7 +1253,8 @@
         padding: 2px;
         position: relative;
         z-index: 1;
-        cursor: pointer; }
+        cursor: pointer;
+        /* Custom, iPhone Retina */ }
         #team .inner-team .team-scroller .employee .inner-employee {
           width: 500px;
           height: 100%;
@@ -1181,9 +1268,18 @@
           -webkit-flex-direction: row;
           -moz-flex-direction: row;
           -ms-flex-direction: row;
-          flex-direction: row; }
+          flex-direction: row;
+          /* Custom, iPhone Retina */ }
           #team .inner-team .team-scroller .employee .inner-employee .image {
-            width: 50%; }
+            width: 50%;
+            /* Custom, iPhone Retina */ }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              #team .inner-team .team-scroller .employee .inner-employee .image {
+                -webkit-filter: none;
+                -moz-filter: none;
+                -ms-filter: none;
+                -o-filter: none;
+                filter: none; } }
           #team .inner-team .team-scroller .employee .inner-employee .info {
             width: 50%;
             height: 100%;
@@ -1249,6 +1345,10 @@
               color: #008ecd;
               font-size: 14px;
               font-size: 1.4rem; }
+          @media only screen and (min-width: 320px) and (max-width: 767px) {
+            #team .inner-team .team-scroller .employee .inner-employee {
+              width: 100%;
+              min-height: 150px; } }
         #team .inner-team .team-scroller .employee:hover {
           width: 250px;
           min-width: 250px;
@@ -1269,6 +1369,22 @@
             -ms-filter: none;
             -o-filter: none;
             filter: none; }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          #team .inner-team .team-scroller .employee {
+            width: 100% !important;
+            min-width: 100% !important;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #222;
+            padding: 0; }
+            #team .inner-team .team-scroller .employee:last-child {
+              margin-bottom: 0; } }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        #team .inner-team .team-scroller {
+          height: auto;
+          -webkit-flex-wrap: wrap;
+          -moz-flex-wrap: wrap;
+          -ms-flex-wrap: wrap;
+          flex-wrap: wrap; } }
 
 #work-process {
   position: relative;
@@ -1458,7 +1574,8 @@ body {
     @media only screen and (min-width: 320px) and (max-width: 767px) {
       .app-root .header-wrapper {
         position: relative;
-        padding: 0; } }
+        padding: 0;
+        background-color: #daeaf0; } }
     .app-root .header-wrapper .logo {
       height: 100px;
       background: url("../images/logo.png") no-repeat left center;
@@ -1468,7 +1585,8 @@ body {
       /* Custom, iPhone Retina */ }
       @media only screen and (min-width: 320px) and (max-width: 767px) {
         .app-root .header-wrapper .logo {
-          background-position: center; } }
+          background-position: center;
+          background-size: auto 50%; } }
     .app-root .header-wrapper .btn-navbar {
       display: none;
       /* Custom, iPhone Retina */ }
@@ -1488,9 +1606,11 @@ body {
           font-size: 24px;
           font-size: 2.4rem;
           z-index: 9999;
-          background: #222;
+          background: rgba(0, 142, 205, 0.5);
           color: #fff;
-          border: none; } }
+          border: none;
+          border-top-right-radius: 3px;
+          border-bottom-right-radius: 3px; } }
     .app-root .header-wrapper .navbar-nav {
       margin-right: 0;
       margin-left: 0;
@@ -1713,18 +1833,27 @@ body {
       .app-root .footer-wrapper .logo + .row {
         position: relative;
         margin-top: -50px;
-        z-index: 10; }
+        z-index: 10;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .app-root .footer-wrapper .logo + .row {
+            margin-top: 0; } }
     .app-root .footer-wrapper .copyright {
       height: 50px;
       line-height: 50px;
       color: #222;
       font-size: 14px;
-      font-size: 1.4rem; }
+      font-size: 1.4rem;
+      /* Custom, iPhone Retina */ }
       .app-root .footer-wrapper .copyright .name {
         font-weight: 500; }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .app-root .footer-wrapper .copyright {
+          text-align: center; } }
     .app-root .footer-wrapper .social {
       position: relative;
-      height: 50px; }
+      height: 50px;
+      /* Custom, iPhone Retina */ }
       .app-root .footer-wrapper .social:after {
         content: "";
         display: block;
@@ -1735,7 +1864,8 @@ body {
         height: 50px;
         float: right;
         border-radius: 15px;
-        overflow: hidden; }
+        overflow: hidden;
+        /* Custom, iPhone Retina */ }
         .app-root .footer-wrapper .social > ul:after {
           content: "";
           display: block;
@@ -1754,6 +1884,27 @@ body {
             font-size: 2rem; }
             .app-root .footer-wrapper .social > ul > li > a:hover, .app-root .footer-wrapper .social > ul > li > a:focus {
               color: #008ecd; }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .app-root .footer-wrapper .social > ul {
+            float: none; } }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .app-root .footer-wrapper .social {
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -moz-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-direction: normal;
+          -webkit-box-orient: horizontal;
+          -webkit-flex-direction: row;
+          -moz-flex-direction: row;
+          -ms-flex-direction: row;
+          flex-direction: row;
+          -webkit-box-pack: center;
+          -ms-flex-pack: center;
+          -webkit-justify-content: center;
+          -moz-justify-content: center;
+          justify-content: center; } }
 
 body.header-min .app-root {
   padding-top: 50px;
@@ -1776,7 +1927,7 @@ body.header-min .app-root {
       @media only screen and (min-width: 320px) and (max-width: 767px) {
         body.header-min .app-root .header-wrapper .logo {
           height: 100px;
-          background-size: auto; } }
+          background-size: auto 50%; } }
     body.header-min .app-root .header-wrapper .navbar-nav > li a, body.header-min .app-root .header-wrapper .navbar-nav > li.open a {
       height: 50px;
       line-height: 50px;

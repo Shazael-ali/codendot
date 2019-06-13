@@ -39,6 +39,7 @@ use yii\web\UrlManager;
  * @property UrlManager $urlManagerFrontend
  * @property UrlManager $urlManagerBackend
  * @property UrlManager $urlManagerApi
+ * @property MobileDetect $mobileDetect
  *
  */
 class Application extends \yii\web\Application
