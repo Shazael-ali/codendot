@@ -14,14 +14,14 @@ use yii\web\View;
 
 $portfolio = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.portfolio')->all();
 
-if(!empty($portfolio) && is_array($portfolio)) {
+if (!empty($portfolio) && is_array($portfolio)) {
     ?>
     <div id="portfolio">
         <div class="big-title">Websites and Apps<br><b>Our projects</b></div>
         <div class="grid">
             <?php
-            foreach($portfolio as $item){
-                if(isset($item->images[0]) && isset($item->images[1])) {
+            foreach ($portfolio as $item) {
+                if (isset($item->images[0]) && isset($item->images[1])) {
                     ob_start();
                     ?>
                     <div class="inner-item">
@@ -35,14 +35,13 @@ if(!empty($portfolio) && is_array($portfolio)) {
                 }
             }
             $count = count($portfolio);
-            $rest =  5 - ($count % 5);
-            if($rest < 5) {
+            $rest = 5 - ($count % 5);
+            if ($rest < 5) {
                 $colors = ['#008ecd', '#17a95b', '#e49a24', '#ba282e', '#0069aa'];
                 for ($i = 0; $i < $rest; $i++) {
-                    $r = rand(0, 4);
                     ?>
                     <div class="item">
-                        <div class="inner-item" style="background-color:<?= $colors[$r] ?>"></div>
+                        <div class="inner-item" style="background-color:<?= $colors[$i] ?>"></div>
                     </div>
                     <?php
                 }
