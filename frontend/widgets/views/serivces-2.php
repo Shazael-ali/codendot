@@ -12,13 +12,7 @@
 
 use yii\web\View;
 
-$servicesList = Yii::$app->cms->getContent()->publishedAndHotest()->category('cms.category.services')->all();
-$services = [];
-$count = 6;
-for ($i = 0; $i < $count; $i++) {
-    $services[] = $servicesList;
-}
-$services = call_user_func_array('array_merge', $services);
+$services = Yii::$app->cms->getContent()->publishedAndHotest()->category('cms.category.services')->all();
 ?>
     <div id="services-2">
         <?php

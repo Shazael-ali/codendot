@@ -14,8 +14,6 @@ use yii\web\View;
 
 $portfolio = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.portfolio')->all();
 
-$portfolio = array_merge($portfolio,$portfolio,$portfolio,$portfolio,$portfolio);
-
 if(!empty($portfolio) && is_array($portfolio)) {
     ?>
     <div id="portfolio">
@@ -36,16 +34,18 @@ if(!empty($portfolio) && is_array($portfolio)) {
                     echo $item->url($portfolioItem, ['class' => 'item']);
                 }
             }
-            $colors = ['#008ecd', '#17a95b', '#e49a24', '#ba282e', '#0069aa'];
-            for ($i = 0; $i < 25 - count($portfolio); $i++) {
-                $r = rand(0, 4);
-                ?>
-                <div class="item">
-                    <div class="inner-item" style="background-color:<?= $colors[$r] ?>">
-
+            $count = count($portfolio);
+            $rest =  5 - ($count % 5);
+            if($rest < 5) {
+                $colors = ['#008ecd', '#17a95b', '#e49a24', '#ba282e', '#0069aa'];
+                for ($i = 0; $i < $rest; $i++) {
+                    $r = rand(0, 4);
+                    ?>
+                    <div class="item">
+                        <div class="inner-item" style="background-color:<?= $colors[$r] ?>"></div>
                     </div>
-                </div>
-                <?php
+                    <?php
+                }
             }
             ?>
         </div>

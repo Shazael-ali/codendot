@@ -919,7 +919,7 @@
           /* Custom, iPhone Retina */ }
           #services-2 .services .inner-list .service .icon .inner-icon {
             transform: skewX(-15deg);
-            background-size: auto 70%;
+            background-size: auto 60%;
             background-repeat: no-repeat;
             background-position: center;
             display: block;

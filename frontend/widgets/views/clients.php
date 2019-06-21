@@ -13,7 +13,9 @@
 use yii\helpers\Url;
 use yii\web\View;
 
-?>
+$clients = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.clients')->all();
+if(!empty($clients) && is_array($clients)) {
+    ?>
     <div id="clients">
         <div class="big-title">Who Trust us<br><b>Our clients</b></div>
         <div id="clients_slider_container">
@@ -28,13 +30,13 @@ use yii\web\View;
             <div u="slides"
                  class="slides">
                 <?php
-                for ($i = 0; $i < 25; $i++) {
+                foreach ($clients as $client) {
                     ?>
                     <div class="client-box">
-                        <a href="#" data-toggle="tooltip" data-placement="bottom" title="Client <?= ($i + 1) ?>">
-                            <img src="http://www.jawdat/codendot.com/assets/cache/resizeInto/2c5a0966877255f2108133db6d5f889e/homeClient_170x80/test6.jpg"
-                             alt="Client"/>
-                            <span class="name">Client <?= ($i + 1) ?></span>
+                        <a href="#" data-toggle="tooltip" data-placement="bottom" title="<?= $client->title ?>">
+                            <img src="<?= $client->cover ?>"
+                                 alt="<?= $client->title ?>"/>
+                            <span class="name"><?= $client->title ?></span>
                         </a>
                     </div>
                     <?php
@@ -43,9 +45,9 @@ use yii\web\View;
             </div>
         </div>
     </div>
-<?php
-if(!Yii::$app->mobileDetect->isMobile()) {
-    $ready = <<< JS
+    <?php
+    if (!Yii::$app->mobileDetect->isMobile()) {
+        $ready = <<< JS
 
 var options = {
     \$AutoPlay: false,                                    
@@ -88,10 +90,11 @@ setTimeout(function(){
 JS;
 
 
-    $script = <<< JS
+        $script = <<< JS
 
 JS;
-    $this->registerJs($ready);
-    $this->registerJs($script, View::POS_END);
+        $this->registerJs($ready);
+        $this->registerJs($script, View::POS_END);
+    }
 }
 

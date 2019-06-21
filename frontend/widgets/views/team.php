@@ -10,25 +10,26 @@
  * @var $this View
  */
 
-use yii\helpers\Url;
 use yii\web\View;
 
-?>
+$team = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.team')->all();
+if (!empty($team) && is_array($team)) {
+    ?>
     <div id="team">
         <div class="big-title">the guys behind the scene!<br><b>Our team</b></div>
         <div class="inner-team">
             <div class="team-scroller">
                 <?php
-                for ($i = 0; $i < 25; $i++) {
+                foreach ($team as $employee) {
                     ?>
                     <div class="employee">
                         <div class="inner-employee">
                             <div class="image"
-                                 style="background:url(<?= Url::base(true) ?>/cnd-static/public/media/team/man-standing.png)no-repeat top center; background-size:100% auto;">
+                                 style="background:url(<?= $employee->cover ?>) no-repeat top center; background-size:100% auto;">
                             </div>
                             <div class="info">
-                                <h3 class="name"><span class="middle">Johny English</span></h3>
-                                <h4 class="role"><span class="middle">Web Developer</span></h4>
+                                <h3 class="name"><span class="middle"><?= $employee->title ?></span></h3>
+                                <h4 class="role"><span class="middle"><?= $employee->attr('role') ?></span></h4>
                             </div>
                         </div>
                     </div>
@@ -38,8 +39,8 @@ use yii\web\View;
             </div>
         </div>
     </div>
-<?php
-$ready = <<< JS
+    <?php
+    $ready = <<< JS
 $('#team .team-scroller').scrollLeft($('#team .team-scroller').scrollLeft());
 let flag = 0;
 $('#team .employee').on('click', function(){
@@ -94,9 +95,10 @@ if ($('#team .team-scroller').data('down')) {
 }
 });
 JS;
-$script = <<< JS
+    $script = <<< JS
 
 JS;
-$this->registerJs($ready);
-$this->registerJs($script, View::POS_END);
+    $this->registerJs($ready);
+    $this->registerJs($script, View::POS_END);
+}
 
