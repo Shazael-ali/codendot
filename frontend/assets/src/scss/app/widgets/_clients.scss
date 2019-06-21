@@ -3,6 +3,10 @@
   background:#e5e5e5;
   padding: 50px 0;
 
+  * {
+    @include selection(none);
+  }
+
   .big-title {
     font-family: 'Roboto Slab', serif;
     color: $black;

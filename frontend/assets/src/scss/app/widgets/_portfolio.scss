@@ -1,7 +1,11 @@
 #portfolio {
   position: relative;
   background: $black;
-  padding: 50px 0 0 0;
+  padding: 50px 0 50px;
+
+  * {
+    @include selection(none);
+  }
 
   .big-title {
     font-family: 'Roboto Slab', serif;
@@ -32,6 +36,8 @@
     @include flexbox;
     @include flex-direction(row);
     @include flex-wrap(wrap);
+    padding: 0 50px 200px;
+    position:relative;
 
     .item {
       width: 20%;
@@ -43,6 +49,7 @@
       position: relative;
       display: block;
       text-decoration: none;
+      transform-style: preserve-3d;
 
       &:before {
         content: "";
@@ -127,5 +134,39 @@
         width: 100%;
       }
     }
+
+    &:before {
+      -webkit-background-size: 3000px 172px;
+      background-size: 3000px 172px;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      content: '';
+      display: block;
+      left: 0;
+      position: absolute;
+      width: 100%;
+      visibility: visible;
+      z-index: 10;
+      background-image: url("#{$images}/gray.svg");
+      height: 172px;
+      bottom: -50px;
+    }
+  }
+
+  &:before{
+    -webkit-background-size: 3000px 172px;
+    background-size: 3000px 172px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    content: '';
+    display: block;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    visibility: visible;
+    z-index: 10;
+    background-image: url("#{$images}/black.svg");
+    height: 172px;
+    top: -115px;
   }
 }

@@ -21,6 +21,7 @@ class AppAsset extends AssetBundle
         'js/jssor.core.js',
         'js/jssor.utils.js',
         'js/jssor.slider.js',
+        'js/tilt.jquery.min.js',
     ];
     public $depends = [
         'yii\web\YiiAsset',

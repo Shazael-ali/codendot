@@ -26,7 +26,7 @@ if (!empty($portfolio) && is_array($portfolio)) {
                     ?>
                     <div class="inner-item">
                         <div class="cover" style="background-image:url(<?= $item->images[0]->url ?>)"></div>
-                        <div class="logo" style="background-image:url(<?= $item->images[1]->url ?>)"></div>
+                        <div class="logo portfolio-tilt" style="background-image:url(<?= $item->images[1]->url ?>)"></div>
                         <div class="type"><?= $item->category->name ?></div>
                     </div>
                     <?php
@@ -50,4 +50,10 @@ if (!empty($portfolio) && is_array($portfolio)) {
         </div>
     </div>
     <?php
+$ready = <<< JS
+$('.portfolio-tilt').tilt({
+    reset: false
+})
+JS;
+$this->registerJs($ready);
 }

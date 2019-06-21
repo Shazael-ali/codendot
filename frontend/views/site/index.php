@@ -31,10 +31,10 @@ $this->title = 'Codendot';
         echo Portfolio::widget();
     }catch(Throwable $t){}
     try{
+        echo Clients::widget();
+    }catch(Throwable $t){}
+    try{
         echo Team::widget();
     }catch(Throwable $t){}
-    //try{
-        echo Clients::widget();
-    //}catch(Throwable $t){}
     ?>
 </div>

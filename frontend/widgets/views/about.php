@@ -13,17 +13,21 @@ $about = Yii::$app->cms->getContent()->publishedAndHotest()->one('cms.content.ab
 ?>
 <div id="about-us">
     <div class="about-bg"></div>
-    <div class="about" itemprop="hasPart" itemscope itemtype="http://schema.org/AboutPage">
-        <h2 class="title"><?= $about->title ?></h2>
-        <h3 class="excerpt"><?= $about->excerpt ?></h3>
-        <div class="text"><?= $about->html ?></div>
-    </div>
-    <div class="process-video">
-        <h2 class="title">Mobile App Development Process Flow</h2>
-        <div class="video">
-            <!-- 16:9 aspect ratio -->
-            <div class="embed-responsive embed-responsive-16by9">
-                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/Fja2i5GDtmw?autoplay=1&rel=0" frameborder="0" allowfullscreen></iframe>
+    <div class="about-inner">
+        <div class="about" itemprop="hasPart" itemscope itemtype="http://schema.org/AboutPage">
+            <h2 class="title"><?= $about->title ?></h2>
+            <h3 class="excerpt"><?= $about->excerpt ?></h3>
+            <div class="text"><?= $about->html ?></div>
+        </div>
+        <div class="process-video">
+            <h2 class="title">Mobile App Development Process Flow</h2>
+            <div class="video">
+                <!-- 16:9 aspect ratio -->
+                <div class="embed-responsive embed-responsive-16by9">
+                    <iframe class="embed-responsive-item"
+                            src="https://www.youtube.com/embed/Fja2i5GDtmw?autoplay=1&rel=0" frameborder="0"
+                            allowfullscreen></iframe>
+                </div>
             </div>
         </div>
     </div>
