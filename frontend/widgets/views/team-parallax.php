@@ -16,6 +16,7 @@
                 ?>
                 <div class="employee">
                     <div class="inner-employee team-tilt">
+                        <div class="avatar"></div>
                         <h3 class="name">Ayman Alayan</h3>
                         <h4 class="position">Project Manager</h4>
                     </div>
