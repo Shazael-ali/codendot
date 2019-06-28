@@ -1,0 +1,121 @@
+#team-parallax {
+  position: relative;
+  padding: 182px 0 50px 0;
+
+  * {
+    transition: all 0.5s ease-in-out;
+    @include selection(none);
+  }
+
+  .big-title {
+    font-family: 'Roboto Slab', serif;
+    color: $black;
+    font-size: 14px;
+    padding: 10px 0 50px 0;
+    text-transform: uppercase;
+    text-align: center;
+
+    @include phone {
+      padding: 0 0 30px;
+    }
+  }
+
+  .big-title b {
+    color: $blue;
+    font-size: 26px;
+    font-family: 'Roboto Slab', serif;
+    font-weight: bold;
+    @include font-size(3.6);
+
+    @include phone {
+      @include font-size(2.4);
+    }
+  }
+
+  .inner-team {
+    position: relative;
+    @include flexbox;
+    @include flex-direction(row);
+    @include justify-content(center);
+    @include align-content(center);
+    @include flex-wrap(wrap);
+
+    .employee {
+      position: relative;
+      width: 20%;
+      min-width: 20%;
+      padding:25px;
+      @include flexbox;
+      @include flex-direction(row);
+
+      &:before {
+        content: "";
+        display: block;
+        padding-top: 100%;
+      }
+
+      .inner-employee {
+        transform-style: preserve-3d;
+        position: relative;
+        background: url('#{$images}/employee.png') no-repeat center;
+        background-size: contain;
+        transition: all 1s;
+        height:auto;
+        width:100%;
+        min-width:100%;
+        will-change: transform;
+        transform: perspective(300px) rotateX(0deg) rotateY(0deg);
+
+        .name {
+          position: absolute;
+          bottom: 5px;
+          left: 50%;
+          color: $blue;
+          @include font-size(2.2);
+          background: $white;
+          padding: 15px 5px;
+          box-shadow: 0 0 5px $black;
+          transform: translateX(-50%) translateZ(30px);
+          width: 82%;
+          text-align: center;
+          border-top-left-radius: 5px;
+          border-top-right-radius: 5px;
+        }
+
+        .position {
+          position: absolute;
+          bottom: -8px;
+          left: 50%;
+          color: $red;
+          @include font-size(1.6);
+          background: $white;
+          padding: 3px 5px;
+          box-shadow: 0 0 5px $black;
+          transform: translateX(-50%) translateZ(50px);
+          width: 85%;
+          text-align: center;
+          border-bottom-left-radius: 5px;
+          border-bottom-right-radius: 5px;
+        }
+
+      }
+    }
+  }
+
+  &:before {
+    -webkit-background-size: 3000px 108px;
+    background-size: 3000px 108px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    content: '';
+    display: block;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    visibility: visible;
+    z-index: 10;
+    background-image: url("#{$images}/footer-top.svg");
+    height: 182px;
+    top: -75px;
+  }
+}

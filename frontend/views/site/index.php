@@ -7,7 +7,7 @@ use frontend\widgets\Clients;
 use frontend\widgets\Intro;
 use frontend\widgets\Portfolio;
 use frontend\widgets\Services2;
-use frontend\widgets\Team;
+use frontend\widgets\TeamParallax;
 use frontend\widgets\WorkProcess;
 
 $this->title = 'Codendot';
@@ -15,26 +15,33 @@ $this->title = 'Codendot';
 ?>
 <div class="page-home">
     <?php
-    try{
+    try {
         echo Intro::widget();
-    }catch(Throwable $t){}
-    try{
+    } catch (Throwable $t) {
+    }
+    try {
         echo About::widget();
-    }catch(Throwable $t){}
-    try{
+    } catch (Throwable $t) {
+    }
+    try {
         echo Services2::widget();
-    }catch(Throwable $t){}
-    try{
+    } catch (Throwable $t) {
+    }
+    try {
         echo WorkProcess::widget();
-    }catch(Throwable $t){}
-    try{
+    } catch (Throwable $t) {
+    }
+    try {
         echo Portfolio::widget();
-    }catch(Throwable $t){}
-    try{
+    } catch (Throwable $t) {
+    }
+    try {
         echo Clients::widget();
-    }catch(Throwable $t){}
-    try{
-        echo Team::widget();
-    }catch(Throwable $t){}
+    } catch (Throwable $t) {
+    }
+    try {
+        echo TeamParallax::widget();
+    } catch (Throwable $t) {
+    }
     ?>
 </div>
