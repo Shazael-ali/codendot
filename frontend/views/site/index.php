@@ -4,6 +4,7 @@
 
 use frontend\widgets\About;
 use frontend\widgets\Clients;
+use frontend\widgets\FacebookFeeds;
 use frontend\widgets\Intro;
 use frontend\widgets\Portfolio;
 use frontend\widgets\Services2;
@@ -41,6 +42,10 @@ $this->title = 'Codendot';
     }
     try {
         echo TeamParallax::widget();
+    } catch (Throwable $t) {
+    }
+    try {
+        echo FacebookFeeds::widget();
     } catch (Throwable $t) {
     }
     ?>

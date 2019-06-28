@@ -39,6 +39,7 @@
     @include justify-content(center);
     @include align-content(center);
     @include flex-wrap(wrap);
+    padding: 0 50px;
 
     .employee {
       position: relative;
@@ -63,6 +64,20 @@
         min-width: 100%;
         will-change: transform;
         transform: perspective(300px) rotateX(0deg) rotateY(0deg);
+
+        &:before {
+          content: "";
+          display: block;
+          position:absolute;
+          top:50%;
+          left:50%;
+          width:70%;
+          height:70%;
+          transform:translate(-50%,-50%) translateZ(10px);
+          background:rgba(0,0,0,0.3);
+          -webkit-filter: drop-shadow(0 0 5px $black);
+          filter: drop-shadow(0 0 5px $black);
+        }
 
         .avatar {
           content: "";
@@ -92,8 +107,8 @@
           transform: translateX(-50%) translateZ(30px);
           width: 82%;
           text-align: center;
-          border-top-left-radius: 5px;
-          border-top-right-radius: 5px;
+          //border-top-left-radius: 5px;
+          //border-top-right-radius: 5px;
         }
 
         .position {
@@ -108,8 +123,8 @@
           transform: translateX(-50%) translateZ(50px);
           width: 85%;
           text-align: center;
-          border-bottom-left-radius: 5px;
-          border-bottom-right-radius: 5px;
+          //border-bottom-left-radius: 5px;
+          //border-bottom-right-radius: 5px;
         }
 
       }

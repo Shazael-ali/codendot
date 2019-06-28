@@ -634,6 +634,139 @@
         height: auto;
         width: 100%; } }
 
+#facebook-feeds {
+  position: relative;
+  padding: 50px 0;
+  background: #daeaf0; }
+  #facebook-feeds * {
+    transition: all 0.5s ease-in-out;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none; }
+  #facebook-feeds .big-title {
+    font-family: 'Roboto Slab', serif;
+    color: #222;
+    font-size: 14px;
+    padding: 10px 0 50px 0;
+    text-transform: uppercase;
+    text-align: center;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #facebook-feeds .big-title {
+        padding: 0 0 30px; } }
+  #facebook-feeds .big-title b {
+    color: #008ecd;
+    font-size: 26px;
+    font-family: 'Roboto Slab', serif;
+    font-weight: bold;
+    font-size: 36px;
+    font-size: 3.6rem;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #facebook-feeds .big-title b {
+        font-size: 24px;
+        font-size: 2.4rem; } }
+  #facebook-feeds .inner-feeds {
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: horizontal;
+    -webkit-flex-direction: row;
+    -moz-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    justify-content: center;
+    -webkit-align-content: center;
+    -moz-align-content: center;
+    -ms-flex-line-pack: center;
+    align-content: center;
+    -webkit-flex-wrap: wrap;
+    -moz-flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    padding: 0 15px; }
+    #facebook-feeds .inner-feeds .feed {
+      position: relative;
+      min-width: 33.33%;
+      width: 33.33%;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      padding: 15px; }
+      #facebook-feeds .inner-feeds .feed .inner-feed {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        position: relative;
+        height: 100%;
+        min-height: 100%;
+        background: #fff;
+        overflow: hidden;
+        border-radius: 3px; }
+        #facebook-feeds .inner-feeds .feed .inner-feed .cover {
+          position: relative;
+          width: 100%;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-color: #008ecd; }
+          #facebook-feeds .inner-feeds .feed .inner-feed .cover:before {
+            content: "";
+            display: block;
+            padding-top: 50%; }
+        #facebook-feeds .inner-feeds .feed .inner-feed .story {
+          display: block;
+          color: #008ecd;
+          padding: 5px 15px;
+          font-size: 12px;
+          font-size: 1.2rem; }
+        #facebook-feeds .inner-feeds .feed .inner-feed .message {
+          display: block;
+          padding: 5px 15px;
+          color: #222;
+          text-align: justify;
+          line-height: 1.8;
+          font-size: 15px;
+          font-size: 1.5rem; }
+        #facebook-feeds .inner-feeds .feed .inner-feed .link {
+          position: relative;
+          margin-top: auto;
+          display: block;
+          text-align: center;
+          text-decoration: none;
+          background: #008ecd;
+          padding: 8px 0;
+          color: #fff; }
+          #facebook-feeds .inner-feeds .feed .inner-feed .link:hover, #facebook-feeds .inner-feeds .feed .inner-feed .link:focus {
+            background: #17a95b; }
+
 #intro {
   height: 597px;
   position: relative;
@@ -1356,7 +1489,8 @@
     -webkit-flex-wrap: wrap;
     -moz-flex-wrap: wrap;
     -ms-flex-wrap: wrap;
-    flex-wrap: wrap; }
+    flex-wrap: wrap;
+    padding: 0 50px; }
     #team-parallax .inner-team .employee {
       position: relative;
       width: 20%;
@@ -1386,6 +1520,18 @@
         min-width: 100%;
         will-change: transform;
         transform: perspective(300px) rotateX(0deg) rotateY(0deg); }
+        #team-parallax .inner-team .employee .inner-employee:before {
+          content: "";
+          display: block;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 70%;
+          height: 70%;
+          transform: translate(-50%, -50%) translateZ(10px);
+          background: rgba(0, 0, 0, 0.3);
+          -webkit-filter: drop-shadow(0 0 5px #222);
+          filter: drop-shadow(0 0 5px #222); }
         #team-parallax .inner-team .employee .inner-employee .avatar {
           content: "";
           display: block;
@@ -1411,9 +1557,7 @@
           box-shadow: 0 0 5px #222;
           transform: translateX(-50%) translateZ(30px);
           width: 82%;
-          text-align: center;
-          border-top-left-radius: 5px;
-          border-top-right-radius: 5px; }
+          text-align: center; }
         #team-parallax .inner-team .employee .inner-employee .position {
           position: absolute;
           bottom: -4px;
@@ -1426,9 +1570,7 @@
           box-shadow: 0 0 5px #222;
           transform: translateX(-50%) translateZ(50px);
           width: 85%;
-          text-align: center;
-          border-bottom-left-radius: 5px;
-          border-bottom-right-radius: 5px; }
+          text-align: center; }
       #team-parallax .inner-team .employee:nth-child(4n+1) .inner-employee {
         background: #008ecd; }
       #team-parallax .inner-team .employee:nth-child(4n+2) .inner-employee {
