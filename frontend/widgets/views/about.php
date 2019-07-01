@@ -25,7 +25,7 @@ $about = Yii::$app->cms->getContent()->publishedAndHotest()->one('cms.content.ab
                 <!-- 16:9 aspect ratio -->
                 <div class="embed-responsive embed-responsive-16by9">
                     <iframe class="embed-responsive-item"
-                            src="https://www.youtube.com/embed/Fja2i5GDtmw?autoplay=1&rel=0" frameborder="0"
+                            src="https://www.youtube.com/embed/Fja2i5GDtmw?autoplay=0&rel=0" frameborder="0"
                             allowfullscreen></iframe>
                 </div>
             </div>

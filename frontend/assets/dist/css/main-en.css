@@ -585,8 +585,8 @@
 
 #about-us {
   position: relative;
-  background: #daeaf0;
-  padding: 50px;
+  padding: 70px 0 90px;
+  background: #fff;
   display: -webkit-box;
   display: -webkit-flex;
   display: -moz-flex;
@@ -607,7 +607,6 @@
     -ms-user-select: none;
     user-select: none; }
   #about-us .about-bg {
-    background: url(../images/about-bg.jpg) no-repeat center fixed #daeaf0;
     background-size: 100% auto;
     position: absolute;
     top: 0;
@@ -632,12 +631,10 @@
     -moz-flex-direction: row;
     -ms-flex-direction: row;
     flex-direction: row;
-    /*border-bottom-left-radius: 25px 115px;
-    border-bottom-right-radius: 155px 25px;
-    border-top-left-radius: 15px 225px;
-    border-top-right-radius: 25px 150px;*/
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-    overflow: hidden; }
+    overflow: hidden;
+    max-width: 90%;
+    position: relative;
+    margin: 0 auto; }
     #about-us .about-inner .about {
       position: relative;
       z-index: 3;
@@ -651,8 +648,8 @@
         font-family: 'Roboto Slab', serif;
         font-weight: bold;
         color: #008ecd;
-        font-size: 36px;
-        font-size: 3.6rem;
+        font-size: 28px;
+        font-size: 2.8rem;
         padding: 50px 0 30px;
         position: relative;
         /* Custom, iPhone Retina */ }
@@ -704,8 +701,8 @@
         font-family: 'Roboto Slab', serif;
         font-weight: bold;
         color: #008ecd;
-        font-size: 36px;
-        font-size: 3.6rem;
+        font-size: 28px;
+        font-size: 2.8rem;
         padding: 50px 0 30px;
         position: relative;
         /* Custom, iPhone Retina */ }
@@ -742,7 +739,7 @@
 #clients {
   position: relative;
   background: #e5e5e5;
-  padding: 50px 0; }
+  padding: 50px 0 100px; }
   #clients * {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -777,7 +774,7 @@
     position: relative;
     width: 82%;
     height: 80px;
-    margin: 0 auto;
+    margin: 0 auto 50px;
     /* Custom, iPhone Retina */ }
     #clients #clients_slider_container .loading {
       position: absolute;
@@ -870,6 +867,59 @@
       #clients #clients_slider_container {
         height: auto;
         width: 100%; } }
+
+.contact-us {
+  position: relative;
+  padding: 50px 0; }
+  .contact-us .sub-title {
+    margin: 0;
+    padding: 0;
+    height: 70px;
+    line-height: 70px;
+    color: #008ecd;
+    font-family: 'Roboto Slab', serif;
+    text-transform: uppercase; }
+  .contact-us .note {
+    margin: 0;
+    padding: 15px 0;
+    color: #8c8c8c;
+    font-size: 15px;
+    font-size: 1.5rem; }
+  .contact-us .form-group {
+    position: relative; }
+    .contact-us .form-group .control-label {
+      display: block;
+      color: #008ecd; }
+    .contact-us .form-group .form-control {
+      border-radius: 0;
+      height: 50px;
+      line-height: 50px;
+      font-size: 15px;
+      font-size: 1.5rem;
+      border-color: #a5a5a5;
+      background: #f2f2f2; }
+      .contact-us .form-group .form-control:hover, .contact-us .form-group .form-control:focus {
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+    .contact-us .form-group textarea {
+      resize: none;
+      height: auto;
+      min-height: 300px; }
+    .contact-us .form-group .help-block {
+      font-size: 11px;
+      font-size: 1.1rem;
+      font-style: italic; }
+      .contact-us .form-group .help-block:empty {
+        display: none; }
+    .contact-us .form-group .btn {
+      border-radius: 0;
+      font-size: 18px;
+      font-size: 1.8rem;
+      padding: 15px 45px;
+      text-transform: uppercase;
+      background: #008ecd; }
+  .contact-us .locations {
+    padding-top: 50px;
+    position: relative; }
 
 #facebook-feeds {
   position: relative;
@@ -1088,7 +1138,7 @@
             font-size: 2rem; } }
       #intro .content .container .text {
         color: #555555;
-        padding: 20px;
+        padding: 20px 0;
         font-size: 14px;
         font-size: 1.4rem;
         width: 500px;
@@ -1112,6 +1162,38 @@
     #intro {
       min-height: 310px;
       height: auto; } }
+
+.page-title {
+  position: relative;
+  height: auto; }
+  .page-title .inner-page-title {
+    position: relative;
+    min-height: 200px;
+    background: #008ecd;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    -moz-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    justify-content: center; }
+    .page-title .inner-page-title .title {
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      font-size: 32px;
+      font-size: 3.2rem;
+      font-family: 'Roboto Slab', serif;
+      text-transform: uppercase;
+      text-align: center; }
 
 #portfolio {
   position: relative;
@@ -1474,6 +1556,180 @@
         #services-2 .services .inner-list {
           transform: skewX(0) translateX(0) !important; } }
 
+#services-3 {
+  position: relative;
+  padding: 50px 0 100px 0;
+  background: #008ecd; }
+  #services-3 * {
+    transition: all 0.5s ease-in-out;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none; }
+  #services-3 .big-title {
+    font-family: 'Roboto Slab', serif;
+    color: #daeaf0;
+    font-size: 14px;
+    padding: 10px 0 50px 0;
+    text-transform: uppercase;
+    text-align: center;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #services-3 .big-title {
+        padding: 0 0 30px; } }
+  #services-3 .big-title b {
+    color: #fff;
+    font-size: 26px;
+    font-family: 'Roboto Slab', serif;
+    font-weight: bold;
+    font-size: 36px;
+    font-size: 3.6rem;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #services-3 .big-title b {
+        font-size: 24px;
+        font-size: 2.4rem; } }
+  #services-3 .inner-services {
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: horizontal;
+    -webkit-flex-direction: row;
+    -moz-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-flex-wrap: wrap;
+    -moz-flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    justify-content: center;
+    -webkit-align-content: center;
+    -moz-align-content: center;
+    -ms-flex-line-pack: center;
+    align-content: center;
+    max-width: 1170px;
+    margin: 0 auto;
+    padding-bottom: 50px; }
+    #services-3 .inner-services .service {
+      position: relative;
+      width: 33.33%;
+      min-width: 33.33%;
+      padding: 15px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column; }
+      #services-3 .inner-services .service .inner-service {
+        background: #fff;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        height: 100%;
+        min-height: 100%;
+        text-decoration: none; }
+        #services-3 .inner-services .service .inner-service .head {
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -moz-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-direction: normal;
+          -webkit-box-orient: horizontal;
+          -webkit-flex-direction: row;
+          -moz-flex-direction: row;
+          -ms-flex-direction: row;
+          flex-direction: row;
+          -webkit-box-pack: start;
+          -ms-flex-pack: start;
+          -webkit-justify-content: start;
+          -moz-justify-content: start;
+          justify-content: start;
+          -webkit-box-align: center;
+          -ms-flex-align: center;
+          -webkit-align-items: center;
+          -moz-align-items: center;
+          align-items: center;
+          width: 100%;
+          min-width: 100%; }
+          #services-3 .inner-services .service .inner-service .head .icon {
+            display: block;
+            width: 50px;
+            height: 50px;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 50% auto; }
+          #services-3 .inner-services .service .inner-service .head .title {
+            position: relative;
+            font-size: 18px;
+            font-size: 1.8rem;
+            margin: 0;
+            padding: 0;
+            color: #008ecd; }
+            #services-3 .inner-services .service .inner-service .head .title:after {
+              content: "";
+              display: block;
+              position: absolute;
+              bottom: -15px;
+              left: 0;
+              width: 20px;
+              height: 3px;
+              background: #006b9a;
+              transition: all 0.8s ease-in-out;
+              /* Custom, iPhone Retina */ }
+              @media only screen and (min-width: 320px) and (max-width: 767px) {
+                #services-3 .inner-services .service .inner-service .head .title:after {
+                  left: 0; } }
+        #services-3 .inner-services .service .inner-service .excerpt {
+          padding: 8px 15px;
+          text-align: justify;
+          color: #222;
+          font-size: 15px;
+          font-size: 1.5rem; }
+        #services-3 .inner-services .service .inner-service:hover, #services-3 .inner-services .service .inner-service:focus {
+          box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+          #services-3 .inner-services .service .inner-service:hover .head .title:after, #services-3 .inner-services .service .inner-service:focus .head .title:after {
+            width: 40px; }
+  #services-3:before {
+    -webkit-background-size: 3000px 172px;
+    background-size: 3000px 172px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    content: '';
+    display: block;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    visibility: visible;
+    z-index: 10;
+    background-image: url("../images/blue.svg");
+    height: 172px;
+    top: -115px; }
+
 #services {
   position: relative;
   background: #008ecd; }
@@ -1542,6 +1798,7 @@
           display: block;
           background-repeat: no-repeat;
           background-position: center;
+          background-size: 70% auto;
           height: 50px;
           margin-bottom: 25px; }
         #services .services .service.collapse .title {
@@ -2193,10 +2450,25 @@
       color: #ba282e; }
     #work-process .home-process-box.home-dep-box:hover .process-number {
       background: #ba282e; }
+  #work-process:before {
+    -webkit-background-size: 3000px 172px;
+    background-size: 3000px 172px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    content: '';
+    display: block;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    visibility: visible;
+    z-index: 10;
+    background-image: url("../images/white.svg");
+    height: 172px;
+    top: -115px; }
 
 #testimonials {
   position: relative;
-  padding: 50px 0; }
+  padding: 100px 0 50px; }
   #testimonials * {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -2311,6 +2583,26 @@
               font-size: 1.4rem;
               margin: 0;
               padding: 0 8px 5px; }
+  #testimonials:before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 25px;
+    height: 2px;
+    left: 50%;
+    width: 1170px;
+    transform: translateX(-50%);
+    background: #fff; }
+  #testimonials:after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 24px;
+    height: 4px;
+    left: 50%;
+    width: 10%;
+    transform: translateX(-50%);
+    background: #008ecd; }
 
 html, body {
   direction: ltr; }

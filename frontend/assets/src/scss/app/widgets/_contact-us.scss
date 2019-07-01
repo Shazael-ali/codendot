@@ -1,0 +1,71 @@
+.contact-us {
+  position: relative;
+  padding: 50px 0;
+
+  .sub-title {
+    margin: 0;
+    padding: 0;
+    height: 70px;
+    line-height: 70px;
+    color: $blue;
+    font-family: 'Roboto Slab', serif;
+    text-transform: uppercase;
+  }
+
+  .note {
+    margin: 0;
+    padding: 15px 0;
+    color: darken($grey, 35%);
+    @include font-size(1.5);
+  }
+
+  .form-group {
+    position: relative;
+
+    .control-label {
+      display: block;
+      color: $blue;
+    }
+
+    .form-control {
+      border-radius: 0;
+      height: 50px;
+      line-height: 50px;
+      @include font-size(1.5);
+      border-color: darken($grey, 25%);
+      background: lighten($grey, 5%);
+
+      &:hover, &:focus {
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px 0 rgba(0, 0, 0, .06);
+      }
+    }
+
+    textarea {
+      resize: none;
+      height: auto;
+      min-height: 300px;
+    }
+
+    .help-block {
+      @include font-size(1.1);
+      font-style: italic;
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    .btn {
+      border-radius: 0;
+      @include font-size(1.8);
+      padding: 15px 45px;
+      text-transform: uppercase;
+      background: $blue;
+    }
+  }
+
+  .locations {
+    padding-top: 50px;
+    position: relative;
+  }
+}

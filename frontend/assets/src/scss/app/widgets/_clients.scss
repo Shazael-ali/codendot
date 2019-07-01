@@ -1,7 +1,7 @@
 #clients {
   position: relative;
-  background: #e5e5e5;
-  padding: 50px 0;
+  background: $grey;
+  padding: 50px 0 100px;
 
   * {
     @include selection(none);
@@ -36,7 +36,7 @@
     position: relative;
     width: 82%;
     height: 80px;
-    margin: 0 auto;
+    margin: 0 auto 50px;
 
     .loading {
       position: absolute;

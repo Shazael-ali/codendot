@@ -7,7 +7,7 @@ use frontend\widgets\Clients;
 use frontend\widgets\FacebookFeeds;
 use frontend\widgets\Intro;
 use frontend\widgets\Portfolio;
-use frontend\widgets\Services2;
+use frontend\widgets\Services3;
 use frontend\widgets\TeamParallax;
 use frontend\widgets\WorkProcess;
 
@@ -25,7 +25,7 @@ $this->title = 'Codendot';
         } catch (Throwable $t) {
         }
         try {
-            echo Services2::widget();
+            echo Services3::widget();
         } catch (Throwable $t) {
         }
         try {

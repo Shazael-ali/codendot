@@ -9,7 +9,7 @@
  */
 
 $services = Yii::$app->cms->getContent()->publishedAndHotest()->category('cms.category.services')->all();
-$services = array_merge($services, $services, $services, $services, $services, $services);
+//$services = array_merge($services, $services, $services, $services, $services, $services);
 ?>
 <div id="services">
     <?php

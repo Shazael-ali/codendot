@@ -38,6 +38,10 @@ class ContactForm extends Model
     public function attributeLabels()
     {
         return [
+            'name' => 'Your Name',
+            'email' => 'Your Email',
+            'subject' => 'Message Title',
+            'body' => 'Your Message',
             'verifyCode' => 'Verification Code',
         ];
     }

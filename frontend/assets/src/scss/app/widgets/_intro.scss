@@ -69,7 +69,7 @@
 
       .text {
         color: lighten($black, 20%);
-        padding: 20px;
+        padding: 20px 0;
         @include font-size(1.4);
         width: 500px;
         max-width: 90%;

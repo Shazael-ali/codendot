@@ -1,7 +1,7 @@
 #about-us {
   position: relative;
-  background: $lightBlue;
-  padding: 50px;
+  padding:70px 0 90px;
+  background:$white;
 
   @include flexbox;
   @include flex-direction(row);
@@ -11,7 +11,6 @@
   }
 
   .about-bg {
-    background: url(#{$images}/about-bg.jpg) no-repeat center fixed $lightBlue;
     background-size: 100% auto;
     position: absolute;
     top: 0;
@@ -29,12 +28,10 @@
   .about-inner {
     @include flexbox;
     @include flex-direction(row);
-    /*border-bottom-left-radius: 25px 115px;
-    border-bottom-right-radius: 155px 25px;
-    border-top-left-radius: 15px 225px;
-    border-top-right-radius: 25px 150px;*/
-    box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);
     overflow:hidden;
+    max-width:90%;
+    position:relative;
+    margin:0 auto;
     .about {
       position: relative;
       z-index: 3;
@@ -49,7 +46,7 @@
         font-family: 'Roboto Slab', serif;
         font-weight: bold;
         color: $blue;
-        @include font-size(3.6);
+        @include font-size(2.8);
         padding: 50px 0 30px;
         position: relative;
 
@@ -114,7 +111,7 @@
         font-family: 'Roboto Slab', serif;
         font-weight: bold;
         color: $blue;
-        @include font-size(3.6);
+        @include font-size(2.8);
         padding: 50px 0 30px;
         position: relative;
 
