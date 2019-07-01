@@ -167,14 +167,17 @@ body {
           > a {
             color: $blue;
 
-            &:before {
+            /*&:before {
               content: "";
               display: block;
-              bottom: 0;
-              width: 100%;
+              bottom: 20%;
+              left:50%;
+              width: 60%;
               height: 2px;
+              transform: translateX(-50%);
               background: $black;
-            }
+              position:absolute;
+            }*/
           }
         }
 

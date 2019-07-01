@@ -14,39 +14,73 @@ use frontend\widgets\WorkProcess;
 $this->title = 'Codendot';
 
 ?>
-<div class="page-home">
-    <?php
-    try {
-        echo Intro::widget();
-    } catch (Throwable $t) {
+    <div class="page-home">
+        <?php
+        try {
+            echo Intro::widget();
+        } catch (Throwable $t) {
+        }
+        try {
+            echo About::widget();
+        } catch (Throwable $t) {
+        }
+        try {
+            echo Services2::widget();
+        } catch (Throwable $t) {
+        }
+        try {
+            echo WorkProcess::widget();
+        } catch (Throwable $t) {
+        }
+        try {
+            echo Portfolio::widget();
+        } catch (Throwable $t) {
+        }
+        try {
+            echo Clients::widget();
+        } catch (Throwable $t) {
+        }
+        try {
+            echo TeamParallax::widget();
+        } catch (Throwable $t) {
+        }
+        try {
+            echo FacebookFeeds::widget();
+        } catch (Throwable $t) {
+        }
+        ?>
+    </div>
+<?php
+$ready = <<< JS
+$('.footer-logo').on('click', function(e){
+    e.preventDefault();
+    $("html, body").animate({ scrollTop: 0 }, 1000); 
+});
+$('.scroll-link').on('click', function(e){
+    e.preventDefault();
+    scrollTo($(this).attr('href'), $(this));
+});
+let scrollTo = function(url, el = null){
+    let index = url.indexOf('#');
+    let hash = null;
+    if(index >= 0){
+        hash = url.substring(index);
     }
-    try {
-        echo About::widget();
-    } catch (Throwable $t) {
+    if(!hash){
+        hash = '#intro';
     }
-    try {
-        echo Services2::widget();
-    } catch (Throwable $t) {
+    if($(hash).length > 0){
+        if(!el){
+            el = $('.navbar-nav a[href*="'+hash+'"]');
+        }
+        let y = $(hash).offset().top;
+        $("html, body").animate({ scrollTop: y - 50 }, 1000); 
+        $('.navbar-nav .active').removeClass('active');
+        el.parent().addClass('active');
+        window.history.pushState({}, $('title').text(), url);
     }
-    try {
-        echo WorkProcess::widget();
-    } catch (Throwable $t) {
-    }
-    try {
-        echo Portfolio::widget();
-    } catch (Throwable $t) {
-    }
-    try {
-        echo Clients::widget();
-    } catch (Throwable $t) {
-    }
-    try {
-        echo TeamParallax::widget();
-    } catch (Throwable $t) {
-    }
-    try {
-        echo FacebookFeeds::widget();
-    } catch (Throwable $t) {
-    }
-    ?>
-</div>
+};
+scrollTo(document.location.href);
+JS;
+$this->registerJs($ready);
+

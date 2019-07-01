@@ -2141,14 +2141,18 @@ body {
                 height: 2px;
                 background: #daeaf0; } }
         .app-root .header-wrapper .navbar-nav > li.active > a, .app-root .header-wrapper .navbar-nav > li.open.active > a {
-          color: #008ecd; }
-          .app-root .header-wrapper .navbar-nav > li.active > a:before, .app-root .header-wrapper .navbar-nav > li.open.active > a:before {
+          color: #008ecd;
+          /*&:before {
             content: "";
             display: block;
-            bottom: 0;
-            width: 100%;
+            bottom: 20%;
+            left:50%;
+            width: 60%;
             height: 2px;
-            background: #222; }
+            transform: translateX(-50%);
+            background: $black;
+            position:absolute;
+          }*/ }
         .app-root .header-wrapper .navbar-nav > li > ul, .app-root .header-wrapper .navbar-nav > li.open > ul {
           border-top: 2px solid #008ecd;
           top: 70px;

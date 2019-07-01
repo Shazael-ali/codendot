@@ -13,12 +13,12 @@ AppAsset::register($this);
 FontAwesomeAsset::register($this);
 
 $menuItems = [
-    ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl],
-    ['label' => Yii::t('app', 'About'), 'url' => Yii::$app->homeUrl . '#about-us'],
-    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services-2'],
-    ['label' => Yii::t('app', 'Portfolio'), 'url' => Yii::$app->homeUrl . '#portfolio'],
-    ['label' => Yii::t('app', 'Team'), 'url' => Yii::$app->homeUrl . '#team'],
-    ['label' => Yii::t('app', 'Contact'), 'url' => Yii::$app->homeUrl . '#contact'],
+    ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl . '#intro', 'linkOptions' => ['class'=>'scroll-link']],
+    ['label' => Yii::t('app', 'About'), 'url' => Yii::$app->homeUrl . '#about-us', 'linkOptions' => ['class'=>'scroll-link']],
+    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services-2', 'linkOptions' => ['class'=>'scroll-link']],
+    ['label' => Yii::t('app', 'Portfolio'), 'url' => Yii::$app->homeUrl . '#portfolio', 'linkOptions' => ['class'=>'scroll-link']],
+    ['label' => Yii::t('app', 'Team'), 'url' => Yii::$app->homeUrl . '#team-parallax', 'linkOptions' => ['class'=>'scroll-link']],
+    ['label' => Yii::t('app', 'Contact'), 'url' => Yii::$app->homeUrl],
 ];
 
 ?>
@@ -84,7 +84,7 @@ $menuItems = [
     </section>
     <footer class="footer-wrapper">
         <div class="container">
-            <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
+            <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo footer-logo']) ?>
             <div class="row">
                 <div class="col-lg-6 col-sm-12 col-xs-12">
                     <div class="copyright">

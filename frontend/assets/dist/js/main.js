@@ -13,6 +13,7 @@ $(document).ready(function () {
             $('body').removeClass('header-min');
         }
     });
+    $(window).trigger('scroll');
     // prevent showing the ghost preview by showing empty/transparent image
     document.addEventListener("dragstart", function (event) {
         var img = new Image();
