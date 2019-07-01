@@ -1,0 +1,7 @@
+{
+"version": 3,
+"mappings": "AAAA,aAAa;EACX,QAAQ,EAAE,QAAQ;EAClB,OAAO,EAAE,MAAM",
+"sources": ["../../../../src/scss/app/widgets/testimonials.scss"],
+"names": [],
+"file": "testimonials.css"
+}

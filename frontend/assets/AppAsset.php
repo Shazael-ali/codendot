@@ -22,6 +22,7 @@ class AppAsset extends AssetBundle
         'js/jssor.utils.js',
         'js/jssor.slider.js',
         'js/tilt.jquery.min.js',
+        'js/slick/slick.min.js',
     ];
     public $depends = [
         'yii\web\YiiAsset',

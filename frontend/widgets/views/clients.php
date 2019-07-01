@@ -10,6 +10,7 @@
  * @var $this View
  */
 
+use frontend\widgets\Testimonials;
 use yii\helpers\Url;
 use yii\web\View;
 
@@ -44,6 +45,12 @@ if(!empty($clients) && is_array($clients)) {
                 ?>
             </div>
         </div>
+        <?php
+        try {
+            echo Testimonials::widget();
+        } catch (Throwable $t) {
+        }
+        ?>
     </div>
     <?php
     if (!Yii::$app->mobileDetect->isMobile()) {

@@ -41,7 +41,7 @@ if (curl_errno($ch)) {
 
 curl_close($ch);
 
-if($response){
+if($response && isset($response['data'])){
     $list = $response['data'];
     if(!empty($list) && is_array($list)){
         ?>
