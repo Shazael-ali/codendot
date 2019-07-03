@@ -44,10 +44,10 @@ $this->title = 'Codendot';
             echo TeamParallax::widget();
         } catch (Throwable $t) {
         }
-        try {
+        //try {
             echo FacebookFeeds::widget();
-        } catch (Throwable $t) {
-        }
+        //} catch (Throwable $t) {
+        //}
         ?>
     </div>
 <?php

@@ -6,46 +6,163 @@
  * User: Jawdat Sobh <jawdat@codendot.com>
  * Date: 7/1/2019
  * Time: 4:40 PM
+ *
+ * @var $this View
+ * @var $model ContactForm
  */
 
+use frontend\models\ContactForm;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\captcha\Captcha;
+use yii\helpers\Json;
+use yii\web\View;
 
 ?>
-<div class="contact-us">
-    <div class="container">
-        <h2 class="sub-title">GET IN TOUCH</h2>
-        <p class="note">
-            If you have business inquiries or other questions, please fill out the following form to contact us. Thank
-            you.
-        </p>
-        <?php $form = ActiveForm::begin(['id' => 'contact-form']); ?>
-        <div class="row">
-            <div class="col-md-4">
-                <?= $form->field($model, 'name')->textInput(['autofocus' => true]) ?>
-            </div>
-            <div class="col-md-4">
-                <?= $form->field($model, 'email') ?>
-            </div>
-            <div class="col-md-4">
-                <?= $form->field($model, 'subject') ?>
-            </div>
-        </div>
-        <?= $form->field($model, 'body')->textarea(['rows' => 6]) ?>
-        <?= $form->field($model, 'verifyCode')->widget(Captcha::className(), [
-            'template' => '<div class="row"><div class="col-lg-3">{image}</div><div class="col-lg-9">{input}</div></div>',
-        ]) ?>
-        <div class="form-group">
-            <div class="text-center">
-                <?= Html::submitButton('Send', ['class' => 'btn btn-primary', 'name' => 'contact-button']) ?>
-            </div>
-        </div>
-        <?php ActiveForm::end(); ?>
-    </div>
-    <div class="locations">
+    <div class="contact-us">
         <div class="container">
-            <h2 class="sub-title">OUR LOCATION</h2>
+            <h2 class="sub-title">GET IN TOUCH</h2>
+            <p class="note">
+                If you have business inquiries or other questions, please fill out the following form to contact us.
+                Thank
+                you.
+            </p>
+            <?php $form = ActiveForm::begin(['id' => 'contact-form']); ?>
+            <div class="row">
+                <div class="col-md-4">
+                    <?= $form->field($model, 'name')->textInput(['placeholder'=>$model->getAttributeLabel('name')]) ?>
+                </div>
+                <div class="col-md-4">
+                    <?= $form->field($model, 'email')->textInput(['placeholder'=>$model->getAttributeLabel('email')]) ?>
+                </div>
+                <div class="col-md-4">
+                    <?= $form->field($model, 'subject')->textInput(['placeholder'=>$model->getAttributeLabel('subject')]) ?>
+                </div>
+            </div>
+            <?= $form->field($model, 'body')->textarea(['placeholder'=>$model->getAttributeLabel('name')]) ?>
+            <?= $form->field($model, 'verifyCode')->widget(Captcha::className(), [
+                'template' => '<div class="row"><div class="col-lg-3">{image}</div><div class="col-lg-9">{input}</div></div>',
+                'imageOptions' => [
+                    'style' => 'position:relative;display:block;margin:0 auto;',
+                ],
+            ]) ?>
+            <div class="form-group">
+                <div class="text-center">
+                    <?= Html::submitButton('Send', ['class' => 'btn btn-primary', 'name' => 'contact-button']) ?>
+                </div>
+            </div>
+            <?php ActiveForm::end(); ?>
         </div>
+        <?php
+        $branches = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.branches')->all();
+        if (!empty($branches) && is_array($branches)) {
+            ?>
+            <div class="locations">
+                <div class="container">
+                    <h2 class="sub-title">OUR LOCATIONS</h2>
+                </div>
+                <div class="inner-locations">
+                    <?php
+                    $buttons = [];
+                    $contents = [];
+                    $maps = [];
+                    foreach ($branches as $branch) {
+                        $latitude = $branch->attr('Latitude');
+                        $longitude = $branch->attr('Longitude');
+                        $address = $branch->attr('Address');
+                        $phone = $branch->attr('Phone');
+                        $mobile = $branch->attr('Mobile');
+                        $email = $branch->attr('Email');
+                        $maps[$branch->id] = [$latitude, $longitude];
+                        ob_start();
+                        ?>
+                        <li class="branch-btn">
+                            <a href="#<?= $branch->title ?>" data-id="<?= $branch->id ?>"><?= $branch->title ?></a>
+                        </li>
+                        <?php
+                        $buttons[] = ob_get_clean();
+                        ob_start();
+                        ?>
+                        <div class="slide slide-<?= $branch->id ?>">
+                            <ul class="info">
+                                <?php
+                                if (trim($address)) {
+                                    ?>
+                                    <li>
+                                        <span class="glyphicon glyphicon-map-marker"></span>
+                                        <?= $address ?>
+                                    </li>
+                                    <?php
+                                }
+                                if (trim($email)) {
+                                    ?>
+                                    <li>
+                                        <span class="glyphicon glyphicon-envelope"></span>
+                                        <?= $email ?>
+                                    </li>
+                                    <?php
+                                }
+                                if (trim($phone)) {
+                                    ?>
+                                    <li>
+                                        <span class="glyphicon glyphicon-earphone"></span>
+                                        <?= $phone ?>
+                                    </li>
+                                    <?php
+                                }
+                                if (trim($mobile)) {
+                                    ?>
+                                    <li>
+                                        <span class="glyphicon glyphicon-phone"></span>
+                                        <?= $mobile ?>
+                                    </li>
+                                    <?php
+                                }
+                                ?>
+                            </ul>
+                        </div>
+                        <?php
+                        $contents[] = ob_get_clean();
+                    }
+                    ?>
+                    <ul class="buttons">
+                        <?= implode('', $buttons) ?>
+                    </ul>
+                    <div class="slides">
+                        <?= implode('', $contents) ?>
+                    </div>
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe
+                                class="embed-responsive-item map-frame"
+                                frameborder="0"
+                                scrolling="no"
+                                marginheight="0"
+                                marginwidth="0"
+                        >
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+            <?php
+        }
+        ?>
     </div>
-</div>
+<?php
+$maps = Json::encode($maps);
+$ready = <<< JS
+let locationPoints = {$maps};
+$('.branch-btn > a').on('click', function(){
+    let id = $(this).data('id');
+    $('.locations .slide.active').removeClass('active');
+    $('.branch-btn > a.active').removeClass('active')
+    $('.slide-'+id).addClass('active');
+    $(this).addClass('active');
+    setTimeout(function(){
+        let url = 'https://maps.google.com/maps?q='+locationPoints[id][0]+','+locationPoints[id][1]+'&hl=en&z=14&output=embed';
+        $('.map-frame').attr('src',url);
+    },100);
+});
+$('.branch-btn:first > a').trigger('click');
+JS;
+
+$this->registerJs($ready);
