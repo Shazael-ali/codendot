@@ -36,28 +36,17 @@ return [
                     'title' => 'None',
                     'path' => false,
                 ],
-                'about' => [
-                    'title' => 'About Us',
-                    'path' => '@common/templates/about-us.php',
+                'content' => [
+                    'title' => 'Content',
+                    'path' => '@common/templates/content.php',
                 ],
-                'contact' => [
-                    'title' => 'Contact Us',
-                    'path' => '@common/templates/contact-us.php',
+                'contents' => [
+                    'title' => 'Contents',
+                    'path' => '@common/templates/contents.php',
                 ],
-                'tile-project' => [
-                    'title' => 'Tile Project',
-                    'path' => '@common/templates/tile-project.php',
-                ],
-                'static-content' => [
-                    'title' => 'Static Content',
-                    'path' => '@common/templates/static.php',
-                ],
-                'article' => null,
-                'news' => null,
-                'event' => null,
-                'gallery' => [
-                    'title' => 'Gallery',
-                    'path' => '@common/templates/gallery.php',
+                'e-commerce' => [
+                    'title' => 'E-Commerce',
+                    'path' => '@common/templates/e-commerce.php',
                 ],
             ],
             'introsTemplate' => '@common/templates/intros.php',

@@ -152,15 +152,15 @@ $maps = Json::encode($maps);
 $ready = <<< JS
 let locationPoints = {$maps};
 $('.branch-btn > a').on('click', function(){
-    let id = $(this).data('id');
-    $('.locations .slide.active').removeClass('active');
-    $('.branch-btn > a.active').removeClass('active')
-    $('.slide-'+id).addClass('active');
-    $(this).addClass('active');
-    setTimeout(function(){
+    if(!$(this).hasClass('active')){
+        let id = $(this).data('id');
+        $('.locations .slide.active').removeClass('active');
+        $('.branch-btn > a.active').removeClass('active')
+        $('.slide-'+id).addClass('active');
+        $(this).addClass('active');
         let url = 'https://maps.google.com/maps?q='+locationPoints[id][0]+','+locationPoints[id][1]+'&hl=en&z=14&output=embed';
         $('.map-frame').attr('src',url);
-    },100);
+    }
 });
 $('.branch-btn:first > a').trigger('click');
 JS;

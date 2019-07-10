@@ -45,7 +45,7 @@ $this->title = 'Codendot';
         } catch (Throwable $t) {
         }
         //try {
-            echo FacebookFeeds::widget();
+            //echo FacebookFeeds::widget();
         //} catch (Throwable $t) {
         //}
         ?>
