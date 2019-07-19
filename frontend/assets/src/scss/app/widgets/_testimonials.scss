@@ -1,6 +1,7 @@
 #testimonials {
   position: relative;
-  padding: 100px 0 50px;
+  padding: 50px 0;
+  background:$lightBlue;
 
   * {
     @include selection(none);
@@ -114,29 +115,5 @@
         }
       }
     }
-  }
-
-  &:before{
-    content:"";
-    display:block;
-    position:absolute;
-    top:25px;
-    height:2px;
-    left:50%;
-    width:1170px;
-    transform: translateX(-50%);
-    background:$white;
-  }
-
-  &:after{
-    content:"";
-    display:block;
-    position:absolute;
-    top:24px;
-    height:4px;
-    left:50%;
-    width:10%;
-    transform: translateX(-50%);
-    background:$blue;
   }
 }

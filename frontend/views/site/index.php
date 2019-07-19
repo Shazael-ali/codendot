@@ -9,6 +9,7 @@ use frontend\widgets\Intro;
 use frontend\widgets\Portfolio;
 use frontend\widgets\Services;
 use frontend\widgets\TeamParallax;
+use frontend\widgets\Testimonials;
 use frontend\widgets\WorkProcess;
 
 $this->title = 'Codendot';
@@ -44,6 +45,10 @@ $this->title = 'Codendot';
             echo TeamParallax::widget();
         } catch (Throwable $t) {
         }
+        try {
+            echo Testimonials::widget();
+        } catch (Throwable $t) {
+        }
         //try {
             //echo FacebookFeeds::widget();
         //} catch (Throwable $t) {
@@ -51,6 +56,7 @@ $this->title = 'Codendot';
         ?>
     </div>
 <?php
+
 $ready = <<< JS
 $('.footer-logo').on('click', function(e){
     e.preventDefault();

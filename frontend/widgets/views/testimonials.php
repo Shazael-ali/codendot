@@ -26,7 +26,7 @@
                                 <img src="https://gaming-logo-maker.com/wp-content/uploads/2018/11/avatar-maker-minecraft-character-02-300x300.gif">
                             </div>
                             <div class="info">
-                                <h3 class="name">Martin Luther King, Jr</h3>
+                                <h3 class="name">Martin Luther King, Jrd</h3>
                                 <h4 class="position">Sales Manager</h4>
                                 <h5 class="project">Endolvac</h5>
                             </div>

@@ -10,51 +10,59 @@
  * @var $this View
  */
 
-use frontend\widgets\Testimonials;
+use cnd\cms\models\activerecords\Content;
 use yii\helpers\Url;
 use yii\web\View;
 
-$clients = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.clients')->all();
-if(!empty($clients) && is_array($clients)) {
-    ?>
-    <div id="clients">
-        <div class="big-title">Who Trust us<br><b>Our clients</b></div>
-        <div id="clients_slider_container">
+$tableName = Content::getTableSchema()->name;
 
-            <!-- Loading Screen -->
-            <div u="loading" class="loading">
-                <div style="filter: alpha(opacity=70); opacity:0.7; position: absolute; display: block;	background-color: #000; top: 0px; left: 0px;width: 100%;height:100%;"></div>
-                <div style="position: absolute; display: block; background: url(<?php echo Url::base(true); ?>/public/images/loading.gif) no-repeat center center; top: 0px; left: 0px;width: 100%;height:100%;"></div>
-            </div>
+$cid = Yii::$app->cms->getId('cms.category.clients');
 
-            <!-- Slides Container -->
-            <div u="slides"
-                 class="slides">
-                <?php
-                foreach ($clients as $client) {
-                    ?>
-                    <div class="client-box">
-                        <a href="#" data-toggle="tooltip" data-placement="bottom" title="<?= $client->title ?>">
-                            <img src="<?= $client->cover ?>"
-                                 alt="<?= $client->title ?>"/>
-                            <span class="name"><?= $client->title ?></span>
-                        </a>
-                    </div>
+$dependency = [
+    'class' => 'yii\caching\DbDependency',
+    'sql' => 'SELECT MAX(updated_at) FROM ' . $tableName . ' WHERE (category_id = ' . $cid . ' OR FIND_IN_SET("' . $cid . '",categories)>0) AND status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')',
+];
+
+if ($this->beginCache('clients-' . $cid, ['dependency' => $dependency])) {
+
+    $clients = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
+    if (!empty($clients) && is_array($clients)) {
+        ?>
+        <div id="clients">
+            <div class="big-title">Who Trust us<br><b>Our clients</b></div>
+            <div id="clients_slider_container">
+
+                <!-- Loading Screen -->
+                <div u="loading" class="loading">
+                    <div style="filter: alpha(opacity=70); opacity:0.7; position: absolute; display: block;	background-color: #000; top: 0px; left: 0px;width: 100%;height:100%;"></div>
+                    <div style="position: absolute; display: block; background: url(<?php echo Url::base(true); ?>/public/images/loading.gif) no-repeat center center; top: 0px; left: 0px;width: 100%;height:100%;"></div>
+                </div>
+
+                <!-- Slides Container -->
+                <div u="slides"
+                     class="slides">
                     <?php
-                }
-                ?>
+                    foreach ($clients as $client) {
+                        ?>
+                        <div class="client-box">
+                            <a href="#" data-toggle="tooltip" data-placement="bottom" title="<?= $client->title ?>">
+                                <img src="<?= $client->cover ?>"
+                                     alt="<?= $client->title ?>"/>
+                                <span class="name"><?= $client->title ?></span>
+                            </a>
+                        </div>
+                        <?php
+                    }
+                    ?>
+                </div>
             </div>
         </div>
         <?php
-        try {
-            echo Testimonials::widget();
-        } catch (Throwable $t) {
-        }
-        ?>
-    </div>
-    <?php
-    if (!Yii::$app->mobileDetect->isMobile()) {
-        $ready = <<< JS
+    }
+    $this->endCache();
+}
+if (!Yii::$app->mobileDetect->isMobile()) {
+    $ready = <<< JS
 
 var options = {
     \$AutoPlay: false,                                    
@@ -97,11 +105,11 @@ setTimeout(function(){
 JS;
 
 
-        $script = <<< JS
+    $script = <<< JS
 
 JS;
-        $this->registerJs($ready);
-        $this->registerJs($script, View::POS_END);
-    }
+    $this->registerJs($ready);
+    $this->registerJs($script, View::POS_END);
 }
+
 
