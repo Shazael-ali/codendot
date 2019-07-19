@@ -6,29 +6,46 @@
  * User: Jawdat Sobh <jawdat@codendot.com>
  * Date: 5/10/2019
  * Time: 9:57 AM
+ *
+ * @var $this View
  */
+use cnd\cms\models\activerecords\Content;
+use yii\web\View;
 
-$about = Yii::$app->cms->getContent()->publishedAndHotest()->one('cms.content.about');
+$tableName = Content::getTableSchema()->name;
 
-?>
-<div id="about-us">
-    <div class="about-bg"></div>
-    <div class="about-inner">
-        <div class="about" itemprop="hasPart" itemscope itemtype="http://schema.org/AboutPage">
-            <h2 class="title"><?= $about->title ?></h2>
-            <h3 class="excerpt"><?= $about->excerpt ?></h3>
-            <div class="text"><?= $about->html ?></div>
-        </div>
-        <div class="process-video">
-            <h2 class="title">Mobile App Development Process Flow</h2>
-            <div class="video">
-                <!-- 16:9 aspect ratio -->
-                <div class="embed-responsive embed-responsive-16by9">
-                    <iframe class="embed-responsive-item"
-                            src="https://www.youtube.com/embed/Fja2i5GDtmw?autoplay=0&rel=0" frameborder="0"
-                            allowfullscreen></iframe>
+$id = Yii::$app->cms->getId('cms.content.about');
+
+$dependency = [
+    'class' => 'yii\caching\DbDependency',
+    'sql' => 'SELECT updated_at FROM '.$tableName.' WHERE id = '.$id,
+];
+
+if ($this->beginCache('about-us-'.$id, ['dependency' => $dependency])) {
+    $about = Yii::$app->cms->getContent()->publishedAndHotest()->one($id);
+    ?>
+    <div id="about-us">
+        <div class="about-bg"></div>
+        <div class="about-inner">
+            <div class="about" itemprop="hasPart" itemscope itemtype="http://schema.org/AboutPage">
+                <h2 class="title"><?= $about->title ?></h2>
+                <h3 class="excerpt"><?= $about->excerpt ?></h3>
+                <div class="text"><?= $about->html ?></div>
+            </div>
+            <div class="process-video">
+                <h2 class="title">Mobile App Development Process Flow</h2>
+                <div class="video">
+                    <!-- 16:9 aspect ratio -->
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe class="embed-responsive-item"
+                                src="https://www.youtube.com/embed/Fja2i5GDtmw?autoplay=0&rel=0" frameborder="0"
+                                allowfullscreen></iframe>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+    <?php
+    $this->endCache();
+}
+

@@ -15,7 +15,7 @@ FontAwesomeAsset::register($this);
 $menuItems = [
     ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl . '#intro', 'linkOptions' => ['class'=>'scroll-link']],
     ['label' => Yii::t('app', 'About'), 'url' => Yii::$app->homeUrl . '#about-us', 'linkOptions' => ['class'=>'scroll-link']],
-    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services-3', 'linkOptions' => ['class'=>'scroll-link']],
+    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services', 'linkOptions' => ['class'=>'scroll-link']],
     ['label' => Yii::t('app', 'Portfolio'), 'url' => Yii::$app->homeUrl . '#portfolio', 'linkOptions' => ['class'=>'scroll-link']],
     ['label' => Yii::t('app', 'Team'), 'url' => Yii::$app->homeUrl . '#team-parallax', 'linkOptions' => ['class'=>'scroll-link']],
     ['label' => Yii::t('app', 'Contact'), 'url' => ['/site/contact']],

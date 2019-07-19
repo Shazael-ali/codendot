@@ -8,13 +8,26 @@
  * Time: 3:44 PM
  */
 
+use cnd\cms\models\activerecords\Content;
 use yii\helpers\Json;
 
-$intro = Yii::$app->cms->getContent()->publishedAndHotest()->one('cms.content.intro');
+$tableName = Content::getTableSchema()->name;
 
-$title = str_replace(['{?}', '\n'], ['<span class="intro-word"></span>', '<br>'], $intro->title);
-$words = Json::encode(explode(PHP_EOL, $intro->excerpt));
-?>
+$id = Yii::$app->cms->getId('cms.content.intro');
+
+$dependency = [
+    'class' => 'yii\caching\DbDependency',
+    'sql' => 'SELECT updated_at FROM ' . $tableName . ' WHERE id = ' . $id,
+];
+
+if ($this->beginCache('intro-' . $id, ['dependency' => $dependency])) {
+
+    $intro = Yii::$app->cms->getContent()->publishedAndHotest()->one($id);
+
+    $title = str_replace(['{?}', '\n'], ['<span class="intro-word"></span>', '<br>'], $intro->title);
+    $words = Json::encode(explode(PHP_EOL, $intro->excerpt));
+    Yii::$app->cache->set('intro-words', $words);
+    ?>
     <div id="intro">
         <div class="content">
             <div class="container">
@@ -24,8 +37,13 @@ $words = Json::encode(explode(PHP_EOL, $intro->excerpt));
         </div>
     </div>
 
-<?php
-$ready = <<< JS
+    <?php
+    $this->endCache();
+}
+if(!isset($words)){
+    $words = Yii::$app->cache->get('intro-words');
+}
+    $ready = <<< JS
 $(".intro-word").typer({
     strings: {$words},
     typeSpeed: 80,
@@ -37,5 +55,5 @@ $(".intro-word").typer({
     startDelay: 1000,
 });
 JS;
-$this->registerJs($ready);
+    $this->registerJs($ready);
 

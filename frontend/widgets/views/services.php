@@ -4,42 +4,53 @@
  * Project: codendot
  * Company: Codendot <https://codendot.com>
  * User: Jawdat Sobh <jawdat@codendot.com>
- * Date: 5/3/2019
- * Time: 4:39 PM
+ * Date: 7/1/2019
+ * Time: 1:56 PM
  */
 
-$services = Yii::$app->cms->getContent()->publishedAndHotest()->category('cms.category.services')->all();
-//$services = array_merge($services, $services, $services, $services, $services, $services);
-?>
-<div id="services">
-    <?php
+use cnd\cms\models\activerecords\Content;
+
+$tableName = Content::getTableSchema()->name;
+
+$cid = Yii::$app->cms->getId('cms.category.services');
+
+$dependency = [
+    'class' => 'yii\caching\DbDependency',
+    'sql' => 'SELECT MAX(updated_at) FROM ' . $tableName . ' WHERE (category_id = ' . $cid . ' OR FIND_IN_SET("' . $cid . '",categories)>0) AND status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')',
+];
+
+if ($this->beginCache('services-' . $cid, ['dependency' => $dependency])) {
+    $services = Yii::$app->cms->getContent()->publishedAndHotest()->category($cid)->all();
     if (!empty($services) && is_array($services)) {
         ?>
-        <div class="services">
-            <?php
-            foreach ($services as $i => $service) {
-                ?>
-                <div class="service <?= $i != 0?'collapse':'expand' ?> ">
-                    <span style="background-image:url(<?= $service->cover ?>)" class="icon"></span>
-                    <h2 class="title"><?= $service->title ?></h2>
-                    <p class="excerpt"><?= $service->excerpt ?></p>
-                    <?php echo $service->url('<i class="fa fa-angle-right" aria-hidden="true"></i>',['class'=>'btn-more pull-right']); ?>
-                    <span class="number"><?= str_pad($i+1,2,'0', STR_PAD_LEFT) ?></span>
-                </div>
+        <div id="services">
+            <div class="big-title">How can we help you!<br><b>Our Services</b></div>
+            <div class="inner-services">
                 <?php
-            }
-            ?>
+                foreach ($services as $service) {
+                    ?>
+                    <div class="service">
+                        <?php
+                        ob_start();
+                        ?>
+                        <div class="head">
+                            <span class="icon" style="background-image:url(<?= $service->cover ?>)"></span>
+                            <h2 class="title"><?= $service->title ?></h2>
+                        </div>
+                        <p class="excerpt">
+                            <?= $service->excerpt ?>
+                        </p>
+                        <?php
+                        $serviceContent = ob_get_clean();
+                        echo $service->url($serviceContent, ['class' => 'inner-service']);
+                        ?>
+                    </div>
+                    <?php
+                }
+                ?>
+            </div>
         </div>
         <?php
     }
-    ?>
-</div>
-<?php
-$ready = <<< JS
-$('#services .service').on('click', function(){
-    $('#services .service.expand').removeClass('expand').addClass('collapse');
-    $(this).removeClass('collapse').addClass('expand');
-});
-JS;
-$this->registerJs($ready);
-
+    $this->endCache();
+}

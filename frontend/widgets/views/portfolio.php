@@ -10,39 +10,54 @@
  * @var $this View
  */
 
+use cnd\cms\models\activerecords\Content;
 use yii\web\View;
 
-$portfolio = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.portfolio')->all();
+$tableName = Content::getTableSchema()->name;
 
-if (!empty($portfolio) && is_array($portfolio)) {
-    ?>
-    <div id="portfolio">
-        <div class="big-title">Websites and Apps<br><b>Our projects</b></div>
-        <ul class="categories">
-            <li class="all">All</li>
-        </ul>
-        <div class="grid">
-            <?php
-            foreach ($portfolio as $item) {
-                if (isset($item->images[0]) && isset($item->images[1])) {
-                    ob_start();
-                    ?>
-                    <div class="inner-item">
-                        <div class="cover" style="background-image:url(<?= $item->images[0]->url ?>)"></div>
-                        <div class="logo portfolio-tilt"
-                             style="background-image:url(<?= $item->images[1]->url ?>)"></div>
-                        <div class="type"><?= $item->category->name ?></div>
-                    </div>
-                    <?php
-                    $portfolioItem = ob_get_clean();
-                    echo $item->url($portfolioItem, ['class' => 'item', 'data' => ['category' => str_replace(' ','-',$item->category->name)]]);
+$cid = Yii::$app->cms->getId('cms.category.portfolio');
+
+$dependency = [
+    'class' => 'yii\caching\DbDependency',
+    'sql' => 'SELECT MAX(updated_at) FROM ' . $tableName . ' WHERE (category_id = ' . $cid . ' OR FIND_IN_SET("' . $cid . '",categories)>0) AND status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')',
+];
+
+if ($this->beginCache('portfolio-' . $cid, ['dependency' => $dependency])) {
+
+    $portfolio = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
+
+    if (!empty($portfolio) && is_array($portfolio)) {
+        ?>
+        <div id="portfolio">
+            <div class="big-title">Websites and Apps<br><b>Our projects</b></div>
+            <ul class="categories">
+                <li class="all">All</li>
+            </ul>
+            <div class="grid">
+                <?php
+                foreach ($portfolio as $item) {
+                    if (isset($item->images[0]) && isset($item->images[1])) {
+                        ob_start();
+                        ?>
+                        <div class="inner-item">
+                            <div class="cover" style="background-image:url(<?= $item->images[0]->url ?>)"></div>
+                            <div class="logo portfolio-tilt"
+                                 style="background-image:url(<?= $item->images[1]->url ?>)"></div>
+                            <div class="type"><?= $item->category->name ?></div>
+                        </div>
+                        <?php
+                        $portfolioItem = ob_get_clean();
+                        echo $item->url($portfolioItem, ['class' => 'item', 'data' => ['category' => str_replace(' ', '-', $item->category->name)]]);
+                    }
                 }
-            }
-            ?>
+                ?>
+            </div>
         </div>
-    </div>
-    <?php
-    $ready = <<< JS
+        <?php
+    }
+    $this->endCache();
+}
+$ready = <<< JS
 $('.portfolio-tilt').tilt({
     reset: true
 })
@@ -72,5 +87,4 @@ $(document).on("click","#portfolio .categories > li", function(){
 });
 $('#portfolio .categories > li:first').trigger('click');
 JS;
-    $this->registerJs($ready);
-}
+$this->registerJs($ready);
