@@ -37,6 +37,7 @@
     @include flex-direction(row);
     @include flex-wrap(wrap);
     @include justify-content(center);
+    @include align-content(center);
     padding: 0 50px 150px;
     box-sizing: content-box;
     .grid {

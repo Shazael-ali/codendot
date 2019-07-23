@@ -1444,6 +1444,10 @@
     -webkit-justify-content: center;
     -moz-justify-content: center;
     justify-content: center;
+    -webkit-align-content: center;
+    -moz-align-content: center;
+    -ms-flex-line-pack: center;
+    align-content: center;
     padding: 0 50px 150px;
     box-sizing: content-box; }
     #portfolio .grid-outer .grid {
@@ -1887,19 +1891,21 @@
         width: 100%;
         min-width: 100%;
         will-change: transform;
-        transform: perspective(300px) rotateX(0deg) rotateY(0deg); }
-        #team-parallax .inner-team .employee .inner-employee:before {
+        transform: perspective(300px) rotateX(0deg) rotateY(0deg);
+        /*&:before {
           content: "";
           display: block;
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          width: 70%;
-          height: 70%;
-          transform: translate(-50%, -50%) translateZ(10px);
-          background: rgba(0, 0, 0, 0.3);
-          -webkit-filter: drop-shadow(0 0 5px #222);
-          filter: drop-shadow(0 0 5px #222); }
+          position:absolute;
+          top:50%;
+          left:50%;
+          width:70%;
+          height:70%;
+          transform:translate(-50%,-50%) translateZ(10px) rotate(45deg) scale(0.9);
+          //background:rgba(0,0,0,0.3);
+          -webkit-filter: drop-shadow(0 0 5px $black);
+          filter: drop-shadow(0 0 5px $black);
+          background:$white;
+        }*/ }
         #team-parallax .inner-team .employee .inner-employee .avatar {
           content: "";
           display: block;
@@ -1908,8 +1914,6 @@
           left: 0;
           width: 100%;
           height: 100%;
-          -webkit-filter: drop-shadow(0 0 5px #222);
-          filter: drop-shadow(0 0 5px #222);
           background: url("../images/employee.png") no-repeat center;
           background-size: contain !important;
           transform: translateZ(20px) scale(0.9); }
@@ -1922,7 +1926,6 @@
           font-size: 1.8rem;
           color: #fff;
           padding: 8px 5px;
-          box-shadow: 0 0 5px #222;
           transform: translateZ(30px);
           width: 82%;
           text-align: center; }
@@ -1935,30 +1938,29 @@
           font-size: 1.6rem;
           color: #fff;
           padding: 3px 5px;
-          box-shadow: 0 0 5px #222;
           transform: translateZ(50px);
           width: 85%;
           text-align: center; }
       #team-parallax .inner-team .employee:nth-child(4n+1) .inner-employee {
-        background: #008ecd; }
+        background: #81d8ff; }
         #team-parallax .inner-team .employee:nth-child(4n+1) .inner-employee .name {
           background: #01b1ff; }
         #team-parallax .inner-team .employee:nth-child(4n+1) .inner-employee .position {
           background: #006b9a; }
       #team-parallax .inner-team .employee:nth-child(4n+2) .inner-employee {
-        background: #17a95b; }
+        background: #84eeb6; }
         #team-parallax .inner-team .employee:nth-child(4n+2) .inner-employee .name {
           background: #1dd673; }
         #team-parallax .inner-team .employee:nth-child(4n+2) .inner-employee .position {
           background: #117c43; }
       #team-parallax .inner-team .employee:nth-child(4n+3) .inner-employee {
-        background: #e49a24; }
+        background: #f8e3c3; }
         #team-parallax .inner-team .employee:nth-child(4n+3) .inner-employee .name {
           background: #eaaf51; }
         #team-parallax .inner-team .employee:nth-child(4n+3) .inner-employee .position {
           background: #be7e17; }
       #team-parallax .inner-team .employee:nth-child(4n+4) .inner-employee {
-        background: #ba282e; }
+        background: #eca8ab; }
         #team-parallax .inner-team .employee:nth-child(4n+4) .inner-employee .name {
           background: #d63f45; }
         #team-parallax .inner-team .employee:nth-child(4n+4) .inner-employee .position {
