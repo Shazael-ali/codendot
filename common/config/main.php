@@ -36,18 +36,20 @@ return [
                     'title' => 'None',
                     'path' => false,
                 ],
-                'content' => [
-                    'title' => 'Content',
-                    'path' => '@common/templates/content.php',
-                ],
-                'contents' => [
-                    'title' => 'Contents',
-                    'path' => '@common/templates/contents.php',
+                'solutions' => [
+                    'title' => 'Solutions',
+                    'path' => '@common/templates/solutions.php',
                 ],
                 'e-commerce' => [
                     'title' => 'E-Commerce',
                     'path' => '@common/templates/e-commerce.php',
                 ],
+                'article' => false,
+                'news' => false,
+                'event' => false,
+                'gallery' => false,
+                'contact' => false,
+                'static-content' => false,
             ],
             'introsTemplate' => '@common/templates/intros.php',
             'introTemplate' => '@common/templates/intro.php',

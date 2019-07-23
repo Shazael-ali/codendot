@@ -1372,6 +1372,38 @@
       min-height: 310px;
       height: auto; } }
 
+#page-header {
+  position: relative;
+  background: url("../images/page-header-bg.jpg") repeat center #f4f4f6;
+  padding: 50px 0; }
+  #page-header .title {
+    text-align: center;
+    color: #008ecd;
+    text-transform: uppercase;
+    min-height: 60px;
+    line-height: 60px;
+    font-size: 36px;
+    font-size: 3.6rem;
+    position: relative; }
+    #page-header .title:before {
+      content: "";
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 150px;
+      height: 1px;
+      background: #008ecd;
+      transform: translateX(-50%); }
+  #page-header .text {
+    text-align: center;
+    color: #222;
+    padding: 15px 0;
+    font-size: 18px;
+    font-size: 1.8rem; }
+  #page-header:after {
+    content: ""; }
+
 .page-title {
   position: relative;
   height: auto; }
