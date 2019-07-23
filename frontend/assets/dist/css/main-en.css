@@ -739,7 +739,7 @@
 #clients {
   position: relative;
   background: #e5e5e5;
-  padding: 50px 0 100px; }
+  padding: 82px 0 100px; }
   #clients * {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -867,6 +867,21 @@
       #clients #clients_slider_container {
         height: auto;
         width: 100%; } }
+  #clients:before {
+    -webkit-background-size: 3000px 108px;
+    background-size: 3000px 108px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    content: '';
+    display: block;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    visibility: visible;
+    z-index: 10;
+    background-image: url("../images/footer-top.svg");
+    height: 182px;
+    bottom: -100px; }
 
 .contact-us {
   position: relative;
@@ -1804,7 +1819,7 @@
 
 #team-parallax {
   position: relative;
-  padding: 182px 0 50px 0; }
+  padding: 182px 0 100px 0; }
   #team-parallax * {
     transition: all 0.5s ease-in-out;
     -webkit-touch-callout: none;
@@ -1891,21 +1906,7 @@
         width: 100%;
         min-width: 100%;
         will-change: transform;
-        transform: perspective(300px) rotateX(0deg) rotateY(0deg);
-        /*&:before {
-          content: "";
-          display: block;
-          position:absolute;
-          top:50%;
-          left:50%;
-          width:70%;
-          height:70%;
-          transform:translate(-50%,-50%) translateZ(10px) rotate(45deg) scale(0.9);
-          //background:rgba(0,0,0,0.3);
-          -webkit-filter: drop-shadow(0 0 5px $black);
-          filter: drop-shadow(0 0 5px $black);
-          background:$white;
-        }*/ }
+        transform: perspective(300px) rotateX(0deg) rotateY(0deg); }
         #team-parallax .inner-team .employee .inner-employee .avatar {
           content: "";
           display: block;
@@ -1919,7 +1920,7 @@
           transform: translateZ(20px) scale(0.9); }
         #team-parallax .inner-team .employee .inner-employee .name {
           position: absolute;
-          bottom: 27px;
+          bottom: 22px;
           left: 20%;
           background: #008ecd;
           font-size: 18px;
@@ -1931,7 +1932,7 @@
           text-align: center; }
         #team-parallax .inner-team .employee .inner-employee .position {
           position: absolute;
-          bottom: 12px;
+          bottom: 9px;
           left: 3%;
           background: #17a95b;
           font-size: 16px;
@@ -1965,21 +1966,6 @@
           background: #d63f45; }
         #team-parallax .inner-team .employee:nth-child(4n+4) .inner-employee .position {
           background: #901f24; }
-  #team-parallax:before {
-    -webkit-background-size: 3000px 108px;
-    background-size: 3000px 108px;
-    background-position: center bottom;
-    background-repeat: no-repeat;
-    content: '';
-    display: block;
-    left: 0;
-    position: absolute;
-    width: 100%;
-    visibility: visible;
-    z-index: 10;
-    background-image: url("../images/footer-top.svg");
-    height: 182px;
-    top: -75px; }
 
 #team {
   position: relative;
@@ -2183,7 +2169,7 @@
 
 #testimonials {
   position: relative;
-  padding: 50px 0;
+  padding: 50px 0 200px;
   background: #daeaf0; }
   #testimonials * {
     -webkit-touch-callout: none;
@@ -2238,10 +2224,11 @@
             display: block;
             position: absolute;
             background: transparent;
-            left: 20px;
+            left: 50%;
             bottom: -30px;
             border: 15px solid transparent;
-            border-top: 15px solid #fff; }
+            border-top: 15px solid #fff;
+            transform: translateX(-50%); }
         #testimonials .testimonials-intro .slider .testimonial-client .client {
           position: relative;
           display: -webkit-box;
@@ -2255,7 +2242,20 @@
           -moz-flex-direction: row;
           -ms-flex-direction: row;
           flex-direction: row;
-          padding-top: 10px; }
+          padding-top: 10px;
+          -webkit-box-pack: center;
+          -ms-flex-pack: center;
+          -webkit-justify-content: center;
+          -moz-justify-content: center;
+          justify-content: center;
+          -webkit-align-content: center;
+          -moz-align-content: center;
+          -ms-flex-line-pack: center;
+          align-content: center;
+          -webkit-flex-wrap: wrap;
+          -moz-flex-wrap: wrap;
+          -ms-flex-wrap: wrap;
+          flex-wrap: wrap; }
           #testimonials .testimonials-intro .slider .testimonial-client .client .avatar {
             width: 60px;
             min-width: 60px;
@@ -2264,7 +2264,7 @@
             #testimonials .testimonials-intro .slider .testimonial-client .client .avatar img {
               display: block;
               width: 100%;
-              border-radius: 28% 72% 57% 43% / 73% 30% 70% 27%; }
+              border-radius: 5px; }
           #testimonials .testimonials-intro .slider .testimonial-client .client .info {
             position: relative;
             display: -webkit-box;
@@ -2299,6 +2299,21 @@
               font-size: 1.4rem;
               margin: 0;
               padding: 0 8px 5px; }
+  #testimonials:before {
+    -webkit-background-size: 3000px 62px;
+    background-size: 3000px 62px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    content: '';
+    display: block;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    visibility: visible;
+    z-index: 10;
+    background-image: url("../images/lightblue.svg");
+    height: 62px;
+    top: -58px; }
 
 #work-process {
   position: relative;
@@ -2785,7 +2800,7 @@ body {
     flex: auto; }
   .app-root .footer-wrapper {
     position: relative;
-    z-index: 4;
+    z-index: 6;
     padding: 50px 0 25px; }
     .app-root .footer-wrapper .logo {
       min-height: 100px;
@@ -2891,6 +2906,21 @@ body {
           -webkit-justify-content: center;
           -moz-justify-content: center;
           justify-content: center; } }
+    .app-root .footer-wrapper:before {
+      -webkit-background-size: 3000px 108px;
+      background-size: 3000px 108px;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      content: '';
+      display: block;
+      left: 0;
+      position: absolute;
+      width: 100%;
+      visibility: visible;
+      z-index: 10;
+      background-image: url("../images/footer-white-top.svg");
+      height: 182px;
+      top: -182px; }
 
 body.header-min .app-root {
   padding-top: 50px;

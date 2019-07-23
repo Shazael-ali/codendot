@@ -1,6 +1,6 @@
 #testimonials {
   position: relative;
-  padding: 50px 0;
+  padding: 50px 0 200px;
   background:$lightBlue;
 
   * {
@@ -57,10 +57,11 @@
             display: block;
             position: absolute;
             background:transparent;
-            left:20px;
+            left:50%;
             bottom:-30px;
             border:15px solid transparent;
             border-top:15px solid $white;
+            transform:translateX(-50%);
           }
         }
 
@@ -69,6 +70,9 @@
           @include flexbox;
           @include flex-direction(row);
           padding-top:10px;
+          @include justify-content(center);
+          @include align-content(center);
+          @include flex-wrap(wrap);
 
           .avatar {
             width: 60px;
@@ -79,7 +83,7 @@
             img {
               display: block;
               width: 100%;
-              border-radius: 28% 72% 57% 43% / 73% 30% 70% 27%;
+              border-radius:5px;
             }
           }
 
@@ -115,5 +119,22 @@
         }
       }
     }
+  }
+
+  &:before {
+    -webkit-background-size: 3000px 62px;
+    background-size: 3000px 62px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    content: '';
+    display: block;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    visibility: visible;
+    z-index: 10;
+    background-image: url("#{$images}/lightblue.svg");
+    height: 62px;
+    top: -58px;
   }
 }
