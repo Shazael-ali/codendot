@@ -11,6 +11,7 @@
  */
 
 use cnd\cms\models\activerecords\Content;
+use yii\web\JqueryAsset;
 use yii\web\View;
 
 $tableName = Content::getTableSchema()->name;
@@ -33,24 +34,27 @@ if ($this->beginCache('portfolio-' . $cid, ['dependency' => $dependency])) {
             <ul class="categories">
                 <li class="all">All</li>
             </ul>
-            <div class="grid">
-                <?php
-                foreach ($portfolio as $item) {
-                    if (isset($item->images[0]) && isset($item->images[1])) {
-                        ob_start();
-                        ?>
-                        <div class="inner-item">
-                            <div class="cover" style="background-image:url(<?= $item->images[0]->url ?>)"></div>
-                            <div class="logo portfolio-tilt"
-                                 style="background-image:url(<?= $item->images[1]->url ?>)"></div>
-                            <div class="type"><?= $item->category->name ?></div>
-                        </div>
-                        <?php
-                        $portfolioItem = ob_get_clean();
-                        echo $item->url($portfolioItem, ['class' => 'item', 'data' => ['category' => str_replace(' ', '-', $item->category->name)]]);
+            <div class="grid-outer">
+                <div class="grid grid-shuffle">
+                    <?php
+                    foreach ($portfolio as $item) {
+                        if (isset($item->images[0]) && isset($item->images[1])) {
+                            ob_start();
+                            $ky = str_replace(' ', '-', $item->category->name);
+                            ?>
+                            <div class="inner-item">
+                                <div class="cover" style="background-image:url(<?= $item->images[0]->url ?>)"></div>
+                                <div class="logo portfolio-tilt"
+                                     style="background-image:url(<?= $item->images[1]->url ?>)"></div>
+                                <div class="type"><?= $item->category->name ?></div>
+                            </div>
+                            <?php
+                            $portfolioItem = ob_get_clean();
+                            echo $item->url($portfolioItem, ['class' => 'item item-shuffle', 'data' => ['groups' => '["' . $ky . '"]', 'category' => $ky]]);
+                        }
                     }
-                }
-                ?>
+                    ?>
+                </div>
             </div>
         </div>
         <?php
@@ -75,12 +79,14 @@ portfolioItems.each(function(i, el){
     }
 });
 $('#portfolio .categories').append(portfolioCategoriesO.join(''));
+const shuffleInstance = new Shuffle($('.grid-shuffle')[0], {
+    itemSelector: '.item-shuffle',
+});
 $(document).on("click","#portfolio .categories > li", function(){
-    $('#portfolio .item[data-category]').hide();
     if($(this).hasClass('all')){
-        $('#portfolio .item[data-category]').fadeIn(600);
+        shuffleInstance.filter(Shuffle.ALL_ITEMS);
     }else{
-        $('#portfolio .item[data-category='+$(this).data('category')+']').fadeIn(600);
+        shuffleInstance.filter([$(this).data('category')]);
     }
     $('#portfolio .categories > li.active').removeClass('active');
     $(this).addClass('active');
@@ -88,3 +94,5 @@ $(document).on("click","#portfolio .categories > li", function(){
 $('#portfolio .categories > li:first').trigger('click');
 JS;
 $this->registerJs($ready);
+$fileUrl = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/js/shuffle.min.js');
+$this->registerJsFile($fileUrl, ['depends' => JqueryAsset::className()]);

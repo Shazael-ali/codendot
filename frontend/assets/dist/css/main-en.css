@@ -1423,7 +1423,7 @@
       #portfolio .big-title b {
         font-size: 24px;
         font-size: 2.4rem; } }
-  #portfolio .grid {
+  #portfolio .grid-outer {
     display: -webkit-box;
     display: -webkit-flex;
     display: -moz-flex;
@@ -1444,92 +1444,122 @@
     -webkit-justify-content: center;
     -moz-justify-content: center;
     justify-content: center;
-    -webkit-align-content: center;
-    -moz-align-content: center;
-    -ms-flex-line-pack: center;
-    align-content: center;
-    padding: 0 50px 200px;
-    position: relative; }
-    #portfolio .grid .item {
-      width: 20%;
-      min-width: 20%;
-      height: auto;
-      background: rgba(255, 255, 255, 0.1);
-      border-top: 1px solid #222;
-      border-left: 1px solid #222;
+    padding: 0 50px 150px;
+    box-sizing: content-box; }
+    #portfolio .grid-outer .grid {
+      -webkit-box-flex: auto;
+      -webkit-flex: auto;
+      -moz-box-flex: auto;
+      -moz-flex: auto;
+      -ms-flex: auto;
+      flex: auto;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: horizontal;
+      -webkit-flex-direction: row;
+      -moz-flex-direction: row;
+      -ms-flex-direction: row;
+      flex-direction: row;
+      -webkit-flex-wrap: wrap;
+      -moz-flex-wrap: wrap;
+      -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      -moz-justify-content: center;
+      justify-content: center;
+      -webkit-align-content: center;
+      -moz-align-content: center;
+      -ms-flex-line-pack: center;
+      align-content: center;
       position: relative;
-      display: block;
-      text-decoration: none;
-      transform-style: flat;
-      transition: all 1s;
-      /* Custom, iPhone Retina */ }
-      #portfolio .grid .item:before {
-        content: "";
+      overflow: visible !important;
+      box-sizing: border-box; }
+      #portfolio .grid-outer .grid .item {
+        width: 20%;
+        min-width: 20%;
+        height: auto;
+        background: rgba(255, 255, 255, 0.1);
+        border-top: 1px solid #222;
+        border-left: 1px solid #222;
+        position: relative;
         display: block;
-        padding-top: 100%;
+        text-decoration: none;
+        transform-style: flat;
+        transition: all 1s;
         /* Custom, iPhone Retina */ }
-        @media only screen and (min-width: 320px) and (max-width: 767px) {
-          #portfolio .grid .item:before {
-            padding-top: 50%; } }
-      #portfolio .grid .item .inner-item {
-        position: absolute;
-        display: block;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        overflow: hidden; }
-        #portfolio .grid .item .inner-item .cover, #portfolio .grid .item .inner-item .logo {
+        #portfolio .grid-outer .grid .item:before {
+          content: "";
+          display: block;
+          padding-top: 100%;
+          /* Custom, iPhone Retina */ }
+          @media only screen and (min-width: 320px) and (max-width: 767px) {
+            #portfolio .grid-outer .grid .item:before {
+              padding-top: 50%; } }
+        #portfolio .grid-outer .grid .item .inner-item {
           position: absolute;
           display: block;
           width: 100%;
           height: 100%;
           top: 0;
           left: 0;
-          background-size: cover;
-          /* Custom, iPhone Retina */ }
-          @media only screen and (min-width: 320px) and (max-width: 767px) {
-            #portfolio .grid .item .inner-item .cover, #portfolio .grid .item .inner-item .logo {
-              width: 50%; } }
-        #portfolio .grid .item .inner-item .cover {
-          z-index: 1;
-          transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-          /* Custom, iPhone Retina */ }
-          @media only screen and (min-width: 320px) and (max-width: 767px) {
-            #portfolio .grid .item .inner-item .cover {
-              left: 50%;
-              opacity: 1; } }
-        #portfolio .grid .item .inner-item .logo {
-          opacity: 0;
-          z-index: 2;
-          transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1);
-          /* Custom, iPhone Retina */ }
-          @media only screen and (min-width: 320px) and (max-width: 767px) {
-            #portfolio .grid .item .inner-item .logo {
-              left: 0;
-              opacity: 1; } }
-        #portfolio .grid .item .inner-item .type {
-          position: absolute;
-          bottom: 0;
-          right: 0;
-          z-index: 3;
-          background: #222;
-          color: #fff;
-          display: block;
-          padding: 3px 7px;
-          border-top-left-radius: 5px;
-          opacity: 0;
-          transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
-        #portfolio .grid .item .inner-item:hover .logo {
-          opacity: 1; }
-        #portfolio .grid .item .inner-item:hover .cover {
-          transform: scale(1.25); }
-        #portfolio .grid .item .inner-item:hover .type {
-          opacity: 1; }
-      @media only screen and (min-width: 320px) and (max-width: 767px) {
-        #portfolio .grid .item {
-          width: 100%; } }
-    #portfolio .grid:before {
+          overflow: hidden; }
+          #portfolio .grid-outer .grid .item .inner-item .cover, #portfolio .grid-outer .grid .item .inner-item .logo {
+            position: absolute;
+            display: block;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-size: cover;
+            /* Custom, iPhone Retina */ }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              #portfolio .grid-outer .grid .item .inner-item .cover, #portfolio .grid-outer .grid .item .inner-item .logo {
+                width: 50%; } }
+          #portfolio .grid-outer .grid .item .inner-item .cover {
+            z-index: 1;
+            transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            /* Custom, iPhone Retina */ }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              #portfolio .grid-outer .grid .item .inner-item .cover {
+                left: 50%;
+                opacity: 1; } }
+          #portfolio .grid-outer .grid .item .inner-item .logo {
+            opacity: 0;
+            z-index: 2;
+            transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            /* Custom, iPhone Retina */ }
+            @media only screen and (min-width: 320px) and (max-width: 767px) {
+              #portfolio .grid-outer .grid .item .inner-item .logo {
+                left: 0;
+                opacity: 1; } }
+          #portfolio .grid-outer .grid .item .inner-item .type {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            z-index: 3;
+            background: #222;
+            color: #fff;
+            display: block;
+            padding: 3px 7px;
+            border-top-left-radius: 5px;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+          #portfolio .grid-outer .grid .item .inner-item:hover .logo {
+            opacity: 1; }
+          #portfolio .grid-outer .grid .item .inner-item:hover .cover {
+            transform: scale(1.25); }
+          #portfolio .grid-outer .grid .item .inner-item:hover .type {
+            opacity: 1; }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          #portfolio .grid-outer .grid .item {
+            width: 100%; } }
+    #portfolio .grid-outer:before {
       -webkit-background-size: 3000px 172px;
       background-size: 3000px 172px;
       background-position: center bottom;
@@ -1881,7 +1911,7 @@
           -webkit-filter: drop-shadow(0 0 5px #222);
           filter: drop-shadow(0 0 5px #222);
           background: url("../images/employee.png") no-repeat center;
-          background-size: contain;
+          background-size: contain !important;
           transform: translateZ(20px) scale(0.9); }
         #team-parallax .inner-team .employee .inner-employee .name {
           position: absolute;

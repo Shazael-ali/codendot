@@ -10,37 +10,52 @@
  * @var $this View
  */
 
+use cnd\cms\models\activerecords\Content;
 use yii\web\View;
 
-$team = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.team')->all();
-if (!empty($team) && is_array($team)) {
-    ?>
-    <div id="team">
-        <div class="big-title">the guys behind the scene!<br><b>Our team</b></div>
-        <div class="inner-team">
-            <div class="team-scroller">
-                <?php
-                foreach ($team as $employee) {
-                    ?>
-                    <div class="employee">
-                        <div class="inner-employee">
-                            <div class="image"
-                                 style="background:url(<?= $employee->cover ?>) no-repeat top center; background-size:100% auto;">
-                            </div>
-                            <div class="info">
-                                <h3 class="name"><span class="middle"><?= $employee->title ?></span></h3>
-                                <h4 class="role"><span class="middle"><?= $employee->attr('role') ?></span></h4>
+$tableName = Content::getTableSchema()->name;
+
+$cid = Yii::$app->cms->getId('cms.category.team');
+
+$dependency = [
+    'class' => 'yii\caching\DbDependency',
+    'sql' => 'SELECT MAX(updated_at) FROM ' . $tableName . ' WHERE (category_id = ' . $cid . ' OR FIND_IN_SET("' . $cid . '",categories)>0) AND status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')',
+];
+
+if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
+
+    $team = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
+    if (!empty($team) && is_array($team)) {
+        ?>
+        <div id="team">
+            <div class="big-title">the guys behind the scene!<br><b>Our team</b></div>
+            <div class="inner-team">
+                <div class="team-scroller">
+                    <?php
+                    foreach ($team as $employee) {
+                        ?>
+                        <div class="employee">
+                            <div class="inner-employee">
+                                <div class="image"
+                                     style="background:url(<?= $employee->cover ?>) no-repeat top center; background-size:100% auto;">
+                                </div>
+                                <div class="info">
+                                    <h3 class="name"><span class="middle"><?= $employee->title ?></span></h3>
+                                    <h4 class="role"><span class="middle"><?= $employee->attr('role') ?></span></h4>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <?php
-                }
-                ?>
+                        <?php
+                    }
+                    ?>
+                </div>
             </div>
         </div>
-    </div>
-    <?php
-    $ready = <<< JS
+        <?php
+    }
+    $this->endCache();
+}
+$ready = <<< JS
 $('#team .team-scroller').scrollLeft($('#team .team-scroller').scrollLeft());
 let flag = 0;
 $('#team .employee').on('click', function(){
@@ -95,10 +110,9 @@ if ($('#team .team-scroller').data('down')) {
 }
 });
 JS;
-    $script = <<< JS
+$script = <<< JS
 
 JS;
-    $this->registerJs($ready);
-    $this->registerJs($script, View::POS_END);
-}
+$this->registerJs($ready);
+$this->registerJs($script, View::POS_END);
 
