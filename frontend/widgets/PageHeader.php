@@ -17,6 +17,7 @@ class PageHeader extends Widget
 {
     public $title;
     public $text;
+    public $bg = 'blue';
 
     public function run(){
         return $this->render('page-header');

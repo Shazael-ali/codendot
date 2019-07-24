@@ -1,0 +1,118 @@
+#solutions-page {
+  position: relative;
+  padding: 0 0 180px;
+
+  .main-text {
+    position: relative;
+    background: $blue;
+    color: $white;
+    padding: 50px 0;
+    @include font-size(1.6);
+    line-height: 30px;
+    text-align: center;
+  }
+
+  .projects {
+    position: relative;
+
+    .project {
+      position: relative;
+      @include flexbox;
+      @include flex-direction(row);
+      height: auto;
+
+      .content, .image {
+        width: 50%;
+      }
+
+      .image {
+        padding-top: 50%;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        height: 50%;
+        min-height: 50%;
+      }
+
+      .content {
+        position: relative;
+        padding-top: 60px;
+        @include flex(auto);
+        @include flexbox;
+        @include flex-direction(column);
+
+        p {
+          padding-left: 60px;
+          padding-right: 15px;
+          padding-bottom: 15px;
+          @include font-size(1.6);
+          line-height:25px;
+
+          a {
+            font-weight: bold;
+          }
+        }
+
+        .bottom {
+          margin-top: auto;
+          position: relative;
+
+          .project-features {
+            position: relative;
+            width: 100%;
+            @include flexbox;
+            @include flex-direction(row);
+            @include flex-wrap(wrap);
+            background: $black;
+
+            .project-feature {
+
+              height: 165px;
+              @include flexbox;
+              @include flex-direction(column);
+              @include justify-content(center);
+              @include align-content(center);
+
+              &.project-feature-1 {
+                width: 33.33%;
+                min-width: 33.33%;
+              }
+
+              &.project-feature-2 {
+                width: 66.66%;
+                min-width: 66.66%;
+              }
+
+              &.project-feature-3 {
+                width: 100%;
+                min-width: 100%;
+              }
+
+              .icon {
+                display: block;
+                height: 50%;
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: auto 70%;
+              }
+
+              .name {
+                display: block;
+                margin: 0;
+                padding: 0;
+                text-align: center;
+                color: #f5f5f5;
+                font-weight: 200;
+                @include font-size(1.6);
+              }
+
+              &:nth-child(2n) {
+                background: #1b1d1f;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

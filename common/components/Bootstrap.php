@@ -10,6 +10,8 @@
 
 namespace common\components;
 
+use common\shortcodes\ProjectFeature;
+use common\shortcodes\ProjectFeatures;
 use yii\base\BootstrapInterface;
 
 class Bootstrap implements BootstrapInterface
@@ -41,5 +43,10 @@ class Bootstrap implements BootstrapInterface
         } catch (\Throwable $t) {
         } catch (\Exception $e) {
         }
+
+        \cnd\core\components\ShortCodeProvider::shortcodes([
+            'project-features' => ProjectFeatures::className(),
+            'project-feature' => ProjectFeature::className(),
+        ]);
     }
 }

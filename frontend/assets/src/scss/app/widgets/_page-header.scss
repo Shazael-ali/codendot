@@ -1,8 +1,58 @@
-$pageHeaderBg: #f4f4f6;
 #page-header {
   position: relative;
-  background: url('#{$images}/page-header-bg.jpg') repeat center $pageHeaderBg;
+  overflow: hidden;
+
   padding: 50px 0;
+  //border-bottom-left-radius: 80% 40%;
+  //border-bottom-right-radius: 80% 40%;
+
+  &:before {
+    content: "";
+    display:block;
+    position:absolute;
+    width:15000px;
+    height:15000px;
+    left:50%;
+    bottom:0;
+    border-radius:50%;
+    transform: translateX(-50%);
+    background: url('#{$images}/page-header-bg.jpg') repeat center;
+    z-index:1;
+  }
+
+  &.page-header-blue {
+    background-color: $blue;
+  }
+
+  &.page-header-red {
+    background-color: $red;
+  }
+
+  &.page-header-green {
+    background-color: $green;
+  }
+
+  &.page-header-yellow {
+    background-color: $yellow;
+  }
+
+  &.page-header-white {
+    background-color: $white;
+  }
+
+  &.page-header-black {
+    background-color: $black;
+  }
+
+  &.page-header-lightblue {
+    background-color: $lightBlue;
+  }
+
+  .container {
+    width: 50%;
+    z-index:10;
+    position:relative;
+  }
 
   .title {
     text-align: center;
@@ -11,16 +61,17 @@ $pageHeaderBg: #f4f4f6;
     min-height: 60px;
     line-height: 60px;
     @include font-size(3.6);
-    position:relative;
-    &:before{
-      content:"";
-      display:block;
-      position:absolute;
-      bottom:0;
-      left:50%;
-      width:150px;
-      height:1px;
-      background:$blue;
+    position: relative;
+
+    &:before {
+      content: "";
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 150px;
+      height: 1px;
+      background: $blue;
       transform: translateX(-50%);
     }
   }
@@ -28,11 +79,7 @@ $pageHeaderBg: #f4f4f6;
   .text {
     text-align: center;
     color: $black;
-    padding:15px 0;
+    padding: 15px 0;
     @include font-size(1.8);
-  }
-
-  &:after {
-    content: "";
   }
 }

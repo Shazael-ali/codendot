@@ -16,7 +16,7 @@ assert($this instanceof View);
 assert($this->context instanceof PageHeader);
 
 ?>
-<div id="page-header">
+<div id="page-header" class="page-header-<?= $this->context->bg ?>">
     <div class="container">
         <h1 class="title"><?= $this->context->title ?></h1>
         <p class="text"><?= $this->context->text ?></p>

@@ -24,3 +24,35 @@ try {
     ]);
 } catch (\Throwable $t) {
 }
+
+$cid = Yii::$app->cms->getId('cms.category.services.solutions');
+
+$projects = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
+?>
+<div id="solutions-page">
+    <div class="main-text">
+        <div class="container">
+            <?= $content->html ?>
+        </div>
+    </div>
+    <?php
+    if(!empty($projects) && is_array($projects)){
+        ?>
+        <div class="projects">
+            <?php
+            foreach($projects as $project){
+                ?>
+                <div class="project">
+                    <div class="content">
+                        <?= preg_replace('/<br[^>]*>/i','',$project->html) ?>
+                    </div>
+                    <div class="image" style="background-image:url(<?= $project->cover ?>);"></div>
+                </div>
+                <?php
+            }
+            ?>
+        </div>
+        <?php
+    }
+    ?>
+</div>
