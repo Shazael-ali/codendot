@@ -19,7 +19,7 @@ use yii\helpers\Json;
 use yii\web\View;
 
 ?>
-    <div class="contact-us">
+    <div class="contact-us" id="contact-us">
         <div class="container">
             <h2 class="sub-title">GET IN TOUCH</h2>
             <p class="note">
