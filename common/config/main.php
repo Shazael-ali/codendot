@@ -36,6 +36,10 @@ return [
                     'title' => 'None',
                     'path' => false,
                 ],
+                'article-child' => [
+                    'title' => 'Article Child',
+                    'path' => '@common/templates/article-child.php',
+                ],
                 'solutions' => [
                     'title' => 'Solutions',
                     'path' => '@common/templates/solutions.php',

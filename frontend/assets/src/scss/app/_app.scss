@@ -423,7 +423,11 @@ body {
         @include justify-content(center);
       }
     }
+  }
+}
 
+body.page-site-index{
+  .footer-wrapper {
     &:before {
       -webkit-background-size: 3000px 108px;
       background-size: 3000px 108px;

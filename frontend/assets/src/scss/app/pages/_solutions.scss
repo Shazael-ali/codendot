@@ -21,6 +21,10 @@
       @include flex-direction(row);
       height: auto;
 
+      &:nth-child(even){
+        @include flex-direction(row-reverse);
+      }
+
       .content, .image {
         width: 50%;
       }

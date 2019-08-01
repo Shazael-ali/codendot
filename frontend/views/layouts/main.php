@@ -33,7 +33,7 @@ $menuItems = [
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
 </head>
-<body class="loader-init <?= Yii::$app->mobileDetect->isMobile()?'mobile':'' ?>" itemscope itemtype="http://schema.org/WebSite">
+<body class="loader-init <?= Yii::$app->mobileDetect->isMobile()?'mobile':'' ?> page-<?= str_replace('/','-',Yii::$app->controller->action->uniqueId) ?>" itemscope itemtype="http://schema.org/WebSite">
 <?php $this->beginBody() ?>
 <!--[if lt IE 10]>
 <div class="outdaded-browser">
