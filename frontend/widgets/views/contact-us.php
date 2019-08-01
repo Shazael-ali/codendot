@@ -27,7 +27,7 @@ use yii\web\View;
                 Thank
                 you.
             </p>
-            <?php $form = ActiveForm::begin(['id' => 'contact-form']); ?>
+            <?php $form = ActiveForm::begin(['id' => 'contact-form','action'=>['/site/contact']]); ?>
             <div class="row">
                 <div class="col-md-4">
                     <?= $form->field($model, 'name')->textInput(['placeholder'=>$model->getAttributeLabel('name')]) ?>
@@ -45,6 +45,7 @@ use yii\web\View;
                 'imageOptions' => [
                     'style' => 'position:relative;display:block;margin:0 auto;',
                 ],
+                'captchaAction'=>'/site/captcha'
             ]) ?>
             <div class="form-group">
                 <div class="text-center">

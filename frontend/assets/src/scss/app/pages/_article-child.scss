@@ -89,6 +89,10 @@
     display:block;
     width:100%;
 
+    position: sticky;
+    position: -webkit-sticky;
+    top: 120px;
+
     * {
       @include selection(none);
     }

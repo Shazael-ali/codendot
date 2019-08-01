@@ -11,6 +11,7 @@
  */
 
 use cnd\cms\models\activerecords\Content;
+use frontend\widgets\ContactUs;
 use frontend\widgets\PageHeader;
 use yii\web\View;
 
@@ -56,3 +57,8 @@ $projects = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position'
     }
     ?>
 </div>
+<?php
+try {
+    echo ContactUs::widget();
+} catch (Throwable $t) {
+}

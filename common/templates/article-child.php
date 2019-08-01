@@ -9,6 +9,7 @@
  */
 
 use cnd\cms\models\activerecords\Content;
+use frontend\widgets\ContactUs;
 use frontend\widgets\PageHeader;
 use yii\web\View;
 
@@ -81,21 +82,9 @@ if ($subCategoryId) {
             </div>
         </div>
         <?php
+        try {
+            echo ContactUs::widget();
+        } catch (Throwable $t) {
+        }
     }
-}
-if (!Yii::$app->mobileDetect->isMobile()) {
-    $ready = <<< JS
-    $('.articles-list').parent().css('position','static');
-    $(window).on('resize',function(){
-        $('.articles-list').width($('.articles-list').parent().width());
-    }).trigger('resize');
-$('.articles-list').affix({
-  offset: {
-    top: function(){
-        return $('.header-wrapper').outerHeight() + $('#page-header').outerHeight();
-    }
-  }
-})
-JS;
-    $this->registerJs($ready);
 }
