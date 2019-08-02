@@ -81,6 +81,11 @@
       height: 400px;
       margin-top: 50px;
 
+      @include phone {
+        @include flex-direction(column);
+        height: auto;
+      }
+
       .buttons {
         position: relative;
         margin: 0;
@@ -91,6 +96,13 @@
         @include flex-direction(column);
         height: 100%;
         background: $blue;
+
+        @include phone {
+          @include flex-direction(row);
+          width:100%;
+          min-width: 100%;
+          height:60px;
+        }
 
         > .branch-btn {
           list-style: none;
@@ -129,6 +141,12 @@
         position: relative;
         width: 300px;
         min-width: 300px;
+        
+        @include phone{
+          width: 100%;
+          min-width: 100%;
+          padding-top:100%;
+        }
 
         .slide {
           @include flexbox;
@@ -139,6 +157,10 @@
           top: 0;
           left: 0;
           opacity: 0;
+
+          @include phone{
+            @include flex-direction(column);
+          }
 
 
           .info {
@@ -184,6 +206,9 @@
         @include flex(auto);
         height: 100%;
         padding-bottom: 0 !important;
+        @include phone {
+          padding-top:100%;
+        }
       }
     }
   }
