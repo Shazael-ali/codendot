@@ -44,6 +44,11 @@
     margin: 0 auto;
     padding-bottom: 50px;
 
+    @include phone {
+      @include flex-direction(column);
+      padding-bottom: 0;
+    }
+
     .service {
       position: relative;
       width: 33.33%;
@@ -51,6 +56,10 @@
       padding: 15px;
       @include flexbox;
       @include flex-direction(column);
+      @include phone {
+        width:100%;
+        min-width:100%;
+      }
 
       .inner-service {
         background: $white;
@@ -138,5 +147,12 @@
     background-image: url("#{$images}/blue.svg");
     height: 172px;
     top: -115px;
+  }
+
+  @include phone{
+    padding: 50px 0 15px;
+    &:before{
+      display:none;
+    }
   }
 }

@@ -206,4 +206,11 @@
     height: 172px;
     top: -115px;
   }
+
+  @include phone{
+    padding: 50px 0;
+    &:before {
+      display:none;
+    }
+  }
 }

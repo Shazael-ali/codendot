@@ -145,6 +145,7 @@
 
         @include phone {
           width: 100%;
+          border:none;
         }
       }
     }
@@ -164,6 +165,13 @@
       height: 172px;
       bottom: -50px;
     }
+
+    @include phone {
+      padding:0;
+      &:before {
+        display:none;
+      }
+    }
   }
 
   &:before {
@@ -181,6 +189,12 @@
     background-image: url("#{$images}/black.svg");
     height: 172px;
     top: -115px;
+  }
+
+  @include phone {
+    &:before{
+      display:none;
+    }
   }
 
   .categories {
@@ -207,5 +221,9 @@
         color: $green;
       }
     }
+  }
+
+  @include phone{
+    padding: 50px 0 0;
   }
 }

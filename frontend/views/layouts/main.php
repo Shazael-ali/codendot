@@ -4,6 +4,7 @@
 
 /* @var $content string */
 
+use frontend\widgets\Aida;
 use yii\helpers\Html;
 use yii\bootstrap\Nav;
 use frontend\assets\AppAsset;
@@ -13,11 +14,11 @@ AppAsset::register($this);
 FontAwesomeAsset::register($this);
 
 $menuItems = [
-    ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl . '#intro', 'linkOptions' => ['class'=>'scroll-link']],
-    ['label' => Yii::t('app', 'About'), 'url' => Yii::$app->homeUrl . '#about-us', 'linkOptions' => ['class'=>'scroll-link']],
-    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services', 'linkOptions' => ['class'=>'scroll-link']],
-    ['label' => Yii::t('app', 'Portfolio'), 'url' => Yii::$app->homeUrl . '#portfolio', 'linkOptions' => ['class'=>'scroll-link']],
-    ['label' => Yii::t('app', 'Team'), 'url' => Yii::$app->homeUrl . '#team-parallax', 'linkOptions' => ['class'=>'scroll-link']],
+    ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl . '#intro', 'linkOptions' => ['class' => 'scroll-link']],
+    ['label' => Yii::t('app', 'About'), 'url' => Yii::$app->homeUrl . '#about-us', 'linkOptions' => ['class' => 'scroll-link']],
+    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services', 'linkOptions' => ['class' => 'scroll-link']],
+    ['label' => Yii::t('app', 'Portfolio'), 'url' => Yii::$app->homeUrl . '#portfolio', 'linkOptions' => ['class' => 'scroll-link']],
+    ['label' => Yii::t('app', 'Team'), 'url' => Yii::$app->homeUrl . '#team-parallax', 'linkOptions' => ['class' => 'scroll-link']],
     ['label' => Yii::t('app', 'Contact'), 'url' => ['/site/contact']],
 ];
 
@@ -33,7 +34,8 @@ $menuItems = [
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
 </head>
-<body class="loader-init <?= Yii::$app->mobileDetect->isMobile()?'mobile':'' ?> page-<?= str_replace('/','-',Yii::$app->controller->action->uniqueId) ?>" itemscope itemtype="http://schema.org/WebSite">
+<body class="loader-init <?= Yii::$app->mobileDetect->isMobile() ? 'mobile' : '' ?> page-<?= str_replace('/', '-', Yii::$app->controller->action->uniqueId) ?>"
+      itemscope itemtype="http://schema.org/WebSite">
 <?php $this->beginBody() ?>
 <!--[if lt IE 10]>
 <div class="outdaded-browser">
@@ -93,18 +95,24 @@ $menuItems = [
                 </div>
                 <div class="col-lg-6 col-sm-12 col-xs-12">
                     <div class="social">
-                    <ul>
-                        <li><a href="https://www.facebook.com/CodenDot" target="_blank" class="facebook"><i
-                                        class="fa fa-facebook hvr-icon-buzz-out"></i></a></li>
-                        <li><a href="http://www.twitter.com/#!/codendot/" target="_blank" class="twitter"><i
-                                        class="fa fa-twitter hvr-icon-buzz-out"></i></a></li>
-                    </ul>
+                        <ul>
+                            <li><a href="https://www.facebook.com/CodenDot" target="_blank" class="facebook"><i
+                                            class="fa fa-facebook hvr-icon-buzz-out"></i></a></li>
+                            <li><a href="http://www.twitter.com/#!/codendot/" target="_blank" class="twitter"><i
+                                            class="fa fa-twitter hvr-icon-buzz-out"></i></a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </div>
     </footer>
 </main>
+<?php
+try {
+    //echo Aida::widget();
+} catch (Throwable $t) {
+}
+?>
 <?php $this->endBody() ?>
 </body>
 </html>

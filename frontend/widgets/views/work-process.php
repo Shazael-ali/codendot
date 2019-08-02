@@ -14,10 +14,9 @@ use yii\web\View;
 
 ?>
 <div id="work-process">
+    <div class="big-title">how things work here!<br><b>Our work process</b></div>
     <div class="container">
         <div class="row">
-            <div class="big-title">how things work here!<br><b>Our work process</b></div>
-            <div class="clear"></div>
             <div class="home-process-box home-research-box col-lg-3 col-sm-12">
                 <a href="javascript://">
                     <div class="process-icon">

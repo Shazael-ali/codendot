@@ -13,6 +13,10 @@ body {
   min-height: 100%;
   background: $white;
   font-family: $font-family, sans-serif;
+
+  @include phone{
+    height: auto;
+  }
 }
 
 .app-root {
@@ -76,6 +80,9 @@ body {
         border: none;
         border-top-#{$right}-radius: 3px;
         border-bottom-#{$right}-radius: 3px;
+        &:focus{
+          outline:none;
+        }
       }
     }
 
@@ -220,25 +227,6 @@ body {
             margin: 10px 0;
           }
         }
-
-        /*&:last-child {
-          padding-#{$left}: 30px;
-          &:before {
-            content: "";
-            display: block;
-            width: 1px;
-            height: 12px;
-            background: $gray;
-            position: absolute;
-            #{$left}: 0;
-            top: 50%;
-            margin-top: -6px;
-            @include phone{display:none;}
-          }
-        }
-        &:nth-last-child(2) {
-          padding-#{$right}: 30px;
-        }*/
         @include phone {
           margin: 0;
           padding: 0 5px !important;
@@ -443,6 +431,11 @@ body.page-site-index{
       background-image: url("#{$images}/footer-white-top.svg");
       height: 182px;
       top: -182px;
+    }
+    @include phone {
+      &:before {
+        display: none;
+      }
     }
   }
 }

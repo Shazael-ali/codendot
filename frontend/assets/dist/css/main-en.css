@@ -4059,6 +4059,9 @@
   -ms-flex-direction: row;
   flex-direction: row;
   /* Custom, iPhone Retina */ }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #about-us {
+      padding: 0; } }
   #about-us * {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -4094,7 +4097,18 @@
     overflow: hidden;
     max-width: 90%;
     position: relative;
-    margin: 0 auto; }
+    margin: 0 auto;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #about-us .about-inner {
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 0;
+        max-width: 100%; } }
     #about-us .about-inner .about {
       position: relative;
       z-index: 3;
@@ -4138,7 +4152,11 @@
         text-align: justify;
         font-size: 15px;
         font-size: 1.5rem;
-        line-height: 25px; }
+        line-height: 25px;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          #about-us .about-inner .about .text {
+            padding-bottom: 0; } }
         #about-us .about-inner .about .text p {
           position: relative;
           padding: 10px 0; }
@@ -4157,6 +4175,10 @@
       background: rgba(255, 255, 255, 0.7);
       padding: 0 25px;
       /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        #about-us .about-inner .process-video {
+          padding: 0;
+          width: 100%; } }
       #about-us .about-inner .process-video .title {
         font-family: 'Roboto Slab', serif;
         font-weight: bold;
@@ -4165,7 +4187,11 @@
         font-size: 2.8rem;
         padding: 50px 0 30px;
         position: relative;
+        /* Custom, iPhone Retina */
         /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          #about-us .about-inner .process-video .title {
+            padding: 50px 10px 30px; } }
         #about-us .about-inner .process-video .title:after {
           content: "";
           display: block;
@@ -4178,28 +4204,21 @@
         @media only screen and (min-width: 320px) and (max-width: 767px) {
           #about-us .about-inner .process-video .title {
             padding: 0 0 30px;
+            margin: 0 15px;
             font-size: 24px;
             font-size: 2.4rem; } }
       #about-us .about-inner .process-video .video {
-        padding: 10px 0 15px; }
-      @media only screen and (min-width: 320px) and (max-width: 767px) {
-        #about-us .about-inner .process-video {
-          width: 100%;
-          padding: 0 15px; } }
-  @media only screen and (min-width: 320px) and (max-width: 767px) {
-    #about-us {
-      -webkit-box-direction: normal;
-      -webkit-box-orient: vertical;
-      -webkit-flex-direction: column;
-      -moz-flex-direction: column;
-      -ms-flex-direction: column;
-      flex-direction: column;
-      padding: 0; } }
+        padding: 10px 0 15px;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          #about-us .about-inner .process-video .video {
+            padding: 10px 0 0; } }
 
 #clients {
   position: relative;
   background: #e5e5e5;
-  padding: 82px 0 100px; }
+  padding: 82px 0 100px;
+  /* Custom, iPhone Retina */ }
   #clients * {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -4326,7 +4345,8 @@
     @media only screen and (min-width: 320px) and (max-width: 767px) {
       #clients #clients_slider_container {
         height: auto;
-        width: 100%; } }
+        width: 100%;
+        margin: 0 auto; } }
   #clients:before {
     -webkit-background-size: 3000px 108px;
     background-size: 3000px 108px;
@@ -4342,6 +4362,11 @@
     background-image: url("../images/footer-top.svg");
     height: 182px;
     bottom: -100px; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #clients {
+      padding: 50px 0 0; }
+      #clients:before {
+        display: none; } }
 
 .contact-us {
   position: relative;
@@ -4954,7 +4979,9 @@
 #portfolio {
   position: relative;
   background: #222;
-  padding: 50px 0 50px; }
+  padding: 50px 0 50px;
+  /* Custom, iPhone Retina */
+  /* Custom, iPhone Retina */ }
   #portfolio * {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -5011,7 +5038,8 @@
     -ms-flex-line-pack: center;
     align-content: center;
     padding: 0 50px 150px;
-    box-sizing: content-box; }
+    box-sizing: content-box;
+    /* Custom, iPhone Retina */ }
     #portfolio .grid-outer .grid {
       -webkit-box-flex: auto;
       -webkit-flex: auto;
@@ -5124,7 +5152,8 @@
             opacity: 1; }
         @media only screen and (min-width: 320px) and (max-width: 767px) {
           #portfolio .grid-outer .grid .item {
-            width: 100%; } }
+            width: 100%;
+            border: none; } }
     #portfolio .grid-outer:before {
       -webkit-background-size: 3000px 172px;
       background-size: 3000px 172px;
@@ -5140,6 +5169,11 @@
       background-image: url("../images/gray.svg");
       height: 172px;
       bottom: -50px; }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #portfolio .grid-outer {
+        padding: 0; }
+        #portfolio .grid-outer:before {
+          display: none; } }
   #portfolio:before {
     -webkit-background-size: 3000px 172px;
     background-size: 3000px 172px;
@@ -5155,6 +5189,9 @@
     background-image: url("../images/black.svg");
     height: 172px;
     top: -115px; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #portfolio:before {
+      display: none; } }
   #portfolio .categories {
     margin: 0;
     padding: 0;
@@ -5189,11 +5226,15 @@
         color: #008ecd; }
       #portfolio .categories > li.active {
         color: #17a95b; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #portfolio {
+      padding: 50px 0 0; } }
 
 #services {
   position: relative;
   padding: 50px 0 100px 0;
-  background: #008ecd; }
+  background: #008ecd;
+  /* Custom, iPhone Retina */ }
   #services * {
     transition: all 0.5s ease-in-out;
     -webkit-touch-callout: none;
@@ -5253,7 +5294,17 @@
     align-content: center;
     max-width: 1170px;
     margin: 0 auto;
-    padding-bottom: 50px; }
+    padding-bottom: 50px;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #services .inner-services {
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding-bottom: 0; } }
     #services .inner-services .service {
       position: relative;
       width: 33.33%;
@@ -5269,7 +5320,12 @@
       -webkit-flex-direction: column;
       -moz-flex-direction: column;
       -ms-flex-direction: column;
-      flex-direction: column; }
+      flex-direction: column;
+      /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        #services .inner-services .service {
+          width: 100%;
+          min-width: 100%; } }
       #services .inner-services .service .inner-service {
         background: #fff;
         display: -webkit-box;
@@ -5363,10 +5419,16 @@
     background-image: url("../images/blue.svg");
     height: 172px;
     top: -115px; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #services {
+      padding: 50px 0 15px; }
+      #services:before {
+        display: none; } }
 
 #team-parallax {
   position: relative;
-  padding: 182px 0 100px 0; }
+  padding: 182px 0 100px 0;
+  /* Custom, iPhone Retina */ }
   #team-parallax * {
     transition: all 0.5s ease-in-out;
     -webkit-touch-callout: none;
@@ -5424,7 +5486,16 @@
     -moz-flex-wrap: wrap;
     -ms-flex-wrap: wrap;
     flex-wrap: wrap;
-    padding: 0 50px; }
+    padding: 0 50px;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #team-parallax .inner-team {
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column; } }
     #team-parallax .inner-team .employee {
       position: relative;
       width: 20%;
@@ -5440,7 +5511,12 @@
       -webkit-flex-direction: row;
       -moz-flex-direction: row;
       -ms-flex-direction: row;
-      flex-direction: row; }
+      flex-direction: row;
+      /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        #team-parallax .inner-team .employee {
+          width: 100%;
+          min-width: 100%; } }
       #team-parallax .inner-team .employee:before {
         content: "";
         display: block;
@@ -5476,7 +5552,13 @@
           padding: 8px 5px;
           transform: translateZ(30px);
           width: 82%;
-          text-align: center; }
+          text-align: center;
+          /* Custom, iPhone Retina */ }
+          @media only screen and (min-width: 320px) and (max-width: 767px) {
+            #team-parallax .inner-team .employee .inner-employee .name {
+              bottom: 15px;
+              font-size: 15px;
+              font-size: 1.5rem; } }
         #team-parallax .inner-team .employee .inner-employee .position {
           position: absolute;
           bottom: 9px;
@@ -5488,7 +5570,13 @@
           padding: 3px 5px;
           transform: translateZ(50px);
           width: 85%;
-          text-align: center; }
+          text-align: center;
+          /* Custom, iPhone Retina */ }
+          @media only screen and (min-width: 320px) and (max-width: 767px) {
+            #team-parallax .inner-team .employee .inner-employee .position {
+              bottom: 5px;
+              font-size: 13px;
+              font-size: 1.3rem; } }
       #team-parallax .inner-team .employee:nth-child(4n+1) .inner-employee {
         background: #81d8ff; }
         #team-parallax .inner-team .employee:nth-child(4n+1) .inner-employee .name {
@@ -5513,6 +5601,9 @@
           background: #d63f45; }
         #team-parallax .inner-team .employee:nth-child(4n+4) .inner-employee .position {
           background: #901f24; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #team-parallax {
+      padding: 50px 0; } }
 
 #team {
   position: relative;
@@ -5717,7 +5808,8 @@
 #testimonials {
   position: relative;
   padding: 50px 0 200px;
-  background: #daeaf0; }
+  background: #daeaf0;
+  /* Custom, iPhone Retina */ }
   #testimonials * {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -5753,7 +5845,11 @@
     #testimonials .testimonials-intro .slider {
       max-width: 50%;
       position: relative;
-      margin: 0 auto; }
+      margin: 0 auto;
+      /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        #testimonials .testimonials-intro .slider {
+          max-width: 95%; } }
       #testimonials .testimonials-intro .slider .testimonial-client {
         position: relative;
         margin: 0 10px; }
@@ -5861,11 +5957,17 @@
     background-image: url("../images/lightblue.svg");
     height: 62px;
     top: -58px; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #testimonials {
+      padding: 50px 0; }
+      #testimonials:before {
+        display: none; } }
 
 #work-process {
   position: relative;
   padding: 50px 0 100px 0;
-  background: #fff; }
+  background: #fff;
+  /* Custom, iPhone Retina */ }
   #work-process * {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -6022,6 +6124,11 @@
     background-image: url("../images/white.svg");
     height: 172px;
     top: -115px; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #work-process {
+      padding: 50px 0; }
+      #work-process:before {
+        display: none; } }
 
 #article-child {
   position: relative;
@@ -6693,7 +6800,11 @@ body {
   height: 100%;
   min-height: 100%;
   background: #fff;
-  font-family: "Raleway", sans-serif; }
+  font-family: "Raleway", sans-serif;
+  /* Custom, iPhone Retina */ }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    body {
+      height: auto; } }
 
 .app-root {
   position: relative;
@@ -6766,7 +6877,9 @@ body {
           color: #fff;
           border: none;
           border-top-right-radius: 3px;
-          border-bottom-right-radius: 3px; } }
+          border-bottom-right-radius: 3px; }
+          .app-root .header-wrapper .btn-navbar:focus {
+            outline: none; } }
     .app-root .header-wrapper .navbar-nav {
       margin-right: 0;
       margin-left: 0;
@@ -6774,24 +6887,6 @@ body {
       .app-root .header-wrapper .navbar-nav > li, .app-root .header-wrapper .navbar-nav > li.open {
         position: relative;
         float: left;
-        /*&:last-child {
-          padding-left: 30px;
-          &:before {
-            content: "";
-            display: block;
-            width: 1px;
-            height: 12px;
-            background: $gray;
-            position: absolute;
-            left: 0;
-            top: 50%;
-            margin-top: -6px;
-            @include phone{display:none;}
-          }
-        }
-        &:nth-last-child(2) {
-          padding-right: 30px;
-        }*/
         /* Custom, iPhone Retina */ }
         .app-root .header-wrapper .navbar-nav > li > a, .app-root .header-wrapper .navbar-nav > li.open > a {
           height: 100px;
@@ -7112,21 +7207,26 @@ body {
           -moz-justify-content: center;
           justify-content: center; } }
 
-body.page-site-index .footer-wrapper:before {
-  -webkit-background-size: 3000px 108px;
-  background-size: 3000px 108px;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  content: '';
-  display: block;
-  left: 0;
-  position: absolute;
-  width: 100%;
-  visibility: visible;
-  z-index: 10;
-  background-image: url("../images/footer-white-top.svg");
-  height: 182px;
-  top: -182px; }
+body.page-site-index .footer-wrapper {
+  /* Custom, iPhone Retina */ }
+  body.page-site-index .footer-wrapper:before {
+    -webkit-background-size: 3000px 108px;
+    background-size: 3000px 108px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    content: '';
+    display: block;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    visibility: visible;
+    z-index: 10;
+    background-image: url("../images/footer-white-top.svg");
+    height: 182px;
+    top: -182px; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    body.page-site-index .footer-wrapper:before {
+      display: none; } }
 
 body.header-min .app-root {
   padding-top: 50px;
