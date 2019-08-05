@@ -6790,7 +6790,7 @@
     padding: 0;
     position: sticky;
     position: -webkit-sticky;
-    top: 120px; }
+    top: 60px; }
     #project-page .data-list > li {
       list-style: none;
       display: block;
@@ -6849,7 +6849,8 @@
       -webkit-flex-direction: column;
       -moz-flex-direction: column;
       -ms-flex-direction: column;
-      flex-direction: column; }
+      flex-direction: column;
+      position: relative; }
       #project-page .navigation > li > a {
         text-decoration: none;
         font-size: 44px;
@@ -6878,18 +6879,61 @@
         -webkit-align-items: center;
         -moz-align-items: center;
         align-items: center;
-        border-radius: 5px; }
+        border-radius: 5px;
+        z-index: 10;
+        position: relative;
+        background: #fff; }
+        #project-page .navigation > li > a + .name {
+          position: absolute;
+          display: block;
+          top: 0;
+          height: 60px;
+          line-height: 60px;
+          overflow: hidden;
+          width: 0;
+          font-size: 18px;
+          font-size: 1.8rem;
+          background: #fff;
+          color: #008ecd;
+          z-index: 12; }
         #project-page .navigation > li > a:hover, #project-page .navigation > li > a:focus {
           color: #008ecd;
           border-color: #008ecd; }
+          #project-page .navigation > li > a:hover + .name, #project-page .navigation > li > a:focus + .name {
+            width: auto;
+            border: 1px solid #cccccc; }
       #project-page .navigation > li.prev a {
         text-align: left;
         border: 1px solid #cccccc; }
+        #project-page .navigation > li.prev a + .name {
+          left: 60px;
+          border-radius: 0 5px 5px 0; }
+        #project-page .navigation > li.prev a:hover, #project-page .navigation > li.prev a:focus {
+          border-radius: 5px 0 0 5px;
+          border-right: none; }
+          #project-page .navigation > li.prev a:hover + .name, #project-page .navigation > li.prev a:focus + .name {
+            border-right: 1px solid #cccccc;
+            border-left: none;
+            padding: 0 15px 0 0; }
+      #project-page .navigation > li.list * {
+        transition: all 0.2s ease-in-out; }
       #project-page .navigation > li.list a {
         text-align: center; }
+        #project-page .navigation > li.list a:hover, #project-page .navigation > li.list a:focus {
+          transform: scale(1.2) rotate(180deg); }
       #project-page .navigation > li.next a {
         border: 1px solid #cccccc;
         text-align: right; }
+        #project-page .navigation > li.next a + .name {
+          right: 60px;
+          border-radius: 5px 0 0 5px; }
+        #project-page .navigation > li.next a:hover, #project-page .navigation > li.next a:focus {
+          border-radius: 0 5px 5px 0;
+          border-left: none; }
+          #project-page .navigation > li.next a:hover + .name, #project-page .navigation > li.next a:focus + .name {
+            border-left: 1px solid #cccccc;
+            border-right: none;
+            padding: 0 0 0 15px; }
   #project-page .others {
     position: relative; }
     #project-page .others .title {

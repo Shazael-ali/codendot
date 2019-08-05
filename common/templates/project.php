@@ -19,25 +19,28 @@ use yii\web\View;
 assert($this instanceof View);
 assert($content instanceof Content);
 
-$conditions = 'and original_id is NULL and language is null and (category_id=' . $content->category_id . ' or FIND_IN_SET("' . $content->category_id . '",categories)>0) and status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')';
+$navigationRow = function($function, $compare, $compareElse) use($content){
+    $tableName = Content::getTableSchema()->name;
+    $conditions = 'and c.original_id is NULL and c.language is null and (c.category_id=' . $content->category_id . ' or FIND_IN_SET("' . $content->category_id . '",c.categories)>0) and c.status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')';
+    $query = function($function, $compare) use($content, $conditions) {
+        return 'select c.id, l.title from ' . Content::getTableSchema()->name . ' c inner join ' . Content::getTableSchema()->name . ' l on (c.id = l.original_id)  where c.id = (select ' . $function . '(c.id) from ' . Content::getTableSchema()->name . ' c where id ' . $compare . ' :id ' . $conditions . ')';
+    };
 
-$prev = Yii::$app->db->createCommand('select * from ' . Content::getTableSchema()->name . ' where id = (select max(id) from ' . Content::getTableSchema()->name . ' where id < :id ' . $conditions . ') ' . $conditions, [
-    ':id' => $content->id,
-])->queryOne();
-if (!$prev) {
-    $prev = Yii::$app->db->createCommand('select * from ' . Content::getTableSchema()->name . ' where id = (select max(id) from ' . Content::getTableSchema()->name . ' where id > :id ' . $conditions . ') ' . $conditions, [
+    $row = Yii::$app->db->createCommand($query($function, $compare) . $conditions, [
         ':id' => $content->id,
     ])->queryOne();
-}
 
-$next = Yii::$app->db->createCommand('select * from ' . Content::getTableSchema()->name . ' where id = (select min(id) from ' . Content::getTableSchema()->name . ' where id > :id ' . $conditions . ') ' . $conditions, [
-    ':id' => $content->id,
-])->queryOne();
-if (!$next) {
-    $next = Yii::$app->db->createCommand('select * from ' . Content::getTableSchema()->name . ' where id = (select min(id) from ' . Content::getTableSchema()->name . ' where id < :id ' . $conditions . ') ' . $conditions, [
-        ':id' => $content->id,
-    ])->queryOne();
-}
+    if(!$row){
+        $compare = $compareElse;
+        $row = Yii::$app->db->createCommand($query($function, $compare) . $conditions, [
+            ':id' => $content->id,
+        ])->queryOne();
+    }
+    return $row;
+};
+$prev = $navigationRow('max','<','>');
+$next = $navigationRow('min','>','<');
+
 $ids = [$content->id];
 if ($prev) {
     $ids[] = $prev['id'];
@@ -134,7 +137,7 @@ try {
             <li class="prev">
                 <?php
                 if ($prev) {
-                    echo Html::a('<i class="fa fa-angle-left" aria-hidden="true"></i>', ['/cms/content/index', 'id' => $prev['id']]);
+                    echo Html::a('<i class="fa fa-angle-left" aria-hidden="true"></i>', ['/cms/content/index', 'id' => $prev['id']]).'<span class="name">'.$prev['title'].'</span>';
                 }
                 ?>
             </li>
@@ -144,7 +147,7 @@ try {
             <li class="next">
                 <?php
                 if ($next) {
-                    echo Html::a('<i class="fa fa-angle-right" aria-hidden="true"></i>', ['/cms/content/index', 'id' => $next['id']]);
+                    echo Html::a('<i class="fa fa-angle-right" aria-hidden="true"></i>', ['/cms/content/index', 'id' => $next['id']]).'<span class="name">'.$next['title'].'</span>';
                 }
                 ?>
             </li>
