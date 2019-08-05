@@ -48,6 +48,10 @@ return [
                     'title' => 'E-Commerce',
                     'path' => '@common/templates/e-commerce.php',
                 ],
+                'project' => [
+                    'title' => 'Project',
+                    'path' => '@common/templates/project.php',
+                ],
                 'article' => false,
                 'news' => false,
                 'event' => false,

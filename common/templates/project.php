@@ -1,0 +1,177 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * Project: codendot
+ * Company: Codendot <https://codendot.com>
+ * User: Jawdat Sobh <jawdat@codendot.com>
+ * Date: 8/5/2019
+ * Time: 9:06 AM
+ */
+
+use cnd\cms\models\activerecords\Content;
+use cnd\cms\models\activerecords\GalleryMedia;
+use frontend\widgets\PageHeader;
+use frontend\widgets\Share;
+use yii\helpers\Html;
+use yii\helpers\Json;
+use yii\web\View;
+
+assert($this instanceof View);
+assert($content instanceof Content);
+
+$conditions = 'and original_id is NULL and language is null and (category_id=' . $content->category_id . ' or FIND_IN_SET("' . $content->category_id . '",categories)>0) and status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')';
+
+$prev = Yii::$app->db->createCommand('select * from ' . Content::getTableSchema()->name . ' where id = (select max(id) from ' . Content::getTableSchema()->name . ' where id < :id ' . $conditions . ') ' . $conditions, [
+    ':id' => $content->id,
+])->queryOne();
+if (!$prev) {
+    $prev = Yii::$app->db->createCommand('select * from ' . Content::getTableSchema()->name . ' where id = (select max(id) from ' . Content::getTableSchema()->name . ' where id > :id ' . $conditions . ') ' . $conditions, [
+        ':id' => $content->id,
+    ])->queryOne();
+}
+
+$next = Yii::$app->db->createCommand('select * from ' . Content::getTableSchema()->name . ' where id = (select min(id) from ' . Content::getTableSchema()->name . ' where id > :id ' . $conditions . ') ' . $conditions, [
+    ':id' => $content->id,
+])->queryOne();
+if (!$next) {
+    $next = Yii::$app->db->createCommand('select * from ' . Content::getTableSchema()->name . ' where id = (select min(id) from ' . Content::getTableSchema()->name . ' where id < :id ' . $conditions . ') ' . $conditions, [
+        ':id' => $content->id,
+    ])->queryOne();
+}
+$ids = [$content->id];
+if ($prev) {
+    $ids[] = $prev['id'];
+}
+if ($next) {
+    $ids[] = $next['id'];
+}
+$others = Yii::$app->cms->getContent()->publishedAndHotest()->category($content->category_id)->condition(['not in', 'id', $ids])->sort('RAND()')->page(1, 3)->all();
+
+try {
+    echo PageHeader::widget([
+        'title' => $content->title,
+        'text' => $content->excerpt,
+        'bg' => 'white',
+        'border' => 'blue'
+    ]);
+} catch (\Throwable $t) {
+}
+?>
+<div id="project-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="description">
+                    <?= $content->html ?>
+                </div>
+                <?php
+                $gallery = $content->advancedGallery;
+                if ($gallery) {
+                    $media = $gallery->media;
+                    if (!empty($media) && is_array($media)) {
+                        ?>
+                        <div class="images">
+                            <?php
+                            foreach ($media as $file) {
+                                if ($file->type == GalleryMedia::TYPE_IMAGE && isset($file->file[0])) {
+                                    $f = $file->file[0];
+                                    if (Yii::$app->helper->isJson($f)) {
+                                        $f = Json::decode($f);
+                                    }
+                                    ?>
+                                    <a href="<?= $f['url'] ?>" class="image"
+                                       data-fancybox="project-<?= $content->id ?>">
+                                        <img src="<?= $f['url'] ?>" class="img-responsive">
+                                    </a>
+                                    <?php
+                                }
+                            }
+                            ?>
+                        </div>
+                        <?php
+                    }
+                }
+                ?>
+            </div>
+            <div class="col-md-4">
+                <?php
+                $list = [];
+                $list['Technology'] = $content->attr('Technology');
+                $list['Date'] = $content->attr('Date');
+                $list['Category'] = $content->category->name;
+                $list['Status'] = $content->attr('Status');
+                $list['Link'] = $content->attr('Link');
+                //try {
+                $list['Share'] = Share::widget();
+                //} catch (\Throwable $t) {
+                //}
+                $list = array_filter($list, function ($item) {
+                    return $item;
+                });
+                if (!empty($list) && is_array($list)) {
+                    ?>
+                    <ul class="data-list">
+                        <?php
+                        foreach ($list as $name => $value) {
+                            if ($name === "Link") {
+                                $value = Html::a($value, $value, ['target' => '_blank']);
+                            }
+                            ?>
+                            <li>
+                                <h4 class="name"><?= $name ?></h4>
+                                <div class="value"><?= $value ?></div>
+                            </li>
+                            <?php
+                        }
+                        ?>
+                    </ul>
+                    <?php
+                }
+                ?>
+            </div>
+        </div>
+        <ul class="navigation">
+            <li class="prev">
+                <?php
+                if ($prev) {
+                    echo Html::a('<i class="fa fa-angle-left" aria-hidden="true"></i>', ['/cms/content/index', 'id' => $prev['id']]);
+                }
+                ?>
+            </li>
+            <li class="list">
+                <?= Html::a('<i class="fa fa-th-large" aria-hidden="true"></i>', Yii::$app->homeUrl . '#portfolio') ?>
+            </li>
+            <li class="next">
+                <?php
+                if ($next) {
+                    echo Html::a('<i class="fa fa-angle-right" aria-hidden="true"></i>', ['/cms/content/index', 'id' => $next['id']]);
+                }
+                ?>
+            </li>
+        </ul>
+        <?php
+        if (!empty($others) && is_array($others)) {
+            ?>
+            <div class="others">
+                <div class="container">
+                    <h2 class="title">Other Projects</h2>
+                    <div class="list">
+                        <?php
+                        foreach ($others as $other) {
+                            ob_start()
+                            ?>
+                            <div class="name">
+                                <?= $other->title ?>
+                            </div>
+                            <?php
+                            echo $other->url(ob_get_clean(), ['class' => 'item', 'style' => 'background-image:url(' . $other->cover . ')']);
+                        }
+                        ?>
+                    </div>
+                </div>
+            </div>
+            <?php
+        }
+        ?>
+    </div>
+</div>
