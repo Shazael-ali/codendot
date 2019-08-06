@@ -17,6 +17,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\captcha\Captcha;
 use yii\helpers\Json;
+use yii\helpers\Url;
 use yii\web\View;
 
 ?>
@@ -173,15 +174,14 @@ if (!empty($branches) && is_array($branches)) {
     Yii::$app->jsonld->block(function ($jsonld) use ($branches) {
         assert($jsonld instanceof JsonLd);
         $jsonld->type('Organization')
-            ->add('name','Codendot')
-            ->add('foundingDate','2007')
+            ->add('name', 'Codendot')
+            ->add('foundingDate', '2007')
+            ->add('url', 'https://codendot.com')
             ->child('address', function ($jsonld) use ($branches) {
                 assert($jsonld instanceof JsonLd);
                 foreach ($branches as $branch) {
                     $jsonld->item(function ($jsonld) use ($branch) {
                         assert($jsonld instanceof JsonLd);
-                        $latitude = $branch->attr('Latitude');
-                        $longitude = $branch->attr('Longitude');
                         $address = $branch->attr('Address');
                         $phone = $branch->attr('Phone');
                         $mobile = $branch->attr('Mobile');
@@ -192,6 +192,11 @@ if (!empty($branches) && is_array($branches)) {
                             ->add('description', $address);
                     });
                 }
+            })->child('logo', function ($jsonld) {
+                assert($jsonld instanceof JsonLd);
+                $logo = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/logo.png');
+                $jsonld->type('ImageObject')
+                    ->add('contentUrl', $logo);
             });
     });
 }
