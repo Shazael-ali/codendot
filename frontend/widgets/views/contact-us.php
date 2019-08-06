@@ -11,6 +11,7 @@
  * @var $model ContactForm
  */
 
+use common\components\JsonLd;
 use frontend\models\ContactForm;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
@@ -27,25 +28,25 @@ use yii\web\View;
                 Thank
                 you.
             </p>
-            <?php $form = ActiveForm::begin(['id' => 'contact-form','action'=>['/site/contact']]); ?>
+            <?php $form = ActiveForm::begin(['id' => 'contact-form', 'action' => ['/site/contact']]); ?>
             <div class="row">
                 <div class="col-md-4">
-                    <?= $form->field($model, 'name')->textInput(['placeholder'=>$model->getAttributeLabel('name')]) ?>
+                    <?= $form->field($model, 'name')->textInput(['placeholder' => $model->getAttributeLabel('name')]) ?>
                 </div>
                 <div class="col-md-4">
-                    <?= $form->field($model, 'email')->textInput(['placeholder'=>$model->getAttributeLabel('email')]) ?>
+                    <?= $form->field($model, 'email')->textInput(['placeholder' => $model->getAttributeLabel('email')]) ?>
                 </div>
                 <div class="col-md-4">
-                    <?= $form->field($model, 'subject')->textInput(['placeholder'=>$model->getAttributeLabel('subject')]) ?>
+                    <?= $form->field($model, 'subject')->textInput(['placeholder' => $model->getAttributeLabel('subject')]) ?>
                 </div>
             </div>
-            <?= $form->field($model, 'body')->textarea(['placeholder'=>$model->getAttributeLabel('name')]) ?>
+            <?= $form->field($model, 'body')->textarea(['placeholder' => $model->getAttributeLabel('name')]) ?>
             <?= $form->field($model, 'verifyCode')->widget(Captcha::className(), [
                 'template' => '<div class="row"><div class="col-lg-3">{image}</div><div class="col-lg-9">{input}</div></div>',
                 'imageOptions' => [
                     'style' => 'position:relative;display:block;margin:0 auto;',
                 ],
-                'captchaAction'=>'/site/captcha'
+                'captchaAction' => '/site/captcha'
             ]) ?>
             <div class="form-group">
                 <div class="text-center">
@@ -167,3 +168,30 @@ $('.branch-btn:first > a').trigger('click');
 JS;
 
 $this->registerJs($ready);
+
+if (!empty($branches) && is_array($branches)) {
+    Yii::$app->jsonld->block(function ($jsonld) use ($branches) {
+        assert($jsonld instanceof JsonLd);
+        $jsonld->type('Organization')
+            ->add('name','Codendot')
+            ->add('foundingDate','2007')
+            ->child('address', function ($jsonld) use ($branches) {
+                assert($jsonld instanceof JsonLd);
+                foreach ($branches as $branch) {
+                    $jsonld->item(function ($jsonld) use ($branch) {
+                        assert($jsonld instanceof JsonLd);
+                        $latitude = $branch->attr('Latitude');
+                        $longitude = $branch->attr('Longitude');
+                        $address = $branch->attr('Address');
+                        $phone = $branch->attr('Phone');
+                        $mobile = $branch->attr('Mobile');
+                        $email = $branch->attr('Email');
+                        $jsonld->type('PostalAddress')
+                            ->add('telephone', $phone ? $phone : $mobile)
+                            ->add('email', $email)
+                            ->add('description', $address);
+                    });
+                }
+            });
+    });
+}

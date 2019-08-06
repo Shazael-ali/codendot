@@ -31,8 +31,7 @@
         "cndprojects/yii2-statistic": "*",
         "cndprojects/yii2-cms": "*",
         "npm-asset/vue": "*",
-        "npm-asset/localforage": "*",
-        "simialbi/yii2-schema-org": "^2.0"
+        "npm-asset/localforage": "*"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.0",

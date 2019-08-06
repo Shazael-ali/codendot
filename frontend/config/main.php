@@ -15,7 +15,7 @@ return [
     'id' => 'codendot-frontend',
     'name' => 'Codendot',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log', 'schema'],
+    'bootstrap' => ['log'],
     'controllerNamespace' => 'frontend\controllers',
     'defaultRoute' => 'site/index',
     'modules' => [
@@ -24,11 +24,6 @@ return [
         ],
         'cms' => [
             'class' => 'cnd\cms\Module',
-        ],
-        'schema' => [
-            'class' => 'simialbi\yii2\schemaorg\Module',
-            //'autoCreate' => false,
-            //'autoRender' => false
         ],
     ],
     'components' => [
@@ -96,6 +91,9 @@ return [
                     ],
                 ],
             ],
+        ],
+        'jsonld' => [
+            'class' => 'common\components\JsonLd',
         ],
     ],
     'params' => $params,

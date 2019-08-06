@@ -40,6 +40,7 @@ use yii\web\UrlManager;
  * @property UrlManager $urlManagerBackend
  * @property UrlManager $urlManagerApi
  * @property MobileDetect $mobileDetect
+ * @property JsonLd $jsonld
  *
  */
 class Application extends \yii\web\Application
