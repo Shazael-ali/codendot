@@ -137,7 +137,7 @@ try {
             <li class="prev">
                 <?php
                 if ($prev) {
-                    echo Html::a('<i class="fa fa-angle-left" aria-hidden="true"></i>', ['/cms/content/index', 'id' => $prev['id']]).'<span class="name">'.$prev['title'].'</span>';
+                    echo Html::a('<span class="inner"><i class="fa fa-angle-left" aria-hidden="true"></i><span class="name">'.$prev['title'].'</span></span>', ['/cms/content/index', 'id' => $prev['id']]);
                 }
                 ?>
             </li>
@@ -147,7 +147,7 @@ try {
             <li class="next">
                 <?php
                 if ($next) {
-                    echo Html::a('<i class="fa fa-angle-right" aria-hidden="true"></i>', ['/cms/content/index', 'id' => $next['id']]).'<span class="name">'.$next['title'].'</span>';
+                    echo Html::a('<span class="inner"><span class="name">'.$next['title'].'</span><i class="fa fa-angle-right" aria-hidden="true"></i></span>', ['/cms/content/index', 'id' => $next['id']]);
                 }
                 ?>
             </li>

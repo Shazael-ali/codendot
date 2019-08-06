@@ -15,7 +15,7 @@ return [
     'id' => 'codendot-frontend',
     'name' => 'Codendot',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log'],
+    'bootstrap' => ['log', 'schema'],
     'controllerNamespace' => 'frontend\controllers',
     'defaultRoute' => 'site/index',
     'modules' => [
@@ -24,6 +24,11 @@ return [
         ],
         'cms' => [
             'class' => 'cnd\cms\Module',
+        ],
+        'schema' => [
+            'class' => 'simialbi\yii2\schemaorg\Module',
+            //'autoCreate' => false,
+            //'autoRender' => false
         ],
     ],
     'components' => [
@@ -38,6 +43,7 @@ return [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'enableStrictParsing' => false,
+            'rules' => include_once(__DIR__ . DIRECTORY_SEPARATOR . 'rules.php'),
         ],
         'assetManager' => [
             'appendTimestamp' => YII_ENV_DEV || YII_ENV_TEST || YII_DEBUG,
