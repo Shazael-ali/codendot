@@ -35,9 +35,11 @@ class RulesController extends SController
                 $defaults = isset($row['defaults']) ? $row['defaults'] : [];
                 $params = [];
                 if(!empty($defaults) && is_array($defaults)){
-                    foreach($defaults as $name => $value){
+                    foreach($defaults as $item){
+                        $name = $item['name'];
+                        $value = $item['value'];
                         $params[] = <<< PHP
-    "{$name}" => "{$value}",
+            "{$name}" => "{$value}",
 PHP;
                     }
                 }

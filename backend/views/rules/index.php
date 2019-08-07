@@ -24,7 +24,8 @@ $containedStyle = 'text-align:center;white-space: nowrap;width:1%;';
         <div class="panel panel-default">
             <div class="panel-body">
                 <div class="table-responsive">
-                    <table class="table table-bordered table-condensed table-hover table-striped" style="table-layout: auto;margin:0;">
+                    <table class="table table-bordered table-condensed table-hover table-striped"
+                           style="table-layout: auto;margin:0;">
                         <thead>
                         <tr>
                             <th style="<?= $containedStyle ?>">Pattern</th>
@@ -42,18 +43,20 @@ $containedStyle = 'text-align:center;white-space: nowrap;width:1%;';
                                 <input type="text" class="form-control" v-model="row.route" :readonly="index === 0">
                             </td>
                             <td>
-                                <table class="table table-bordered table-condensed table-hover table-striped" style="table-layout: auto;margin:0;">
-                                    <tr v-for="(value, name, i) in row.defaults" :key="i">
+                                <table class="table table-bordered table-condensed table-hover table-striped"
+                                       style="table-layout: auto;margin:0;">
+                                    <tr v-for="(value, i) in row.defaults" :key="i">
                                         <td style="<?= $containedStyle ?>">
-                                            <input type="text" class="form-control" v-model="name"
+                                            <input type="text" class="form-control" v-model="row.defaults[i].name"
                                                    placeholder="Param Name">
                                         </td>
                                         <td style="<?= $containedStyle ?>">
-                                            <input type="text" class="form-control" v-model="row.defaults[name]"
+                                            <input type="text" class="form-control" v-model="row.defaults[i].value"
                                                    placeholder="Param Value">
                                         </td>
                                         <td style="<?= $containedStyle ?>">
-                                            <button class="btn btn-danger btn-xs btn-block" @click="removeParam(index, name)">
+                                            <button class="btn btn-danger btn-xs btn-block"
+                                                    @click="removeParam(index, i)">
                                                 <span class="glyphicon glyphicon-remove"></span>
                                             </button>
                                         </td>
@@ -68,7 +71,8 @@ $containedStyle = 'text-align:center;white-space: nowrap;width:1%;';
                                 </table>
                             </td>
                             <td>
-                                <button class="btn btn-danger btn-xs btn-block" @click="removeRow(index)" v-if="index !== 0">
+                                <button class="btn btn-danger btn-xs btn-block" @click="removeRow(index)"
+                                        v-if="index !== 0">
                                     <span class="glyphicon glyphicon-remove"></span>
                                 </button>
                             </td>

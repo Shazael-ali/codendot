@@ -4,7 +4,19 @@
             el: selectorId,
             data() {
                 return {
-                    data: data
+                    data: data.map((item) => {
+                        let params = [];
+                        if(item.defaults){
+                            for(let  i in item.defaults){
+                                params.push({
+                                    name: i,
+                                    value: item.defaults[i]
+                                });
+                            }
+                            item.defaults = params;
+                        }
+                        return item;
+                    })
                 };
             },
             methods: {
@@ -16,21 +28,24 @@
                     });
                 },
                 removeRow(index) {
-                    if (this.data[index])
+                    if (this.data[index] !== undefined)
                         this.data.splice(index, 1);
                 },
                 addParam(index) {
-                    if (this.data[index]) {
+                    if (this.data[index] !== undefined) {
                         if (this.data[index].defaults === undefined) {
-                            this.data[index].defaults = {};
+                            this.data[index].defaults = [];
                         }
-                        this.data[index].defaults['p' + Object.keys(this.data[index].defaults).length] = "";
+                        this.data[index].defaults.push({
+                            name: null,
+                            value: null
+                        });
                         this.data = [...this.data];
                     }
                 },
-                removeParam(index, name) {
-                    if (this.data[index] !== undefined && this.data[index].defaults[name] !== undefined) {
-                        delete this.data[index].defaults[name];
+                removeParam(index, i) {
+                    if (this.data[index] !== undefined && this.data[index].defaults[i] !== undefined) {
+                        this.data[index].defaults.splice(i, 1);
                         this.data = [...this.data];
                     }
                 },
