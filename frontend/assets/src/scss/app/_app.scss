@@ -14,7 +14,7 @@ body {
   background: $white;
   font-family: $font-family, sans-serif;
 
-  @include phone{
+  @include phone {
     height: auto;
   }
 }
@@ -44,7 +44,6 @@ body {
     @include phone {
       position: relative;
       padding: 0;
-      background-color: $lightBlue;
     }
 
     .logo {
@@ -81,8 +80,8 @@ body {
         border: none;
         border-top-#{$right}-radius: 3px;
         border-bottom-#{$right}-radius: 3px;
-        &:focus{
-          outline:none;
+        &:focus {
+          outline: none;
         }
       }
     }
@@ -141,7 +140,7 @@ body {
             margin: 0 auto;
             font-family: 'Roboto Slab', serif;
             text-transform: uppercase;
-            color:darken($lightBlue, 25%);
+            color: darken($lightBlue, 25%);
             .caret {
               display: none;
             }
@@ -228,6 +227,7 @@ body {
             margin: 10px 0;
           }
         }
+
         @include phone {
           margin: 0;
           padding: 0 5px !important;
@@ -415,7 +415,13 @@ body {
   }
 }
 
-body.page-site-index{
+body.page-site-index {
+  .header-wrapper {
+    @include phone {
+      background-color: $lightBlue;
+    }
+  }
+
   .footer-wrapper {
     &:before {
       -webkit-background-size: 3000px 108px;
@@ -433,6 +439,7 @@ body.page-site-index{
       height: 182px;
       top: -182px;
     }
+
     @include phone {
       &:before {
         display: none;

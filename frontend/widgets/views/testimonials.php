@@ -23,7 +23,7 @@
                         </blockquote>
                         <div class="client">
                             <div class="avatar">
-                                <img src="https://gaming-logo-maker.com/wp-content/uploads/2018/11/avatar-maker-minecraft-character-02-300x300.gif">
+                                <img src="https://gaming-logo-maker.com/wp-content/uploads/2018/11/avatar-maker-minecraft-character-02-300x300.gif" alt="Martin Luther King, Jrd">
                             </div>
                             <div class="info">
                                 <h3 class="name">Martin Luther King, Jrd</h3>

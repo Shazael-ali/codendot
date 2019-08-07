@@ -4,6 +4,7 @@
 
 /* @var $content string */
 
+use cnd\admin\models\activerecords\Setting;
 use frontend\widgets\Aida;
 use yii\helpers\Html;
 use yii\bootstrap\Nav;
@@ -65,7 +66,7 @@ $menuItems = [
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-4 col-xs-12">
-                    <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
+                    <?= Html::a('<span class="sr-only">Logo</span>', Yii::$app->homeUrl, ['class' => 'logo']) ?>
                 </div>
                 <div class="col-md-8 col-xs-12">
                     <?php
@@ -74,7 +75,7 @@ $menuItems = [
                             'options' => ['class' => 'navbar-nav navbar-nav-header navbar-' . (Yii::$app->language == 'ar' ? 'left' : 'right')],
                             'items' => $menuItems,
                         ]);
-                        echo '<button type="button" class="btn btn-default btn-navbar btn-navbar-' . (Yii::$app->language == 'ar' ? 'left' : 'right') . '"><i class="fa fa-bars" aria-hidden="true"></i></button>';
+                        echo '<button type="button" class="btn btn-default btn-navbar btn-navbar-' . (Yii::$app->language == 'ar' ? 'left' : 'right') . '"><i class="fa fa-bars" aria-hidden="true"></i><span class="sr-only">Navigation Button</span></button>';
                     } catch (\Throwable $t) {
                     }
                     ?>
@@ -87,7 +88,7 @@ $menuItems = [
     </section>
     <footer class="footer-wrapper">
         <div class="container">
-            <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo footer-logo']) ?>
+            <?= Html::a('<span class="sr-only">Logo</span>', Yii::$app->homeUrl, ['class' => 'logo footer-logo']) ?>
             <div class="row">
                 <div class="col-lg-6 col-sm-12 col-xs-12">
                     <div class="copyright">
@@ -97,10 +98,20 @@ $menuItems = [
                 <div class="col-lg-6 col-sm-12 col-xs-12">
                     <div class="social">
                         <ul>
-                            <li><a href="https://www.facebook.com/CodenDot" target="_blank" class="facebook"><i
-                                            class="fa fa-facebook hvr-icon-buzz-out"></i></a></li>
-                            <li><a href="http://www.twitter.com/#!/codendot/" target="_blank" class="twitter"><i
-                                            class="fa fa-twitter hvr-icon-buzz-out"></i></a></li>
+                            <li>
+                                <a href="<?= Setting::get('facebook', 'https://www.facebook.com/CodenDot') ?>"
+                                   target="_blank" class="facebook" rel="noreferrer">
+                                    <i class="fa fa-facebook hvr-icon-buzz-out"></i>
+                                    <span class="sr-only">Facebook Page Button</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="<?= Setting::get('twitter', 'http://www.twitter.com/#!/codendot/') ?>"
+                                   target="_blank" class="twitter" rel="noreferrer">
+                                    <i class="fa fa-twitter hvr-icon-buzz-out"></i>
+                                    <span class="sr-only">Twitter Page Button</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>

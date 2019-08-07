@@ -3,3 +3,7 @@ sass -r sass-globbing --watch ./frontend/assets/src/scss:./frontend/assets/dist/
 yii message/config --languages=en --messagePath=@frontend/messages/ @frontend/messages/config.php
 
 yii message --languages=en --messagePath=@frontend/messages/ --sourcePath=@frontend @frontend/messages/config.php
+
+yii serve --port=2007 --docroot="frontend/web/"
+
+D:\jawdat\apps\ngrok.exe http -host-header=rewrite localhost:2007

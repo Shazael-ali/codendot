@@ -23,6 +23,11 @@
         background:$blue;
         transform: translateX(-50%);
       }
+
+      @include phone {
+        padding: 50px 30px;
+        @include font-size(2.8);
+      }
     }
 
 
@@ -101,11 +106,19 @@
         top: 0;
         right: 0;
         background: url(#{$images}/services/website-icon.png) no-repeat center;
+
+        @include phone{
+          display:none;
+        }
       }
     }
 
     .help {
       margin-left: 100px;
+
+      @include phone{
+        margin-left:0;
+      }
 
       .title {
         color: $blue;
@@ -156,6 +169,10 @@
         right: 0;
         background: url(#{$images}/services/shop-icon.png) no-repeat center;
         background-size: auto 90%;
+
+        @include phone{
+          display:none;
+        }
       }
     }
 
@@ -296,6 +313,10 @@
         right: 0;
         background: url(#{$images}/services/magento-icon.png) no-repeat center;
         background-size: 90% auto;
+
+        @include phone{
+          display:none;
+        }
       }
     }
 
