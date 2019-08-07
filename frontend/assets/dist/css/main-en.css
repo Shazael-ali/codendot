@@ -6438,7 +6438,9 @@
         bottom: 0;
         background: #efefef; }
       #e-commerce-page .steps-area .step .icon {
-        height: 100px; }
+        height: 100px;
+        background-position: center left;
+        background-repeat: no-repeat; }
       #e-commerce-page .steps-area .step .title {
         text-align: left;
         font-size: 18px;
@@ -6451,22 +6453,6 @@
         color: #222;
         padding: 15px 0 0;
         margin: 0; }
-      #e-commerce-page .steps-area .step.drive .icon {
-        background: url(../images/services/drive-icon.png) no-repeat center left; }
-      #e-commerce-page .steps-area .step.drive .title {
-        color: #17a95b; }
-      #e-commerce-page .steps-area .step.mobile .icon {
-        background: url(../images/services/mobile-icon.png) no-repeat center left; }
-      #e-commerce-page .steps-area .step.mobile .title {
-        color: #008ecd; }
-      #e-commerce-page .steps-area .step.attract .icon {
-        background: url(../images/services/attract-icon.png) no-repeat center left; }
-      #e-commerce-page .steps-area .step.attract .title {
-        color: #e49a24; }
-      #e-commerce-page .steps-area .step.sell .icon {
-        background: url(../images/services/money-icon.png) no-repeat center left; }
-      #e-commerce-page .steps-area .step.sell .title {
-        color: #ba282e; }
     #e-commerce-page .steps-area .col-md-3:first-child .step:before {
       display: none; }
   #e-commerce-page .help-area {
@@ -6626,19 +6612,9 @@
       flex-direction: column;
       height: 100%; }
       #e-commerce-page .e-commerce-area .box .icon {
-        padding-top: 110px; }
-        #e-commerce-page .e-commerce-area .box .icon.payment-icon {
-          background: url(../images/services/payment-icon.png) no-repeat center left; }
-        #e-commerce-page .e-commerce-area .box .icon.cart-icon {
-          background: url(../images/services/cart-icon.png) no-repeat center left; }
-        #e-commerce-page .e-commerce-area .box .icon.e-commerce-app-icon {
-          background: url(../images/services/ecommerce-app-icon.png) no-repeat center left; }
-        #e-commerce-page .e-commerce-area .box .icon.b2b-icon {
-          background: url(../images/services/b2b-icon.png) no-repeat center left; }
-        #e-commerce-page .e-commerce-area .box .icon.solution-icon {
-          background: url(../images/services/solution-icon.png) no-repeat center left; }
-        #e-commerce-page .e-commerce-area .box .icon.deliverable-icon {
-          background: url(../images/services/deliverables-icon.png) no-repeat center left; }
+        padding-top: 110px;
+        background-repeat: no-repeat;
+        backgrond-position: center left; }
       #e-commerce-page .e-commerce-area .box .title {
         margin: 0;
         color: #008ecd;

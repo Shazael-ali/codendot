@@ -28,6 +28,6 @@ class Bootstrap implements BootstrapInterface
 
         $navigator = MenuManager::block('Navigator', 10000);
         $tile = $navigator->Section('CMS', 'fa fa-font');
-        $tile->item('Friendly Url',['/rules/index'], 500);
+        $tile->item('Friendly Url',['/rules/index'], 700);
     }
 }

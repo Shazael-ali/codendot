@@ -47,6 +47,8 @@
 
       .icon {
         height: 100px;
+        background-position:center left;
+        background-repeat: no-repeat;
       }
 
       .title {
@@ -62,46 +64,6 @@
         color: $black;
         padding: 15px 0 0;
         margin: 0;
-      }
-
-      &.drive {
-        .icon {
-          background: url(#{$images}/services/drive-icon.png) no-repeat center left;
-        }
-
-        .title {
-          color: $green;
-        }
-      }
-
-      &.mobile {
-        .icon {
-          background: url(#{$images}/services/mobile-icon.png) no-repeat center left;
-        }
-
-        .title {
-          color: $blue;
-        }
-      }
-
-      &.attract {
-        .icon {
-          background: url(#{$images}/services/attract-icon.png) no-repeat center left;
-        }
-
-        .title {
-          color: $yellow;
-        }
-      }
-
-      &.sell {
-        .icon {
-          background: url(#{$images}/services/money-icon.png) no-repeat center left;
-        }
-
-        .title {
-          color: $red;
-        }
       }
     }
 
@@ -277,30 +239,8 @@
 
       .icon {
         padding-top: 110px;
-
-        &.payment-icon {
-          background: url(#{$images}/services/payment-icon.png) no-repeat center left;
-        }
-
-        &.cart-icon {
-          background: url(#{$images}/services/cart-icon.png) no-repeat center left;
-        }
-
-        &.e-commerce-app-icon {
-          background: url(#{$images}/services/ecommerce-app-icon.png) no-repeat center left;
-        }
-
-        &.b2b-icon {
-          background: url(#{$images}/services/b2b-icon.png) no-repeat center left;
-        }
-
-        &.solution-icon {
-          background: url(#{$images}/services/solution-icon.png) no-repeat center left;
-        }
-
-        &.deliverable-icon {
-          background: url(#{$images}/services/deliverables-icon.png) no-repeat center left;
-        }
+        background-repeat: no-repeat;
+        backgrond-position: center left;
       }
 
       .title {
