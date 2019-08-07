@@ -24,7 +24,7 @@
                     this.data.push({
                         pattern: "",
                         route: "",
-                        defaults: {}
+                        defaults: []
                     });
                 },
                 removeRow(index) {
