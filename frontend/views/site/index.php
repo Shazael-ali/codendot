@@ -2,6 +2,7 @@
 
 /* @var $this yii\web\View */
 
+use cnd\admin\models\activerecords\Setting;
 use frontend\widgets\About;
 use frontend\widgets\Clients;
 use frontend\widgets\FacebookFeeds;
@@ -12,7 +13,7 @@ use frontend\widgets\TeamParallax;
 use frontend\widgets\Testimonials;
 use frontend\widgets\WorkProcess;
 
-$this->title = 'Codendot';
+$this->title = Setting::get('home.title','website development Lebanon,mobile apps,applications,ecommerce,chatbot');
 
 ?>
     <div class="page-home">
