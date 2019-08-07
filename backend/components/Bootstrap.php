@@ -25,5 +25,9 @@ class Bootstrap implements BootstrapInterface
                 'webroot' => '@static',
             ]);
         }catch(\Throwable $t){}catch(\Exception $e){}
+
+        $navigator = MenuManager::block('Navigator', 10000);
+        $tile = $navigator->Section('CMS', 'fa fa-font');
+        $tile->item('Friendly Url',['/rules/index'], 500);
     }
 }
