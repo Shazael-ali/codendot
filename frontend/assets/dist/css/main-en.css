@@ -4220,7 +4220,221 @@
   right: 20px;
   z-index: 100; }
   #aida-widget .chat-window {
-    display: none; }
+    display: none;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    -moz-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    height: 500px;
+    max-height: 70vh;
+    width: 400px;
+    position: relative;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    background: transparent;
+    border-radius: 5px; }
+    #aida-widget .chat-window .header {
+      height: 40px;
+      min-height: 40px;
+      line-height: 40px;
+      width: 100%;
+      background: #008ecd;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: horizontal;
+      -webkit-flex-direction: row;
+      -moz-flex-direction: row;
+      -ms-flex-direction: row;
+      flex-direction: row;
+      position: relative;
+      border-radius: 0 5px 0 0; }
+      #aida-widget .chat-window .header .name {
+        -webkit-box-flex: auto;
+        -webkit-flex: auto;
+        -moz-box-flex: auto;
+        -moz-flex: auto;
+        -ms-flex: auto;
+        flex: auto;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: horizontal;
+        -webkit-flex-direction: row;
+        -moz-flex-direction: row;
+        -ms-flex-direction: row;
+        flex-direction: row;
+        height: 100%;
+        color: #fff;
+        padding: 0 10px 0 70px;
+        text-transform: uppercase;
+        position: relative;
+        z-index: 1; }
+        #aida-widget .chat-window .header .name:before {
+          content: "";
+          width: 60px;
+          height: 60px;
+          display: block;
+          background: url(../images/aida/cover.jpg) no-repeat center;
+          background-size: contain;
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          z-index: 0;
+          border-radius: 5px 0 0 0; }
+        #aida-widget .chat-window .header .name:after {
+          content: "";
+          display: block;
+          position: absolute;
+          width: 0;
+          height: 0;
+          border-left: 20px solid #008ecd;
+          border-bottom: 20px solid #008ecd;
+          border-top: 20px solid transparent;
+          border-right: 20px solid transparent;
+          top: -20px;
+          left: 60px;
+          z-index: 0; }
+        #aida-widget .chat-window .header .name span {
+          z-index: 1;
+          position: relative; }
+      #aida-widget .chat-window .header .close {
+        margin-left: auto;
+        width: 40px;
+        min-width: 40px;
+        height: 100%;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: horizontal;
+        -webkit-flex-direction: row;
+        -moz-flex-direction: row;
+        -ms-flex-direction: row;
+        flex-direction: row;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        -webkit-justify-content: center;
+        -moz-justify-content: center;
+        justify-content: center;
+        color: #fff; }
+        #aida-widget .chat-window .header .close:focus, #aida-widget .chat-window .header .close:focus-within {
+          outline: none; }
+    #aida-widget .chat-window .body {
+      -webkit-box-flex: auto;
+      -webkit-flex: auto;
+      -moz-box-flex: auto;
+      -moz-flex: auto;
+      -ms-flex: auto;
+      flex: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: #f2f2f2; }
+      #aida-widget .chat-window .body .message {
+        max-width: 70%;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+        #aida-widget .chat-window .body .message .text {
+          padding: 7px 7px 0 7px;
+          color: #222;
+          font-size: 14px;
+          font-size: 1.4rem; }
+        #aida-widget .chat-window .body .message .date {
+          display: block;
+          color: #626262;
+          padding: 5px 7px 7px 7px;
+          font-size: 12px;
+          font-size: 1.2rem; }
+        #aida-widget .chat-window .body .message.aida {
+          background: #daeaf0;
+          border-radius: 15px 15px 15px 0;
+          margin: 5px auto 0 5px; }
+        #aida-widget .chat-window .body .message.client {
+          background: #fff;
+          border-radius: 15px 15px 0 15px;
+          margin: 5px 5px 0 auto; }
+    #aida-widget .chat-window .footer {
+      position: relative;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: horizontal;
+      -webkit-flex-direction: row;
+      -moz-flex-direction: row;
+      -ms-flex-direction: row;
+      flex-direction: row;
+      height: 60px;
+      min-height: 60px;
+      background: #f2f2f2;
+      border-radius: 0 0 5px 5px; }
+      #aida-widget .chat-window .footer .question {
+        -webkit-box-flex: auto;
+        -webkit-flex: auto;
+        -moz-box-flex: auto;
+        -moz-flex: auto;
+        -ms-flex: auto;
+        flex: auto;
+        resize: none;
+        margin: 5px;
+        border-radius: 5px;
+        border-color: #e5e5e5;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+        #aida-widget .chat-window .footer .question:focus, #aida-widget .chat-window .footer .question:focus-within {
+          outline: none; }
+      #aida-widget .chat-window .footer .send {
+        width: 60px;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        margin: 5px 5px 5px auto;
+        border-radius: 5px;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        -webkit-justify-content: center;
+        -moz-justify-content: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        -webkit-align-items: center;
+        -moz-align-items: center;
+        align-items: center;
+        background: #e5e5e5;
+        color: #222;
+        opacity: 1;
+        border: none;
+        font-size: 20px;
+        font-size: 2rem;
+        cursor: pointer;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        padding: 10px; }
+        #aida-widget .chat-window .footer .send:hover, #aida-widget .chat-window .footer .send:focus, #aida-widget .chat-window .footer .send:focus-within {
+          outline: none;
+          background: #17a95b;
+          color: #fff; }
   #aida-widget .chat-button {
     position: relative; }
     #aida-widget .chat-button .notice {
@@ -4277,7 +4491,7 @@
         min-height: 200px;
         height: auto;
         animation: aida-notice 0.5s linear forwards;
-        animation-delay: 3s; }
+        animation-delay: 1s; }
     #aida-widget .chat-button .button {
       background: #008ecd;
       display: block;
@@ -4289,7 +4503,8 @@
       line-height: 50px;
       font-size: 18px;
       font-size: 1.8rem;
-      z-index: 3; }
+      z-index: 3;
+      cursor: pointer; }
       #aida-widget .chat-button .button:before {
         content: "";
         width: 40px;
