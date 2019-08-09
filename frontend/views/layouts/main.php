@@ -121,7 +121,7 @@ $menuItems = [
 </main>
 <?php
 try {
-    //echo Aida::widget();
+    echo Aida::widget();
 } catch (Throwable $t) {
 }
 ?>

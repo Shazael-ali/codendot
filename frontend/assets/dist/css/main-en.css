@@ -4214,6 +4214,267 @@
           #about-us .about-inner .process-video .video {
             padding: 10px 0 0; } }
 
+#aida-widget {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 100; }
+  #aida-widget .chat-window {
+    display: none; }
+  #aida-widget .chat-button {
+    position: relative; }
+    #aida-widget .chat-button .notice {
+      z-index: 4;
+      position: absolute;
+      left: 0;
+      bottom: 60px;
+      background: #17a95b;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      -webkit-align-items: center;
+      -moz-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      -moz-justify-content: center;
+      justify-content: center;
+      font-size: 15px;
+      font-size: 1.5rem;
+      border-radius: 15px;
+      color: #fff;
+      overflow: hidden;
+      width: 0;
+      min-height: 0;
+      height: 0;
+      opacity: 0;
+      padding: 0; }
+      #aida-widget .chat-button .notice p:last-child {
+        margin-bottom: 0; }
+      #aida-widget .chat-button .notice .close {
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: #fff;
+        padding: 7px;
+        font-size: 16px;
+        font-size: 1.6rem; }
+        #aida-widget .chat-button .notice .close:focus, #aida-widget .chat-button .notice .close:focus-within {
+          outline: none; }
+      #aida-widget .chat-button .notice.active {
+        width: 300px;
+        min-height: 200px;
+        height: auto;
+        animation: aida-notice 0.5s linear forwards;
+        animation-delay: 3s; }
+    #aida-widget .chat-button .button {
+      background: #008ecd;
+      display: block;
+      color: #fff;
+      padding: 0 15px 0 50px;
+      border-radius: 15px 15px 15px 0;
+      position: relative;
+      height: 50px;
+      line-height: 50px;
+      font-size: 18px;
+      font-size: 1.8rem;
+      z-index: 3; }
+      #aida-widget .chat-button .button:before {
+        content: "";
+        width: 40px;
+        height: 40px;
+        display: block;
+        background: url(../images/aida/cover.jpg) no-repeat center;
+        background-size: contain;
+        position: absolute;
+        top: 50%;
+        left: 5px;
+        transform: translateY(-50%); }
+    #aida-widget .chat-button:before {
+      content: "";
+      display: block;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      background: transparent;
+      transform: translate(-50%, 50%);
+      border-radius: 50%;
+      border: 1px solid #ba282e;
+      animation: aida-radar 1s ease-in-out infinite;
+      z-index: 1; }
+    #aida-widget .chat-button:after {
+      content: "";
+      display: block;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      background: transparent;
+      transform: translate(-50%, 50%);
+      border-radius: 50%;
+      border: 1px solid #e49a24;
+      animation: aida-radar 1s ease-in-out infinite;
+      animation-delay: 0.5s;
+      z-index: 2; }
+
+@-webkit-keyframes aida-radar {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1; }
+  20% {
+    width: 5px;
+    height: 5px;
+    opacity: 1; }
+  40% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.8; }
+  60% {
+    width: 15px;
+    height: 15px;
+    opacity: 0.6; }
+  80% {
+    width: 20px;
+    height: 20px;
+    opacity: 0.4; }
+  100% {
+    width: 25px;
+    height: 25px;
+    opacity: 0.2; } }
+@-moz-keyframes aida-radar {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1; }
+  20% {
+    width: 5px;
+    height: 5px;
+    opacity: 1; }
+  40% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.8; }
+  60% {
+    width: 15px;
+    height: 15px;
+    opacity: 0.6; }
+  80% {
+    width: 20px;
+    height: 20px;
+    opacity: 0.4; }
+  100% {
+    width: 25px;
+    height: 25px;
+    opacity: 0.2; } }
+@-ms-keyframes aida-radar {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1; }
+  20% {
+    width: 5px;
+    height: 5px;
+    opacity: 1; }
+  40% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.8; }
+  60% {
+    width: 15px;
+    height: 15px;
+    opacity: 0.6; }
+  80% {
+    width: 20px;
+    height: 20px;
+    opacity: 0.4; }
+  100% {
+    width: 25px;
+    height: 25px;
+    opacity: 0.2; } }
+@keyframes aida-radar {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1; }
+  20% {
+    width: 5px;
+    height: 5px;
+    opacity: 1; }
+  40% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.8; }
+  60% {
+    width: 15px;
+    height: 15px;
+    opacity: 0.6; }
+  80% {
+    width: 20px;
+    height: 20px;
+    opacity: 0.4; }
+  100% {
+    width: 25px;
+    height: 25px;
+    opacity: 0.2; } }
+@-webkit-keyframes aida-notice {
+  0% {
+    opacity: 0;
+    padding: 0;
+    color: #17a95b; }
+  99% {
+    color: #17a95b; }
+  100% {
+    opacity: 1;
+    padding: 15px;
+    color: #fff; } }
+@-moz-keyframes aida-notice {
+  0% {
+    opacity: 0;
+    padding: 0;
+    color: #17a95b; }
+  99% {
+    color: #17a95b; }
+  100% {
+    opacity: 1;
+    padding: 15px;
+    color: #fff; } }
+@-ms-keyframes aida-notice {
+  0% {
+    opacity: 0;
+    padding: 0;
+    color: #17a95b; }
+  99% {
+    color: #17a95b; }
+  100% {
+    opacity: 1;
+    padding: 15px;
+    color: #fff; } }
+@keyframes aida-notice {
+  0% {
+    opacity: 0;
+    padding: 0;
+    color: #17a95b; }
+  99% {
+    color: #17a95b; }
+  100% {
+    opacity: 1;
+    padding: 15px;
+    color: #fff; } }
 #clients {
   position: relative;
   background: #e5e5e5;

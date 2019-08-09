@@ -1,0 +1,178 @@
+#aida-widget {
+  position: fixed;
+  bottom: 20px;
+  #{$left}: 20px;
+  z-index: 100;
+
+  .chat-window {
+    display: none;
+
+    .header {
+    }
+
+    .body {
+    }
+
+    .footer {
+    }
+  }
+
+  .chat-button {
+    position: relative;
+
+    .notice {
+      z-index: 4;
+      position: absolute;
+      #{$left}: 0;
+      bottom: 60px;
+      background: $green;
+      @include flexbox;
+      @include flex-direction(column);
+      @include align-items(center);
+      @include justify-content(center);
+      @include font-size(1.5);
+      border-radius: 15px;
+      color: $white;
+      overflow: hidden;
+      width: 0;
+      min-height:0;
+      height: 0;
+      opacity: 0;
+      padding: 0;
+
+      p {
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      .close {
+        position:absolute;
+        top:0;
+        #{$right}:0;
+        color:$white;
+        padding: 7px;
+        @include font-size(1.6);
+        &:focus, &:focus-within {
+          outline:none;
+        }
+      }
+
+      &.active {
+        width:300px;
+        min-height:200px;
+        height:auto;
+        animation: aida-notice 0.5s linear forwards;
+        animation-delay: 3s;
+      }
+    }
+
+    .button {
+      background: $blue;
+      display: block;
+      color: $white;
+      padding: 0 15px 0 50px;
+      border-radius: 15px 15px 15px 0;
+      position: relative;
+      height: 50px;
+      line-height: 50px;
+      @include font-size(1.8);
+      z-index: 3;
+
+      &:before {
+        content: "";
+        width: 40px;
+        height: 40px;
+        display: block;
+        background: url(#{$images}/aida/cover.jpg) no-repeat center;
+        background-size: contain;
+        position: absolute;
+        top: 50%;
+        #{$left}: 5px;
+        transform: translateY(-50%);
+      }
+    }
+
+    &:before {
+      content: "";
+      display: block;
+      position: absolute;
+      #{$left}: 0;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      background: transparent;
+      transform: translate(-50%, 50%);
+      border-radius: 50%;
+      border: 1px solid $red;
+      animation: aida-radar 1s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    &:after {
+      content: "";
+      display: block;
+      position: absolute;
+      #{$left}: 0;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      background: transparent;
+      transform: translate(-50%, 50%);
+      border-radius: 50%;
+      border: 1px solid $yellow;
+      animation: aida-radar 1s ease-in-out infinite;
+      animation-delay: 0.5s;
+      z-index: 2;
+    }
+  }
+}
+
+@include keyframes(aida-radar) {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  20% {
+    width: 5px;
+    height: 5px;
+    opacity: 1;
+  }
+  40% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+  }
+  60% {
+    width: 15px;
+    height: 15px;
+    opacity: 0.6;
+  }
+  80% {
+    width: 20px;
+    height: 20px;
+    opacity: 0.4;
+  }
+  100% {
+    width: 25px;
+    height: 25px;
+    opacity: 0.2;
+  }
+}
+
+@include keyframes(aida-notice) {
+  0% {
+    opacity: 0;
+    padding: 0;
+    color:$green;
+  }
+  99%{
+    color:$green;
+  }
+  100% {
+    opacity:1;
+    padding: 15px;
+    color:$white;
+  }
+}
