@@ -27,7 +27,7 @@ if ($intro) {
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
-            <div class="body">
+            <div class="body" ref="messages">
                 <div v-for="(message, index) in messages" :key="'message-'+index"
                      :class="{message:true, aida: message.user === 'aida', client: message.user === 'client'}">
                     <div class="text" v-html="message.text"></div>
@@ -35,7 +35,7 @@ if ($intro) {
                 </div>
             </div>
             <div class="footer">
-                <textarea v-model="question" class="question" placeholder="Type a question"></textarea>
+                <textarea v-model="question" class="question" placeholder="Type a question" @keyup.enter="sendMessage" ref="question" :style="{'line-height':questionLineHeight}"></textarea>
                 <button class="send" @click="sendMessage">
                     <span class="glyphicon glyphicon-send"></span>
                 </button>

@@ -94,6 +94,7 @@
       overflow-x: hidden;
       overflow-y: auto;
       background: darken($white, 5%);
+      padding: 10px 0;
 
       .message {
         max-width: 70%;
@@ -115,13 +116,16 @@
         &.aida {
           background: $lightBlue;
           border-radius: 15px 15px 15px 0;
-          margin: 5px auto 0 5px;
+          margin: 15px auto 0 5px;
         }
 
         &.client {
           background: $white;
           border-radius: 15px 15px 0 15px;
-          margin: 5px 5px 0 auto;
+          margin: 15px 5px 0 auto;
+        }
+        &:first-child{
+          margin-top:0;
         }
       }
     }
