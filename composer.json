@@ -1,155 +1,159 @@
 {
-    "name": "codendot/codendot",
-    "description": "Codendot Website V5",
-    "keywords": ["codendot"],
-    "homepage": "https://www.codendot.com/",
-    "type": "project",
-    "license": "BSD-3-Clause",
-    "minimum-stability": "dev",
-    "prefer-stable": true,
-    "authors": [
-        {
-            "name": "Jawdat Sobh",
-            "email": "jawdat@codendot.com",
-            "homepage": "https://www.facebook.com/jawdat.sobh.7",
-            "role": "Developer"
-        }
+  "name": "codendot/codendot",
+  "description": "Codendot Website V5",
+  "keywords": [
+    "codendot"
+  ],
+  "homepage": "https://www.codendot.com/",
+  "type": "project",
+  "license": "BSD-3-Clause",
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "authors": [
+    {
+      "name": "Jawdat Sobh",
+      "email": "jawdat@codendot.com",
+      "homepage": "https://www.facebook.com/jawdat.sobh.7",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": ">=5.4.0",
+    "yiisoft/yii2": "~2.0.14",
+    "yiisoft/yii2-bootstrap": "~2.0.0",
+    "yiisoft/yii2-swiftmailer": "~2.0.0 || ~2.1.0",
+    "cndprojects/yii2-core": "*",
+    "cndprojects/yii2-attributes": "*",
+    "cndprojects/yii2-form": "*",
+    "cndprojects/yii2-admin": "*",
+    "cndprojects/yii2-constantbehavior": "*",
+    "cndprojects/yii2-filemanager": "*",
+    "cndprojects/yii2-grid": "*",
+    "cndprojects/yii2-notification": "*",
+    "cndprojects/yii2-statistic": "*",
+    "cndprojects/yii2-cms": "*",
+    "npm-asset/vue": "*",
+    "npm-asset/localforage": "*"
+  },
+  "require-dev": {
+    "yiisoft/yii2-debug": "~2.1.0",
+    "yiisoft/yii2-gii": "~2.1.0",
+    "yiisoft/yii2-faker": "~2.0.0",
+    "codeception/base": "^2.4.0",
+    "phpunit/phpunit": "~6.5.5",
+    "codeception/verify": "~1.0.0",
+    "symfony/browser-kit": ">=2.7 <=4.2.4"
+  },
+  "config": {
+    "process-timeout": 1800,
+    "fxp-asset": {
+      "enabled": true
+    },
+    "bitbucket-oauth": {
+      "bitbucket.org": {
+        "consumer-key": "SQfTAZXBraqrfn5yR4",
+        "consumer-secret": "ZuwwYaprptr7JjF7PEQvsm5XRzdVXmWk"
+      }
+    },
+    "github-oauth": {
+      "github.com": "1543cc3fccbada7c658fb9c81ee732d9d54a182e"
+    }
+  },
+  "scripts": {
+    "post-install-cmd": [
+      "yii\\composer\\Installer::postInstall"
     ],
-    "require": {
-        "php": ">=5.4.0",
-        "yiisoft/yii2": "~2.0.14",
-        "yiisoft/yii2-bootstrap": "~2.0.0",
-        "yiisoft/yii2-swiftmailer": "~2.0.0 || ~2.1.0",
-        "cndprojects/yii2-core": "*",
-        "cndprojects/yii2-attributes": "*",
-        "cndprojects/yii2-form": "*",
-        "cndprojects/yii2-admin": "*",
-        "cndprojects/yii2-constantbehavior": "*",
-        "cndprojects/yii2-filemanager": "*",
-        "cndprojects/yii2-grid": "*",
-        "cndprojects/yii2-notification": "*",
-        "cndprojects/yii2-statistic": "*",
-        "cndprojects/yii2-cms": "*",
-        "npm-asset/vue": "*",
-        "npm-asset/localforage": "*",
-        "google/cloud-dialogflow": "^0.3.5"
-    },
-    "require-dev": {
-        "yiisoft/yii2-debug": "~2.1.0",
-        "yiisoft/yii2-gii": "~2.1.0",
-        "yiisoft/yii2-faker": "~2.0.0",
-        "codeception/base": "^2.4.0",
-        "phpunit/phpunit": "~6.5.5",
-        "codeception/verify": "~1.0.0",
-        "symfony/browser-kit": ">=2.7 <=4.2.4"
-    },
-    "config": {
-        "process-timeout": 1800,
-        "fxp-asset": {
-            "enabled": true
-        },
-        "bitbucket-oauth": {
-            "bitbucket.org": {
-                "consumer-key": "SQfTAZXBraqrfn5yR4",
-                "consumer-secret": "ZuwwYaprptr7JjF7PEQvsm5XRzdVXmWk"
-            }
-        },
-        "github-oauth": {
-            "github.com": "1543cc3fccbada7c658fb9c81ee732d9d54a182e"
-        }
-    },
-    "scripts": {
-        "post-install-cmd": [
-            "yii\\composer\\Installer::postInstall"
-        ],
-        "post-create-project-cmd": [
-            "yii\\composer\\Installer::postCreateProject",
-            "yii\\composer\\Installer::postInstall"
-        ],
-        "post-update-cmd": [
-            "php yii migrate --migrationPath=@cnd/admin/migrations --interactive=0",
-            "php yii migrate --migrationPath=@cnd/notification/migrations --interactive=0",
-            "php yii migrate --migrationPath=@cnd/cms/migrations --interactive=0",
-            "php yii migrate --interactive=0"
-        ]
-    },
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://asset-packagist.org"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-core.git"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-attributes.git"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-form.git"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-admin.git"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-constantbehavior.git"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-filemanager.git"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-grid.git"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-notification.git"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-statistic.git"
-        },
-        {
-            "type": "git",
-            "url": "https://bitbucket.org/cndprojects/yii2-cms.git"
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "bower/intl-tel-input",
-                "version": "master",
-                "dist": {
-                    "url": "https://github.com/jackocnr/intl-tel-input/archive/master.zip",
-                    "type": "zip"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "bower/push.js",
-                "version": "master",
-                "dist": {
-                    "url": "https://github.com/Nickersoft/push.js/archive/master.zip",
-                    "type": "zip"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "bower/chart.js",
-                "version": "master",
-                "dist": {
-                    "url": "https://github.com/chartjs/Chart.js/archive/master.zip",
-                    "type": "zip"
-                }
-            }
-        }
+    "post-create-project-cmd": [
+      "yii\\composer\\Installer::postCreateProject",
+      "yii\\composer\\Installer::postInstall"
+    ],
+    "post-update-cmd": [
+      "php yii migrate --migrationPath=@cnd/admin/migrations --interactive=0",
+      "php yii migrate --migrationPath=@cnd/notification/migrations --interactive=0",
+      "php yii migrate --migrationPath=@cnd/cms/migrations --interactive=0",
+      "php yii migrate --interactive=0"
     ]
+  },
+  "provide": {
+    "ext-mcrypt": "*"
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://asset-packagist.org"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-core.git"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-attributes.git"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-form.git"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-admin.git"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-constantbehavior.git"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-filemanager.git"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-grid.git"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-notification.git"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-statistic.git"
+    },
+    {
+      "type": "git",
+      "url": "https://bitbucket.org/cndprojects/yii2-cms.git"
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "bower/intl-tel-input",
+        "version": "master",
+        "dist": {
+          "url": "https://github.com/jackocnr/intl-tel-input/archive/master.zip",
+          "type": "zip"
+        }
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "bower/push.js",
+        "version": "master",
+        "dist": {
+          "url": "https://github.com/Nickersoft/push.js/archive/master.zip",
+          "type": "zip"
+        }
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "bower/chart.js",
+        "version": "master",
+        "dist": {
+          "url": "https://github.com/chartjs/Chart.js/archive/master.zip",
+          "type": "zip"
+        }
+      }
+    }
+  ]
 }

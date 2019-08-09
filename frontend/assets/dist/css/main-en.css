@@ -4217,7 +4217,7 @@
 #aida-widget {
   position: fixed;
   bottom: 20px;
-  left: 20px;
+  right: 20px;
   z-index: 100; }
   #aida-widget .chat-window {
     display: none; }
@@ -4226,7 +4226,7 @@
     #aida-widget .chat-button .notice {
       z-index: 4;
       position: absolute;
-      left: 0;
+      right: 0;
       bottom: 60px;
       background: #17a95b;
       display: -webkit-box;
@@ -4283,7 +4283,7 @@
       display: block;
       color: #fff;
       padding: 0 15px 0 50px;
-      border-radius: 15px 15px 15px 0;
+      border-radius: 15px 15px 0 15px;
       position: relative;
       height: 50px;
       line-height: 50px;
@@ -4305,12 +4305,12 @@
       content: "";
       display: block;
       position: absolute;
-      left: 0;
+      right: 0;
       bottom: 0;
       width: 0;
       height: 0;
       background: transparent;
-      transform: translate(-50%, 50%);
+      transform: translate(50%, 50%);
       border-radius: 50%;
       border: 1px solid #ba282e;
       animation: aida-radar 1s ease-in-out infinite;
@@ -4319,12 +4319,12 @@
       content: "";
       display: block;
       position: absolute;
-      left: 0;
+      right: 0;
       bottom: 0;
       width: 0;
       height: 0;
       background: transparent;
-      transform: translate(-50%, 50%);
+      transform: translate(50%, 50%);
       border-radius: 50%;
       border: 1px solid #e49a24;
       animation: aida-radar 1s ease-in-out infinite;
