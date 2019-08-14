@@ -15,6 +15,9 @@ use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResetPasswordForm;
 use frontend\models\SignupForm;
 use frontend\models\ContactForm;
+use Google\Cloud\Dialogflow\V2\QueryInput;
+use Google\Cloud\Dialogflow\V2\SessionsClient;
+use Google\Cloud\Dialogflow\V2\TextInput;
 
 /**
  * Site controller
@@ -99,6 +102,40 @@ class SiteController extends Controller
     }
 
     public function actionAida(){
+        return SessionsClient::CODEGEN_NAME;
+        /*try {
+            $credentials = file_get_contents(Yii::$app->helper->getAssetUrl('@root/client_secret.json'));
+            $id = 'codendot-bot';
+            $text = Yii::$app->request->post('text');
+            // new session
+            $sessionsClient = new SessionsClient([
+                'credentials' => Json::decode($credentials),
+            ]);
+            $sessionPath = $sessionsClient->sessionName($id, $session);
 
+            // create text input
+            $textInput = new TextInput();
+            $textInput->setText($text);
+            $textInput->setLanguageCode('en');
+
+            // create query input
+            $queryInput = new QueryInput();
+            $queryInput->setText($textInput);
+
+            $response = $sessionsClient->detectIntent($sessionPath, $queryInput);
+            //$responseTrace = $response->serializeToJsonString();
+            //return $responseTrace;
+
+            //$response = AiLog::add($project,$response, 'v2', $session);
+            $sessionsClient->close();
+            return $response;
+
+        }catch(\Throwable $t){
+            Yii::trace($t, 'Dialog flow V2');
+            return $t->getMessage();
+        }catch (\Exception $e){
+            Yii::trace($e, 'Dialog flow V2');
+            return $e->getMessage();
+        }*/
     }
 }

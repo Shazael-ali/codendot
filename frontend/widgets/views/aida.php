@@ -31,13 +31,13 @@ if ($intro) {
                 <div v-for="(message, index) in messages" :key="'message-'+index"
                      :class="{message:true, aida: message.user === 'aida', client: message.user === 'client'}">
                     <div class="text" v-html="message.text"></div>
-                    <span class="date">{{message.date | nicetime}}</span>
                 </div>
             </div>
-            <div class="footer">
-                <textarea v-model="question" class="question" placeholder="Type a question" @keyup.enter="sendMessage" ref="question" :style="{'line-height':questionLineHeight}"></textarea>
-                <button class="send" @click="sendMessage">
-                    <span class="glyphicon glyphicon-send"></span>
+            <div :class="{footer:true,'footer-1':(footerHeight === 1),'footer-2':(footerHeight === 2),'footer-3':(footerHeight === 3),'footer-4':(footerHeight >= 4)}">
+                <textarea v-model="question" class="question" placeholder="Type a question" @keydown.enter.exact.prevent @keyup.enter.exact="sendMessage" @keydown.enter.shift.exact="sendMessageNewLine" ref="question" :style="{'line-height':questionLineHeight}"></textarea>
+                <button class="send" @click="sendMessage" v-if="question.trim() !== ''">
+                    <!--<span class="glyphicon glyphicon-send"></span>-->
+                    <i class="mdi mdi-send"></i>
                 </button>
             </div>
         </div>
@@ -65,7 +65,7 @@ JS;
 
     $this->registerJs($ready);
 
-    $this->registerJsFile(Yii::$app->helper->getAssetUrl('@npm/vue/dist/vue' . (YII_ENV_DEV ? '' : '.min') . '.js'), [
+    $this->registerJsFile(Yii::$app->helper->getAssetUrl('@npm/vue/dist/vue' . (YII_ENV_DEV? '' : '.min') . '.js'), [
         'depends' => JqueryAsset::className(),
     ]);
 

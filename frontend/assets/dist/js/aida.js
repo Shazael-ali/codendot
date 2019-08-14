@@ -7,8 +7,9 @@
                     showNotice: false,
                     maximized: false,
                     messages: [],
-                    question: null,
-                    questionLineHeight: '25px'
+                    question: "",
+                    questionLineHeight: '44px',
+                    footerHeight: 1
                 };
             },
             mounted() {
@@ -27,8 +28,8 @@
                 }
             },
             watch: {
-                question(value, oldValue){
-                    if(value !== oldValue) {
+                question(value, oldValue) {
+                    if (value !== oldValue) {
                         this.calculateQuestionLineHeight();
                     }
                 }
@@ -61,9 +62,14 @@
                 },
                 sendMessage() {
                     if (this.question.trim()) {
-                        this.client(this.question);
-                        this.question = null;
+                        this.client(this.question.trim());
+                        this.question = "";
+                        this.questionLineHeight = '44px';
+                        this.footerHeight = 1;
                     }
+                },
+                sendMessageNewLine() {
+                    this.question = `${this.question}\n`;
                 },
                 scrollDown() {
                     let el = this.$refs.messages;
@@ -72,33 +78,30 @@
                     });
                 },
                 calculateQuestionLineHeight() {
-                    if(this.$refs.question) {
+                    if (this.$refs.question) {
                         this.$nextTick(() => {
-                            /*let x = this.$refs.question.scrollHeight - this.$refs.question.clientHeight;
-                            console.log(x);
-                            if(x - 6 <= 0){
-                                this.questionLineHeight = '44px';
-                            }else {
-                                this.questionLineHeight = '25px';
-                            }*/
-                            var lht = parseInt($(this.$refs.question).css('lineHeight'),10);
-                            var lines = $(this.$refs.question).attr('scrollHeight') / lht;
-                            console.log(lines);
-                            //console.log(this.$refs.question.linesCount);
+                            if(this.$refs.question) {
+                                let lines = countLines(this.$refs.question);
+                                if (lines === 1) {
+                                    this.questionLineHeight = '44px';
+                                } else {
+                                    this.questionLineHeight = '25px';
+                                }
+                                this.footerHeight = lines;
+                            }
                         })
                     }
-                }
-            },
-            filters: {
-                nicetime(value) {
-                    return '2m';
                 }
             }
         });
     };
 
-    String.prototype.lines = function() { return this.split(/\r*\n/); }
-    String.prototype.lineCount = function() { return this.lines().length; }
+    String.prototype.lines = function () {
+        return this.split(/\r*\n/);
+    }
+    String.prototype.lineCount = function () {
+        return this.lines().length;
+    }
 
     window.aida = Aida;
 })();

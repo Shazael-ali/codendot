@@ -49,3 +49,5 @@ phpunit.phar
 /backend/web/robots.txt
 /static/.htaccess
 /static/index.php
+
+/client_secret.json
