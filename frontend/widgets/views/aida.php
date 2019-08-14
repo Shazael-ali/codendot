@@ -22,6 +22,9 @@ if ($intro) {
     <div id="aida-widget">
         <div class="chat-window" v-if="maximized">
             <div class="header">
+                <video controls autoplay class="video">
+                    <source :src="video" type="video/mp4">
+                </video>
                 <div class="name"><span>{{name}}</span></div>
                 <button class="close" @click="minimizeChatWindow">
                     <span class="glyphicon glyphicon-remove"></span>
@@ -36,7 +39,6 @@ if ($intro) {
             <div :class="{footer:true,'footer-1':(footerHeight === 1),'footer-2':(footerHeight === 2),'footer-3':(footerHeight === 3),'footer-4':(footerHeight >= 4)}">
                 <textarea v-model="question" class="question" placeholder="Type a question" @keydown.enter.exact.prevent @keyup.enter.exact="sendMessage" @keydown.enter.shift.exact="sendMessageNewLine" ref="question" :style="{'line-height':questionLineHeight}"></textarea>
                 <button class="send" @click="sendMessage" v-if="question.trim() !== ''">
-                    <!--<span class="glyphicon glyphicon-send"></span>-->
                     <i class="mdi mdi-send"></i>
                 </button>
             </div>
@@ -56,10 +58,12 @@ if ($intro) {
 
     <?php
     $data = Json::encode($intro->toArray());
+    $videoUrl = Json::encode(Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/aida'));
     $ready = <<< JS
 aida({
 selector: '#aida-widget',
 data: {$data}
+videoUrl: {$videoUrl}
 });
 JS;
 

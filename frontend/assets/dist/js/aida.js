@@ -1,5 +1,11 @@
 (function () {
-    const Aida = function ({selector, data}) {
+    const Aida = function ({selector, data, videoUrl}) {
+
+        const VIDEO_BLINKING = videoUrl + '/blinking.mp4';
+        const VIDEO_BYE = videoUrl + '/bye.mp4';
+        const VIDEO_SERIOUSLY = videoUrl + '/seriously.mp4';
+        const VIDEO_THINKING = videoUrl + '/thinking.mp4';
+
         const app = new Vue({
             el: selector,
             data() {
@@ -9,7 +15,8 @@
                     messages: [],
                     question: "",
                     questionLineHeight: '44px',
-                    footerHeight: 1
+                    footerHeight: 1,
+                    video: VIDEO_BLINKING
                 };
             },
             mounted() {
@@ -80,7 +87,7 @@
                 calculateQuestionLineHeight() {
                     if (this.$refs.question) {
                         this.$nextTick(() => {
-                            if(this.$refs.question) {
+                            if (this.$refs.question) {
                                 let lines = countLines(this.$refs.question);
                                 if (lines === 1) {
                                     this.questionLineHeight = '44px';
@@ -91,6 +98,18 @@
                             }
                         })
                     }
+                },
+                blinking() {
+                    this.video = VIDEO_BLINKING;
+                },
+                bye() {
+                    this.video = VIDEO_BYE;
+                },
+                seriously() {
+                    this.video = VIDEO_SERIOUSLY;
+                },
+                thinking() {
+                    this.video = VIDEO_THINKING;
                 }
             }
         });
