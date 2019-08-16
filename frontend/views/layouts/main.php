@@ -21,16 +21,24 @@ try {
 } catch (Throwable $t) {
 }
 
-Yii::$app->view->on(View::EVENT_BEGIN_BODY, function($event){
+Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
+    $googleAnalyticsId = Setting::get('google.analytics.id', 'UA-52583156-1');
     ob_start();
     ?>
     <script defer="defer">
-        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
 
-        ga('create', 'UA-52583156-1', 'auto');
+        ga('create', '<?= $googleAnalyticsId ?>', 'auto');
         ga('send', 'pageview');
     </script>
     <?php
@@ -38,7 +46,7 @@ Yii::$app->view->on(View::EVENT_BEGIN_BODY, function($event){
 });
 
 $menuItems = [
-    ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl . '#intro', 'linkOptions' => ['class' => 'scroll-link']],
+    ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl, 'linkOptions' => ['class' => 'scroll-link']],
     ['label' => Yii::t('app', 'About'), 'url' => Yii::$app->homeUrl . '#about-us', 'linkOptions' => ['class' => 'scroll-link']],
     ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services', 'linkOptions' => ['class' => 'scroll-link']],
     ['label' => Yii::t('app', 'Portfolio'), 'url' => Yii::$app->homeUrl . '#portfolio', 'linkOptions' => ['class' => 'scroll-link']],
