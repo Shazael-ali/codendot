@@ -10,9 +10,32 @@ use yii\helpers\Html;
 use yii\bootstrap\Nav;
 use frontend\assets\AppAsset;
 use frontend\assets\FontAwesomeAsset;
+use yii\web\View;
 
 AppAsset::register($this);
 FontAwesomeAsset::register($this);
+
+$aida = null;
+try {
+    $aida = Aida::widget();
+} catch (Throwable $t) {
+}
+
+Yii::$app->view->on(View::EVENT_BEGIN_BODY, function($event){
+    ob_start();
+    ?>
+    <script defer="defer">
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+        ga('create', 'UA-52583156-1', 'auto');
+        ga('send', 'pageview');
+    </script>
+    <?php
+    echo ob_get_clean();
+});
 
 $menuItems = [
     ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl . '#intro', 'linkOptions' => ['class' => 'scroll-link']],
@@ -119,12 +142,7 @@ $menuItems = [
         </div>
     </footer>
 </main>
-<?php
-try {
-    echo Aida::widget();
-} catch (Throwable $t) {
-}
-?>
+<?= $aida ?>
 <?php $this->endBody() ?>
 </body>
 </html>

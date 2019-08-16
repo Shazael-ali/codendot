@@ -23,7 +23,7 @@ $aidaCover = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/aida/c
 if ($intro) {
     ?>
     <div id="aida-widget">
-        <div class="chat-window" v-if="maximized">
+        <div class="chat-window" v-if="enabled && maximized">
             <div class="header">
                 <div class="video-container">
                     <video :src="blinking" class="video-load" controls autoplay muted loop></video>
@@ -33,7 +33,10 @@ if ($intro) {
                     <video autoplay muted loop class="video" poster="<?= $aidaCover ?>" ref="aidaVideo" :src="video"></video>
                 </div>
                 <div class="name"><span>{{name}}</span><span class="typing" v-if="typing"></span></div>
-                <button class="close" @click="minimizeChatWindow">
+                <button class="live-agent" @click="directOpenTawk">
+                    <span class="mdi mdi-face-agent"></span>
+                </button>
+                <button class="close-window" @click="minimizeChatWindow">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -52,7 +55,7 @@ if ($intro) {
                 </button>
             </div>
         </div>
-        <div class="chat-button" v-else>
+        <div class="chat-button" v-if="enabled && !maximized">
             <div :class="{notice:true, active:showNotice}">
                 <button class="close" @click="closeNotice">
                     <span class="glyphicon glyphicon-remove"></span>
@@ -79,7 +82,6 @@ aida({
     humanAgentMessage: {$humanAgentMessage}
 });
 JS;
-
     $this->registerJs($ready);
 
     $this->registerJsFile(Yii::$app->helper->getAssetUrl('@npm/vue/dist/vue' . (YII_ENV_DEV ? '' : '.min') . '.js'), [
@@ -89,4 +91,40 @@ JS;
     $this->registerJsFile(Yii::$app->helper->getAssetUrl('@frontend/assets/dist/js/aida.js'), [
         'depends' => JqueryAsset::className(),
     ]);
+
+    Yii::$app->view->on(View::EVENT_BEGIN_BODY, function($event){
+        $tawkId = Setting::get('tawk.id','55695697f81778866e5ea74e');
+        ob_start();
+        ?>
+        <script defer="defer">
+            var $_Tawk_API = {}, $_Tawk_LoadStart = new Date();
+            var Tawk_API = Tawk_API || {};
+            Tawk_API.onLoad = function () {
+                console.log('onLoad');
+                aidaApp.closeTawk();
+            };
+            Tawk_API.onBeforeLoad = function(){
+                console.log('onBeforeLoad');
+                aidaApp.closeTawk();
+            }
+            Tawk_API.onChatStarted = function(){
+                console.log('onChatStarted');
+                aidaApp.closeTawk();
+            }
+            Tawk_API.onChatMinimized = function(){
+                console.log('onChatMinimized');
+                aidaApp.closeTawk();
+            };
+            (function(){
+                var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+                s1.async=true;
+                s1.src='https://embed.tawk.to/<?= $tawkId ?>/default';
+                s1.charset='UTF-8';
+                s1.setAttribute('crossorigin','*');
+                s0.parentNode.insertBefore(s1,s0);
+            })();
+        </script>
+        <?php
+        echo ob_get_clean();
+    });
 }

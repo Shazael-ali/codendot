@@ -16852,7 +16852,7 @@
             #aida-widget .chat-window .header .name span.typing:after {
               left: 16px;
               animation-delay: 0.6s; }
-      #aida-widget .chat-window .header .close {
+      #aida-widget .chat-window .header .close-window, #aida-widget .chat-window .header .live-agent {
         margin-left: auto;
         width: 40px;
         min-width: 40px;
@@ -16873,9 +16873,17 @@
         -webkit-justify-content: center;
         -moz-justify-content: center;
         justify-content: center;
-        color: #fff; }
-        #aida-widget .chat-window .header .close:focus, #aida-widget .chat-window .header .close:focus-within {
+        color: #fff;
+        border: none;
+        background: transparent; }
+        #aida-widget .chat-window .header .close-window:focus, #aida-widget .chat-window .header .close-window:focus-within, #aida-widget .chat-window .header .live-agent:focus, #aida-widget .chat-window .header .live-agent:focus-within {
           outline: none; }
+      #aida-widget .chat-window .header .close-window {
+        font-size: 16px;
+        font-size: 1.6rem; }
+      #aida-widget .chat-window .header .live-agent {
+        font-size: 32px;
+        font-size: 3.2rem; }
     #aida-widget .chat-window .body {
       -webkit-box-flex: auto;
       -webkit-flex: auto;

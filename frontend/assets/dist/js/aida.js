@@ -4,6 +4,9 @@
 
     const Aida = function ({selector, data, videoUrl, remoteUrl, humanAgentMessage}) {
 
+        const liveAgentBtn = `<button type="button" class="btn btn-primary btn-block" style="margin-top:10px;" onclick="aidaApp.directOpenTawk()">Open Live Agent</button>`;
+        humanAgentMessage = `${humanAgentMessage}${liveAgentBtn}`;
+
         const VIDEO_BLINKING = videoUrl + '/blinking.mp4';
         const VIDEO_BYE = videoUrl + '/bye.mp4';
         const VIDEO_SERIOUSLY = videoUrl + '/seriously.mp4';
@@ -18,7 +21,7 @@
         const AIDA_SESSION = aidaSession;
 
         let aidaNotice = localStorage.getItem('aida-notice');
-        if(!aidaNotice){
+        if (!aidaNotice) {
             aidaNotice = 'yes';
             localStorage.setItem('aida-notice', 'yes');
         }
@@ -29,6 +32,7 @@
             el: selector,
             data() {
                 return {
+                    enabled: true,
                     showNotice: false,
                     maximized: false,
                     messages: [],
@@ -36,7 +40,8 @@
                     questionLineHeight: '44px',
                     footerHeight: 1,
                     video: VIDEO_BLINKING,
-                    typing: false
+                    typing: false,
+                    tawkIsOpened: false
                 };
             },
             mounted() {
@@ -74,24 +79,40 @@
                 }
             },
             methods: {
+                show() {
+                    this.enabled = true;
+                },
+                hide() {
+                    this.enabled = false;
+                },
                 closeNotice() {
                     this.showNotice = false;
                     aidaNotice = 'no';
-                    localStorage.setItem('aida-notice','no');
+                    localStorage.setItem('aida-notice', 'no');
                 },
                 maximizeChatWindow() {
                     this.maximized = true;
                     this.showNotice = false;
                     aidaNotice = 'no';
-                    localStorage.setItem('aida-notice','no');
+                    localStorage.setItem('aida-notice', 'no');
+                    this.$nextTick(() => {
+                        this.$refs.question.focus();
+                        $( this.$refs.messages ).on( 'mousewheel DOMMouseScroll', function ( e ) {
+                            var e0 = e.originalEvent,
+                                delta = e0.wheelDelta || -e0.detail;
+                            this.scrollTop += ( delta < 0 ? 1 : -1 ) * 30;
+                            e.preventDefault();
+                        });
+                        this.scrollDown();
+                    });
                 },
                 minimizeChatWindow() {
                     this.maximized = false;
                 },
                 aida(text, replace = null) {
-                    if(replace >=0 && this.messages[replace]){
+                    if (replace >= 0 && this.messages[replace]) {
                         this.messages[replace].text = text;
-                    }else {
+                    } else {
                         this.messages.push({
                             text: text,
                             date: new Date(),
@@ -201,15 +222,15 @@
                 },
                 resolveIntent(name) {
                     if (name === "Default_Fallback_Intent" || name === "smalltalk.user.angry" || name === "smalltalk.user.Isnt.Happy") {
-                        if(name === "Default_Fallback_Intent") {
+                        if (name === "Default_Fallback_Intent") {
                             countFallBack++;
                             if (countFallBack >= 3) {
                                 countFallBack = 0;
                                 this.aida(humanAgentMessage, this.messages.length - 1);
                                 this.openTawk();
                             }
-                        }else{
-                            this.aida(humanAgentMessage);
+                        } else {
+                            this.aida(humanAgentMessage, this.messages.length - 1);
                             this.openTawk();
                         }
                     } else {
@@ -225,15 +246,37 @@
                         window.setTimeout(() => {
                             this.changeVideo(VIDEO_BLINKING);
                         }, 600);
-                    }else if (name === "Request_Live_Agent") {
+                    } else if (name === "Request_Live_Agent") {
+                        this.aida(this.messages[this.messages.length - 1].text + liveAgentBtn, this.messages.length - 1);
                         this.openTawk();
                     }
                 },
                 openTawk() {
-                    console.log('Open Tawk');
+                    setTimeout(() => {
+                        if (!this.tawkIsOpened) {
+                            this.directOpenTawk();
+                        }
+                    }, 5000);
+                },
+                directOpenTawk() {
+                    this.tawkIsOpened = true;
+                    this.hide();
+                    this.minimizeChatWindow();
+                    Tawk_API.showWidget();
+                    Tawk_API.maximize();
+                },
+                closeTawk() {
+                    setTimeout(() => {
+                        this.tawkIsOpened = false;
+                    }, 5000);
+                    this.show();
+                    Tawk_API.hideWidget();
+                    Tawk_API.minimize();
                 }
             }
         });
+
+        window.aidaApp = app;
     };
 
     String.prototype.lines = function () {
