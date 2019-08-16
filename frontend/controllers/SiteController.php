@@ -6,6 +6,7 @@ use frontend\models\ResendVerificationEmailForm;
 use frontend\models\VerifyEmailForm;
 use Yii;
 use yii\base\InvalidArgumentException;
+use yii\helpers\Json;
 use yii\web\BadRequestHttpException;
 use yii\web\Controller;
 use yii\filters\VerbFilter;
@@ -102,11 +103,12 @@ class SiteController extends Controller
     }
 
     public function actionAida(){
-        return SessionsClient::CODEGEN_NAME;
-        /*try {
+        Yii::$app->response->format = 'json';
+        try {
             $credentials = file_get_contents(Yii::$app->helper->getAssetUrl('@root/client_secret.json'));
             $id = 'codendot-bot';
             $text = Yii::$app->request->post('text');
+            $session = Yii::$app->request->post('session');
             // new session
             $sessionsClient = new SessionsClient([
                 'credentials' => Json::decode($credentials),
@@ -123,12 +125,8 @@ class SiteController extends Controller
             $queryInput->setText($textInput);
 
             $response = $sessionsClient->detectIntent($sessionPath, $queryInput);
-            //$responseTrace = $response->serializeToJsonString();
-            //return $responseTrace;
-
-            //$response = AiLog::add($project,$response, 'v2', $session);
             $sessionsClient->close();
-            return $response;
+            return Json::decode($response->serializeToJsonString());
 
         }catch(\Throwable $t){
             Yii::trace($t, 'Dialog flow V2');
@@ -136,6 +134,6 @@ class SiteController extends Controller
         }catch (\Exception $e){
             Yii::trace($e, 'Dialog flow V2');
             return $e->getMessage();
-        }*/
+        }
     }
 }

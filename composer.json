@@ -46,6 +46,7 @@
     "symfony/browser-kit": ">=2.7 <=4.2.4"
   },
   "config": {
+    "sort-packages": true,
     "process-timeout": 1800,
     "fxp-asset": {
       "enabled": true
@@ -74,9 +75,6 @@
       "php yii migrate --migrationPath=@cnd/cms/migrations --interactive=0",
       "php yii migrate --interactive=0"
     ]
-  },
-  "provide": {
-    "ext-mcrypt": "*"
   },
   "repositories": [
     {

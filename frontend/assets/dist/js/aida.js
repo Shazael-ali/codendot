@@ -1,10 +1,29 @@
 (function () {
-    const Aida = function ({selector, data, videoUrl}) {
+
+    "use strict";
+
+    const Aida = function ({selector, data, videoUrl, remoteUrl, humanAgentMessage}) {
 
         const VIDEO_BLINKING = videoUrl + '/blinking.mp4';
         const VIDEO_BYE = videoUrl + '/bye.mp4';
         const VIDEO_SERIOUSLY = videoUrl + '/seriously.mp4';
         const VIDEO_THINKING = videoUrl + '/thinking.mp4';
+
+        let aidaSession = localStorage.getItem('aida-session');
+        if (!aidaSession) {
+            aidaSession = uuid();
+            localStorage.setItem('aida-session', aidaSession);
+        }
+
+        const AIDA_SESSION = aidaSession;
+
+        let aidaNotice = localStorage.getItem('aida-notice');
+        if(!aidaNotice){
+            aidaNotice = 'yes';
+            localStorage.setItem('aida-notice', 'yes');
+        }
+
+        let countFallBack = 0;
 
         const app = new Vue({
             el: selector,
@@ -16,11 +35,12 @@
                     question: "",
                     questionLineHeight: '44px',
                     footerHeight: 1,
-                    video: VIDEO_BLINKING
+                    video: VIDEO_BLINKING,
+                    typing: false
                 };
             },
             mounted() {
-                this.showNotice = true;
+                this.showNotice = aidaNotice === 'yes';
                 this.aida(this.intro);
             },
             computed: {
@@ -32,6 +52,18 @@
                 },
                 intro() {
                     return data.text;
+                },
+                blinking() {
+                    return VIDEO_BLINKING;
+                },
+                bye() {
+                    return VIDEO_BYE;
+                },
+                seriously() {
+                    return VIDEO_SERIOUSLY;
+                },
+                thinking() {
+                    return VIDEO_THINKING;
                 }
             },
             watch: {
@@ -44,24 +76,35 @@
             methods: {
                 closeNotice() {
                     this.showNotice = false;
+                    aidaNotice = 'no';
+                    localStorage.setItem('aida-notice','no');
                 },
                 maximizeChatWindow() {
                     this.maximized = true;
+                    this.showNotice = false;
+                    aidaNotice = 'no';
+                    localStorage.setItem('aida-notice','no');
                 },
                 minimizeChatWindow() {
                     this.maximized = false;
                 },
-                aida(text) {
-                    this.messages.push({
-                        text: text,
-                        date: new Date(),
-                        user: 'aida'
-                    });
+                aida(text, replace = null) {
+                    if(replace >=0 && this.messages[replace]){
+                        this.messages[replace].text = text;
+                    }else {
+                        this.messages.push({
+                            text: text,
+                            date: new Date(),
+                            user: 'aida'
+                        });
+                    }
                     this.scrollDown();
                 },
                 client(text) {
+                    text = new Option(text).innerHTML;
+                    this.send(text);
                     this.messages.push({
-                        text: new Option(text).innerHTML,
+                        text: text,
                         date: new Date(),
                         user: 'client'
                     });
@@ -79,10 +122,12 @@
                     this.question = `${this.question}\n`;
                 },
                 scrollDown() {
-                    let el = this.$refs.messages;
-                    this.$nextTick(() => {
-                        $(el).scrollTop(el.scrollHeight);
-                    });
+                    if (this.$refs.messages) {
+                        let el = this.$refs.messages;
+                        this.$nextTick(() => {
+                            $(el).scrollTop(el.scrollHeight);
+                        });
+                    }
                 },
                 calculateQuestionLineHeight() {
                     if (this.$refs.question) {
@@ -99,17 +144,93 @@
                         })
                     }
                 },
-                blinking() {
-                    this.video = VIDEO_BLINKING;
+                changeVideo(name) {
+                    this.video = name;
                 },
-                bye() {
-                    this.video = VIDEO_BYE;
+                beforeSend() {
+                    this.typing = true;
+                    this.changeVideo(VIDEO_THINKING);
                 },
-                seriously() {
-                    this.video = VIDEO_SERIOUSLY;
+                afterResponse(response) {
+                    this.typing = false;
+                    this.changeVideo(VIDEO_BLINKING);
+                    if (response.queryResult && response.queryResult.fulfillmentText) {
+                        this.aida(response.queryResult.fulfillmentText);
+                        if (response.queryResult.intent && response.queryResult.intent.displayName) {
+                            this.resolveIntent(response.queryResult.intent.displayName);
+                        }
+                    } else {
+                        this.aida(response);
+                    }
                 },
-                thinking() {
-                    this.video = VIDEO_THINKING;
+                send(text) {
+                    $.ajax({
+                        type: "post",
+                        url: remoteUrl,
+                        data: {
+                            text: text,
+                            session: AIDA_SESSION
+                        },
+                        dataType: 'json',
+                        beforeSend: () => {
+                            this.beforeSend();
+                        },
+                        success: (response) => {
+                            this.afterResponse(response);
+                        },
+                        error: (jqXHR, exception) => {
+                            let msg = '';
+                            if (jqXHR.status === 0) {
+                                msg = 'Not connect, Verify Network.';
+                            } else if (jqXHR.status == 404) {
+                                msg = 'Requested page not found. [404]';
+                            } else if (jqXHR.status == 500) {
+                                msg = 'Internal Server Error [500].';
+                            } else if (exception === 'parsererror') {
+                                msg = 'Requested JSON parse failed.';
+                            } else if (exception === 'timeout') {
+                                msg = 'Time out error.';
+                            } else if (exception === 'abort') {
+                                msg = 'Ajax request aborted.';
+                            } else {
+                                msg = 'Uncaught Error : ' + jqXHR.responseText;
+                            }
+                            this.afterResponse(msg);
+                        }
+                    });
+                },
+                resolveIntent(name) {
+                    if (name === "Default_Fallback_Intent" || name === "smalltalk.user.angry" || name === "smalltalk.user.Isnt.Happy") {
+                        if(name === "Default_Fallback_Intent") {
+                            countFallBack++;
+                            if (countFallBack >= 3) {
+                                countFallBack = 0;
+                                this.aida(humanAgentMessage, this.messages.length - 1);
+                                this.openTawk();
+                            }
+                        }else{
+                            this.aida(humanAgentMessage);
+                            this.openTawk();
+                        }
+                    } else {
+                        countFallBack = 0;
+                    }
+                    if (name === "smalltalk.agent.annoying" || name.toLowerCase() === "insult") {
+                        this.changeVideo(VIDEO_SERIOUSLY);
+                        window.setTimeout(() => {
+                            this.changeVideo(VIDEO_BLINKING);
+                        }, 3000);
+                    } else if (name === "smalltalk.greetings.bye") {
+                        this.changeVideo(VIDEO_BYE);
+                        window.setTimeout(() => {
+                            this.changeVideo(VIDEO_BLINKING);
+                        }, 600);
+                    }else if (name === "Request_Live_Agent") {
+                        this.openTawk();
+                    }
+                },
+                openTawk() {
+                    console.log('Open Tawk');
                 }
             }
         });

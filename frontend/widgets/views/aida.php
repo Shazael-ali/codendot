@@ -8,8 +8,10 @@
  * Time: 3:37 PM
  */
 
+use cnd\admin\models\activerecords\Setting;
 use frontend\widgets\Aida;
 use yii\helpers\Json;
+use yii\helpers\Url;
 use yii\web\JqueryAsset;
 use yii\web\View;
 
@@ -17,15 +19,20 @@ assert($this instanceof View);
 assert($this->context instanceof Aida);
 
 $intro = Yii::$app->cms->getContent()->publishedAndHotest()->one('cms.content.aida.intro');
+$aidaCover = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/aida/cover.jpg');
 if ($intro) {
     ?>
     <div id="aida-widget">
         <div class="chat-window" v-if="maximized">
             <div class="header">
-                <video controls autoplay class="video">
-                    <source :src="video" type="video/mp4">
-                </video>
-                <div class="name"><span>{{name}}</span></div>
+                <div class="video-container">
+                    <video :src="blinking" class="video-load" controls autoplay muted loop></video>
+                    <video :src="bye" class="video-load" controls autoplay muted loop></video>
+                    <video :src="seriously" class="video-load" controls autoplay muted loop></video>
+                    <video :src="thinking" class="video-load" controls autoplay muted loop></video>
+                    <video autoplay muted loop class="video" poster="<?= $aidaCover ?>" ref="aidaVideo" :src="video"></video>
+                </div>
+                <div class="name"><span>{{name}}</span><span class="typing" v-if="typing"></span></div>
                 <button class="close" @click="minimizeChatWindow">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
@@ -37,7 +44,9 @@ if ($intro) {
                 </div>
             </div>
             <div :class="{footer:true,'footer-1':(footerHeight === 1),'footer-2':(footerHeight === 2),'footer-3':(footerHeight === 3),'footer-4':(footerHeight >= 4)}">
-                <textarea v-model="question" class="question" placeholder="Type a question" @keydown.enter.exact.prevent @keyup.enter.exact="sendMessage" @keydown.enter.shift.exact="sendMessageNewLine" ref="question" :style="{'line-height':questionLineHeight}"></textarea>
+                <textarea v-model="question" class="question" placeholder="Type a question" @keydown.enter.exact.prevent
+                          @keyup.enter.exact="sendMessage" @keydown.enter.shift.exact="sendMessageNewLine"
+                          ref="question" :style="{'line-height':questionLineHeight}"></textarea>
                 <button class="send" @click="sendMessage" v-if="question.trim() !== ''">
                     <i class="mdi mdi-send"></i>
                 </button>
@@ -59,17 +68,21 @@ if ($intro) {
     <?php
     $data = Json::encode($intro->toArray());
     $videoUrl = Json::encode(Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/aida'));
+    $remoteUrl = Json::encode(Url::to(['/site/aida']));
+    $humanAgentMessage = Json::encode(Setting::get('aida.human.agent.message','It seems that our conversation is not progressing as smooth as expected, I prefer to transfer you to our human live agent.'));
     $ready = <<< JS
 aida({
-selector: '#aida-widget',
-data: {$data}
-videoUrl: {$videoUrl}
+    selector: '#aida-widget',
+    data: {$data},
+    videoUrl: {$videoUrl},
+    remoteUrl: {$remoteUrl},
+    humanAgentMessage: {$humanAgentMessage}
 });
 JS;
 
     $this->registerJs($ready);
 
-    $this->registerJsFile(Yii::$app->helper->getAssetUrl('@npm/vue/dist/vue' . (YII_ENV_DEV? '' : '.min') . '.js'), [
+    $this->registerJsFile(Yii::$app->helper->getAssetUrl('@npm/vue/dist/vue' . (YII_ENV_DEV ? '' : '.min') . '.js'), [
         'depends' => JqueryAsset::className(),
     ]);
 
