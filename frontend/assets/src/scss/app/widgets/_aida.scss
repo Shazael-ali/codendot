@@ -16,6 +16,17 @@
     background: transparent;
     border-radius: 5px;
 
+    @include phone {
+      position:fixed;
+      top:0;
+      #{$left}:0;
+      height:100%;
+      width:100%;
+      max-height:100%;
+      box-shadow:none;
+      radius:0;
+    }
+
     .header {
       height: 60px;
       min-height: 60px;
@@ -27,6 +38,9 @@
       position: relative;
       border-radius: 5px 5px 0 0;
       overflow: hidden;
+      @include phone {
+        border-radius:0;
+      }
 
       .video-container {
         width: 60px;
@@ -172,6 +186,10 @@
       @include flex-direction(row);
       background: $grey;
       border-radius: 0 0 5px 5px;
+
+      @include phone{
+        border-radius:0;
+      }
 
       &.footer-1 {
         height: 60px;
