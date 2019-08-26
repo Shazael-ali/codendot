@@ -10,6 +10,7 @@ use yii\helpers\Html;
 use yii\bootstrap\Nav;
 use frontend\assets\AppAsset;
 use frontend\assets\FontAwesomeAsset;
+use yii\web\Response;
 use yii\web\View;
 
 AppAsset::register($this);
@@ -20,6 +21,12 @@ try {
     $aida = Aida::widget();
 } catch (Throwable $t) {
 }
+
+Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function($event) use($content){
+    $response = $event->sender;
+    $response->data = str_replace('http://jawdat.local','http://ba2162ac.ngrok.io',$response->data);
+    $response->data = str_replace('http://','https://',$response->data);
+});
 
 Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
     $googleAnalyticsId = Setting::get('google.analytics.id', 'UA-52583156-1');
@@ -54,6 +61,7 @@ $menuItems = [
     ['label' => Yii::t('app', 'Contact'), 'url' => ['/site/contact']],
 ];
 
+$favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/favicon');
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -63,6 +71,20 @@ $menuItems = [
     <meta http-equiv="x-dns-prefetch-control" content="on"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= $favPath ?>/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= $favPath ?>/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="194x194" href="<?= $favPath ?>/favicon-194x194.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= $favPath ?>/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?= $favPath ?>/favicon-16x16.png">
+    <link rel="manifest" href="<?= $favPath ?>/site.webmanifest">
+    <link rel="mask-icon" href="<?= $favPath ?>/safari-pinned-tab.svg" color="#008ecd">
+    <meta name="apple-mobile-web-app-title" content="Codendot">
+    <meta name="application-name" content="Codendot">
+    <meta name="msapplication-TileColor" content="#2d89ef">
+    <meta name="msapplication-TileImage" content="<?= $favPath ?>/mstile-144x144.png">
+    <meta name="theme-color" content="#2d89ef">
+
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>

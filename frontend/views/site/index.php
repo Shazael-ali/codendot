@@ -99,7 +99,7 @@ let scrollTo = function(url, el = null){
         window.history.pushState({}, $('title').text(), url);
     }
 };
-scrollTo(document.location.href);
+//scrollTo(document.location.href);
 JS;
 $this->registerJs($ready);
 

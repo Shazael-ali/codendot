@@ -99,30 +99,28 @@ JS;
         <script defer="defer">
             var $_Tawk_API = {}, $_Tawk_LoadStart = new Date();
             var Tawk_API = Tawk_API || {};
-            Tawk_API.onLoad = function () {
-                console.log('onLoad');
-                aidaApp.closeTawk();
+            window.onload = function() {
+                Tawk_API.onLoad = function () {
+                    aidaApp.closeTawk();
+                };
+                Tawk_API.onBeforeLoad = function () {
+                    aidaApp.closeTawk();
+                }
+                Tawk_API.onChatStarted = function () {
+                    aidaApp.closeTawk();s
+                }
+                Tawk_API.onChatMinimized = function () {
+                    aidaApp.closeTawk();
+                };
+                (function () {
+                    var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+                    s1.async = true;
+                    s1.src = 'https://embed.tawk.to/<?= $tawkId ?>/default';
+                    s1.charset = 'UTF-8';
+                    s1.setAttribute('crossorigin', '*');
+                    s0.parentNode.insertBefore(s1, s0);
+                })();
             };
-            Tawk_API.onBeforeLoad = function(){
-                console.log('onBeforeLoad');
-                aidaApp.closeTawk();
-            }
-            Tawk_API.onChatStarted = function(){
-                console.log('onChatStarted');
-                aidaApp.closeTawk();
-            }
-            Tawk_API.onChatMinimized = function(){
-                console.log('onChatMinimized');
-                aidaApp.closeTawk();
-            };
-            (function(){
-                var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-                s1.async=true;
-                s1.src='https://embed.tawk.to/<?= $tawkId ?>/default';
-                s1.charset='UTF-8';
-                s1.setAttribute('crossorigin','*');
-                s0.parentNode.insertBefore(s1,s0);
-            })();
         </script>
         <?php
         echo ob_get_clean();

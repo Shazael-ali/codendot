@@ -76,6 +76,12 @@
                     if (value !== oldValue) {
                         this.calculateQuestionLineHeight();
                     }
+                },
+                enabled(value){
+                    if(value){
+                        Tawk_API.hideWidget();
+                        Tawk_API.minimize();
+                    }
                 }
             },
             methods: {
