@@ -81,13 +81,13 @@ $('.scroll-link').on('click', function(e){
 });
 let scrollTo = function(url, el = null){
     let index = url.indexOf('#');
-    let hash = null;
+    let hash = "";
     if(index >= 0){
         hash = url.substring(index);
     }
-    if(!hash){
+    /*if(!hash){
         hash = '#intro';
-    }
+    }*/
     if($(hash).length > 0){
         if(!el){
             el = $('.navbar-nav a[href*="'+hash+'"]');
@@ -99,7 +99,7 @@ let scrollTo = function(url, el = null){
         window.history.pushState({}, $('title').text(), url);
     }
 };
-//scrollTo(document.location.href);
+scrollTo(document.location.href);
 JS;
 $this->registerJs($ready);
 
