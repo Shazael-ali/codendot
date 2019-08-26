@@ -24,7 +24,6 @@ try {
 
 Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function($event) use($content){
     $response = $event->sender;
-    $response->data = str_replace('http://jawdat.local','http://ba2162ac.ngrok.io',$response->data);
     $response->data = str_replace('http://','https://',$response->data);
 });
 
