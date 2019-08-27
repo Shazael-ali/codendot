@@ -63,45 +63,46 @@ if ($this->beginCache('clients-' . $cid, ['dependency' => $dependency])) {
 }
 if (!Yii::$app->mobileDetect->isMobile()) {
     $ready = <<< JS
-
-var options = {
-    \$AutoPlay: false,                                    
-    \$AutoPlaySteps: 5,
-    \$AutoPlayInterval: 2000, 
-    \$PauseOnHover: 1,
-    \$ArrowKeyNavigation: true,
-    \$SlideDuration: 300,
-    \$MinDragOffsetToSlide: 20,
-    \$SlideWidth: $('#clients_slider_container').width() / 5,
-    \$SlideSpacing: 0,
-    \$DisplayPieces: 5,
-    \$ParkingPosition: 0,
-    \$UISearchMode: 1,
-    \$PlayOrientation: 1,
-    \$DragOrientation: 1
-};
-
-var jssor_slider1 = new \$JssorSlider$("clients_slider_container", options);
-
-//responsive code begin
-//you can remove responsive code if you don't want the slider scales while window resizes
-function ScaleSlider() {
-    var bodyWidth = document.body.clientWidth;
-    if (bodyWidth)
-        jssor_slider1.\$SetScaleWidth(Math.min(bodyWidth, 1170));
-    else
-        window.setTimeout(ScaleSlider, 30);
+if($('#clients_slider_container').length > 0){
+    var options = {
+        \$AutoPlay: false,                                    
+        \$AutoPlaySteps: 5,
+        \$AutoPlayInterval: 2000, 
+        \$PauseOnHover: 1,
+        \$ArrowKeyNavigation: true,
+        \$SlideDuration: 300,
+        \$MinDragOffsetToSlide: 20,
+        \$SlideWidth: $('#clients_slider_container').width() / 5,
+        \$SlideSpacing: 0,
+        \$DisplayPieces: 5,
+        \$ParkingPosition: 0,
+        \$UISearchMode: 1,
+        \$PlayOrientation: 1,
+        \$DragOrientation: 1
+    };
+    
+    var jssor_slider1 = new \$JssorSlider$("clients_slider_container", options);
+    
+    //responsive code begin
+    //you can remove responsive code if you don't want the slider scales while window resizes
+    function ScaleSlider() {
+        var bodyWidth = document.body.clientWidth;
+        if (bodyWidth)
+            jssor_slider1.\$SetScaleWidth(Math.min(bodyWidth, 1170));
+        else
+            window.setTimeout(ScaleSlider, 30);
+    }
+    
+    ScaleSlider();
+    
+    if (!navigator.userAgent.match(/(iPhone|iPod|iPad|BlackBerry|IEMobile)/)) {
+        $(window).bind('resize', ScaleSlider);
+    }
+    
+    setTimeout(function(){
+        $('#clients_slider_container [data-toggle="tooltip"]').tooltip();
+    },500);
 }
-
-ScaleSlider();
-
-if (!navigator.userAgent.match(/(iPhone|iPod|iPad|BlackBerry|IEMobile)/)) {
-    $(window).bind('resize', ScaleSlider);
-}
-
-setTimeout(function(){
-    $('#clients_slider_container [data-toggle="tooltip"]').tooltip();
-},500);
 JS;
 
 

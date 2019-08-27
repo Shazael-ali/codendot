@@ -52,7 +52,10 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
             </div>
         </div>
         <?php
-        $ready = <<< JS
+    }
+    $this->endCache();
+}
+$ready = <<< JS
 $('.testimonials-intro .slider').slick({
     dots: false,
     arrows: false,
@@ -64,7 +67,4 @@ $('.testimonials-intro .slider').slick({
 });
 $('.no-fouc').removeClass('no-fouc');
 JS;
-        $this->registerJs($ready);
-    }
-    $this->endCache();
-}
+$this->registerJs($ready);
