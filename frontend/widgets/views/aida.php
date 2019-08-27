@@ -20,6 +20,7 @@ assert($this->context instanceof Aida);
 
 $intro = Yii::$app->cms->getContent()->publishedAndHotest()->one('cms.content.aida.intro');
 $aidaCover = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/aida/cover.jpg');
+echo Yii::$app->helper->print_r($intro);
 if ($intro) {
     ?>
     <div id="aida-widget">
