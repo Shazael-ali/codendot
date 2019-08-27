@@ -20,7 +20,7 @@ assert($this->context instanceof Aida);
 
 $intro = Yii::$app->cms->getContent()->publishedAndHotest()->one('cms.content.aida.intro');
 $aidaCover = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/aida/cover.jpg');
-//if ($intro) {
+if ($intro) {
     ?>
     <div id="aida-widget">
         <div class="chat-window" v-if="enabled && maximized">
@@ -125,4 +125,4 @@ JS;
         <?php
         echo ob_get_clean();
     });
-//}
+}
