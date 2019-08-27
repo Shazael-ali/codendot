@@ -40,8 +40,8 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
                                 </div>
                                 <div class="info">
                                     <h3 class="name"><?= $testimonial->title ?></h3>
-                                    <h4 class="position"><?= $testimonial->attr('Position') ?></h4>
-                                    <h5 class="project"><?= $testimonial->attr('Project') ?></h5>
+                                    <h4 class="position"><?= $testimonial->attr('position') ?></h4>
+                                    <h5 class="project"><?= $testimonial->attr('project') ?></h5>
                                 </div>
                             </div>
                         </div>
