@@ -8,38 +8,49 @@
  * Time: 11:09 AM
  */
 
-?>
-    <div id="testimonials">
-        <div class="big-title-2">What our clients say<br><b>Testimonials</b></div>
-        <div class="testimonials-intro">
-            <div class="slider">
-                <?php
-                for ($i = 0; $i < 10; $i++) {
-                    ?>
-                    <div class="testimonial-client">
-                        <blockquote class="text">Peace is not a relationship of nations. It is a condition of mind
-                            brought about by a serenity of soul. Peace is not merely the absence of war. It is also a
-                            state of mind. Lasting peace can come only to peaceful people.
-                        </blockquote>
-                        <div class="client">
-                            <div class="avatar">
-                                <img src="https://gaming-logo-maker.com/wp-content/uploads/2018/11/avatar-maker-minecraft-character-02-300x300.gif" alt="Martin Luther King, Jrd">
-                            </div>
-                            <div class="info">
-                                <h3 class="name">Martin Luther King, Jrd</h3>
-                                <h4 class="position">Sales Manager</h4>
-                                <h5 class="project">Endolvac</h5>
+$tableName = Content::getTableSchema()->name;
+
+$cid = Yii::$app->cms->getId('cms.category.testimonials');
+die($cid);
+
+$dependency = [
+    'class' => 'yii\caching\DbDependency',
+    'sql' => 'SELECT MAX(updated_at) FROM ' . $tableName . ' WHERE (category_id = ' . $cid . ' OR FIND_IN_SET("' . $cid . '",categories)>0) AND status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')',
+];
+
+//if ($this->beginCache('testimonials-' . $cid, ['dependency' => $dependency])) {
+    $testimonials = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
+    if (!empty($testimonials) && is_array($testimonials)) {
+        ?>
+        <div id="testimonials">
+            <div class="big-title-2">What our clients say<br><b>Testimonials</b></div>
+            <div class="testimonials-intro">
+                <div class="slider">
+                    <?php
+                    foreach ($testimonials as $testimonial) {
+                        ?>
+                        <div class="testimonial-client">
+                            <div class="text"><?= $testimonial->html ?></div>
+                            <div class="client">
+                                <div class="avatar">
+                                    <img src="<?= $testimonial->cover ?>"
+                                         alt="<?= $testimonial->title ?>">
+                                </div>
+                                <div class="info">
+                                    <h3 class="name"><?= $testimonial->title ?></h3>
+                                    <h4 class="position"><?= $testimonial->attr('Position') ?></h4>
+                                    <h5 class="project"><?= $testimonial->attr('Project') ?></h5>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <?php
-                }
-                ?>
+                        <?php
+                    }
+                    ?>
+                </div>
             </div>
         </div>
-    </div>
-<?php
-$ready = <<< JS
+        <?php
+        $ready = <<< JS
 $('.testimonials-intro .slider').slick({
     dots: false,
     arrows: false,
@@ -51,4 +62,6 @@ $('.testimonials-intro .slider').slick({
 });
 $('.no-fouc').removeClass('no-fouc');
 JS;
-$this->registerJs($ready);
+        $this->registerJs($ready);
+    }
+//}
