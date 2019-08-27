@@ -67,6 +67,7 @@ $this->registerMetaTag([
         //} catch (Throwable $t) {
         //}
         ?>
+        <div class="technologies-used"></div>
     </div>
 <?php
 
