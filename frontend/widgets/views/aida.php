@@ -107,7 +107,7 @@ JS;
                     aidaApp.closeTawk();
                 }
                 Tawk_API.onChatStarted = function () {
-                    aidaApp.closeTawk();s
+                    aidaApp.closeTawk();
                 }
                 Tawk_API.onChatMinimized = function () {
                     aidaApp.closeTawk();
