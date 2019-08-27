@@ -8,6 +8,9 @@
  * Time: 11:09 AM
  */
 
+use cnd\cms\models\activerecords\Content;
+use yii\web\View;
+
 $tableName = Content::getTableSchema()->name;
 
 $cid = Yii::$app->cms->getId('cms.category.testimonials');
