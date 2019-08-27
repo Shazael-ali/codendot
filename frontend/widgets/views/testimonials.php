@@ -14,14 +14,13 @@ use yii\web\View;
 $tableName = Content::getTableSchema()->name;
 
 $cid = Yii::$app->cms->getId('cms.category.testimonials');
-die($cid);
 
 $dependency = [
     'class' => 'yii\caching\DbDependency',
     'sql' => 'SELECT MAX(updated_at) FROM ' . $tableName . ' WHERE (category_id = ' . $cid . ' OR FIND_IN_SET("' . $cid . '",categories)>0) AND status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')',
 ];
 
-if ($this->beginCache('testimonials-' . $cid, ['dependency' => $dependency])) {
+if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependency])) {
     $testimonials = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
     if (!empty($testimonials) && is_array($testimonials)) {
         ?>
@@ -33,7 +32,7 @@ if ($this->beginCache('testimonials-' . $cid, ['dependency' => $dependency])) {
                     foreach ($testimonials as $testimonial) {
                         ?>
                         <div class="testimonial-client">
-                            <div class="text"><?= $testimonial->html ?></div>
+                            <blockquote class="text"><?= $testimonial->html ?></blockquote>
                             <div class="client">
                                 <div class="avatar">
                                     <img src="<?= $testimonial->cover ?>"

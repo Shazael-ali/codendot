@@ -58,10 +58,10 @@ $this->registerMetaTag([
             echo TeamParallax::widget();
         } catch (Throwable $t) {
         }
-        /*try {
+        try {
             echo Testimonials::widget();
         } catch (Throwable $t) {
-        }*/
+        }
         //try {
             //echo FacebookFeeds::widget();
         //} catch (Throwable $t) {
