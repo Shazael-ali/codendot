@@ -62,36 +62,38 @@ if ($this->beginCache('portfolio-' . $cid, ['dependency' => $dependency])) {
     $this->endCache();
 }
 $ready = <<< JS
-$('.portfolio-tilt').tilt({
-    reset: true
-})
-let portfolioItems = $('#portfolio .item[data-category]');
-let portfolioCategories = {};
-let  portfolioCategoriesO = [];
-portfolioItems.each(function(i, el){
-    let c = $(el).data('category');
-    let n = c.replace(/-/g,' ');
-    if(!portfolioCategories[c]){
-        portfolioCategories[c] = true;
-        portfolioCategoriesO.push(`
-            <li class="\${c}" data-category="\${c}">\${n}</li>
-        `);
-    }
-});
-$('#portfolio .categories').append(portfolioCategoriesO.join(''));
-const shuffleInstance = new Shuffle($('.grid-shuffle')[0], {
-    itemSelector: '.item-shuffle',
-});
-$(document).on("click","#portfolio .categories > li", function(){
-    if($(this).hasClass('all')){
-        shuffleInstance.filter(Shuffle.ALL_ITEMS);
-    }else{
-        shuffleInstance.filter([$(this).data('category')]);
-    }
-    $('#portfolio .categories > li.active').removeClass('active');
-    $(this).addClass('active');
-});
-$('#portfolio .categories > li:first').trigger('click');
+if($('.portfolio-tilt').length > 0){
+    $('.portfolio-tilt').tilt({
+        reset: true
+    })
+    let portfolioItems = $('#portfolio .item[data-category]');
+    let portfolioCategories = {};
+    let  portfolioCategoriesO = [];
+    portfolioItems.each(function(i, el){
+        let c = $(el).data('category');
+        let n = c.replace(/-/g,' ');
+        if(!portfolioCategories[c]){
+            portfolioCategories[c] = true;
+            portfolioCategoriesO.push(`
+                <li class="\${c}" data-category="\${c}">\${n}</li>
+            `);
+        }
+    });
+    $('#portfolio .categories').append(portfolioCategoriesO.join(''));
+    const shuffleInstance = new Shuffle($('.grid-shuffle')[0], {
+        itemSelector: '.item-shuffle',
+    });
+    $(document).on("click","#portfolio .categories > li", function(){
+        if($(this).hasClass('all')){
+            shuffleInstance.filter(Shuffle.ALL_ITEMS);
+        }else{
+            shuffleInstance.filter([$(this).data('category')]);
+        }
+        $('#portfolio .categories > li.active').removeClass('active');
+        $(this).addClass('active');
+    });
+    $('#portfolio .categories > li:first').trigger('click');
+}
 JS;
 $this->registerJs($ready);
 $fileUrl = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/js/shuffle.min.js');
