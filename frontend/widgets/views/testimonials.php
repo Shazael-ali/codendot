@@ -18,7 +18,7 @@ $dependency = [
     'sql' => 'SELECT MAX(updated_at) FROM ' . $tableName . ' WHERE (category_id = ' . $cid . ' OR FIND_IN_SET("' . $cid . '",categories)>0) AND status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')',
 ];
 
-//if ($this->beginCache('testimonials-' . $cid, ['dependency' => $dependency])) {
+if ($this->beginCache('testimonials-' . $cid, ['dependency' => $dependency])) {
     $testimonials = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
     if (!empty($testimonials) && is_array($testimonials)) {
         ?>
@@ -64,4 +64,5 @@ $('.no-fouc').removeClass('no-fouc');
 JS;
         $this->registerJs($ready);
     }
-//}
+    $this->endCache();
+}
