@@ -18402,6 +18402,10 @@
     -webkit-justify-content: center;
     -moz-justify-content: center;
     justify-content: center;
+    -webkit-flex-wrap: wrap;
+    -moz-flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
     width: 100%; }
     #portfolio .categories > li {
       list-style: none;
