@@ -89,15 +89,17 @@
 
         .name {
           position: absolute;
-          bottom: 22px;
+          bottom: 30px;
           left: 20%;
           background: $blue;
           @include font-size(1.8);
           color: $white;
-          padding: 8px 5px;
+          padding: 0 5px;
           transform: translateZ(30px);
           width: 82%;
           text-align: center;
+          height:30px;
+          line-height:30px;
           @include phone{
             bottom: 15px;
             @include font-size(1.5);
@@ -106,15 +108,17 @@
 
         .position {
           position: absolute;
-          bottom: 9px;
+          bottom: 0;
           left: 3%;
           background: $green;
-          @include font-size(1.6);
+          @include font-size(1.4);
           color: $white;
-          padding: 3px 5px;
+          padding: 0 5px;
           transform: translateZ(50px);
           width: 85%;
           text-align: center;
+          height:40px;
+          line-height:40px;
 
           @include phone{
             bottom: 5px;

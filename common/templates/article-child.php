@@ -55,11 +55,12 @@ if ($subCategoryId) {
             ]);
         } catch (\Throwable $t) {
         }
+        $count = count($articles);
         ?>
         <div id="article-child">
             <div class="container">
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-md-<?= $count > 1?'8':'12' ?>">
                         <div class="article">
                             <picture class="cover">
                                 <img src="<?= $content->cover ?>" alt="Flowers" style="width:auto;">
@@ -69,19 +70,25 @@ if ($subCategoryId) {
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <ul class="articles-list">
-                            <?php
-                            foreach ($articles as $article) {
-                                ?>
-                                <li <?= $article->id === $content->id ? 'class="active"' : '' ?>>
-                                    <?= $article->url($article->title) ?>
-                                </li>
+                    <?php
+                    if($count > 1) {
+                        ?>
+                        <div class="col-md-4">
+                            <ul class="articles-list">
                                 <?php
-                            }
-                            ?>
-                        </ul>
-                    </div>
+                                foreach ($articles as $article) {
+                                    ?>
+                                    <li <?= $article->id === $content->id ? 'class="active"' : '' ?>>
+                                        <?= $article->url($article->title) ?>
+                                    </li>
+                                    <?php
+                                }
+                                ?>
+                            </ul>
+                        </div>
+                        <?php
+                    }
+                    ?>
                 </div>
             </div>
         </div>

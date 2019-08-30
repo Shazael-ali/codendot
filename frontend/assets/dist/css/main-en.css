@@ -18815,16 +18815,18 @@
           transform: translateZ(20px) scale(0.9); }
         #team-parallax .inner-team .employee .inner-employee .name {
           position: absolute;
-          bottom: 22px;
+          bottom: 30px;
           left: 20%;
           background: #008ecd;
           font-size: 18px;
           font-size: 1.8rem;
           color: #fff;
-          padding: 8px 5px;
+          padding: 0 5px;
           transform: translateZ(30px);
           width: 82%;
           text-align: center;
+          height: 30px;
+          line-height: 30px;
           /* Custom, iPhone Retina */ }
           @media only screen and (min-width: 320px) and (max-width: 767px) {
             #team-parallax .inner-team .employee .inner-employee .name {
@@ -18833,16 +18835,18 @@
               font-size: 1.5rem; } }
         #team-parallax .inner-team .employee .inner-employee .position {
           position: absolute;
-          bottom: 9px;
+          bottom: 0;
           left: 3%;
           background: #17a95b;
-          font-size: 16px;
-          font-size: 1.6rem;
+          font-size: 14px;
+          font-size: 1.4rem;
           color: #fff;
-          padding: 3px 5px;
+          padding: 0 5px;
           transform: translateZ(50px);
           width: 85%;
           text-align: center;
+          height: 40px;
+          line-height: 40px;
           /* Custom, iPhone Retina */ }
           @media only screen and (min-width: 320px) and (max-width: 767px) {
             #team-parallax .inner-team .employee .inner-employee .position {

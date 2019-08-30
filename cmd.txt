@@ -11,3 +11,5 @@ D:\jawdat\apps\ngrok.exe http -host-header=rewrite localhost:2007
 php -d memory_limit=-1 composer update -vvv --profile --ignore-platform-reqs --prefer-dist
 
 php -d memory_limit=-1 /opt/cpanel/composer/bin/composer update -vvv --profile --ignore-platform-reqs --prefer-dist
+
+php yii cache/flush-all

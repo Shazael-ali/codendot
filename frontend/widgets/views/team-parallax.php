@@ -39,8 +39,8 @@ if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
                     <div class="employee">
                         <div class="inner-employee team-tilt">
                             <div class="avatar" style="<?= $style ?>"></div>
-                            <h3 class="name"><?= $employee->title ?></h3>
-                            <h4 class="position"><?= $employee->attr('role') ?></h4>
+                            <h3 class="name"><span class="middle"><?= $employee->title ?></span></h3>
+                            <h4 class="position"><span class="middle"><?= $employee->attr('role') ?></span></h4>
                         </div>
                     </div>
                     <?php
