@@ -1,0 +1,21 @@
+.page-title {
+  position: relative;
+  height:auto;
+  .inner-page-title {
+    position: relative;
+    min-height: 200px;
+    background: $blue;
+    @include flexbox;
+    @include align-items(center);
+    @include justify-content(center);
+    .title {
+      color: $white;
+      margin: 0;
+      padding: 0;
+      @include font-size(3.2);
+      font-family: 'Roboto Slab', serif;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  }
+}

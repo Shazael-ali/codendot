@@ -1,0 +1,151 @@
+#testimonials {
+  position: relative;
+  padding: 50px 0 200px;
+  background:$lightBlue;
+
+  * {
+    @include selection(none);
+  }
+
+  .big-title-2 {
+    font-family: 'Roboto Slab', serif;
+    color: $black;
+    font-size: 14px;
+    padding: 10px 0 50px 0;
+    text-transform: uppercase;
+    text-align: center;
+
+    @include phone {
+      padding: 0 0 30px;
+    }
+  }
+
+  .big-title-2 b {
+    color: $blue;
+    font-size: 26px;
+    font-family: 'Roboto Slab', serif;
+    font-weight: bold;
+    @include font-size(3.6);
+
+    @include phone {
+      @include font-size(2.4);
+    }
+  }
+
+  .testimonials-intro {
+    position: relative;
+
+    .slider {
+      max-width: 50%;
+      position: relative;
+      margin: 0 auto;
+
+      @include phone {
+        max-width: 95%;
+      }
+
+      .testimonial-client {
+        position: relative;margin:0 10px;
+        &:focus{outline:none;}
+
+        .text {
+          background: $white;
+          position: relative;
+          padding: 25px;
+          border: none;
+          text-align:justify;
+          color:$black;
+
+          &:before {
+            content: "";
+            display: block;
+            position: absolute;
+            background:transparent;
+            left:50%;
+            bottom:-30px;
+            border:15px solid transparent;
+            border-top:15px solid $white;
+            transform:translateX(-50%);
+          }
+        }
+
+        .client {
+          position: relative;
+          @include flexbox;
+          @include flex-direction(row);
+          padding-top:10px;
+          @include justify-content(center);
+          @include align-content(center);
+          @include flex-wrap(wrap);
+
+          .avatar {
+            width: 60px;
+            min-width: 60px;
+            height: auto;
+            overflow: hidden;
+
+            img {
+              display: block;
+              width: 100%;
+              border-radius:5px;
+            }
+          }
+
+          .info {
+            position: relative;
+            @include flexbox;
+            @include flex-direction(column);
+
+            .name {
+              position: relative;
+              color: $blue;
+              @include font-size(1.8);
+              margin: 0;
+              padding: 0 8px 5px;
+            }
+
+            .position {
+              position: relative;
+              color: $black;
+              @include font-size(1.6);
+              margin: 0;
+              padding: 0 8px 5px;
+            }
+
+            .project {
+              position: relative;
+              color: $red;
+              @include font-size(1.4);
+              margin: 0;
+              padding: 0 8px 5px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &:before {
+    -webkit-background-size: 3000px 62px;
+    background-size: 3000px 62px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    content: '';
+    display: block;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    visibility: visible;
+    z-index: 10;
+    background-image: url("#{$images}/lightblue.svg");
+    height: 62px;
+    top: -58px;
+  }
+
+  @include phone{
+    padding: 50px 0;
+    &:before{
+      display:none;
+    }
+  }
+}

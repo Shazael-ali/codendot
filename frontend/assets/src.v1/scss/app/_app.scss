@@ -1,0 +1,494 @@
+html, body {
+  direction: $direction;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: 100%;
+  min-height: 100%;
+  background: $white;
+  font-family: $font-family, sans-serif;
+
+  @include phone {
+    height: auto;
+  }
+}
+
+.app-root {
+  position: relative;
+  @include flexbox;
+  @include flex-direction(column);
+  min-height: 100vh;
+  padding-top: 100px;
+  box-sizing: border-box;
+  transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+  @include phone {
+    padding-top: 0;
+  }
+
+  .header-wrapper {
+    min-height: $header-height;
+    position: fixed;
+    z-index: 9;
+    padding: 0 100px;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: $white;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    @include phone {
+      position: relative;
+      padding: 0;
+    }
+
+    .logo {
+      height: $header-height;
+      background: url('#{$images}/logo.png') no-repeat left center;
+      background-size: auto 70px;
+      display: block;
+      width: 100%;
+      transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+      @include phone {
+        background-position: center;
+        background-size: auto 50%;
+      }
+    }
+
+    .btn-navbar {
+      display: none;
+      @include phone {
+        display: block;
+        position: fixed;
+        top: 65px;
+        #{$left}: 0;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        margin: 0;
+        line-height: 36px;
+        text-align: center;
+        border-radius: 0;
+        @include font-size(2.4);
+        z-index: 9999;
+        background: rgba($blue, 0.5);
+        color: $white;
+        border: none;
+        border-top-#{$right}-radius: 3px;
+        border-bottom-#{$right}-radius: 3px;
+        &:focus {
+          outline: none;
+        }
+      }
+    }
+
+    .navbar-nav {
+      margin-#{$right}: 0;
+      margin-#{$left}: 0;
+
+      > li, > li.open {
+        position: relative;
+        float: $left;
+
+        > a {
+          height: $header-height;
+          line-height: $header-height;
+          padding: 0 18px;
+          color: $black;
+          @include font-size(1.5);
+          background: transparent;
+          position: relative;
+          z-index: 0;
+          font-weight: 500;
+
+          &:hover, &:focus, &:active {
+            background: transparent;
+            color: $blue;
+            @include phone {
+              background: $white;
+            }
+          }
+
+          > .sub-a-link-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: block;
+          }
+
+          @include phone {
+            @include flex(auto);
+            height: auto;
+            line-height: 1;
+            padding: 0 25px;
+            text-align: center;
+            border-bottom: 1px solid $lightBlue;
+            @include justify-content(center);
+            @include flexbox;
+            @include flex-direction(column);
+            @include font-size(1.6);
+            background: $white;
+            width: 80%;
+            position: relative;
+            margin: 0 auto;
+            font-family: 'Roboto Slab', serif;
+            text-transform: uppercase;
+            color: darken($lightBlue, 25%);
+            .caret {
+              display: none;
+            }
+            &:before {
+              content: "";
+              display: block;
+              position: absolute;
+              bottom: 0;
+              #{$left}: 50%;
+              transform: translateX(-50%);
+              width: 10%;
+              height: 2px;
+              background: $lightBlue;
+            }
+
+            &:after {
+              content: "";
+              display: block;
+              position: absolute;
+              top: 0;
+              #{$left}: 50%;
+              transform: translateX(-50%);
+              width: 10%;
+              height: 2px;
+              background: $lightBlue;
+            }
+          }
+        }
+
+        &.active {
+          > a {
+            color: $blue;
+
+            /*&:before {
+              content: "";
+              display: block;
+              bottom: 20%;
+              left:50%;
+              width: 60%;
+              height: 2px;
+              transform: translateX(-50%);
+              background: $black;
+              position:absolute;
+            }*/
+          }
+        }
+
+        > ul {
+          border-top: 2px solid $blue;
+          top: ($header-height / 2) + 20px;
+
+          > li {
+            > a {
+              padding: 0 15px;
+              height: 40px;
+              line-height: 40px;
+              color: $black;
+              text-transform: uppercase;
+              background: transparent;
+
+              &:hover, &:focus, &:active {
+                background: transparent;
+                color: $blue;
+              }
+
+              @include phone {
+                padding: 10px 25px;
+                height: auto;
+                line-height: 1;
+                text-align: #{$left};
+                position: relative;
+              }
+            }
+          }
+
+          @include phone {
+            display: block !important;
+            position: relative;
+            top: 0;
+            border: none;
+            width: 100%;
+            box-shadow: none !important;
+            background: #fafafa;
+            margin: 10px 0;
+          }
+        }
+
+        @include phone {
+          margin: 0;
+          padding: 0 5px !important;
+          height: auto;
+          line-height: 1;
+          float: none;
+          @include flexbox;
+          @include flex-direction(column);
+          @include flex(1);
+          background: $white;
+          max-height: 50px;
+          &:first-child {
+            padding-top: 5px !important;
+
+            > a {
+              &:after {
+                display: none;
+              }
+            }
+          }
+          &:last-child {
+            padding-bottom: 5px !important;
+
+            > a {
+              border-bottom: none;
+
+              &:before {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+
+      @include phone {
+        position: fixed;
+        top: 0;
+        #{$left}: 0;
+        width: 0;
+        height: 100%;
+        background: $white;
+        box-shadow: 0 0 5px $black;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        z-index: 99999;
+        @include flexbox;
+        @include flex-direction(column);
+        @include justify-content(center);
+      }
+
+      .dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0; // remove the gap so it doesn't close
+      }
+    }
+  }
+
+  .body-wrapper {
+    position: relative;
+    z-index: 5;
+    @include flex(auto);
+  }
+
+  .footer-wrapper {
+    position: relative;
+    z-index: 6;
+    padding: 50px 0 25px;
+
+    @include phone {
+      padding-bottom:90px;
+    }
+
+    .logo {
+      min-height: 100px;
+      display: block;
+      position: relative;
+      z-index: 3;
+
+      &:before {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 100%;
+        #{$left}: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 1px;
+        background: #6b6b6b;
+        z-index: 1;
+      }
+
+      &:after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: $white;
+        #{$left}: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        background: url('#{$images}/logo-footer.png') no-repeat center $white;
+      }
+
+      & + .row {
+        position: relative;
+        margin-top: -50px;
+        z-index: 10;
+        @include phone {
+          margin-top: 0;
+        }
+      }
+    }
+
+    .copyright {
+      height: 50px;
+      line-height: 50px;
+      color: $black;
+      @include font-size(1.4);
+
+      .name {
+        font-weight: 500;
+      }
+
+      @include phone {
+        text-align: center;
+      }
+    }
+
+    .social {
+      position: relative;
+      height: 50px;
+
+      &:after {
+        content: "";
+        display: block;
+        clear: both;
+      }
+
+      > ul {
+        margin: 0;
+        padding: 0;
+        height: 50px;
+        float: $right;
+        border-radius: 15px;
+        overflow: hidden;
+
+        &:after {
+          content: "";
+          display: block;
+          clear: both;
+        }
+
+        > li {
+          list-style: none;
+          float: $left;
+
+          > a {
+            display: block;
+            height: 50px;
+            line-height: 50px;
+            width: 50px;
+            color: $black;
+            text-align: center;
+            @include font-size(2);
+
+            &:hover, &:focus {
+              color: $blue;
+            }
+          }
+        }
+
+        @include phone {
+          float: none;
+        }
+      }
+
+      @include phone {
+        @include flexbox;
+        @include flex-direction(row);
+        @include justify-content(center);
+      }
+    }
+  }
+}
+
+body.page-site-index {
+  .header-wrapper {
+    @include phone {
+      background-color: $lightBlue;
+    }
+  }
+
+  .footer-wrapper {
+    &:before {
+      -webkit-background-size: 3000px 108px;
+      background-size: 3000px 108px;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      content: '';
+      display: block;
+      left: 0;
+      position: absolute;
+      width: 100%;
+      visibility: visible;
+      z-index: 10;
+      background-image: url("#{$images}/footer-white-top.svg");
+      height: 182px;
+      top: -180px;
+    }
+
+    @include phone {
+      &:before {
+        display: none;
+      }
+    }
+  }
+}
+
+body.header-min {
+  .app-root {
+    padding-top: 50px;
+    @include phone {
+      padding-top: 0;
+    }
+
+    .header-wrapper {
+      min-height: 50px;
+      box-shadow: 0 0 2px $black;
+      @include phone {
+        min-height: $header-height;
+        box-shadow: none;
+      }
+
+      .logo {
+        height: 50px;
+        background-size: auto 40px;
+        @include phone {
+          height: $header-height;
+          background-size: auto 50%;
+        }
+      }
+
+      .navbar-nav {
+        > li, > li.open {
+          a {
+            height: 50px;
+            line-height: 50px;
+            @include phone {
+              height: $header-height;
+              line-height: $header-height;
+              height: auto !important;
+              line-height: 1 !important;
+            }
+          }
+        }
+      }
+    }
+  }
+}
