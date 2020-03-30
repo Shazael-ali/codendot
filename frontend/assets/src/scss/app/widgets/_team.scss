@@ -1,0 +1,55 @@
+#team {
+  position: relative;
+  background: $white;
+
+  .col-md-4 {
+    &:nth-child(1),
+    &:nth-child(2),
+    &:nth-child(3) {
+      margin-top: 0 !important;
+    }
+
+    &:not(:nth-child(1)),
+    &:not(:nth-child(2)),
+    &:not(:nth-child(3)) {
+      margin-top: 30px;
+    }
+  }
+
+  .employee {
+    position: relative;
+
+    .image {
+      padding-top: 63.2%;
+      display: block;
+      background-position: top center;
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+    }
+
+    .info {
+      padding-top: 10px;
+      .name {
+        color: $black;
+        @include font-size(2);
+        font-weight: bold;
+        margin: 0;
+        padding: 0;
+      }
+
+      .role {
+        color: $black;
+        @include font-size(1.7);
+        margin: 0;
+        padding: 0;
+        text-transform: uppercase;
+      }
+
+      .description {
+        color: $black;
+        @include font-size(1.5);
+        margin: 15px 0;
+      }
+    }
+  }
+}

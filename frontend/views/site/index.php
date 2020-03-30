@@ -10,6 +10,7 @@ use frontend\widgets\Intro;
 use frontend\widgets\Portfolio;
 use frontend\widgets\Projects;
 use frontend\widgets\Services;
+use frontend\widgets\Team;
 use frontend\widgets\TeamParallax;
 use frontend\widgets\Testimonials;
 use frontend\widgets\WorkProcess;
@@ -59,6 +60,10 @@ $this->registerMetaTag([
                 'title' => 'Codendot Products',
                 'categoryId' => 'cms.category.products',
             ]);
+        } catch (Throwable $t) {
+        }
+        try {
+            echo Team::widget();
         } catch (Throwable $t) {
         }
         /*try {

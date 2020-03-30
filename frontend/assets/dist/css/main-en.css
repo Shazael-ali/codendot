@@ -17431,10 +17431,46 @@ body.page-site-index .social-menu:not(.dark) > li > a {
 
 .projects {
   position: relative; }
-  .projects .col-md-4:nth-child(1), .projects .col-md-4:nth-child(2), .projects .col-md-4:nth-child(3) {
-    padding-top: 0 !important; }
-  .projects .col-md-4:not(:nth-child(1)), .projects .col-md-4:not(:nth-child(2)), .projects .col-md-4:not(:nth-child(3)) {
-    padding-top: 30px; }
+  .projects.tagged .heading {
+    margin-bottom: 25px; }
+  .projects .tags-filter {
+    margin: 0 0 20px 0;
+    padding: 0;
+    display: block;
+    display: -webkit-inline-box;
+    display: -webkit-inline-flex;
+    display: -moz-inline-flex;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: horizontal;
+    -webkit-flex-direction: row;
+    -moz-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    height: 50px; }
+    .projects .tags-filter > li {
+      list-style: none;
+      height: 50px; }
+      .projects .tags-filter > li:not(:nth-child(1)) {
+        padding-left: 25px; }
+      .projects .tags-filter > li > a {
+        text-decoration: none;
+        color: #222;
+        display: block;
+        font-size: 21px;
+        font-size: 2.1rem;
+        height: 50px;
+        font-weight: bold;
+        text-transform: uppercase; }
+        .projects .tags-filter > li > a.active {
+          color: #008ecd; }
+  .projects .project-wrapper {
+    transition: all .5s; }
+    .projects .project-wrapper.padding {
+      padding-top: 30px; }
+    .projects .project-wrapper .hidden {
+      display: none; }
   .projects .project {
     padding-top: 100%;
     width: 100%;
@@ -17558,6 +17594,43 @@ body.page-site-index .social-menu:not(.dark) > li > a {
     right: 30px; }
   to {
     right: 20px; } }
+#team {
+  position: relative;
+  background: #fff; }
+  #team .col-md-4:nth-child(1), #team .col-md-4:nth-child(2), #team .col-md-4:nth-child(3) {
+    margin-top: 0 !important; }
+  #team .col-md-4:not(:nth-child(1)), #team .col-md-4:not(:nth-child(2)), #team .col-md-4:not(:nth-child(3)) {
+    margin-top: 30px; }
+  #team .employee {
+    position: relative; }
+    #team .employee .image {
+      padding-top: 63.2%;
+      display: block;
+      background-position: top center;
+      background-repeat: no-repeat;
+      background-size: 100% auto; }
+    #team .employee .info {
+      padding-top: 10px; }
+      #team .employee .info .name {
+        color: #222;
+        font-size: 20px;
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 0;
+        padding: 0; }
+      #team .employee .info .role {
+        color: #222;
+        font-size: 17px;
+        font-size: 1.7rem;
+        margin: 0;
+        padding: 0;
+        text-transform: uppercase; }
+      #team .employee .info .description {
+        color: #222;
+        font-size: 15px;
+        font-size: 1.5rem;
+        margin: 15px 0; }
+
 /* No files to import found in pages**\/** */
 html, body {
   direction: ltr; }

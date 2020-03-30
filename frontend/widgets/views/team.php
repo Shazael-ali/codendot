@@ -11,6 +11,7 @@
  */
 
 use cnd\cms\models\activerecords\Content;
+use frontend\widgets\Heading;
 use yii\web\View;
 
 $tableName = Content::getTableSchema()->name;
@@ -28,20 +29,32 @@ if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
     if (!empty($team) && is_array($team)) {
         ?>
         <div id="team">
-            <div class="big-title">the guys behind the scene!<br><b>Our team</b></div>
-            <div class="inner-team">
-                <div class="team-scroller">
+            <div class="container">
+                <?php
+                try {
+                    echo Heading::widget(['title' => 'Our Geek Crew']);
+                } catch (\Throwable $t) {
+                }
+                ?>
+                <div class="row">
                     <?php
                     foreach ($team as $employee) {
                         ?>
-                        <div class="employee">
-                            <div class="inner-employee">
+                        <div class="col-md-4">
+                            <div class="employee">
                                 <div class="image"
-                                     style="background:url(<?= $employee->cover ?>) no-repeat top center; background-size:100% auto;">
+                                     style="background-image:url(<?= $employee->cover ?>);">
                                 </div>
                                 <div class="info">
                                     <h3 class="name"><span class="middle"><?= $employee->title ?></span></h3>
                                     <h4 class="role"><span class="middle"><?= $employee->attr('role') ?></span></h4>
+                                    <?php
+                                    if($employee->excerpt){
+                                        ?>
+                                        <p class="description"><?= $employee->excerpt ?></p>
+                                        <?php
+                                    }
+                                    ?>
                                 </div>
                             </div>
                         </div>

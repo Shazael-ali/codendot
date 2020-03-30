@@ -51,22 +51,26 @@ $(document).ready(function () {
         }
     });
 
-    /*const ie = (function(){
-
-        var undef,
-            v = 3,
-            div = document.createElement('div'),
-            all = div.getElementsByTagName('i');
-
-        while (
-            div.innerHTML = '<!--[if gt IE ' + (++v) + ']><i></i><![endif]-->',
-                all[0]
-            );
-
-        return v > 4 ? v : undef;
-
-    }());
-    console.log('ie', ie);*/
+    $('.projects .tags-filter a').on('click', function (event) {
+        event.preventDefault();
+        const id = parseInt($(this).data('id'));
+        if (id > 0) {
+            $(this).parents('.projects').find('.project-wrapper').not('[tag-' + id + ']').addClass('hidden');
+            $(this).parents('.projects').find('.project-wrapper[tag-' + id + ']').removeClass('hidden');
+        } else {
+            $(this).parents('.projects').find('.project-wrapper').removeClass('hidden');
+        }
+        $(this).parents('.tags-filter').find('a.active').removeClass('active');
+        $(this).addClass('active');
+        $(this).parents('.projects').find('.project-wrapper:visible').each(function(i){
+            if(i > 2){
+                $(this).addClass('padding');
+            }else{
+                $(this).removeClass('padding');
+            }
+        })
+    });
+    $('.projects .tags-filter li:first a').trigger('click');
 });
 
 function isMobile() {
@@ -134,12 +138,12 @@ function countLines(textarea) {
     return result;
 }
 
-function uuid(){
+function uuid() {
     var dt = new Date().getTime();
-    var uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-        var r = (dt + Math.random()*16)%16 | 0;
-        dt = Math.floor(dt/16);
-        return (c=='x' ? r :(r&0x3|0x8)).toString(16);
+    var uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        var r = (dt + Math.random() * 16) % 16 | 0;
+        dt = Math.floor(dt / 16);
+        return (c == 'x' ? r : (r & 0x3 | 0x8)).toString(16);
     });
     return uuid;
 }
