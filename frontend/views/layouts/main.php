@@ -125,19 +125,19 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
                 <div class="col-md-7">
                     <ul class="menu">
                         <li>
-                            <?= Html::a('Home', Yii::$app->homeUrl) ?>
+                            <?= Html::a('Home', Yii::$app->homeUrl . '#intro', ['class' => 'scroll-link']) ?>
                         </li>
                         <li>
-                            <?= Html::a('About', Yii::$app->homeUrl.'#about-us') ?>
+                            <?= Html::a('About', Yii::$app->homeUrl . '#about-us', ['class' => 'scroll-link']) ?>
                         </li>
                         <li>
-                            <?= Html::a('Services', Yii::$app->homeUrl.'#services') ?>
+                            <?= Html::a('Services', Yii::$app->homeUrl . '#services', ['class' => 'scroll-link']) ?>
                         </li>
                         <li>
-                            <?= Html::a('Portfolio', Yii::$app->homeUrl.'#portfolio') ?>
+                            <?= Html::a('Portfolio', Yii::$app->homeUrl . '#portfolio', ['class' => 'scroll-link']) ?>
                         </li>
                         <li>
-                            <?= Html::a('Team', Yii::$app->homeUrl.'#team') ?>
+                            <?= Html::a('Team', Yii::$app->homeUrl . '#team', ['class' => 'scroll-link']) ?>
                         </li>
                         <li>
                             <?= Html::a('Contact', ['/site/contact']) ?>
@@ -166,10 +166,10 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
     <section class="body-wrapper">
         <?= $content ?>
     </section>
-    <footer class="footer-wraper">
+    <footer class="footer-wrapper">
         <div class="container">
             <div class="col-md-3">
-                <a href="/" class="logo"></a>
+                <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
                 <div class="phrase">A fast growing technology agency proofing success with big accomplishments</div>
             </div>
             <div class="col-md-7">

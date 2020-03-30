@@ -9,7 +9,7 @@
  */
 
 ?>
-<div class="intro-section">
+<div class="intro-section" id="intro">
     <video autoplay muted loop>
         <source src="videos/intro.mp4" type="video/mp4">
     </video>

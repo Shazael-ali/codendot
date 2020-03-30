@@ -15,18 +15,18 @@ use frontend\widgets\TeamParallax;
 use frontend\widgets\Testimonials;
 use frontend\widgets\WorkProcess;
 
-$this->title = Setting::get('home.title','website development Lebanon,mobile apps,applications,ecommerce,chatbot');
+$this->title = Setting::get('home.title', 'website development Lebanon,mobile apps,applications,ecommerce,chatbot');
 $this->registerMetaTag([
     'name' => 'title',
-    'content' => Setting::get('seo.title','website development Lebanon,mobile apps,applications,ecommerce,chatbot')
+    'content' => Setting::get('seo.title', 'website development Lebanon,mobile apps,applications,ecommerce,chatbot')
 ]);
 $this->registerMetaTag([
     'name' => 'description',
-    'content' => Setting::get('seo.description','Codendot is a web design company located in Lebanon provides ecommerce solutions, website development, customized web solutions, mobile applications, mobile apps, SEO and hosting services')
+    'content' => Setting::get('seo.description', 'Codendot is a web design company located in Lebanon provides ecommerce solutions, website development, customized web solutions, mobile applications, mobile apps, SEO and hosting services')
 ]);
 $this->registerMetaTag([
     'name' => 'keywords',
-    'content' => Setting::get('seo.keywords','web development,mobile apps,ecommerce,mobile app ecommerce,SEO,customized web solutions,hosting,mobile applications,chatbot,graphic design,Lebanon,beirut,uae,dubai,ksa,riyadh')
+    'content' => Setting::get('seo.keywords', 'web development,mobile apps,ecommerce,mobile app ecommerce,SEO,customized web solutions,hosting,mobile applications,chatbot,graphic design,Lebanon,beirut,uae,dubai,ksa,riyadh')
 ]);
 
 ?>
@@ -85,12 +85,17 @@ $this->registerMetaTag([
 <?php
 
 $ready = <<< JS
-$('.footer-logo').on('click', function(e){
+let viaLink = false;
+$('.footer-wrapper .logo').on('click', function(e){
     e.preventDefault();
-    $("html, body").animate({ scrollTop: 0 }, 1000); 
+    viaLink = true;
+    $("html, body").animate({ scrollTop: 0 }, 1000, () => {
+        viaLink = false;
+    });
 });
 $('.scroll-link').on('click', function(e){
     e.preventDefault();
+    viaLink = true;
     scrollTo($(this).attr('href'), $(this));
 });
 let scrollTo = function(url, el = null){
@@ -99,20 +104,42 @@ let scrollTo = function(url, el = null){
     if(index >= 0){
         hash = url.substring(index);
     }
-    /*if(!hash){
-        hash = '#intro';
-    }*/
     if($(hash).length > 0){
         if(!el){
             el = $('.navbar-nav a[href*="'+hash+'"]');
         }
         let y = $(hash).offset().top;
-        $("html, body").animate({ scrollTop: y - 50 }, 1000); 
+        if(y === $('.header-wrapper').outerHeight()){
+            y = 0;
+        }
+        $("html, body").animate({ scrollTop: y }, 1000, () => {
+            viaLink = false;
+        }); 
         $('.navbar-nav .active').removeClass('active');
         el.parent().addClass('active');
         window.history.pushState({}, $('title').text(), url);
     }
 };
+/*let scrollDirection = 'down';
+let previousScroll = 0;
+$(window).scroll(function () {
+    let weight = $(window).scrollTop();
+    if(Math.abs(previousScroll - weight) > 1){
+        if (weight > previousScroll){
+           scrollDirection = 'down';
+       } else {
+          scrollDirection = 'up';
+       }
+        if(!viaLink){
+            console.log(weight,' > ',0,' && ',weight,' < ',$(window).height(),' && ',scrollDirection,' === down');
+            if(weight > 0 && weight < $(window).height() && scrollDirection === 'down'){
+                scrollTo('#about-us', $('#about-us'));
+            }
+        }
+        previousScroll = weight;
+    }
+});*/
+
 scrollTo(document.location.href);
 JS;
 $this->registerJs($ready);

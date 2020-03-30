@@ -17838,11 +17838,11 @@ body {
     -moz-flex: auto;
     -ms-flex: auto;
     flex: auto; }
-  .app-root .footer-wraper {
+  .app-root .footer-wrapper {
     position: relative;
     padding: 25px 0;
     z-index: 6; }
-    .app-root .footer-wraper .logo {
+    .app-root .footer-wrapper .logo {
       display: -webkit-box;
       display: -webkit-flex;
       display: -moz-flex;
@@ -17858,27 +17858,27 @@ body {
       min-height: 70px;
       background: url("../images/logo.svg") no-repeat left center;
       background-size: 70% auto; }
-      .app-root .footer-wraper .logo:hover, .app-root .footer-wraper .logo:focus, .app-root .footer-wraper .logo:focus-within, .app-root .footer-wraper .logo:active {
+      .app-root .footer-wrapper .logo:hover, .app-root .footer-wrapper .logo:focus, .app-root .footer-wrapper .logo:focus-within, .app-root .footer-wrapper .logo:active {
         outline: none; }
-    .app-root .footer-wraper .phrase {
+    .app-root .footer-wrapper .phrase {
       text-align: left;
       font: Regular 12px/17px Maven Pro;
       letter-spacing: 0;
       color: #707070;
       padding: 25px 0; }
-    .app-root .footer-wraper .powered {
+    .app-root .footer-wrapper .powered {
       text-align: center;
       font: Regular 12px/17px Maven Pro;
       letter-spacing: 0;
       color: #707070; }
-    .app-root .footer-wraper .link {
+    .app-root .footer-wrapper .link {
       display: block;
       text-decoration: none;
       text-align: right;
       font: Regular 12px/17px Maven Pro;
       letter-spacing: 0;
       color: #707070; }
-      .app-root .footer-wraper .link:hover, .app-root .footer-wraper .link:focus {
+      .app-root .footer-wrapper .link:hover, .app-root .footer-wrapper .link:focus {
         outline: none;
         color: #008ecd; }
 
