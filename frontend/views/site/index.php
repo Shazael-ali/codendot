@@ -8,6 +8,7 @@ use frontend\widgets\Clients;
 use frontend\widgets\FacebookFeeds;
 use frontend\widgets\Intro;
 use frontend\widgets\Portfolio;
+use frontend\widgets\Projects;
 use frontend\widgets\Services;
 use frontend\widgets\TeamParallax;
 use frontend\widgets\Testimonials;
@@ -42,15 +43,25 @@ $this->registerMetaTag([
             echo Services::widget();
         } catch (Throwable $t) {
         }
-        try {
+        /*try {
             echo WorkProcess::widget();
         } catch (Throwable $t) {
-        }
+        }*/
         try {
-            echo Portfolio::widget();
+            echo Projects::widget([
+                'title' => 'Featured Projects',
+                'categoryId' => 'cms.category.projects',
+            ]);
         } catch (Throwable $t) {
         }
         try {
+            echo Projects::widget([
+                'title' => 'Codendot Products',
+                'categoryId' => 'cms.category.products',
+            ]);
+        } catch (Throwable $t) {
+        }
+        /*try {
             echo Clients::widget();
         } catch (Throwable $t) {
         }
@@ -61,7 +72,7 @@ $this->registerMetaTag([
         try {
             echo Testimonials::widget();
         } catch (Throwable $t) {
-        }
+        }*/
         //try {
             //echo FacebookFeeds::widget();
         //} catch (Throwable $t) {

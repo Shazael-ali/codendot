@@ -1,0 +1,7 @@
+.heading{
+  position:relative;
+  margin: 50px 0;
+  color: $blue;
+  @include font-size(3.5);
+  font-weight:bold;
+}

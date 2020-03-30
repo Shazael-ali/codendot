@@ -117,22 +117,48 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
 </div>
 <main class="app-root" itemscope itemtype="https://schema.org/WebPage">
     <header class="header-wrapper">
-        <div class="container-fluid">
+        <div class="container">
             <div class="row">
-                <div class="col-md-4 col-xs-12">
-                    <?= Html::a('<span class="sr-only">Logo</span>', Yii::$app->homeUrl, ['class' => 'logo']) ?>
+                <div class="col-md-3">
+                    <a href="/" class="logo"></a>
                 </div>
-                <div class="col-md-8 col-xs-12">
-                    <?php
-                    try {
-                        echo Nav::widget([
-                            'options' => ['class' => 'navbar-nav navbar-nav-header navbar-' . (Yii::$app->language == 'ar' ? 'left' : 'right')],
-                            'items' => $menuItems,
-                        ]);
-                        echo '<button type="button" class="btn btn-default btn-navbar btn-navbar-' . (Yii::$app->language == 'ar' ? 'left' : 'right') . '"><i class="fa fa-bars" aria-hidden="true"></i><span class="sr-only">Navigation Button</span></button>';
-                    } catch (\Throwable $t) {
-                    }
-                    ?>
+                <div class="col-md-7">
+                    <ul class="menu">
+                        <li>
+                            <a href="/">Home</a>
+                        </li>
+                        <li>
+                            <a href="/#about-us">About</a>
+                        </li>
+                        <li>
+                            <a href="/#services">Services</a>
+                        </li>
+                        <li>
+                            <a href="/#portfolio">Portfolio</a>
+                        </li>
+                        <li>
+                            <a href="/#team">Team</a>
+                        </li>
+                        <li>
+                            <a href="/cms/contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <ul class="social-menu">
+                        <li>
+                            <a href="#" class="mdi mdi-linkedin"></a>
+                        </li>
+                        <li>
+                            <a href="#" class="mdi mdi-facebook"></a>
+                        </li>
+                        <li>
+                            <a href="#" class="mdi mdi-instagram"></a>
+                        </li>
+                        <li>
+                            <a href="#" class="mdi mdi-twitter"></a>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -140,35 +166,41 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
     <section class="body-wrapper">
         <?= $content ?>
     </section>
-    <footer class="footer-wrapper">
+    <footer class="footer-wraper">
         <div class="container">
-            <?= Html::a('<span class="sr-only">Logo</span>', Yii::$app->homeUrl, ['class' => 'logo footer-logo']) ?>
-            <div class="row">
-                <div class="col-lg-6 col-sm-12 col-xs-12">
-                    <div class="copyright">
-                        <span class="middle">© <?= date('Y') ?> <span class="name">Codendot</span>. All rights reserved.</span>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-sm-12 col-xs-12">
-                    <div class="social">
-                        <ul>
-                            <li>
-                                <a href="<?= Setting::get('facebook', 'https://www.facebook.com/CodenDot') ?>"
-                                   target="_blank" class="facebook" rel="noreferrer">
-                                    <i class="fa fa-facebook hvr-icon-buzz-out"></i>
-                                    <span class="sr-only">Facebook Page Button</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="<?= Setting::get('twitter', 'http://www.twitter.com/#!/codendot/') ?>"
-                                   target="_blank" class="twitter" rel="noreferrer">
-                                    <i class="fa fa-twitter hvr-icon-buzz-out"></i>
-                                    <span class="sr-only">Twitter Page Button</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="col-md-3">
+                <a href="/" class="logo"></a>
+                <div class="phrase">A fast growing technology agency proofing success with big accomplishments</div>
+            </div>
+            <div class="col-md-7">
+
+            </div>
+            <div class="col-md-2">
+
+            </div>
+        </div>
+        <div class="container">
+            <div class="col-md-3">
+                <ul class="social-menu dark">
+                    <li>
+                        <a href="#" class="mdi mdi-linkedin"></a>
+                    </li>
+                    <li>
+                        <a href="#" class="mdi mdi-facebook"></a>
+                    </li>
+                    <li>
+                        <a href="#" class="mdi mdi-instagram"></a>
+                    </li>
+                    <li>
+                        <a href="#" class="mdi mdi-twitter"></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-7">
+
+            </div>
+            <div class="col-md-2">
+
             </div>
         </div>
     </footer>

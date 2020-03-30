@@ -1,0 +1,56 @@
+.social-menu {
+  margin: 0;
+  padding: 0;
+  @include flexbox;
+  @include flex-direction(row);
+  width: 100%;
+  min-width: 100%;
+  min-height: $header-height;
+  > li {
+    list-style: none;
+    flex: 1 1 0;
+    min-height: $header-height;
+    > a {
+      text-decoration: none;
+      color: $black;
+      min-height: $header-height;
+      @include flexbox;
+      @include flex-direction(column);
+      @include justify-content(center);
+      @include align-items(center);
+      @include font-size(1.4);
+      transition: all .5s;
+      &:hover,
+      &:focus,
+      &:focus-within,
+      &:active {
+        outline: none;
+        transform: scale(1.2);
+      }
+    }
+  }
+  &.dark{
+    @include inline-flex;
+    width: auto;
+    min-width: auto;
+    min-height: auto;
+    > li{
+      padding-right: 10px;
+      min-height: auto;
+      > a{
+        @include align-items(flex-start);
+        min-height: auto;
+      }
+    }
+  }
+}
+
+body.page-site-index {
+  .social-menu:not(.dark) {
+    > li {
+      > a {
+        color: $white;
+      }
+    }
+  }
+}
