@@ -9,6 +9,7 @@
  */
 
 use cnd\cms\models\activerecords\Content;
+use frontend\widgets\Heading;
 use yii\web\View;
 
 $tableName = Content::getTableSchema()->name;
@@ -20,28 +21,36 @@ $dependency = [
     'sql' => 'SELECT MAX(updated_at) FROM ' . $tableName . ' WHERE (category_id = ' . $cid . ' OR FIND_IN_SET("' . $cid . '",categories)>0) AND status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')',
 ];
 
-if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependency])) {
-    $testimonials = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
-    if (!empty($testimonials) && is_array($testimonials)) {
-        ?>
-        <div id="testimonials">
-            <div class="big-title-2">What our clients say<br><b>Testimonials</b></div>
+//if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependency])) {
+$testimonials = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
+if (!empty($testimonials) && is_array($testimonials)) {
+    ?>
+    <div id="testimonials">
+        <div class="container">
+            <?php
+            try {
+                echo Heading::widget(['title' => 'What Clients Say']);
+            } catch (\Throwable $t) {
+            }
+            ?>
             <div class="testimonials-intro">
                 <div class="slider">
                     <?php
                     foreach ($testimonials as $testimonial) {
                         ?>
                         <div class="testimonial-client">
-                            <blockquote class="text"><?= $testimonial->html ?></blockquote>
-                            <div class="client">
-                                <div class="avatar">
-                                    <img src="<?= $testimonial->cover ?>"
-                                         alt="<?= $testimonial->title ?>">
-                                </div>
-                                <div class="info">
-                                    <h3 class="name"><?= $testimonial->title ?></h3>
-                                    <h4 class="position"><?= $testimonial->attr('position') ?></h4>
-                                    <h5 class="project"><?= $testimonial->attr('project') ?></h5>
+                            <div class="item">
+                                <div class="text"><?= $testimonial->html ?></div>
+                                <div class="client">
+                                    <div class="avatar">
+                                        <img src="<?= $testimonial->cover ?>"
+                                             alt="<?= $testimonial->title ?>">
+                                    </div>
+                                    <div class="info">
+                                        <h3 class="name"><?= $testimonial->title ?></h3>
+                                        <h4 class="position"><?= $testimonial->attr('position') ?></h4>
+                                        <h5 class="project"><?= $testimonial->attr('project') ?></h5>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -51,17 +60,18 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
                 </div>
             </div>
         </div>
-        <?php
-    }
-    $this->endCache();
+    </div>
+    <?php
 }
+//$this->endCache();
+//}
 $ready = <<< JS
 $('.testimonials-intro .slider').slick({
     dots: false,
     arrows: false,
     infinite: true,
     speed: 300,
-    slidesToShow: 1,
+    slidesToShow: 3,
     adaptiveHeight: true,
     mobileFirst: true
 });

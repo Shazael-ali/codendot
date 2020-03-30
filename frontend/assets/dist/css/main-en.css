@@ -17631,6 +17631,122 @@ body.page-site-index .social-menu:not(.dark) > li > a {
         font-size: 1.5rem;
         margin: 15px 0; }
 
+#testimonials {
+  position: relative; }
+  #testimonials .testimonials-intro {
+    position: relative; }
+    #testimonials .testimonials-intro .testimonial-client {
+      position: relative;
+      box-sizing: border-box; }
+      #testimonials .testimonials-intro .testimonial-client .item {
+        position: relative; }
+        #testimonials .testimonials-intro .testimonial-client .item .text {
+          position: relative;
+          background: #fff;
+          color: #333;
+          border: 1px solid #c8c8c8;
+          padding: 70px 20px 20px;
+          font-size: 15px;
+          font-size: 1.5rem; }
+          #testimonials .testimonials-intro .testimonial-client .item .text:before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 33px;
+            height: 30px;
+            background: url("../images/quote.svg") no-repeat center;
+            background-size: cover; }
+          #testimonials .testimonials-intro .testimonial-client .item .text:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #fff;
+            bottom: -8px;
+            left: 15px;
+            transform: rotate(45deg);
+            border-right: 1px solid #c8c8c8;
+            border-bottom: 1px solid #c8c8c8; }
+        #testimonials .testimonials-intro .testimonial-client .item .client {
+          position: relative;
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -moz-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-direction: normal;
+          -webkit-box-orient: horizontal;
+          -webkit-flex-direction: row;
+          -moz-flex-direction: row;
+          -ms-flex-direction: row;
+          flex-direction: row;
+          padding: 20px 0; }
+          #testimonials .testimonials-intro .testimonial-client .item .client .avatar {
+            width: 70px;
+            min-width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden; }
+            #testimonials .testimonials-intro .testimonial-client .item .client .avatar img {
+              display: block;
+              width: 70px;
+              height: 70px; }
+          #testimonials .testimonials-intro .testimonial-client .item .client .info {
+            position: relative;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -moz-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-direction: normal;
+            -webkit-box-orient: vertical;
+            -webkit-flex-direction: column;
+            -moz-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            -webkit-justify-content: center;
+            -moz-justify-content: center;
+            justify-content: center;
+            padding-left: 15px; }
+            #testimonials .testimonials-intro .testimonial-client .item .client .info .name {
+              color: #333;
+              font-size: 17px;
+              font-size: 1.7rem;
+              font-weight: bold;
+              margin: 0;
+              padding: 0; }
+            #testimonials .testimonials-intro .testimonial-client .item .client .info .position {
+              color: #333;
+              font-size: 15px;
+              font-size: 1.5rem;
+              margin: 0;
+              padding: 0; }
+            #testimonials .testimonials-intro .testimonial-client .item .client .info .project {
+              color: #333;
+              font-size: 15px;
+              font-size: 1.5rem;
+              margin: 0;
+              padding: 0; }
+      #testimonials .testimonials-intro .testimonial-client + .slick-slide .item {
+        padding-left: 15px;
+        padding-right: 15px; }
+      #testimonials .testimonials-intro .testimonial-client + .slick-slide + .slick-current + .slick-active .item .text {
+        border: 1px solid #008ecd;
+        background: #008ecd;
+        color: #fff;
+        box-shadow: 0px 1px 3px #00000029; }
+        #testimonials .testimonials-intro .testimonial-client + .slick-slide + .slick-current + .slick-active .item .text:before {
+          background: url("../images/quote-active.svg") no-repeat center; }
+        #testimonials .testimonials-intro .testimonial-client + .slick-slide + .slick-current + .slick-active .item .text:after {
+          background: #008ecd;
+          border-right: 1px solid #008ecd;
+          border-bottom: 1px solid #008ecd; }
+
 /* No files to import found in pages**\/** */
 html, body {
   direction: ltr; }

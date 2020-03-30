@@ -66,22 +66,14 @@ $this->registerMetaTag([
             echo Team::widget();
         } catch (Throwable $t) {
         }
-        /*try {
-            echo Clients::widget();
-        } catch (Throwable $t) {
-        }
-        try {
-            echo TeamParallax::widget();
-        } catch (Throwable $t) {
-        }
         try {
             echo Testimonials::widget();
         } catch (Throwable $t) {
+        }
+        /*try {
+            echo Clients::widget();
+        } catch (Throwable $t) {
         }*/
-        //try {
-            //echo FacebookFeeds::widget();
-        //} catch (Throwable $t) {
-        //}
         ?>
         <div class="technologies-used"></div>
     </div>
