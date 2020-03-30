@@ -16158,13 +16158,13 @@
           background: #008ecd;
           animation: menuLinkHoverAfter ease .6s 1 alternate forwards; }
 
-body.page-site-index .menu > li > a {
+body.page-site-index:not(.header-min) .menu > li > a {
   color: #fff; }
-  body.page-site-index .menu > li > a:hover, body.page-site-index .menu > li > a:focus, body.page-site-index .menu > li > a:focus-within, body.page-site-index .menu > li > a:active {
+  body.page-site-index:not(.header-min) .menu > li > a:hover, body.page-site-index:not(.header-min) .menu > li > a:focus, body.page-site-index:not(.header-min) .menu > li > a:focus-within, body.page-site-index:not(.header-min) .menu > li > a:active {
     color: #fff; }
-    body.page-site-index .menu > li > a:hover:before, body.page-site-index .menu > li > a:focus:before, body.page-site-index .menu > li > a:focus-within:before, body.page-site-index .menu > li > a:active:before {
+    body.page-site-index:not(.header-min) .menu > li > a:hover:before, body.page-site-index:not(.header-min) .menu > li > a:focus:before, body.page-site-index:not(.header-min) .menu > li > a:focus-within:before, body.page-site-index:not(.header-min) .menu > li > a:active:before {
       background: #fff; }
-    body.page-site-index .menu > li > a:hover:after, body.page-site-index .menu > li > a:focus:after, body.page-site-index .menu > li > a:focus-within:after, body.page-site-index .menu > li > a:active:after {
+    body.page-site-index:not(.header-min) .menu > li > a:hover:after, body.page-site-index:not(.header-min) .menu > li > a:focus:after, body.page-site-index:not(.header-min) .menu > li > a:focus-within:after, body.page-site-index:not(.header-min) .menu > li > a:active:after {
       background: #fff; }
 
 @-webkit-keyframes menuLinkHoverBefore {
@@ -16782,7 +16782,7 @@ body.page-site-index .menu > li > a {
         align-items: flex-start;
         min-height: auto; }
 
-body.page-site-index .social-menu:not(.dark) > li > a {
+body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
   color: #fff; }
 
 .technologies-used {
@@ -17445,7 +17445,10 @@ body.page-site-index .social-menu:not(.dark) > li > a {
   font-weight: bold; }
 
 .projects {
-  position: relative; }
+  position: relative;
+  padding-bottom: 50px; }
+  .projects + .projects {
+    background: #f5f5f5; }
   .projects.tagged .heading {
     margin-bottom: 25px; }
   .projects .tags-filter {
@@ -17647,7 +17650,9 @@ body.page-site-index .social-menu:not(.dark) > li > a {
         margin: 15px 0; }
 
 #testimonials {
-  position: relative; }
+  position: relative;
+  background: #f5f5f5;
+  padding-bottom: 50px; }
   #testimonials .testimonials-intro {
     position: relative; }
     #testimonials .testimonials-intro .testimonial-client {
@@ -17861,56 +17866,61 @@ body {
       letter-spacing: 0;
       color: #707070;
       padding: 25px 0; }
+    .app-root .footer-wraper .powered {
+      text-align: center;
+      font: Regular 12px/17px Maven Pro;
+      letter-spacing: 0;
+      color: #707070; }
+    .app-root .footer-wraper .link {
+      display: block;
+      text-decoration: none;
+      text-align: right;
+      font: Regular 12px/17px Maven Pro;
+      letter-spacing: 0;
+      color: #707070; }
+      .app-root .footer-wraper .link:hover, .app-root .footer-wraper .link:focus {
+        outline: none;
+        color: #008ecd; }
 
-body.page-site-index .header-wrapper {
+body.page-site-index:not(.header-min) .header-wrapper {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%; }
-  body.page-site-index .header-wrapper .logo {
+  body.page-site-index:not(.header-min) .header-wrapper .logo {
     background-image: url("../images/logo-white.svg"); }
 
-/*body.header-min {
-  .app-root {
-    padding-top: 50px;
-    @include phone {
-      padding-top: 0;
-    }
-
-    .header-wrapper {
+body.header-min {
+  padding-top: 50px; }
+  body.header-min .app-root {
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      body.header-min .app-root {
+        padding-top: 0; } }
+    body.header-min .app-root .header-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
       min-height: 50px;
-      box-shadow: 0 0 2px $black;
-      @include phone {
-        min-height: $header-height;
-        box-shadow: none;
-      }
+      box-shadow: 0 0 2px #222;
+      background: #fff;
+      /* Custom, iPhone Retina */ }
+      body.header-min .app-root .header-wrapper .logo {
+        min-height: 50px !important;
+        height: 50px !important;
+        background-size: auto 90% !important; }
+      body.header-min .app-root .header-wrapper .menu, body.header-min .app-root .header-wrapper .social-menu {
+        min-height: 50px !important; }
+        body.header-min .app-root .header-wrapper .menu > li, body.header-min .app-root .header-wrapper .social-menu > li {
+          min-height: 50px !important; }
+          body.header-min .app-root .header-wrapper .menu > li > a, body.header-min .app-root .header-wrapper .social-menu > li > a {
+            min-height: 50px !important; }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        body.header-min .app-root .header-wrapper {
+          min-height: 100px;
+          box-shadow: none; } }
 
-      .logo {
-        height: 50px;
-        background-size: auto 40px;
-        @include phone {
-          height: $header-height;
-          background-size: auto 50%;
-        }
-      }
-
-      .navbar-nav {
-        > li, > li.open {
-          a {
-            height: 50px;
-            line-height: 50px;
-            @include phone {
-              height: $header-height;
-              line-height: $header-height;
-              height: auto !important;
-              line-height: 1 !important;
-            }
-          }
-        }
-      }
-    }
-  }
-}*/
 .container {
   max-width: 80%;
   width: 80%; }

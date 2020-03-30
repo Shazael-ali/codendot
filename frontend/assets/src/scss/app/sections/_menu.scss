@@ -54,7 +54,7 @@
   }
 }
 
-body.page-site-index {
+body.page-site-index:not(.header-min) {
   .menu {
     > li {
       > a {

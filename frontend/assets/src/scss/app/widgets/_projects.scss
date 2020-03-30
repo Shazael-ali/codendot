@@ -1,5 +1,10 @@
 .projects {
   position: relative;
+  padding-bottom: 50px;
+
+  & + .projects{
+    background: #f5f5f5;
+  }
 
   &.tagged {
     .heading {

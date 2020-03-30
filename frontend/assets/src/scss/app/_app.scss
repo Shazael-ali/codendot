@@ -83,10 +83,31 @@ body {
       color: #707070;
       padding: 25px 0;
     }
+
+    .powered{
+      text-align: center;
+      font: Regular 12px/17px Maven Pro;
+      letter-spacing: 0;
+      color: #707070;
+    }
+
+    .link{
+      display:block;
+      text-decoration:none;
+      text-align: right;
+      font: Regular 12px/17px Maven Pro;
+      letter-spacing: 0;
+      color: #707070;
+      &:hover, &:focus{
+        outline:none;
+        color:$blue;
+      }
+    }
+
   }
 }
 
-body.page-site-index {
+body.page-site-index:not(.header-min) {
   .header-wrapper {
     position: absolute;
     top: 0;
@@ -98,47 +119,41 @@ body.page-site-index {
   }
 }
 
-/*body.header-min {
+body.header-min {
+  padding-top: 50px;
   .app-root {
-    padding-top: 50px;
     @include phone {
       padding-top: 0;
     }
-
     .header-wrapper {
+      position:fixed;
+      top:0;
+      left:0;
+      width: 100%;
       min-height: 50px;
       box-shadow: 0 0 2px $black;
+      background:$white;
+      .logo{
+        min-height: 50px !important;
+        height: 50px !important;
+        background-size: auto 90% !important;
+      }
+      .menu, .social-menu{
+        min-height: 50px !important;
+        > li{
+          min-height: 50px !important;
+          > a{
+            min-height: 50px !important;
+          }
+        }
+      }
       @include phone {
         min-height: $header-height;
         box-shadow: none;
       }
-
-      .logo {
-        height: 50px;
-        background-size: auto 40px;
-        @include phone {
-          height: $header-height;
-          background-size: auto 50%;
-        }
-      }
-
-      .navbar-nav {
-        > li, > li.open {
-          a {
-            height: 50px;
-            line-height: 50px;
-            @include phone {
-              height: $header-height;
-              line-height: $header-height;
-              height: auto !important;
-              line-height: 1 !important;
-            }
-          }
-        }
-      }
     }
   }
-}*/
+}
 
 .container {
   max-width: 80%;

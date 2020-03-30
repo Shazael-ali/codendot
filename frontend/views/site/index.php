@@ -48,20 +48,26 @@ $this->registerMetaTag([
             echo WorkProcess::widget();
         } catch (Throwable $t) {
         }*/
-        try {
-            echo Projects::widget([
-                'title' => 'Featured Projects',
-                'categoryId' => 'cms.category.projects',
-            ]);
-        } catch (Throwable $t) {
-        }
-        try {
-            echo Projects::widget([
-                'title' => 'Codendot Products',
-                'categoryId' => 'cms.category.products',
-            ]);
-        } catch (Throwable $t) {
-        }
+        ?>
+        <div id="portfolio">
+            <?php
+            try {
+                echo Projects::widget([
+                    'title' => 'Featured Projects',
+                    'categoryId' => 'cms.category.projects',
+                ]);
+            } catch (Throwable $t) {
+            }
+            try {
+                echo Projects::widget([
+                    'title' => 'Codendot Products',
+                    'categoryId' => 'cms.category.products',
+                ]);
+            } catch (Throwable $t) {
+            }
+            ?>
+        </div>
+        <?php
         try {
             echo Team::widget();
         } catch (Throwable $t) {

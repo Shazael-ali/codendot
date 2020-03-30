@@ -23,10 +23,10 @@ try {
 }
 
 //Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function($event) use($content){
-    //$response = $event->sender;
-    //if(YII_ENV === 'prod') {
-        //$response->data = str_replace('http://', 'https://', $response->data);
-    //}
+//$response = $event->sender;
+//if(YII_ENV === 'prod') {
+//$response->data = str_replace('http://', 'https://', $response->data);
+//}
 //});
 
 Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
@@ -120,27 +120,27 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
         <div class="container">
             <div class="row">
                 <div class="col-md-3">
-                    <a href="/" class="logo"></a>
+                    <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
                 </div>
                 <div class="col-md-7">
                     <ul class="menu">
                         <li>
-                            <a href="/">Home</a>
+                            <?= Html::a('Home', Yii::$app->homeUrl) ?>
                         </li>
                         <li>
-                            <a href="/#about-us">About</a>
+                            <?= Html::a('About', Yii::$app->homeUrl.'#about-us') ?>
                         </li>
                         <li>
-                            <a href="/#services">Services</a>
+                            <?= Html::a('Services', Yii::$app->homeUrl.'#services') ?>
                         </li>
                         <li>
-                            <a href="/#portfolio">Portfolio</a>
+                            <?= Html::a('Portfolio', Yii::$app->homeUrl.'#portfolio') ?>
                         </li>
                         <li>
-                            <a href="/#team">Team</a>
+                            <?= Html::a('Team', Yii::$app->homeUrl.'#team') ?>
                         </li>
                         <li>
-                            <a href="/cms/contact">Contact</a>
+                            <?= Html::a('Contact', ['/site/contact']) ?>
                         </li>
                     </ul>
                 </div>
@@ -197,10 +197,14 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
                 </ul>
             </div>
             <div class="col-md-7">
-
+                <div class="powered">
+                    &copy; All rights reserved. <strong>Codendot <?= date('Y') ?></strong>
+                </div>
             </div>
             <div class="col-md-2">
-
+                <?= Html::a('Terms & Conditions', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.terms')], [
+                    'class' => 'link'
+                ]) ?>
             </div>
         </div>
     </footer>

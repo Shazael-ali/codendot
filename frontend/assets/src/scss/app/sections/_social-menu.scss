@@ -45,7 +45,7 @@
   }
 }
 
-body.page-site-index {
+body.page-site-index:not(.header-min) {
   .social-menu:not(.dark) {
     > li {
       > a {
