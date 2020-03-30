@@ -17421,6 +17421,21 @@ body.page-site-index .social-menu:not(.dark) > li > a {
     opacity: 0.8; }
   100% {
     opacity: 1; } }
+#clients {
+  position: relative;
+  padding: 80px 0; }
+  #clients .col-md-3:nth-child(1), #clients .col-md-3:nth-child(2), #clients .col-md-3:nth-child(3), #clients .col-md-3:nth-child(4) {
+    margin-top: 0 !important; }
+  #clients .col-md-3:not(:nth-child(1)), #clients .col-md-3:not(:nth-child(2)), #clients .col-md-3:not(:nth-child(3)), #clients .col-md-3:not(:nth-child(4)) {
+    margin-top: 30px; }
+  #clients .client-box {
+    border: 1px solid #c4c4c4;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: auto;
+    height: 150px; }
+
 .heading {
   position: relative;
   margin: 50px 0;
@@ -17666,7 +17681,7 @@ body.page-site-index .social-menu:not(.dark) > li > a {
             height: 15px;
             background: #fff;
             bottom: -8px;
-            left: 15px;
+            left: 26px;
             transform: rotate(45deg);
             border-right: 1px solid #c8c8c8;
             border-bottom: 1px solid #c8c8c8; }

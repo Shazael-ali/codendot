@@ -70,12 +70,11 @@ $this->registerMetaTag([
             echo Testimonials::widget();
         } catch (Throwable $t) {
         }
-        /*try {
+        try {
             echo Clients::widget();
         } catch (Throwable $t) {
-        }*/
+        }
         ?>
-        <div class="technologies-used"></div>
     </div>
 <?php
 
