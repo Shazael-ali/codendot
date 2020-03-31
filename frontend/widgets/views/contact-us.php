@@ -13,6 +13,7 @@
 
 use common\components\JsonLd;
 use frontend\models\ContactForm;
+use frontend\widgets\Heading;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\captcha\Captcha;
@@ -23,7 +24,7 @@ use yii\web\View;
 ?>
     <div class="contact-us" id="contact-us">
         <div class="container">
-            <h2 class="sub-title">GET IN TOUCH</h2>
+            <?= Heading::widget(['title' => 'GET IN TOUCH']) ?>
             <p class="note">
                 If you have business inquiries or other questions, please fill out the following form to contact us.
                 Thank
@@ -57,102 +58,105 @@ use yii\web\View;
             <?php ActiveForm::end(); ?>
         </div>
         <?php
-        $branches = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.branches')->all();
-        if (!empty($branches) && is_array($branches)) {
-            ?>
-            <div class="locations">
-                <div class="container">
-                    <h2 class="sub-title">OUR LOCATIONS</h2>
-                </div>
-                <div class="inner-locations">
-                    <?php
-                    $buttons = [];
-                    $contents = [];
-                    $maps = [];
-                    foreach ($branches as $branch) {
-                        $latitude = $branch->attr('Latitude');
-                        $longitude = $branch->attr('Longitude');
-                        $address = $branch->attr('Address');
-                        $phone = $branch->attr('Phone');
-                        $mobile = $branch->attr('Mobile');
-                        $email = $branch->attr('Email');
-                        $maps[$branch->id] = [$latitude, $longitude];
-                        ob_start();
-                        ?>
-                        <li class="branch-btn">
-                            <a href="#<?= $branch->title ?>" data-id="<?= $branch->id ?>"><?= $branch->title ?></a>
-                        </li>
+        if ($this->context->showMap) {
+            $branches = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.branches')->all();
+            if (!empty($branches) && is_array($branches)) {
+                ?>
+                <div class="locations">
+                    <div class="container">
+                        <h2 class="sub-title">OUR LOCATIONS</h2>
+                    </div>
+                    <div class="inner-locations">
                         <?php
-                        $buttons[] = ob_get_clean();
-                        ob_start();
+                        $buttons = [];
+                        $contents = [];
+                        $maps = [];
+                        foreach ($branches as $branch) {
+                            $latitude = $branch->attr('Latitude');
+                            $longitude = $branch->attr('Longitude');
+                            $address = $branch->attr('Address');
+                            $phone = $branch->attr('Phone');
+                            $mobile = $branch->attr('Mobile');
+                            $email = $branch->attr('Email');
+                            $maps[$branch->id] = [$latitude, $longitude];
+                            ob_start();
+                            ?>
+                            <li class="branch-btn">
+                                <a href="#<?= $branch->title ?>" data-id="<?= $branch->id ?>"><?= $branch->title ?></a>
+                            </li>
+                            <?php
+                            $buttons[] = ob_get_clean();
+                            ob_start();
+                            ?>
+                            <div class="slide slide-<?= $branch->id ?>">
+                                <ul class="info">
+                                    <?php
+                                    if (trim($address)) {
+                                        ?>
+                                        <li>
+                                            <span class="glyphicon glyphicon-map-marker"></span>
+                                            <?= $address ?>
+                                        </li>
+                                        <?php
+                                    }
+                                    if (trim($email)) {
+                                        ?>
+                                        <li>
+                                            <span class="glyphicon glyphicon-envelope"></span>
+                                            <?= $email ?>
+                                        </li>
+                                        <?php
+                                    }
+                                    if (trim($phone)) {
+                                        ?>
+                                        <li>
+                                            <span class="glyphicon glyphicon-earphone"></span>
+                                            <?= $phone ?>
+                                        </li>
+                                        <?php
+                                    }
+                                    if (trim($mobile)) {
+                                        ?>
+                                        <li>
+                                            <span class="glyphicon glyphicon-phone"></span>
+                                            <?= $mobile ?>
+                                        </li>
+                                        <?php
+                                    }
+                                    ?>
+                                </ul>
+                            </div>
+                            <?php
+                            $contents[] = ob_get_clean();
+                        }
                         ?>
-                        <div class="slide slide-<?= $branch->id ?>">
-                            <ul class="info">
-                                <?php
-                                if (trim($address)) {
-                                    ?>
-                                    <li>
-                                        <span class="glyphicon glyphicon-map-marker"></span>
-                                        <?= $address ?>
-                                    </li>
-                                    <?php
-                                }
-                                if (trim($email)) {
-                                    ?>
-                                    <li>
-                                        <span class="glyphicon glyphicon-envelope"></span>
-                                        <?= $email ?>
-                                    </li>
-                                    <?php
-                                }
-                                if (trim($phone)) {
-                                    ?>
-                                    <li>
-                                        <span class="glyphicon glyphicon-earphone"></span>
-                                        <?= $phone ?>
-                                    </li>
-                                    <?php
-                                }
-                                if (trim($mobile)) {
-                                    ?>
-                                    <li>
-                                        <span class="glyphicon glyphicon-phone"></span>
-                                        <?= $mobile ?>
-                                    </li>
-                                    <?php
-                                }
-                                ?>
-                            </ul>
+                        <ul class="buttons">
+                            <?= implode('', $buttons) ?>
+                        </ul>
+                        <div class="slides">
+                            <?= implode('', $contents) ?>
                         </div>
-                        <?php
-                        $contents[] = ob_get_clean();
-                    }
-                    ?>
-                    <ul class="buttons">
-                        <?= implode('', $buttons) ?>
-                    </ul>
-                    <div class="slides">
-                        <?= implode('', $contents) ?>
-                    </div>
-                    <div class="embed-responsive embed-responsive-16by9">
-                        <iframe
-                                class="embed-responsive-item map-frame"
-                                frameborder="0"
-                                scrolling="no"
-                                marginheight="0"
-                                marginwidth="0"
-                        >
-                        </iframe>
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <iframe
+                                    class="embed-responsive-item map-frame"
+                                    frameborder="0"
+                                    scrolling="no"
+                                    marginheight="0"
+                                    marginwidth="0"
+                            >
+                            </iframe>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <?php
+                <?php
+            }
         }
         ?>
     </div>
 <?php
-$maps = Json::encode($maps);
-$ready = <<< JS
+if ($this->context->showMap) {
+    $maps = Json::encode($maps);
+    $ready = <<< JS
 let locationPoints = {$maps};
 $('.branch-btn > a').on('click', function(){
     if(!$(this).hasClass('active')){
@@ -168,35 +172,36 @@ $('.branch-btn > a').on('click', function(){
 $('.branch-btn:first > a').trigger('click');
 JS;
 
-$this->registerJs($ready);
+    $this->registerJs($ready);
 
-if (!empty($branches) && is_array($branches)) {
-    Yii::$app->jsonld->block(function ($jsonld) use ($branches) {
-        assert($jsonld instanceof JsonLd);
-        $jsonld->type('Organization')
-            ->add('name', 'Codendot')
-            ->add('foundingDate', '2007')
-            ->add('url', 'https://codendot.com')
-            ->child('address', function ($jsonld) use ($branches) {
-                assert($jsonld instanceof JsonLd);
-                foreach ($branches as $branch) {
-                    $jsonld->item(function ($jsonld) use ($branch) {
-                        assert($jsonld instanceof JsonLd);
-                        $address = $branch->attr('Address');
-                        $phone = $branch->attr('Phone');
-                        $mobile = $branch->attr('Mobile');
-                        $email = $branch->attr('Email');
-                        $jsonld->type('PostalAddress')
-                            ->add('telephone', $phone ? $phone : $mobile)
-                            ->add('email', $email)
-                            ->add('description', $address);
-                    });
-                }
-            })->child('logo', function ($jsonld) {
-                assert($jsonld instanceof JsonLd);
-                $logo = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/logo.png');
-                $jsonld->type('ImageObject')
-                    ->add('contentUrl', $logo);
-            });
-    });
+    if (!empty($branches) && is_array($branches)) {
+        Yii::$app->jsonld->block(function ($jsonld) use ($branches) {
+            assert($jsonld instanceof JsonLd);
+            $jsonld->type('Organization')
+                ->add('name', 'Codendot')
+                ->add('foundingDate', '2007')
+                ->add('url', 'https://codendot.com')
+                ->child('address', function ($jsonld) use ($branches) {
+                    assert($jsonld instanceof JsonLd);
+                    foreach ($branches as $branch) {
+                        $jsonld->item(function ($jsonld) use ($branch) {
+                            assert($jsonld instanceof JsonLd);
+                            $address = $branch->attr('Address');
+                            $phone = $branch->attr('Phone');
+                            $mobile = $branch->attr('Mobile');
+                            $email = $branch->attr('Email');
+                            $jsonld->type('PostalAddress')
+                                ->add('telephone', $phone ? $phone : $mobile)
+                                ->add('email', $email)
+                                ->add('description', $address);
+                        });
+                    }
+                })->child('logo', function ($jsonld) {
+                    assert($jsonld instanceof JsonLd);
+                    $logo = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/logo.png');
+                    $jsonld->type('ImageObject')
+                        ->add('contentUrl', $logo);
+                });
+        });
+    }
 }

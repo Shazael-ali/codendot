@@ -5,6 +5,7 @@
 use cnd\admin\models\activerecords\Setting;
 use frontend\widgets\About;
 use frontend\widgets\Clients;
+use frontend\widgets\ContactUs;
 use frontend\widgets\FacebookFeeds;
 use frontend\widgets\Intro;
 use frontend\widgets\Portfolio;
@@ -81,6 +82,16 @@ $this->registerMetaTag([
         } catch (Throwable $t) {
         }
         ?>
+        <div class="contact-section">
+            <?php
+            try {
+                echo ContactUs::widget([
+                    'showMap' => false,
+                ]);
+            } catch (Throwable $t) {
+            }
+            ?>
+        </div>
     </div>
 <?php
 

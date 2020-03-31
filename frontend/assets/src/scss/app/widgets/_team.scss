@@ -25,6 +25,11 @@
       background-position: top center;
       background-repeat: no-repeat;
       background-size: 100% auto;
+      transition: all .5s;
+      &:hover, &:focus, &:focus-within {
+        outline: none;
+        background-size: 110% auto;
+      }
     }
 
     .info {
