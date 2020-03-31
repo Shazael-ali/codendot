@@ -86,6 +86,7 @@ $this->registerMetaTag([
 
 $ready = <<< JS
 let viaLink = false;
+let scrollActivated = false;
 $('.footer-wrapper .logo').on('click', function(e){
     e.preventDefault();
     viaLink = true;
@@ -99,46 +100,47 @@ $('.scroll-link').on('click', function(e){
     scrollTo($(this).attr('href'), $(this));
 });
 let scrollTo = function(url, el = null){
-    let index = url.indexOf('#');
-    let hash = "";
-    if(index >= 0){
-        hash = url.substring(index);
-    }
-    if($(hash).length > 0){
-        if(!el){
-            el = $('.navbar-nav a[href*="'+hash+'"]');
+    if(!scrollActivated){
+        scrollActivated = true;
+        let index = url.indexOf('#');
+        let hash = "";
+        if(index >= 0){
+            hash = url.substring(index);
         }
-        let y = $(hash).offset().top;
-        if(y === $('.header-wrapper').outerHeight()){
-            y = 0;
+        if($(hash).length > 0){
+            if(!el){
+                el = $('.navbar-nav a[href*="'+hash+'"]');
+            }
+            let y = $(hash).offset().top;
+            if(y === $('.header-wrapper').outerHeight()){
+                y = 0;
+            }
+            $("html, body").animate({ scrollTop: y }, 1000, () => {
+                viaLink = false;
+                scrollActivated = false;
+            }); 
+            $('.navbar-nav .active').removeClass('active');
+            el.parent().addClass('active');
+            window.history.pushState({}, $('title').text(), url);
         }
-        $("html, body").animate({ scrollTop: y }, 1000, () => {
-            viaLink = false;
-        }); 
-        $('.navbar-nav .active').removeClass('active');
-        el.parent().addClass('active');
-        window.history.pushState({}, $('title').text(), url);
     }
 };
-/*let scrollDirection = 'down';
+let scrollDirection = 'down';
 let previousScroll = 0;
 $(window).scroll(function () {
     let weight = $(window).scrollTop();
-    if(Math.abs(previousScroll - weight) > 1){
-        if (weight > previousScroll){
-           scrollDirection = 'down';
-       } else {
-          scrollDirection = 'up';
-       }
-        if(!viaLink){
-            console.log(weight,' > ',0,' && ',weight,' < ',$(window).height(),' && ',scrollDirection,' === down');
-            if(weight > 0 && weight < $(window).height() && scrollDirection === 'down'){
-                scrollTo('#about-us', $('#about-us'));
-            }
+    if (weight > previousScroll){
+       scrollDirection = 'down';
+   } else {
+      scrollDirection = 'up';
+   }
+    if(!viaLink){
+        if(weight > 0 && weight < $(window).height() && scrollDirection === 'down'){
+            scrollTo('#about-us', $('#about-us'));
         }
-        previousScroll = weight;
     }
-});*/
+    previousScroll = weight;
+});
 
 scrollTo(document.location.href);
 JS;
