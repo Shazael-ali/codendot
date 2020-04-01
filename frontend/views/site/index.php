@@ -182,29 +182,7 @@ $(window).scroll(function () {
         }
     }
     previousScroll = weight;
-    $('.main-section').each(function () {
-        if(weight >= $(this).offset().top && weight <= $(this).offset().top + $(this).outerHeight()){
-            goTo(window.location.href, $(this).attr('id'));
-        }
-    }).hover(function(){
-        prevUrl = window.location.href;
-        goTo(window.location.href, $(this).attr('id'));
-    }, function(){
-        goTo(window.location.href);
-    }).mousemove(function(){
-        if(prevUrl !== window.location.href){
-            prevUrl = window.location.href;
-            goTo(window.location.href, $(this).attr('id'));
-        }
-    })
 });
-let prevUrl = window.location.href;
-let goTo = (url, id = null) => {
-    if(id){
-        url = url.replace(/(#.*)/g, '') + '#' + id;
-    }
-    window.history.pushState({}, $('title').text(), url);
-}
 
 scrollTo(document.location.href);
 JS;

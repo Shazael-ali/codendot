@@ -18,7 +18,7 @@
       @include flex-direction(column);
       @include justify-content(center);
       @include align-items(center);
-      @include font-size(1.4);
+      @include font-size(1.8);
       transition: all .5s;
       &:hover,
       &:focus,

@@ -16830,8 +16830,8 @@ body.page-site-index:not(.header-min) .menu > li > a {
       -webkit-align-items: center;
       -moz-align-items: center;
       align-items: center;
-      font-size: 14px;
-      font-size: 1.4rem;
+      font-size: 18px;
+      font-size: 1.8rem;
       transition: all .5s; }
       .social-menu > li > a:hover, .social-menu > li > a:focus, .social-menu > li > a:focus-within, .social-menu > li > a:active {
         outline: none;
