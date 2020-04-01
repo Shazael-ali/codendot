@@ -60,7 +60,8 @@ class SiteController extends Controller
             'captcha' => [
                 'class' => 'yii\captcha\CaptchaAction',
                 'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
-                'foreColor' => 0x008ECD
+                'foreColor' => 0xFFFFFF,
+                'backColor' => 0x008ECD,
             ],
         ];
     }

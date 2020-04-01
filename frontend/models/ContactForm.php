@@ -12,7 +12,7 @@ class ContactForm extends Model
 {
     public $name;
     public $email;
-    public $subject;
+    public $phone;
     public $body;
     public $verifyCode;
 
@@ -24,7 +24,7 @@ class ContactForm extends Model
     {
         return [
             // name, email, subject and body are required
-            [['name', 'email', 'subject', 'body'], 'required'],
+            [['name', 'email', 'phone', 'body'], 'required'],
             // email has to be a valid email address
             ['email', 'email'],
             // verifyCode needs to be entered correctly
@@ -40,7 +40,7 @@ class ContactForm extends Model
         return [
             'name' => 'Your Name',
             'email' => 'Your Email',
-            'subject' => 'Message Title',
+            'phone' => 'Phone Number',
             'body' => 'Your Message',
             'verifyCode' => 'Verification Code',
         ];
@@ -54,12 +54,11 @@ class ContactForm extends Model
      */
     public function sendEmail($email)
     {
-        return Yii::$app->mailer->compose()
+        return Yii::$app->mailer->compose('@common/mail/contact.php',['model' => $this])
             ->setTo($email)
             ->setFrom([Yii::$app->params['senderEmail'] => Yii::$app->params['senderName']])
             ->setReplyTo([$this->email => $this->name])
-            ->setSubject($this->subject)
-            ->setTextBody($this->body)
+            ->setSubject('Message from ' . $this->name)
             ->send();
     }
 }

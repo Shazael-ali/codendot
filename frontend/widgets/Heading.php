@@ -16,6 +16,9 @@ use yii\base\Widget;
 class Heading extends Widget
 {
     public $title;
+    public $before = false;
+    public $after = false;
+    public $dark = false;
 
     public function run(){
         return $this->render('heading');

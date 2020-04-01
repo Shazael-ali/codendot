@@ -7,6 +7,7 @@ use frontend\widgets\About;
 use frontend\widgets\Clients;
 use frontend\widgets\ContactUs;
 use frontend\widgets\FacebookFeeds;
+use frontend\widgets\Heading;
 use frontend\widgets\Intro;
 use frontend\widgets\Portfolio;
 use frontend\widgets\Projects;
@@ -15,6 +16,7 @@ use frontend\widgets\Team;
 use frontend\widgets\TeamParallax;
 use frontend\widgets\Testimonials;
 use frontend\widgets\WorkProcess;
+use yii\helpers\Html;
 
 $this->title = Setting::get('home.title', 'website development Lebanon,mobile apps,applications,ecommerce,chatbot');
 $this->registerMetaTag([
@@ -83,14 +85,47 @@ $this->registerMetaTag([
         }
         ?>
         <div class="contact-section">
-            <?php
-            try {
-                echo ContactUs::widget([
-                    'showMap' => false,
-                ]);
-            } catch (Throwable $t) {
-            }
-            ?>
+            <div class="more-contacts">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6 work-with-us">
+                            <?= Heading::widget([
+                                'title' => 'WANT TO WORK WITH US?',
+                                'before' => 'Get in touch',
+                                'dark' => true,
+                            ]) ?>
+                            <?= Html::a('Contact Us', ['site/work-with-us'], ['class' => 'go-link']) ?>
+                        </div>
+                        <div class="col-md-6 join-our-team">
+                            <?= Heading::widget([
+                                'title' => 'WANT TO JOIN OUR TEAM?',
+                                'before' => 'Get hired',
+                                'dark' => true,
+                            ]) ?>
+                            <?= Html::a('Send Resume', ['site/join-our-team'], ['class' => 'go-link']) ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container form-container">
+                <div class="row">
+                    <div class="col-md-2">
+                        <?= Heading::widget(['title' => 'WE LOVE TO HEAR FROM YOU', 'before' => 'Share your throughts']) ?>
+                    </div>
+                    <div class="col-md-10 form">
+                        <?php
+                        try {
+                            echo ContactUs::widget([
+                                'showMap' => false,
+                                'showFormTitle' => false,
+                                'useContainer' => false,
+                            ]);
+                        } catch (Throwable $t) {
+                        }
+                        ?>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 <?php
@@ -111,29 +146,26 @@ $('.scroll-link').on('click', function(e){
     scrollTo($(this).attr('href'), $(this));
 });
 let scrollTo = function(url, el = null){
-    if(!scrollActivated){
-        scrollActivated = true;
-        let index = url.indexOf('#');
-        let hash = "";
-        if(index >= 0){
-            hash = url.substring(index);
+    let index = url.indexOf('#');
+    let hash = "";
+    if(index >= 0){
+        hash = url.substring(index);
+    }
+    if($(hash).length > 0){
+        if(!el){
+            el = $('.navbar-nav a[href*="'+hash+'"]');
         }
-        if($(hash).length > 0){
-            if(!el){
-                el = $('.navbar-nav a[href*="'+hash+'"]');
-            }
-            let y = $(hash).offset().top;
-            if(y === $('.header-wrapper').outerHeight()){
-                y = 0;
-            }
-            $("html, body").animate({ scrollTop: y }, 1000, () => {
-                viaLink = false;
-                scrollActivated = false;
-            }); 
-            $('.navbar-nav .active').removeClass('active');
-            el.parent().addClass('active');
-            window.history.pushState({}, $('title').text(), url);
+        let y = $(hash).offset().top;
+        if(y === $('.header-wrapper').outerHeight()){
+            y = 0;
         }
+        $("html, body").animate({ scrollTop: y }, 1000, () => {
+            viaLink = false;
+            scrollActivated = false;
+        }); 
+        $('.navbar-nav .active').removeClass('active');
+        el.parent().addClass('active');
+        window.history.pushState({}, $('title').text(), url);
     }
 };
 let scrollDirection = 'down';
@@ -147,7 +179,10 @@ $(window).scroll(function () {
    }
     if(!viaLink){
         if(weight > 0 && weight < $(window).height() && scrollDirection === 'down'){
-            scrollTo('#about-us', $('#about-us'));
+            if(!scrollActivated){
+                scrollActivated = true;
+                scrollTo('#about-us', $('#about-us'));
+            }
         }
     }
     previousScroll = weight;

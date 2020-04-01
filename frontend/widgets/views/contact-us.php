@@ -23,135 +23,154 @@ use yii\web\View;
 
 ?>
     <div class="contact-us" id="contact-us">
+        <?php
+        if ($this->context->useContainer){
+        ?>
         <div class="container">
-            <?= Heading::widget(['title' => 'GET IN TOUCH']) ?>
-            <p class="note">
-                If you have business inquiries or other questions, please fill out the following form to contact us.
-                Thank
-                you.
-            </p>
+            <?php
+            }
+            ?>
+            <?php
+            if ($this->context->showFormTitle) {
+                ?>
+                <?= Heading::widget(['title' => 'GET IN TOUCH']) ?>
+                <p class="note">
+                    If you have business inquiries or other questions, please fill out the following form to contact us.
+                    Thank
+                    you.
+                </p>
+                <?php
+            }
+            ?>
             <?php $form = ActiveForm::begin(['id' => 'contact-form', 'action' => ['/site/contact']]); ?>
             <div class="row">
                 <div class="col-md-4">
-                    <?= $form->field($model, 'name')->textInput(['placeholder' => $model->getAttributeLabel('name')]) ?>
+                    <?= $form->field($model, 'name')->textInput(['placeholder' => $model->getAttributeLabel('name') . '*']) ?>
                 </div>
                 <div class="col-md-4">
-                    <?= $form->field($model, 'email')->textInput(['placeholder' => $model->getAttributeLabel('email')]) ?>
+                    <?= $form->field($model, 'email')->textInput(['placeholder' => $model->getAttributeLabel('email') . '*']) ?>
                 </div>
                 <div class="col-md-4">
-                    <?= $form->field($model, 'subject')->textInput(['placeholder' => $model->getAttributeLabel('subject')]) ?>
+                    <?= $form->field($model, 'phone')->textInput(['placeholder' => $model->getAttributeLabel('phone') . '*']) ?>
                 </div>
             </div>
-            <?= $form->field($model, 'body')->textarea(['placeholder' => $model->getAttributeLabel('name')]) ?>
+            <?= $form->field($model, 'body')->textarea(['placeholder' => $model->getAttributeLabel('body') . '*']) ?>
             <?= $form->field($model, 'verifyCode')->widget(Captcha::className(), [
-                'template' => '<div class="row"><div class="col-lg-3">{image}</div><div class="col-lg-9">{input}</div></div>',
+                'template' => '<div class="row"><div class="col-lg-9">{input}</div><div class="col-lg-3">{image}</div></div>',
                 'imageOptions' => [
                     'style' => 'position:relative;display:block;margin:0 auto;',
                 ],
-                'captchaAction' => '/site/captcha'
+                'captchaAction' => '/site/captcha',
+                'options' => [
+                    'placeholder' => 'Captcha*',
+                ],
             ]) ?>
-            <div class="form-group">
-                <div class="text-center">
+            <div class="form-group btn-area">
+                <div class="text-left">
                     <?= Html::submitButton('Send', ['class' => 'btn btn-primary', 'name' => 'contact-button']) ?>
                 </div>
             </div>
             <?php ActiveForm::end(); ?>
+            <?php
+            if ($this->context->useContainer){
+            ?>
         </div>
-        <?php
-        if ($this->context->showMap) {
-            $branches = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.branches')->all();
-            if (!empty($branches) && is_array($branches)) {
-                ?>
-                <div class="locations">
-                    <div class="container">
-                        <h2 class="sub-title">OUR LOCATIONS</h2>
-                    </div>
-                    <div class="inner-locations">
-                        <?php
-                        $buttons = [];
-                        $contents = [];
-                        $maps = [];
-                        foreach ($branches as $branch) {
-                            $latitude = $branch->attr('Latitude');
-                            $longitude = $branch->attr('Longitude');
-                            $address = $branch->attr('Address');
-                            $phone = $branch->attr('Phone');
-                            $mobile = $branch->attr('Mobile');
-                            $email = $branch->attr('Email');
-                            $maps[$branch->id] = [$latitude, $longitude];
-                            ob_start();
-                            ?>
-                            <li class="branch-btn">
-                                <a href="#<?= $branch->title ?>" data-id="<?= $branch->id ?>"><?= $branch->title ?></a>
-                            </li>
-                            <?php
-                            $buttons[] = ob_get_clean();
-                            ob_start();
-                            ?>
-                            <div class="slide slide-<?= $branch->id ?>">
-                                <ul class="info">
-                                    <?php
-                                    if (trim($address)) {
-                                        ?>
-                                        <li>
-                                            <span class="glyphicon glyphicon-map-marker"></span>
-                                            <?= $address ?>
-                                        </li>
-                                        <?php
-                                    }
-                                    if (trim($email)) {
-                                        ?>
-                                        <li>
-                                            <span class="glyphicon glyphicon-envelope"></span>
-                                            <?= $email ?>
-                                        </li>
-                                        <?php
-                                    }
-                                    if (trim($phone)) {
-                                        ?>
-                                        <li>
-                                            <span class="glyphicon glyphicon-earphone"></span>
-                                            <?= $phone ?>
-                                        </li>
-                                        <?php
-                                    }
-                                    if (trim($mobile)) {
-                                        ?>
-                                        <li>
-                                            <span class="glyphicon glyphicon-phone"></span>
-                                            <?= $mobile ?>
-                                        </li>
-                                        <?php
-                                    }
-                                    ?>
-                                </ul>
-                            </div>
-                            <?php
-                            $contents[] = ob_get_clean();
-                        }
+    <?php
+    }
+    if ($this->context->showMap) {
+        $branches = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.branches')->all();
+        if (!empty($branches) && is_array($branches)) {
+            ?>
+            <div class="locations">
+                <div class="container">
+                    <h2 class="sub-title">OUR LOCATIONS</h2>
+                </div>
+                <div class="inner-locations">
+                    <?php
+                    $buttons = [];
+                    $contents = [];
+                    $maps = [];
+                    foreach ($branches as $branch) {
+                        $latitude = $branch->attr('Latitude');
+                        $longitude = $branch->attr('Longitude');
+                        $address = $branch->attr('Address');
+                        $phone = $branch->attr('Phone');
+                        $mobile = $branch->attr('Mobile');
+                        $email = $branch->attr('Email');
+                        $maps[$branch->id] = [$latitude, $longitude];
+                        ob_start();
                         ?>
-                        <ul class="buttons">
-                            <?= implode('', $buttons) ?>
-                        </ul>
-                        <div class="slides">
-                            <?= implode('', $contents) ?>
+                        <li class="branch-btn">
+                            <a href="#<?= $branch->title ?>" data-id="<?= $branch->id ?>"><?= $branch->title ?></a>
+                        </li>
+                        <?php
+                        $buttons[] = ob_get_clean();
+                        ob_start();
+                        ?>
+                        <div class="slide slide-<?= $branch->id ?>">
+                            <ul class="info">
+                                <?php
+                                if (trim($address)) {
+                                    ?>
+                                    <li>
+                                        <span class="glyphicon glyphicon-map-marker"></span>
+                                        <?= $address ?>
+                                    </li>
+                                    <?php
+                                }
+                                if (trim($email)) {
+                                    ?>
+                                    <li>
+                                        <span class="glyphicon glyphicon-envelope"></span>
+                                        <?= $email ?>
+                                    </li>
+                                    <?php
+                                }
+                                if (trim($phone)) {
+                                    ?>
+                                    <li>
+                                        <span class="glyphicon glyphicon-earphone"></span>
+                                        <?= $phone ?>
+                                    </li>
+                                    <?php
+                                }
+                                if (trim($mobile)) {
+                                    ?>
+                                    <li>
+                                        <span class="glyphicon glyphicon-phone"></span>
+                                        <?= $mobile ?>
+                                    </li>
+                                    <?php
+                                }
+                                ?>
+                            </ul>
                         </div>
-                        <div class="embed-responsive embed-responsive-16by9">
-                            <iframe
-                                    class="embed-responsive-item map-frame"
-                                    frameborder="0"
-                                    scrolling="no"
-                                    marginheight="0"
-                                    marginwidth="0"
-                            >
-                            </iframe>
-                        </div>
+                        <?php
+                        $contents[] = ob_get_clean();
+                    }
+                    ?>
+                    <ul class="buttons">
+                        <?= implode('', $buttons) ?>
+                    </ul>
+                    <div class="slides">
+                        <?= implode('', $contents) ?>
+                    </div>
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe
+                                class="embed-responsive-item map-frame"
+                                frameborder="0"
+                                scrolling="no"
+                                marginheight="0"
+                                marginwidth="0"
+                        >
+                        </iframe>
                     </div>
                 </div>
-                <?php
-            }
+            </div>
+            <?php
         }
-        ?>
+    }
+    ?>
     </div>
 <?php
 if ($this->context->showMap) {

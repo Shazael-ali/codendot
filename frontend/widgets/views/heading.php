@@ -9,4 +9,20 @@
  */
 
 ?>
-<div class="heading"><?= $this->context->title ?></div>
+<div class="heading<?= $this->context->dark?' dark':'' ?>">
+    <?php
+    if($this->context->before){
+        ?>
+        <div class="before"><?= $this->context->before ?></div>
+        <?php
+    }
+    ?>
+    <div class="title"><?= $this->context->title ?></div>
+    <?php
+    if($this->context->after){
+        ?>
+        <div class="after"><?= $this->context->after ?></div>
+        <?php
+    }
+    ?>
+</div>

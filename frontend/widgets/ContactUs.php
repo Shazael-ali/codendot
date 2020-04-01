@@ -17,6 +17,8 @@ use yii\base\Widget;
 class ContactUs extends Widget
 {
     public $showMap = true;
+    public $showFormTitle = true;
+    public $useContainer = true;
 
     public function run()
     {

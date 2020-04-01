@@ -2,6 +2,15 @@
   position:relative;
   margin: 50px 0;
   color: $blue;
-  @include font-size(3.5);
-  font-weight:bold;
+  .before, .after{
+    @include font-size(1.8);
+    font-weight:bold;
+  }
+  .title{
+    @include font-size(3.5);
+    font-weight:bold;
+  }
+  &.dark{
+    color: $white;
+  }
 }
