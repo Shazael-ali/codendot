@@ -28,7 +28,7 @@ $dependency = [
 $clients = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
 if (!empty($clients) && is_array($clients)) {
     ?>
-    <div id="clients">
+    <div id="clients" class="main-section">
         <div class="container">
             <div class="row">
                 <?php

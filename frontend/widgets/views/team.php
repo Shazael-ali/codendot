@@ -28,7 +28,7 @@ if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
     $team = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
     if (!empty($team) && is_array($team)) {
         ?>
-        <div id="team">
+        <div id="team" class="main-section">
             <div class="container">
                 <?php
                 try {

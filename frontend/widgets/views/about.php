@@ -24,7 +24,7 @@ $dependency = [
 if ($this->beginCache('about-us-'.$id, ['dependency' => $dependency])) {
     $about = Yii::$app->cms->getContent()->publishedAndHotest()->one($id);
     ?>
-    <div id="about-us">
+    <div id="about-us" class="main-section">
         <div class="container">
             <div class="row">
                 <div class="col-md-6">

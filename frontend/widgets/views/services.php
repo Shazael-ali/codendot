@@ -23,7 +23,7 @@ if ($this->beginCache('services-' . $cid, ['dependency' => $dependency])) {
     $services = Yii::$app->cms->getContent()->publishedAndHotest()->category($cid)->all();
     if (!empty($services) && is_array($services)) {
         ?>
-        <div id="services">
+        <div id="services" class="main-section">
             <div class="container">
                 <div class="services">
                     <?php

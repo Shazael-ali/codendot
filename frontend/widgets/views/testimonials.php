@@ -25,7 +25,7 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
     $testimonials = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
     if (!empty($testimonials) && is_array($testimonials)) {
         ?>
-        <div id="testimonials">
+        <div id="testimonials" class="main-section">
             <div class="container">
                 <?php
                 try {
