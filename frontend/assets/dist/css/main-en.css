@@ -17853,7 +17853,7 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
   position: relative;
   padding-bottom: 50px; }
   .projects + .projects {
-    background: #f5f5f5; }
+    background: #fafafa; }
   .projects.tagged .heading {
     margin-bottom: 25px; }
   .projects .categories-filter {
@@ -17915,7 +17915,7 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
 
 #services {
   position: relative;
-  background: #f5f5f5;
+  background: #fafafa;
   padding: 50px 0; }
   #services .services {
     display: -webkit-box;
@@ -18070,7 +18070,7 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
 
 #testimonials {
   position: relative;
-  background: #f5f5f5;
+  background: #fafafa;
   padding-bottom: 50px; }
   #testimonials .testimonials-intro {
     position: relative; }
