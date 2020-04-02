@@ -1,6 +1,7 @@
 #team {
   position: relative;
   background: $white;
+  padding-bottom: 50px;
 
   .col-md-4 {
     &:nth-child(1),
@@ -22,7 +23,7 @@
     .image {
       padding-top: 63.2%;
       display: block;
-      background-position: top center;
+      background-position: center -30px;
       background-repeat: no-repeat;
       background-size: 100% auto;
       transition: all .5s;

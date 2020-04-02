@@ -27,13 +27,13 @@ if ($this->beginCache('about-us-'.$id, ['dependency' => $dependency])) {
     <div id="about-us" class="main-section">
         <div class="container">
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-5">
                     <div class="about" itemprop="hasPart" itemscope itemtype="http://schema.org/AboutPage">
                         <h3 class="excerpt"><?= $about->excerpt ?></h3>
                         <div class="text"><?= $about->html ?></div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-7">
                     <div class="video">
                         <!-- 16:9 aspect ratio -->
                         <div class="embed-responsive embed-responsive-16by9">

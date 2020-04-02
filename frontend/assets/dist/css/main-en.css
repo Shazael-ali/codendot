@@ -17507,7 +17507,7 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     background-color: #fff;
     background-repeat: no-repeat;
     background-position: center;
-    background-size: auto;
+    background-size: 100% auto;
     height: 150px; }
 
 .contact-us {
@@ -17856,7 +17856,7 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     background: #f5f5f5; }
   .projects.tagged .heading {
     margin-bottom: 25px; }
-  .projects .tags-filter {
+  .projects .categories-filter {
     margin: 0 0 20px 0;
     padding: 0;
     display: block;
@@ -17872,12 +17872,12 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     -ms-flex-direction: row;
     flex-direction: row;
     height: 50px; }
-    .projects .tags-filter > li {
+    .projects .categories-filter > li {
       list-style: none;
       height: 50px; }
-      .projects .tags-filter > li:not(:nth-child(1)) {
+      .projects .categories-filter > li:not(:nth-child(1)) {
         padding-left: 25px; }
-      .projects .tags-filter > li > a {
+      .projects .categories-filter > li > a {
         text-decoration: none;
         color: #222;
         display: block;
@@ -17886,23 +17886,32 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
         height: 50px;
         font-weight: bold;
         text-transform: uppercase; }
-        .projects .tags-filter > li > a.active {
+        .projects .categories-filter > li > a:hover, .projects .categories-filter > li > a:focus, .projects .categories-filter > li > a:focus-within {
+          color: #17a95b; }
+        .projects .categories-filter > li > a.active {
           color: #008ecd; }
-  .projects .project-wrapper {
-    transition: all .5s; }
-    .projects .project-wrapper.padding {
-      padding-top: 30px; }
-    .projects .project-wrapper .hidden {
-      display: none; }
-  .projects .project {
-    padding-top: 100%;
-    width: 100%;
-    display: block;
-    text-decoration: none;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    box-shadow: 0px 1px 3px #00000029; }
+  .projects .project-wrapper.padding {
+    padding-top: 30px; }
+  .projects .project-wrapper .hidden {
+    display: none; }
+  .projects .project-wrapper .project {
+    overflow: hidden; }
+    .projects .project-wrapper .project .cover {
+      padding-top: 86.2%;
+      width: 100%;
+      display: block;
+      text-decoration: none;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      box-shadow: 0px 1px 3px #00000029;
+      transition: all 2s ease; }
+  .projects .project-wrapper:hover:nth-child(3n+1) .project .cover, .projects .project-wrapper:focus:nth-child(3n+1) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+1) .project .cover {
+    transform: scale(1.2) rotate(-5deg); }
+  .projects .project-wrapper:hover:nth-child(3n+2) .project .cover, .projects .project-wrapper:focus:nth-child(3n+2) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+2) .project .cover {
+    transform: scale(1.2); }
+  .projects .project-wrapper:hover:nth-child(3n+3) .project .cover, .projects .project-wrapper:focus:nth-child(3n+3) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+3) .project .cover {
+    transform: scale(1.2) rotate(5deg); }
 
 #services {
   position: relative;
@@ -18019,7 +18028,8 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     right: 20px; } }
 #team {
   position: relative;
-  background: #fff; }
+  background: #fff;
+  padding-bottom: 50px; }
   #team .col-md-4:nth-child(1), #team .col-md-4:nth-child(2), #team .col-md-4:nth-child(3) {
     margin-top: 0 !important; }
   #team .col-md-4:not(:nth-child(1)), #team .col-md-4:not(:nth-child(2)), #team .col-md-4:not(:nth-child(3)) {
@@ -18029,7 +18039,7 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     #team .employee .image {
       padding-top: 63.2%;
       display: block;
-      background-position: top center;
+      background-position: center -30px;
       background-repeat: no-repeat;
       background-size: 100% auto;
       transition: all .5s; }

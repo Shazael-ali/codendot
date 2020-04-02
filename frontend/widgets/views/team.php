@@ -47,7 +47,7 @@ if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
                                 </div>
                                 <div class="info">
                                     <h3 class="name"><span class="middle"><?= $employee->title ?></span></h3>
-                                    <h4 class="role"><span class="middle"><?= $employee->attr('role') ?></span></h4>
+                                    <h4 class="role"><span class="middle"><?= $employee->attr('Role') ?></span></h4>
                                     <?php
                                     if($employee->excerpt){
                                         ?>

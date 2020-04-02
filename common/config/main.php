@@ -40,6 +40,10 @@ return [
                     'title' => 'Article Child',
                     'path' => '@common/templates/article-child.php',
                 ],
+                'service' => [
+                    'title' => 'Service',
+                    'path' => '@common/templates/service.php',
+                ],
                 'solutions' => [
                     'title' => 'Solutions',
                     'path' => '@common/templates/solutions.php',

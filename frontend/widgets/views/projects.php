@@ -8,12 +8,11 @@
  * Time: 10:11 AM
  */
 
+use cnd\cms\models\activerecords\Category;
 use cnd\cms\models\activerecords\Content;
-use cnd\cms\models\activerecords\Tag;
 use frontend\widgets\Heading;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\helpers\Inflector;
 use yii\helpers\Json;
 
 $tableName = Content::getTableSchema()->name;
@@ -28,28 +27,34 @@ $dependency = [
 if ($this->beginCache('portfolio-' . $cid, ['dependency' => $dependency])) {
     $projects = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
     if (!empty($projects) && is_array($projects)) {
-        $tagsIds = [];
+        $categoriesIds = [];
         ob_start();
         foreach ($projects as $project) {
-            $dataTags = [];
-            if (!empty($project->tags) && is_array($project->tags)) {
-                foreach ($project->tags as $tagId) {
-                    $dataTags[] = 'tag-' . $tagId . '="' . $tagId . '"';
+            /**
+             * @var $project Content
+             */
+            $dataCategories = [];
+            if (!empty($project->categories) && is_array($project->categories)) {
+                foreach ($project->categories as $categoryId) {
+                    $dataCategories[] = 'category-' . $categoryId . '="' . $categoryId . '"';
                 }
             }
             ?>
-            <div class="col-md-4 project-wrapper" <?= implode(' ', $dataTags) ?>>
-                <?= Html::a('', ['/cms/content/index', 'id' => $project->id], [
-                    'style' => 'background-image:url(' . $project->cover . ')',
-                    'class' => 'project',
-                ]) ?>
+            <div class="col-md-4 project-wrapper" <?= implode(' ', $dataCategories) ?>>
+                <div class="project">
+                    <?= Html::a('', ['/cms/content/index', 'id' => $project->id], [
+                        'style' => 'background-image:url(' . $project->cover . ')',
+                        'class' => 'cover',
+                    ]) ?>
+                </div>
+
             </div>
             <?php
-            $tagsIds = array_unique(array_merge($tagsIds, $project->tags));
+            $categoriesIds = array_unique(array_merge($categoriesIds, $project->categories));
         }
         $items = ob_get_clean();
         ?>
-        <div class="projects<?= count(array_filter($tagsIds)) > 0 ? ' tagged' : '' ?>">
+        <div class="projects<?= count(array_filter($categoriesIds)) > 0 ? ' tagged' : '' ?>">
             <div class="container">
                 <?php
                 try {
@@ -57,15 +62,15 @@ if ($this->beginCache('portfolio-' . $cid, ['dependency' => $dependency])) {
                 } catch (\Throwable $t) {
 
                 }
-                $tags = ArrayHelper::map(Tag::find()->where(['id' => $tagsIds])->all(), 'id', 'name');
-                if (!empty($tags) && is_array($tags)) {
+                $categories = ArrayHelper::map(Category::find()->where(['id' => $categoriesIds])->all(), 'id', 'name');
+                if (!empty($categories) && is_array($categories)) {
                     ?>
-                    <ul class="tags-filter">
+                    <ul class="categories-filter">
                         <li>
                             <a href="#" data-id="0" class="active">All</a>
                         </li>
                         <?php
-                        foreach ($tags as $id => $name) {
+                        foreach ($categories as $id => $name) {
                             ?>
                             <li>
                                 <a href="#" data-id="<?= $id ?>"><?= $name ?></a>
@@ -79,7 +84,7 @@ if ($this->beginCache('portfolio-' . $cid, ['dependency' => $dependency])) {
                 echo Html::tag('div', $items, [
                     'class' => 'row',
                     'data' => [
-                        'tags' => Json::encode($tags),
+                        'categories' => Json::encode($categories),
                     ],
                 ])
                 ?>

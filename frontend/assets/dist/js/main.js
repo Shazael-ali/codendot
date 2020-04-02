@@ -51,16 +51,16 @@ $(document).ready(function () {
         }
     });
 
-    $('.projects .tags-filter a').on('click', function (event) {
+    $('.projects .categories-filter a').on('click', function (event) {
         event.preventDefault();
         const id = parseInt($(this).data('id'));
         if (id > 0) {
-            $(this).parents('.projects').find('.project-wrapper').not('[tag-' + id + ']').addClass('hidden');
-            $(this).parents('.projects').find('.project-wrapper[tag-' + id + ']').removeClass('hidden');
+            $(this).parents('.projects').find('.project-wrapper').not('[category-' + id + ']').addClass('hidden');
+            $(this).parents('.projects').find('.project-wrapper[category-' + id + ']').removeClass('hidden');
         } else {
             $(this).parents('.projects').find('.project-wrapper').removeClass('hidden');
         }
-        $(this).parents('.tags-filter').find('a.active').removeClass('active');
+        $(this).parents('.categories-filter').find('a.active').removeClass('active');
         $(this).addClass('active');
         $(this).parents('.projects').find('.project-wrapper:visible').each(function(i){
             if(i > 2){
@@ -70,7 +70,7 @@ $(document).ready(function () {
             }
         })
     });
-    $('.projects .tags-filter li:first a').trigger('click');
+    $('.projects .categories-filter li:first a').trigger('click');
 });
 
 function isMobile() {
