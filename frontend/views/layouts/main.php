@@ -166,48 +166,54 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
     <section class="body-wrapper">
         <?= $content ?>
     </section>
-    <footer class="footer-wrapper">
-        <div class="container">
-            <div class="col-md-3">
-                <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
-                <div class="phrase">A fast growing technology agency proofing success with big accomplishments</div>
-            </div>
-            <div class="col-md-7">
+    <?php
+    if (!isset($this->params['disableFooter'])) {
+        ?>
+        <footer class="footer-wrapper">
+            <div class="container">
+                <div class="col-md-3">
+                    <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
+                    <div class="phrase">A fast growing technology agency proofing success with big accomplishments</div>
+                </div>
+                <div class="col-md-7">
 
-            </div>
-            <div class="col-md-2">
+                </div>
+                <div class="col-md-2">
 
-            </div>
-        </div>
-        <div class="container">
-            <div class="col-md-3">
-                <ul class="social-menu dark">
-                    <li>
-                        <a href="#" class="mdi mdi-linkedin"></a>
-                    </li>
-                    <li>
-                        <a href="#" class="mdi mdi-facebook"></a>
-                    </li>
-                    <li>
-                        <a href="#" class="mdi mdi-instagram"></a>
-                    </li>
-                    <li>
-                        <a href="#" class="mdi mdi-twitter"></a>
-                    </li>
-                </ul>
-            </div>
-            <div class="col-md-7">
-                <div class="powered">
-                    &copy; All rights reserved. <strong>Codendot <?= date('Y') ?></strong>
                 </div>
             </div>
-            <div class="col-md-2">
-                <?= Html::a('Terms & Conditions', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.terms')], [
-                    'class' => 'link'
-                ]) ?>
+            <div class="container">
+                <div class="col-md-3">
+                    <ul class="social-menu dark">
+                        <li>
+                            <a href="#" class="mdi mdi-linkedin"></a>
+                        </li>
+                        <li>
+                            <a href="#" class="mdi mdi-facebook"></a>
+                        </li>
+                        <li>
+                            <a href="#" class="mdi mdi-instagram"></a>
+                        </li>
+                        <li>
+                            <a href="#" class="mdi mdi-twitter"></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-7">
+                    <div class="powered">
+                        &copy; All rights reserved. <strong>Codendot <?= date('Y') ?></strong>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <?= Html::a('Terms & Conditions', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.terms')], [
+                        'class' => 'link'
+                    ]) ?>
+                </div>
             </div>
-        </div>
-    </footer>
+        </footer>
+        <?php
+    }
+    ?>
 </main>
 <?= $aida ?>
 <?php $this->endBody() ?>

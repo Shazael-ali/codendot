@@ -8,22 +8,139 @@
  * Time: 9:06 AM
  */
 
-use cnd\admin\models\activerecords\Setting;
+use cnd\cms\models\activerecords\Category;
 use cnd\cms\models\activerecords\Content;
-use cnd\cms\models\activerecords\GalleryMedia;
+use cnd\cms\models\activerecords\Tag;
 use common\components\JsonLd;
-use frontend\widgets\PageHeader;
-use frontend\widgets\Share;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\View;
+use common\helpers\ShareUrl;
 
 assert($this instanceof View);
 assert($content instanceof Content);
+$this->params['disableFooter'] = true;
 
 ?>
-    <pre><code><?= Json::encode($content->toArray()) ?></code><pre>
+    <div class="project-page">
+        <div class="slider" style="--color:<?= $content->attr('Color', '#FFF') ?>">
+
+        </div>
+        <div class="info">
+            <div class="bread-crumb">
+                <div class="up">Projects /</div>
+                <div class="name"><?= $content->title ?></div>
+            </div>
+            <div class="groups">
+                <?php
+                $categories = Category::find()->where(['id' => $content->categories])->all();
+                if (!empty($categories) && is_array($categories)) {
+                    ?>
+                    <div class="categories">
+                        <?php
+                        foreach ($categories as $category) {
+                            ?>
+                            <div class="name"
+                                 style="--color:<?= $content->attr('Color', '#FFF') ?>"><?= $category->name ?></div>
+                            <?php
+                        }
+                        ?>
+                    </div>
+                    <?php
+                }
+                $tags = Tag::find()->where(['id' => $content->tags])->all();
+                if (!empty($tags) && is_array($tags)) {
+                    ?>
+                    <div class="tags">
+                        <?php
+                        foreach ($tags as $tag) {
+                            ?>
+                            <div class="name">#<?= $tag->name ?></div>
+                            <?php
+                        }
+                        ?>
+                    </div>
+                    <?php
+                }
+                ?>
+                <div class="attrs">
+                    <div class="name">#<?= $content->attr('Technology', '') ?></div>
+                </div>
+            </div>
+            <h1 class="title"><?= $content->title ?></h1>
+            <div class="text">
+                <?= \yii\helpers\HtmlPurifier::process($content->html) ?>
+            </div>
+            <div class="website">
+                <?= Html::a(
+                    $content->attr('Link', ''),
+                    $content->attr('Link', ''),
+                    [
+                        'style' => '--color:' . $content->attr('Color', '#FFF'),
+                        'target' => '_blank'
+
+                    ]
+                ) ?>
+            </div>
+            <div class="share">
+                <?= Html::a(
+                    '',
+                    ShareUrl::linkedin(Url::canonical(), $content->title),
+                    [
+                        'class' => 'linkedin mdi mdi-linkedin',
+                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Linkedin";',
+                        'target' => '_blank'
+                    ]
+                ) ?>
+                <?= Html::a(
+                    '',
+                    ShareUrl::whatsapp(Url::canonical(), $content->title),
+                    [
+                        'class' => 'whatsapp mdi mdi-whatsapp',
+                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Whatsapp";',
+                        'target' => '_blank'
+                    ]
+                ) ?>
+                <?= Html::a(
+                    '',
+                    ShareUrl::facebook(Url::canonical()),
+                    [
+                        'class' => 'facebook mdi mdi-facebook',
+                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Facebook";',
+                        'target' => '_blank'
+                    ]
+                ) ?>
+                <?= Html::a(
+                    '',
+                    ShareUrl::twitter(Url::canonical(), $content->title, 'Codendot'),
+                    [
+                        'class' => 'twitter mdi mdi-twitter',
+                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Twitter";',
+                        'target' => '_blank'
+                    ]
+                ) ?>
+                <?= Html::a(
+                    '',
+                    ShareUrl::pinterest(Url::canonical(), $content->title, $content->cover),
+                    [
+                        'class' => 'pinterest mdi mdi-pinterest',
+                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Pinterest";',
+                        'target' => '_blank'
+                    ]
+                ) ?>
+                <?= Html::a(
+                    '',
+                    ShareUrl::email(Url::canonical(), $content->title),
+                    [
+                        'class' => 'email mdi mdi-email',
+                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Email";',
+                        'target' => '_blank'
+                    ]
+                ) ?>
+            </div>
+        </div>
+    </div>
 <?php
 $images = [];
 if (!empty($content->gallery) && is_array($content->gallery)) {

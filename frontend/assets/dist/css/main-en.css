@@ -18186,7 +18186,345 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
           border-right: 1px solid #008ecd;
           border-bottom: 1px solid #008ecd; }
 
-/* No files to import found in pages**\/** */
+.project-page {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-direction: normal;
+  -webkit-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -moz-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-flex: auto;
+  -webkit-flex: auto;
+  -moz-box-flex: auto;
+  -moz-flex: auto;
+  -ms-flex: auto;
+  flex: auto;
+  overflow: hidden; }
+  .project-page .slider, .project-page .info {
+    width: 50%;
+    min-width: 50%;
+    -webkit-box-flex: auto;
+    -webkit-flex: auto;
+    -moz-box-flex: auto;
+    -moz-flex: auto;
+    -ms-flex: auto;
+    flex: auto; }
+  .project-page .slider {
+    background: var(--color); }
+  .project-page .info {
+    background: #333;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    -moz-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    justify-content: center;
+    color: #fff;
+    padding-left: 150px; }
+    .project-page .info .bread-crumb {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: horizontal;
+      -webkit-flex-direction: row;
+      -moz-flex-direction: row;
+      -ms-flex-direction: row;
+      flex-direction: row;
+      color: #707070;
+      margin-bottom: 50px;
+      font-size: 20px;
+      font-size: 2rem; }
+      .project-page .info .bread-crumb .name {
+        font-weight: bold;
+        padding-left: 5px; }
+    .project-page .info .groups {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: horizontal;
+      -webkit-flex-direction: row;
+      -moz-flex-direction: row;
+      -ms-flex-direction: row;
+      flex-direction: row; }
+      .project-page .info .groups .categories, .project-page .info .groups .tags, .project-page .info .groups .attrs {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: horizontal;
+        -webkit-flex-direction: row;
+        -moz-flex-direction: row;
+        -ms-flex-direction: row;
+        flex-direction: row; }
+        .project-page .info .groups .categories .name, .project-page .info .groups .tags .name, .project-page .info .groups .attrs .name {
+          margin-right: 10px;
+          height: 40px;
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -moz-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-direction: normal;
+          -webkit-box-orient: vertical;
+          -webkit-flex-direction: column;
+          -moz-flex-direction: column;
+          -ms-flex-direction: column;
+          flex-direction: column;
+          -webkit-box-pack: center;
+          -ms-flex-pack: center;
+          -webkit-justify-content: center;
+          -moz-justify-content: center;
+          justify-content: center;
+          font-size: 16px;
+          font-size: 1.6rem; }
+      .project-page .info .groups .categories .name {
+        background: var(--color);
+        border-radius: 25px;
+        padding: 0 25px;
+        text-transform: uppercase; }
+    .project-page .info .title {
+      min-height: 100px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      -moz-justify-content: center;
+      justify-content: center;
+      font-size: 30px;
+      font-size: 3rem;
+      font-weight: bold;
+      margin: 0;
+      padding: 0; }
+    .project-page .info .text {
+      padding: 30px 0;
+      font-weight: bold;
+      font-size: 18px;
+      font-size: 1.8rem;
+      max-width: 80%; }
+    .project-page .info .website {
+      margin-top: 50px;
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: -moz-inline-flex;
+      display: -ms-inline-flexbox;
+      display: inline-flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: horizontal;
+      -webkit-flex-direction: row;
+      -moz-flex-direction: row;
+      -ms-flex-direction: row;
+      flex-direction: row;
+      height: 40px; }
+      .project-page .info .website a {
+        color: var(--color);
+        height: 100%;
+        display: -webkit-inline-box;
+        display: -webkit-inline-flex;
+        display: -moz-inline-flex;
+        display: -ms-inline-flexbox;
+        display: inline-flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        -webkit-justify-content: center;
+        -moz-justify-content: center;
+        justify-content: center;
+        font-size: 16px;
+        font-size: 1.6rem;
+        font-weight: bold;
+        text-decoration: none;
+        position: relative; }
+        .project-page .info .website a:before {
+          content: "";
+          display: block;
+          width: 30px;
+          height: 0;
+          border-bottom: 2px solid var(--color);
+          position: absolute;
+          right: -60px;
+          top: 50%;
+          transform: translateY(-50%);
+          transition: all .5s ease; }
+        .project-page .info .website a:after {
+          content: "";
+          display: block;
+          width: 20px;
+          height: 20px;
+          border-right: 2px solid var(--color);
+          border-bottom: 2px solid var(--color);
+          transform: rotate(-45deg);
+          transform-origin: right;
+          position: absolute;
+          right: -55px;
+          top: 3px;
+          transition: all .5s ease; }
+        .project-page .info .website a:hover:before, .project-page .info .website a:focus:before, .project-page .info .website a:focus-within:before {
+          width: 20px;
+          height: 20px;
+          border-right: 2px solid var(--color);
+          border-bottom: 2px solid var(--color);
+          transform: rotate(-45deg);
+          transform-origin: right;
+          right: -55px;
+          top: 3px; }
+        .project-page .info .website a:hover:after, .project-page .info .website a:focus:after, .project-page .info .website a:focus-within:after {
+          width: 30px;
+          height: 0;
+          border-bottom: 2px solid var(--color);
+          right: -60px;
+          top: 50%;
+          transform: translateY(-50%);
+          transition: all .5s ease; }
+    .project-page .info .share {
+      margin-top: 20px;
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: -moz-inline-flex;
+      display: -ms-inline-flexbox;
+      display: inline-flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: horizontal;
+      -webkit-flex-direction: row;
+      -moz-flex-direction: row;
+      -ms-flex-direction: row;
+      flex-direction: row;
+      height: 36px; }
+      .project-page .info .share:before {
+        content: "Share";
+        color: #fff;
+        font-weight: bold;
+        margin-right: 25px;
+        height: 100%;
+        display: -webkit-inline-box;
+        display: -webkit-inline-flex;
+        display: -moz-inline-flex;
+        display: -ms-inline-flexbox;
+        display: inline-flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        -webkit-justify-content: center;
+        -moz-justify-content: center;
+        justify-content: center;
+        font-size: 22px;
+        font-size: 2.2rem; }
+      .project-page .info .share a {
+        color: #fff;
+        background: #707070;
+        height: 36px;
+        width: 36px;
+        border-radius: 50%;
+        display: -webkit-inline-box;
+        display: -webkit-inline-flex;
+        display: -moz-inline-flex;
+        display: -ms-inline-flexbox;
+        display: inline-flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: horizontal;
+        -webkit-flex-direction: row;
+        -moz-flex-direction: row;
+        -ms-flex-direction: row;
+        flex-direction: row;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        -webkit-justify-content: center;
+        -moz-justify-content: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        -webkit-align-items: center;
+        -moz-align-items: center;
+        align-items: center;
+        font-size: 22px;
+        font-size: 2.2rem;
+        font-weight: bold;
+        text-decoration: none;
+        margin-right: 10px;
+        position: relative; }
+        .project-page .info .share a:after {
+          content: "";
+          transition: all 2s ease;
+          font-size: 14px;
+          font-size: 1.4rem;
+          font-weight: 300;
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 100px;
+          height: 30px;
+          color: var(--color); }
+        .project-page .info .share a:hover, .project-page .info .share a:focus, .project-page .info .share a:focus-within {
+          background: var(--color); }
+          .project-page .info .share a:hover:after, .project-page .info .share a:focus:after, .project-page .info .share a:focus-within:after {
+            content: var(--title);
+            display: -webkit-inline-box;
+            display: -webkit-inline-flex;
+            display: -moz-inline-flex;
+            display: -ms-inline-flexbox;
+            display: inline-flex;
+            -webkit-box-direction: normal;
+            -webkit-box-orient: vertical;
+            -webkit-flex-direction: column;
+            -moz-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            -webkit-justify-content: center;
+            -moz-justify-content: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            -webkit-align-items: center;
+            -moz-align-items: center;
+            align-items: center; }
+
 html, body {
   direction: ltr; }
 
@@ -18256,7 +18594,18 @@ body {
     -moz-box-flex: auto;
     -moz-flex: auto;
     -ms-flex: auto;
-    flex: auto; }
+    flex: auto;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    -moz-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column; }
   .app-root .footer-wrapper {
     position: relative;
     padding: 25px 0;
