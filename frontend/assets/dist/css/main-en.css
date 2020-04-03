@@ -18493,7 +18493,7 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
         .project-page .info .website a:before {
           content: "";
           display: block;
-          width: 30px;
+          width: 25px;
           height: 0;
           border-bottom: 2px solid var(--color);
           position: absolute;
@@ -18504,27 +18504,27 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
         .project-page .info .website a:after {
           content: "";
           display: block;
-          width: 20px;
-          height: 20px;
+          width: 16px;
+          height: 16px;
           border-right: 2px solid var(--color);
           border-bottom: 2px solid var(--color);
           transform: rotate(-45deg);
           transform-origin: right;
           position: absolute;
           right: -55px;
-          top: 3px;
+          top: 6px;
           transition: all .5s ease; }
         .project-page .info .website a:hover:before, .project-page .info .website a:focus:before, .project-page .info .website a:focus-within:before {
-          width: 20px;
-          height: 20px;
+          width: 16px;
+          height: 16px;
           border-right: 2px solid var(--color);
           border-bottom: 2px solid var(--color);
           transform: rotate(-45deg);
           transform-origin: right;
           right: -55px;
-          top: 3px; }
+          top: 6px; }
         .project-page .info .website a:hover:after, .project-page .info .website a:focus:after, .project-page .info .website a:focus-within:after {
-          width: 30px;
+          width: 25px;
           height: 0;
           border-bottom: 2px solid var(--color);
           right: -60px;
