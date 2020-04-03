@@ -21,6 +21,7 @@ use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\View;
 
+$maps = [];
 ?>
     <div class="contact-us" id="contact-us">
         <?php
@@ -83,13 +84,12 @@ use yii\web\View;
             ?>
             <div class="locations">
                 <div class="container">
-                    <h2 class="sub-title">OUR LOCATIONS</h2>
+                    <?= Heading::widget(['title' => 'OUR LOCATIONS']) ?>
                 </div>
                 <div class="inner-locations">
                     <?php
                     $buttons = [];
                     $contents = [];
-                    $maps = [];
                     foreach ($branches as $branch) {
                         $latitude = $branch->attr('Latitude');
                         $longitude = $branch->attr('Longitude');
