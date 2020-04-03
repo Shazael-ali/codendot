@@ -13,6 +13,73 @@
 
   .slider {
     background:var(--color);
+    @include flexbox;
+    position:relative;
+    .wrapper{
+      @include flex(auto);
+      @include flexbox;
+      position:relative;
+      overflow: hidden;
+      .image{
+        @include flex(auto);
+        height: 100%;
+        width: 100%;
+        min-width:100%;
+        display:none;
+        background-image: var(--image);
+        background-repeat: no-repeat;
+        background-position:  var(--position);
+        background-size: auto;
+      }
+    }
+    .navigation{
+      @include flexbox;
+      @include flex-direction(row);
+      height:52px;
+      position:absolute;
+      bottom:15px;
+      right: 25px;
+      > a{
+        text-decoration:none;
+        @include flexbox;
+        @include flex-direction(column);
+        @include justify-content(center);
+        @include align-items(center);
+        width: 52px;
+        background:rgba(0,0,0,.6);
+        color:$white;
+        border-radius:50%;
+        margin-left: 10px;
+        @include font-size(1.8);
+        &:hover, &:focus, &:focus-within{
+          background:rgba(0,0,0,.9);
+        }
+      }
+    }
+    .dots{
+      @include flexbox;
+      @include flex-direction(column);
+      @include align-items(center);
+      width: 24px;
+      background:#333;
+      position:absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: -12px;
+      padding-top: 8px;
+      border-radius:24px;
+      > a{
+        text-decoration:none;
+        width: 10px;
+        height: 10px;
+        background:#707070;
+        border-radius:50%;
+        margin-bottom:8px;
+        &:hover, &:focus, &:focus-within, &.active{
+          background:var(--color);
+        }
+      }
+    }
   }
 
   .info {
@@ -168,9 +235,9 @@
         text-decoration:none;
         margin-right: 10px;
         position:relative;
+        transition: all 2s ease;
         &:after{
           content: "";
-          transition: all 2s ease;
           @include font-size(1.4);
           font-weight: 300;
           display: none;
@@ -181,6 +248,7 @@
           width: 100px;
           height: 30px;
           color: var(--color);
+          visibility: hidden;
         }
         &:hover, &:focus, &:focus-within{
           background: var(--color);
@@ -190,6 +258,7 @@
             @include flex-direction(column);
             @include justify-content(center);
             @include align-items(center);
+            visibility: visible;
           }
         }
       }

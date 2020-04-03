@@ -25,7 +25,40 @@ $this->params['disableFooter'] = true;
 ?>
     <div class="project-page">
         <div class="slider" style="--color:<?= $content->attr('Color', '#FFF') ?>">
-
+            <?php
+            if ($content->advancedGallery) {
+                $images = $content->advancedGallery->media;
+                $dots = [];
+                if (!empty($images) && is_array($images)) {
+                    ?>
+                    <div class="wrapper">
+                        <?php
+                        $i = 0;
+                        foreach ($images as $image) {
+                            if (isset($image->file[0])) {
+                                $m = $image->file[0];
+                                if (!is_array($m) && Yii::$app->helper->isJson($m)) {
+                                    $m = Json::decode($m);
+                                }
+                                echo Html::tag('div', '', [
+                                    'class' => 'image i-' . $i,
+                                    'style' => '--image:url("' . $m['url'] . '");--position:'.$image->description.';',
+                                ]);
+                                $dots[] = '<a href="#" class="dot d-' . $i . '" data-index="' . $i . '" style="--color:' . $content->attr('Color', '#FFF') . '"></a>';
+                                $i++;
+                            }
+                        }
+                        ?>
+                    </div>
+                    <div class="navigation">
+                        <a href="#" class="mdi mdi-arrow-left left"></a>
+                        <a href="#" class="mdi mdi-arrow-right right"></a>
+                    </div>
+                    <div class="dots"><?= implode('', $dots) ?></div>
+                    <?php
+                }
+            }
+            ?>
         </div>
         <div class="info">
             <div class="bread-crumb">
@@ -89,7 +122,7 @@ $this->params['disableFooter'] = true;
                     ShareUrl::linkedin(Url::canonical(), $content->title),
                     [
                         'class' => 'linkedin mdi mdi-linkedin',
-                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Linkedin";',
+                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Linkedin";',
                         'target' => '_blank'
                     ]
                 ) ?>
@@ -98,7 +131,7 @@ $this->params['disableFooter'] = true;
                     ShareUrl::whatsapp(Url::canonical(), $content->title),
                     [
                         'class' => 'whatsapp mdi mdi-whatsapp',
-                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Whatsapp";',
+                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Whatsapp";',
                         'target' => '_blank'
                     ]
                 ) ?>
@@ -107,7 +140,7 @@ $this->params['disableFooter'] = true;
                     ShareUrl::facebook(Url::canonical()),
                     [
                         'class' => 'facebook mdi mdi-facebook',
-                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Facebook";',
+                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Facebook";',
                         'target' => '_blank'
                     ]
                 ) ?>
@@ -116,7 +149,7 @@ $this->params['disableFooter'] = true;
                     ShareUrl::twitter(Url::canonical(), $content->title, 'Codendot'),
                     [
                         'class' => 'twitter mdi mdi-twitter',
-                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Twitter";',
+                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Twitter";',
                         'target' => '_blank'
                     ]
                 ) ?>
@@ -125,7 +158,7 @@ $this->params['disableFooter'] = true;
                     ShareUrl::pinterest(Url::canonical(), $content->title, $content->cover),
                     [
                         'class' => 'pinterest mdi mdi-pinterest',
-                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Pinterest";',
+                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Pinterest";',
                         'target' => '_blank'
                     ]
                 ) ?>
@@ -134,7 +167,7 @@ $this->params['disableFooter'] = true;
                     ShareUrl::email(Url::canonical(), $content->title),
                     [
                         'class' => 'email mdi mdi-email',
-                        'style' => '--color:' . $content->attr('Color', '#FFF').';--title:"Email";',
+                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Email";',
                         'target' => '_blank'
                     ]
                 ) ?>
@@ -206,5 +239,40 @@ Yii::$app->jsonld->block(function ($jsonld) use ($content, $images) {
             });
     });
 });
+
+$ready = <<< JS
+goToSlide(currentIndex);
+$('.slider .dots a').on('click', function(e){
+    e.preventDefault();
+    goToSlide(parseInt($(this).data('index')));
+});
+$('.slider .navigation .left').on('click', function(e){
+    e.preventDefault();
+    goToSlide(currentIndex - 1);
+});
+$('.slider .navigation .right').on('click', function(e){
+    e.preventDefault();
+    goToSlide(currentIndex + 1);
+});
+JS;
+$script = <<< JS
+var currentIndex = 0;
+function goToSlide(index){
+    if(index < 0){
+        index = $('.slider .wrapper .image').length - 1;
+    }else if(index > $('.slider .wrapper .image').length - 1){
+        index = 0;
+    }
+    if($('.slider .wrapper .image.active').index() !== index){
+        $('.slider .wrapper .image.active').removeClass('active').fadeOut();
+        $('.slider .wrapper .image.i-'+index).addClass('active').fadeIn();
+        $('.slider .dots a.active').removeClass('active');
+        $('.slider .dots a.d-'+index).addClass('active');
+    }
+    currentIndex = index;
+}
+JS;
+$this->registerJs($ready);
+$this->registerJs($script, View::POS_END);
 
 
