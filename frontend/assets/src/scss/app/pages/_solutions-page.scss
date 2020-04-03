@@ -22,34 +22,53 @@
     background: #fafafa;
     @include flexbox;
     @include flex-direction(column);
-    @include justify-content(flex-start);
     color: $dark;
-    padding: 50px 50px 50px 100px;
-    overflow-y: auto;
-    .bread-crumb{
-      @include flexbox;
-      @include flex-direction(row);
-      color: #707070;
-      @include font-size(2);
-      .name{
-        font-weight: bold;
-        padding-left: 5px;
-      }
-    }
-    .title{
-      min-height: 100px;
+    overflow: hidden;
+    .wrapper {
       @include flexbox;
       @include flex-direction(column);
-      @include justify-content(center);
-      @include font-size(3);
-      font-weight: bold;
-      margin:0;
-      padding:0;
-    }
-    .text{
-      padding: 5px 0;
-      font-weight: bold;
-      @include font-size(1.6);
+      padding: 50px 50px 50px 100px;
+      overflow-y: auto;
+      height: calc(100vh - #{$header-height});
+      min-height: calc(100vh - #{$header-height});
+      .bread-crumb {
+        @include flexbox;
+        @include flex-direction(row);
+        color: #707070;
+        @include font-size(2);
+
+        .name {
+          font-weight: bold;
+          padding-left: 5px;
+        }
+      }
+
+      .title {
+        min-height: 100px;
+        @include flexbox;
+        @include flex-direction(column);
+        @include justify-content(center);
+        @include font-size(3);
+        font-weight: bold;
+        margin: 0;
+        padding: 0;
+      }
+
+      .text {
+        padding: 5px 0;
+        font-weight: bold;
+        @include font-size(1.6);
+      }
+
+      .image{
+        max-width:80%;
+        position:relative;
+        margin: 0 auto;
+        img{
+          display:block;
+          max-width: 100%;
+        }
+      }
     }
   }
 }

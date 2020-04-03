@@ -120,8 +120,7 @@ body.page-site-index:not(.header-min) {
     }
   }
 }
-
-body.header-min {
+body.page-site-index.header-min {
   padding-top: 50px;
   .app-root {
     @include phone {
@@ -155,6 +154,9 @@ body.header-min {
       }
     }
   }
+}
+body.page-cms-content-index{
+  overflow: hidden;
 }
 
 .container {

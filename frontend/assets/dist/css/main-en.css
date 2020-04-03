@@ -18353,7 +18353,7 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     -moz-justify-content: center;
     justify-content: center;
     color: #fff;
-    padding-left: 150px; }
+    padding-left: 100px; }
     .project-page .info .bread-crumb {
       display: -webkit-box;
       display: -webkit-flex;
@@ -18691,34 +18691,9 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     -moz-flex-direction: column;
     -ms-flex-direction: column;
     flex-direction: column;
-    -webkit-box-pack: start;
-    -ms-flex-pack: start;
-    -webkit-justify-content: flex-start;
-    -moz-justify-content: flex-start;
-    justify-content: flex-start;
     color: #666;
-    padding: 50px 50px 50px 100px;
-    overflow-y: auto; }
-    .solutions-page .info .bread-crumb {
-      display: -webkit-box;
-      display: -webkit-flex;
-      display: -moz-flex;
-      display: -ms-flexbox;
-      display: flex;
-      -webkit-box-direction: normal;
-      -webkit-box-orient: horizontal;
-      -webkit-flex-direction: row;
-      -moz-flex-direction: row;
-      -ms-flex-direction: row;
-      flex-direction: row;
-      color: #707070;
-      font-size: 20px;
-      font-size: 2rem; }
-      .solutions-page .info .bread-crumb .name {
-        font-weight: bold;
-        padding-left: 5px; }
-    .solutions-page .info .title {
-      min-height: 100px;
+    overflow: hidden; }
+    .solutions-page .info .wrapper {
       display: -webkit-box;
       display: -webkit-flex;
       display: -moz-flex;
@@ -18730,21 +18705,63 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
       -moz-flex-direction: column;
       -ms-flex-direction: column;
       flex-direction: column;
-      -webkit-box-pack: center;
-      -ms-flex-pack: center;
-      -webkit-justify-content: center;
-      -moz-justify-content: center;
-      justify-content: center;
-      font-size: 30px;
-      font-size: 3rem;
-      font-weight: bold;
-      margin: 0;
-      padding: 0; }
-    .solutions-page .info .text {
-      padding: 5px 0;
-      font-weight: bold;
-      font-size: 16px;
-      font-size: 1.6rem; }
+      padding: 50px 50px 50px 100px;
+      overflow-y: auto;
+      height: calc(100vh - 100px);
+      min-height: calc(100vh - 100px); }
+      .solutions-page .info .wrapper .bread-crumb {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: horizontal;
+        -webkit-flex-direction: row;
+        -moz-flex-direction: row;
+        -ms-flex-direction: row;
+        flex-direction: row;
+        color: #707070;
+        font-size: 20px;
+        font-size: 2rem; }
+        .solutions-page .info .wrapper .bread-crumb .name {
+          font-weight: bold;
+          padding-left: 5px; }
+      .solutions-page .info .wrapper .title {
+        min-height: 100px;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-direction: normal;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        -webkit-justify-content: center;
+        -moz-justify-content: center;
+        justify-content: center;
+        font-size: 30px;
+        font-size: 3rem;
+        font-weight: bold;
+        margin: 0;
+        padding: 0; }
+      .solutions-page .info .wrapper .text {
+        padding: 5px 0;
+        font-weight: bold;
+        font-size: 16px;
+        font-size: 1.6rem; }
+      .solutions-page .info .wrapper .image {
+        max-width: 80%;
+        position: relative;
+        margin: 0 auto; }
+        .solutions-page .info .wrapper .image img {
+          display: block;
+          max-width: 100%; }
 
 html, body {
   direction: ltr; }
@@ -18879,14 +18896,14 @@ body.page-site-index:not(.header-min) .header-wrapper {
   body.page-site-index:not(.header-min) .header-wrapper .logo {
     background-image: url("../images/logo-white.svg"); }
 
-body.header-min {
+body.page-site-index.header-min {
   padding-top: 50px; }
-  body.header-min .app-root {
+  body.page-site-index.header-min .app-root {
     /* Custom, iPhone Retina */ }
     @media only screen and (min-width: 320px) and (max-width: 767px) {
-      body.header-min .app-root {
+      body.page-site-index.header-min .app-root {
         padding-top: 0; } }
-    body.header-min .app-root .header-wrapper {
+    body.page-site-index.header-min .app-root .header-wrapper {
       position: fixed;
       top: 0;
       left: 0;
@@ -18895,20 +18912,23 @@ body.header-min {
       box-shadow: 0 0 2px #222;
       background: #fff;
       /* Custom, iPhone Retina */ }
-      body.header-min .app-root .header-wrapper .logo {
+      body.page-site-index.header-min .app-root .header-wrapper .logo {
         min-height: 50px !important;
         height: 50px !important;
         background-size: auto 90% !important; }
-      body.header-min .app-root .header-wrapper .menu, body.header-min .app-root .header-wrapper .social-menu {
+      body.page-site-index.header-min .app-root .header-wrapper .menu, body.page-site-index.header-min .app-root .header-wrapper .social-menu {
         min-height: 50px !important; }
-        body.header-min .app-root .header-wrapper .menu > li, body.header-min .app-root .header-wrapper .social-menu > li {
+        body.page-site-index.header-min .app-root .header-wrapper .menu > li, body.page-site-index.header-min .app-root .header-wrapper .social-menu > li {
           min-height: 50px !important; }
-          body.header-min .app-root .header-wrapper .menu > li > a, body.header-min .app-root .header-wrapper .social-menu > li > a {
+          body.page-site-index.header-min .app-root .header-wrapper .menu > li > a, body.page-site-index.header-min .app-root .header-wrapper .social-menu > li > a {
             min-height: 50px !important; }
       @media only screen and (min-width: 320px) and (max-width: 767px) {
-        body.header-min .app-root .header-wrapper {
+        body.page-site-index.header-min .app-root .header-wrapper {
           min-height: 100px;
           box-shadow: none; } }
+
+body.page-cms-content-index {
+  overflow: hidden; }
 
 .container {
   max-width: 80%;

@@ -23,27 +23,50 @@ assert($this instanceof View);
 assert($content instanceof Content);
 $this->params['disableFooter'] = true;
 
-$cid = Yii::$app->cms->getId('cms.category.services.solutions');
+$cid = Yii::$app->cms->getId('cms.category.products');
 
-$projects = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
+$products = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
 $cover = null;
-if(isset($content->gallery[1])){
+if (isset($content->gallery[1])) {
     $cover = $content->gallery[1];
-    if(Yii::$app->helper->isJson($content->gallery[1])){
+    if (Yii::$app->helper->isJson($content->gallery[1])) {
         $cover = Json::decode($content->gallery[1]);
     }
 }
 ?>
     <div class="solutions-page">
-        <div class="cover" style="--image:url(<?= $cover?$cover['url']:'' ?>);"></div>
+        <div class="cover" style="--image:url(<?= $cover ? $cover['url'] : '' ?>);"></div>
         <div class="info">
-            <div class="bread-crumb">
-                <div class="up">Services /</div>
-                <div class="name"><?= $content->title ?></div>
-            </div>
-            <h1 class="title"><?= $content->title ?></h1>
-            <div class="text">
-                <?= \yii\helpers\HtmlPurifier::process($content->html) ?>
+            <div class="wrapper">
+                <div class="bread-crumb">
+                    <div class="up">Services /</div>
+                    <div class="name"><?= $content->title ?></div>
+                </div>
+                <h1 class="title"><?= $content->title ?></h1>
+                <div class="text">
+                    <?= \yii\helpers\HtmlPurifier::process($content->html) ?>
+                </div>
+                <?php
+                if (!empty($products) && is_array($products)) {
+                    foreach ($products as $product) {
+                        ?>
+                        <h2 class="title"><?= $product->title ?></h2>
+                        <?php
+                        if ($product->cover) {
+                            ?>
+                            <div class="image">
+                                <img src="<?= $product->cover ?>">
+                            </div>
+                            <?php
+                        }
+                        ?>
+                        <div class="text">
+                            <?= \yii\helpers\HtmlPurifier::process($product->html) ?>
+                        </div>
+                        <?php
+                    }
+                }
+                ?>
             </div>
         </div>
     </div>

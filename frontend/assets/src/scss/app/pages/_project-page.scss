@@ -88,7 +88,7 @@
     @include flex-direction(column);
     @include justify-content(center);
     color: $white;
-    padding-left: 150px;
+    padding-left: 100px;
     .bread-crumb{
       @include flexbox;
       @include flex-direction(row);
