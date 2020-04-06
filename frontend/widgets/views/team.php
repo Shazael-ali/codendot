@@ -11,6 +11,7 @@
  */
 
 use cnd\cms\models\activerecords\Content;
+use common\components\JsonLd;
 use frontend\widgets\Heading;
 use yii\web\View;
 
@@ -49,7 +50,7 @@ if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
                                     <h3 class="name"><span class="middle"><?= $employee->title ?></span></h3>
                                     <h4 class="role"><span class="middle"><?= $employee->attr('Role') ?></span></h4>
                                     <?php
-                                    if($employee->excerpt){
+                                    if ($employee->excerpt) {
                                         ?>
                                         <p class="description"><?= $employee->excerpt ?></p>
                                         <?php
@@ -59,6 +60,13 @@ if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
                             </div>
                         </div>
                         <?php
+                        Yii::$app->jsonld->block(function ($jsonld) use ($employee) {
+                            assert($jsonld instanceof JsonLd);
+                            $jsonld->type('Person')
+                                ->add('image', $employee->cover)
+                                ->add('name', $employee->title)
+                                ->add('jobTitle', $employee->attr('Role'));
+                        });
                     }
                     ?>
                 </div>
@@ -68,64 +76,4 @@ if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
     }
     $this->endCache();
 }
-$ready = <<< JS
-$('#team .team-scroller').scrollLeft($('#team .team-scroller').scrollLeft());
-let flag = 0;
-$('#team .employee').on('click', function(){
-    if(flag === 0){
-        if($(this).hasClass('active')){
-            $(this).removeClass('active');
-        }else{
-            $('#team .employee.active').removeClass('active');
-            $(this).addClass('active');
-            let offsetLeft = $(this).offset().left;
-            let screenWidth = $(window).width();
-            console.log(offsetLeft, ':', screenWidth);
-            if(offsetLeft + 500 > screenWidth){
-                $('#team .team-scroller').animate({scrollLeft: $('#team .team-scroller')[0].scrollLeft + 500},800);
-            }
-        }
-    }
-});
-
-$('#team .team-scroller').mousedown(function (event) {
-    flag = 0;
-  $(this)
-      .data('down', true)
-      .data('x', event.clientX)
-      .data('scrollLeft', this.scrollLeft)
-      .addClass("dragging");
-  $('#team .team-scroller .employee').css('cursor', 'move');
-
-  return false;
-}).mouseup(function (event) {
-    if(flag === 1){
-        $(this).removeClass("dragging");
-    }
-    $(this).data('down', false);
-    $('#team .team-scroller .employee').css('cursor', 'pointer');
-  
-}).mousemove(function (event) {
-  if ($(this).data('down') == true) {
-      flag = 1;
-      this.scrollLeft = $(this).data('scrollLeft') + $(this).data('x') - event.clientX;
-  }
-})/*.mousewheel(function (event, delta) {
-  this.scrollLeft -= (delta * 30);
-})*/;
-$(window).mouseout(function (event) {
-if ($('#team .team-scroller').data('down')) {
-  try {
-      if (event.originalTarget.nodeName == 'BODY' || event.originalTarget.nodeName == 'HTML') {
-          $('#team .team-scroller').data('down', false);
-      }
-  } catch (e) {}
-}
-});
-JS;
-$script = <<< JS
-
-JS;
-$this->registerJs($ready);
-$this->registerJs($script, View::POS_END);
 

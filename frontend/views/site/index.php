@@ -61,6 +61,7 @@ $this->registerMetaTag([
                 echo Projects::widget([
                     'title' => 'Codendot Products',
                     'categoryId' => 'cms.category.products',
+                    'isProducts' => true,
                 ]);
             } catch (Throwable $t) {
             }

@@ -10,6 +10,7 @@
 
 use cnd\cms\models\activerecords\Category;
 use cnd\cms\models\activerecords\Content;
+use common\components\JsonLd;
 use frontend\widgets\Heading;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -51,6 +52,23 @@ if ($this->beginCache('portfolio-' . $cid, ['dependency' => $dependency])) {
             </div>
             <?php
             $categoriesIds = array_unique(array_merge($categoriesIds, $project->categories));
+            if ($this->context->isProducts) {
+                Yii::$app->jsonld->block(function ($jsonld) use ($project) {
+                    assert($jsonld instanceof JsonLd);
+                    $jsonld->type('Product')
+                        ->add('image', $project->cover)
+                        ->add('name', $project->title)
+                        ->add('category', $project->category ? $project->category->name : '--')
+                        ->add('description', $project->excerpt);
+                });
+            }else{
+                Yii::$app->jsonld->block(function ($jsonld) use ($project) {
+                    assert($jsonld instanceof JsonLd);
+                    $jsonld->type('WebPage')
+                        ->add('name', $project->title)
+                        ->add('description', $project->excerpt);
+                });
+            }
         }
         $items = ob_get_clean();
         ?>

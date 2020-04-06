@@ -18,6 +18,7 @@ class Projects extends Widget
 
     public $title;
     public $categoryId;
+    public $isProducts = false;
 
     public function run(){
         return $this->render('projects');

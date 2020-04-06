@@ -191,7 +191,7 @@ Yii::$app->jsonld->block(function ($jsonld) use ($content, $images) {
         ->add('author', 'https://codendot.com')
         ->add('creator', 'https://codendot.com')
         ->add('name', $content->title)
-        ->add('description', $content->html)
+        ->add('description', \yii\helpers\HtmlPurifier::process($content->html))
         ->add('isFamilyFriendly', true)
         ->child('image', function ($jsonld) use ($content, $images) {
             assert($jsonld instanceof JsonLd);
@@ -238,6 +238,11 @@ Yii::$app->jsonld->block(function ($jsonld) use ($content, $images) {
                     });
             });
     });
+})->block(function ($jsonld) use ($content) {
+    assert($jsonld instanceof JsonLd);
+    $jsonld->type('WebPage')
+        ->add('name', $content->title)
+        ->add('description', \yii\helpers\HtmlPurifier::process($content->html));
 });
 
 $ready = <<< JS

@@ -60,12 +60,12 @@ $facebook = Setting::get('social.url.facebook', '#');
 $instagram = Setting::get('social.url.instagram', '#');
 $twitter = Setting::get('social.url.twitter', '#');
 
-//Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function($event) use($content){
-//$response = $event->sender;
-//if(YII_ENV === 'prod') {
-//$response->data = str_replace('http://', 'https://', $response->data);
-//}
-//});
+Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function ($event) use ($content) {
+    $response = $event->sender;
+    if (YII_ENV === 'prod') {
+        $response->data = str_replace('http://', 'https://', $response->data);
+    }
+});
 
 Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
     $googleAnalyticsId = Setting::get('google.analytics.id', 'UA-52583156-1');

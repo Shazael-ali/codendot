@@ -9,6 +9,7 @@
  */
 
 use cnd\cms\models\activerecords\Content;
+use common\components\JsonLd;
 
 $tableName = Content::getTableSchema()->name;
 

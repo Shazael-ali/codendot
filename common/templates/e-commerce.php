@@ -183,7 +183,7 @@ Yii::$app->jsonld->block(function ($jsonld) use ($content, $images, $serviceOutp
     assert($jsonld instanceof JsonLd);
     $jsonld->type('Service')
         ->add('name', $content->title)
-        ->add('description', $content->excerpt)
+        ->add('description', \yii\helpers\HtmlPurifier::process($content->html))
         ->add('serviceOutput', $serviceOutput)
         ->child('image', function ($jsonld) use ($content, $images, $serviceOutput) {
             assert($jsonld instanceof JsonLd);
@@ -230,4 +230,9 @@ Yii::$app->jsonld->block(function ($jsonld) use ($content, $images, $serviceOutp
                     });
             });
     });
+})->block(function ($jsonld) use ($content) {
+    assert($jsonld instanceof JsonLd);
+    $jsonld->type('WebPage')
+        ->add('name', $content->title)
+        ->add('description', \yii\helpers\HtmlPurifier::process($content->html));
 });
