@@ -37,12 +37,8 @@ return [
                     'path' => false,
                 ],
                 'article-child' => [
-                    'title' => 'Article Child',
+                    'title' => 'Content',
                     'path' => '@common/templates/article-child.php',
-                ],
-                'service' => [
-                    'title' => 'Service',
-                    'path' => '@common/templates/service.php',
                 ],
                 'solutions' => [
                     'title' => 'Solutions',

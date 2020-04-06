@@ -1,0 +1,147 @@
+.article-child {
+  position: relative;
+  padding: 80px 0;
+  background: $white;
+
+  .article {
+    position: relative;
+
+    * {
+      @include selection(none);
+    }
+
+    .cover {
+      border-radius: 15px;
+      overflow: hidden;
+      display: block;
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+    }
+
+    .text {
+      position: relative;
+      padding-top: 30px;
+
+      h2 {
+        color: $green;
+        @include font-size(2.2);
+        margin: 0;
+        padding:7px 0;
+      }
+
+      h3{
+        color:lighten($green, 2%);
+        @include font-size(2);
+        margin: 0;
+        padding:5px 0;
+      }
+
+      h4{
+        color:lighten($green, 5%);
+        @include font-size(1.9);
+        margin: 0;
+        padding:3px 0;
+      }
+
+      p {
+        margin: 0;
+        padding: 15px 0;
+        line-height: 25px;
+        text-align: justify;
+        @include font-size(1.7);
+      }
+
+      ul {
+        margin: 0;
+        padding: 20px 0;
+
+        > li {
+          list-style: none;
+          padding: 10px 0 10px 50px;
+          position: relative;
+          @include font-size(1.7);
+
+          &:before {
+            content: "";
+            display: block;
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 50%;
+            border: 1px solid $blue;
+            width: 10px;
+            height: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  .articles-list {
+    padding: 25px 0;
+    background: $blue;
+    border-radius: 15px;
+    margin: 0;
+    display:block;
+    width:100%;
+
+    position: sticky;
+    position: -webkit-sticky;
+    top: 120px;
+
+    * {
+      @include selection(none);
+    }
+
+    > li {
+      list-style: none;
+      padding: 0 30px;
+
+      > a {
+        display: block;
+        text-decoration: none;
+        color: $white;
+        padding: 15px 0 15px 30px;
+        border-bottom: 1px solid darken($blue, 5%);
+        position: relative;
+
+        &:before {
+          content: "";
+          font: normal normal normal 14px/1 FontAwesome;
+          font-size: inherit;
+          text-rendering: auto;
+          -webkit-font-smoothing: antialiased;
+          position: absolute;
+          display: block;
+          top: 50%;
+          transform: translateY(-50%);
+          left: 0;
+        }
+
+        &:hover, &:focus {
+          &:before {
+            content: "\f061";
+          }
+        }
+      }
+
+      &:last-child {
+        > a {
+          border: none;
+        }
+      }
+
+      &.active {
+        a {
+          &:before {
+            content: "\f061";
+          }
+        }
+      }
+    }
+  }
+}

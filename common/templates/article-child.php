@@ -51,29 +51,19 @@ if ($subCategoryId) {
                 'title' => $content->title,
                 'text' => $excerpt,
                 'bg' => 'white',
-                'border' => 'blue'
+                'border' => false
             ]);
         } catch (\Throwable $t) {
         }
         $count = count($articles);
         ?>
-        <div id="article-child">
+        <div class="article-child">
             <div class="container">
                 <div class="row">
-                    <div class="col-md-<?= $count > 1?'8':'12' ?>">
-                        <div class="article">
-                            <picture class="cover">
-                                <img src="<?= $content->cover ?>" alt="Flowers" style="width:auto;">
-                            </picture>
-                            <div class="text">
-                                <?= $content->html ?>
-                            </div>
-                        </div>
-                    </div>
                     <?php
                     if($count > 1) {
                         ?>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <ul class="articles-list">
                                 <?php
                                 foreach ($articles as $article) {
@@ -89,6 +79,16 @@ if ($subCategoryId) {
                         <?php
                     }
                     ?>
+                    <div class="col-md-<?= $count > 1?'9':'12' ?>">
+                        <div class="article">
+                            <picture class="cover">
+                                <img src="<?= $content->cover ?>" alt="Flowers" style="width:auto;">
+                            </picture>
+                            <div class="text">
+                                <?= $content->html ?>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
