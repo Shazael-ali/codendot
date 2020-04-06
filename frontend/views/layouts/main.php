@@ -116,6 +116,7 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
     <div class="loader-section section-right"></div>
 </div>
 <main class="app-root" itemscope itemtype="https://schema.org/WebPage">
+    <button type="button" class="mdi mdi-menu drawer-btn"></button>
     <header class="header-wrapper">
         <div class="container">
             <div class="row">

@@ -21,17 +21,18 @@ $(document).ready(function () {
         event.dataTransfer.setDragImage(img, 0, 0);
     }, false);
 
-    $('.btn-navbar').on('click', function () {
-        let container = $('.header-wrapper .navbar-nav');
+    $('.drawer-btn').on('click', function () {
+        let container = $('.header-wrapper');
         let width = container.outerWidth();
         if (width === 0) {
             let w70 = Math.floor(70 * $(window).width() / 100);
             container.animate({width: w70 + "px"}, 300, () => {
-                $(this).animate({left: w70 + "px"});
+                $(this).animate({left: w70 + "px"}).addClass('active');
             });
         } else {
             $(this).animate({left: "0"}, 0, () => {
                 container.animate({width: 0}, 300);
+                $(this).removeClass('active')
             });
         }
     });

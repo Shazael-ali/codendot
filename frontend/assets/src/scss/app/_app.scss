@@ -30,6 +30,42 @@ body {
     padding-top: 0;
   }
 
+  .drawer-btn{
+    display:none;
+    position:fixed;
+    left:0;
+    top:25%;
+    background:rgba($white, 0.6);
+    border:none;
+    z-index:190;
+    @include font-size(4);
+    width:40px;
+    height: 40px;
+    color:rgba($blue, 0.6);
+    cursor:pointer;
+    &:before{
+      width:40px;
+      height: 40px;
+      @include flexbox;
+      @include flex-direction(column);
+      @include justify-content(center);
+      @include align-items(center);
+      position:absolute;
+      top:0;
+      left:0;
+    }
+    &:hover, &:focus, &:focus-within{
+      outline: none;
+    }
+    &.active{
+      background:$blue;
+      color: $white;
+    }
+    @include phone{
+      display:block;
+    }
+  }
+
   .header-wrapper {
     position: relative;
     display: block;
@@ -57,11 +93,11 @@ body {
       top:0;
       left:0;
       bottom:0;
-      width:75%;
+      width:0;
       background:$white;
       z-index:200;
       box-shadow: 0px 1px 3px #00000029;
-      display:none;
+      overflow: hidden;
       > .container{
         @include flexbox;
         height: 100%;
@@ -114,6 +150,9 @@ body {
       &:active {
         outline: none;
       }
+      @include phone{
+        background-position: center;
+      }
     }
     .phrase{
       text-align: left;
@@ -121,6 +160,9 @@ body {
       letter-spacing: 0;
       color: #707070;
       padding: 25px 0;
+      @include phone{
+        text-align: center;
+      }
     }
 
     .powered{
@@ -128,6 +170,9 @@ body {
       font: Regular 12px/17px Maven Pro;
       letter-spacing: 0;
       color: #707070;
+      @include phone{
+        padding: 10px 0;
+      }
     }
 
     .link{
@@ -141,6 +186,14 @@ body {
         outline:none;
         color:$blue;
       }
+      @include phone{
+        text-align: center;
+        padding: 10px 0;
+      }
+    }
+
+    @include phone{
+      margin-bottom: 50px;
     }
 
   }

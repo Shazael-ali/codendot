@@ -6,14 +6,10 @@
     transition: all 0.5s ease-in-out;
   }
 
-  .sub-title {
-    margin: 0;
-    padding: 0;
-    height: 70px;
-    line-height: 70px;
-    color: $blue;
-    font-family: 'Roboto Slab', serif;
-    text-transform: uppercase;
+  .heading {
+    @include phone{
+      margin: 25px 0;
+    }
   }
 
   .note {
@@ -21,6 +17,10 @@
     padding: 15px 0;
     color: darken($grey, 35%);
     @include font-size(1.5);
+
+    @include phone{
+      padding: 0;
+    }
   }
 
   .form-group {
@@ -118,6 +118,7 @@
       @include phone {
         @include flex-direction(column);
         height: auto;
+        margin-top: 0;
       }
 
       .buttons {

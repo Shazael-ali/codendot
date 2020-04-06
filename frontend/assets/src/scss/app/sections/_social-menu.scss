@@ -37,10 +37,19 @@
     > li{
       padding-right: 10px;
       min-height: auto;
+      @include phone{
+        padding-right: 0;
+      }
       > a{
         @include align-items(flex-start);
         min-height: auto;
+        @include phone{
+          @include align-items(center);
+        }
       }
+    }
+    @include phone{
+      @include flexbox;
     }
   }
   @include phone{
