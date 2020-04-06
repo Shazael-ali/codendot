@@ -17849,6 +17849,109 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
   .heading.dark {
     color: #fff; }
 
+.page-header {
+  position: relative;
+  overflow: hidden;
+  border-bottom: none !important;
+  padding: 50px 0;
+  margin: 0 !important; }
+  .page-header:before {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 15000px;
+    height: 15000px;
+    left: 50%;
+    bottom: 0;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: #e3e3e5;
+    z-index: 2;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .page-header:before {
+        width: 5000px;
+        height: 5000px; } }
+  .page-header.page-header-bg-blue {
+    background-color: #008ecd; }
+  .page-header.page-header-bg-red {
+    background-color: #ba282e; }
+  .page-header.page-header-bg-green {
+    background-color: #17a95b; }
+  .page-header.page-header-bg-yellow {
+    background-color: #e49a24; }
+  .page-header.page-header-bg-white {
+    background-color: #fff; }
+  .page-header.page-header-bg-black {
+    background-color: #222; }
+  .page-header.page-header-bg-lightblue {
+    background-color: #daeaf0; }
+  .page-header.page-header-border:before {
+    bottom: 6px; }
+  .page-header.page-header-border:after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 15000px;
+    height: 15000px;
+    left: 50%;
+    bottom: 0;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .page-header.page-header-border:after {
+        width: 5000px;
+        height: 5000px; } }
+  .page-header.page-header-border.page-header-border-blue:after {
+    background: #008ecd; }
+  .page-header.page-header-border.page-header-border-red:after {
+    background: #ba282e; }
+  .page-header.page-header-border.page-header-border-green:after {
+    background: #17a95b; }
+  .page-header.page-header-border.page-header-border-yellow:after {
+    background: #e49a24; }
+  .page-header.page-header-border.page-header-border-white:after {
+    background: #fff; }
+  .page-header.page-header-border.page-header-border-black:after {
+    background: #222; }
+  .page-header.page-header-border.page-header-border-lightblue:after {
+    background: #daeaf0; }
+  .page-header .container {
+    width: 50%;
+    z-index: 10;
+    position: relative;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .page-header .container {
+        width: 100%; } }
+  .page-header .title {
+    text-align: center;
+    color: #008ecd;
+    text-transform: uppercase;
+    min-height: 60px;
+    line-height: 60px;
+    font-size: 36px;
+    font-size: 3.6rem;
+    position: relative; }
+    .page-header .title:before {
+      content: "";
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 150px;
+      height: 1px;
+      background: #008ecd;
+      transform: translateX(-50%); }
+  .page-header .text {
+    text-align: center;
+    color: #222;
+    padding: 15px 0;
+    font-size: 18px;
+    font-size: 1.8rem; }
+
 .page-title {
   position: relative;
   height: auto; }
@@ -18216,6 +18319,381 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
           background: #008ecd;
           border-right: 1px solid #008ecd;
           border-bottom: 1px solid #008ecd; }
+
+.e-commerce-page {
+  position: relative; }
+  .e-commerce-page .steps-area {
+    position: relative;
+    padding-bottom: 50px; }
+    .e-commerce-page .steps-area > .title {
+      color: #008ecd;
+      text-align: center;
+      font-size: 36px;
+      font-size: 3.6rem;
+      padding: 50px 0;
+      margin: 0;
+      position: relative;
+      /* Custom, iPhone Retina */ }
+      .e-commerce-page .steps-area > .title:before {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: 42px;
+        left: 50%;
+        width: 70px;
+        height: 1px;
+        background: #008ecd;
+        transform: translateX(-50%); }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .e-commerce-page .steps-area > .title {
+          padding: 50px 30px;
+          font-size: 28px;
+          font-size: 2.8rem; } }
+    .e-commerce-page .steps-area .step {
+      -webkit-box-flex: auto;
+      -webkit-flex: auto;
+      -moz-box-flex: auto;
+      -moz-flex: auto;
+      -ms-flex: auto;
+      flex: auto;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      padding: 0 15px;
+      position: relative;
+      height: 100%; }
+      .e-commerce-page .steps-area .step:before {
+        content: "";
+        position: absolute;
+        display: block;
+        top: 100px;
+        left: -15px;
+        width: 1px;
+        bottom: 0;
+        background: #efefef; }
+      .e-commerce-page .steps-area .step .icon {
+        height: 100px;
+        background-position: center left;
+        background-repeat: no-repeat; }
+      .e-commerce-page .steps-area .step .title {
+        text-align: left;
+        font-size: 18px;
+        font-size: 1.8rem;
+        margin: 0;
+        padding: 0; }
+      .e-commerce-page .steps-area .step .text {
+        line-height: 25px;
+        text-align: justify;
+        color: #222;
+        padding: 15px 0 0;
+        margin: 0; }
+    .e-commerce-page .steps-area .col-md-3:first-child .step:before {
+      display: none; }
+  .e-commerce-page .help-area {
+    background: url(../images/services/background-icon.png) repeat center;
+    min-height: 490px;
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex; }
+    .e-commerce-page .help-area .row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      -moz-justify-content: center;
+      justify-content: center;
+      height: 100%;
+      position: relative;
+      padding: 50px 0; }
+      .e-commerce-page .help-area .row:before {
+        content: "";
+        display: block;
+        width: 41.66%;
+        position: absolute;
+        height: 100%;
+        top: 0;
+        right: 0;
+        background: url(../images/services/website-icon.png) no-repeat center;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .e-commerce-page .help-area .row:before {
+            display: none; } }
+    .e-commerce-page .help-area .help {
+      margin-left: 100px;
+      /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .e-commerce-page .help-area .help {
+          margin-left: 0; } }
+      .e-commerce-page .help-area .help .title {
+        color: #008ecd;
+        font-size: 44px;
+        font-size: 4.4rem;
+        margin: 0;
+        padding: 0;
+        text-align: left; }
+      .e-commerce-page .help-area .help .text {
+        margin: 0;
+        padding: 20px 0;
+        line-height: 25px;
+        font-size: 18px;
+        font-size: 1.8rem;
+        color: #222; }
+      .e-commerce-page .help-area .help .touch-button {
+        background-color: #17a95b;
+        color: #fff;
+        font-weight: bold;
+        border-radius: 8px;
+        border: none;
+        padding: 10px 40px; }
+  .e-commerce-page .developer-company-area {
+    position: relative;
+    padding: 50px 0; }
+    .e-commerce-page .developer-company-area .container {
+      width: auto;
+      max-width: 90%; }
+    .e-commerce-page .developer-company-area .row {
+      position: relative; }
+      .e-commerce-page .developer-company-area .row:before {
+        content: "";
+        display: block;
+        width: 41.66%;
+        position: absolute;
+        height: 100%;
+        top: 0;
+        right: 0;
+        background: url(../images/services/shop-icon.png) no-repeat center;
+        background-size: auto 90%;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .e-commerce-page .developer-company-area .row:before {
+            display: none; } }
+    .e-commerce-page .developer-company-area .dev .subtitle {
+      color: #008ecd;
+      font-size: 26px;
+      font-size: 2.6rem;
+      margin: 0;
+      padding: 0; }
+    .e-commerce-page .developer-company-area .dev .title {
+      color: #008ecd;
+      font-size: 34px;
+      font-size: 3.4rem;
+      margin: 0;
+      padding: 0; }
+    .e-commerce-page .developer-company-area .dev .text {
+      padding: 25px 0;
+      margin: 0;
+      line-height: 25px;
+      font-size: 18px;
+      font-size: 1.8rem;
+      color: #222;
+      text-align: justify; }
+  .e-commerce-page .e-commerce-area {
+    position: relative;
+    padding: 0 0 50px;
+    background: url(../images/services/ecommerce-icon.png) repeat; }
+    .e-commerce-page .e-commerce-area .container {
+      width: auto;
+      max-width: 90%;
+      padding: 10px 0; }
+    .e-commerce-page .e-commerce-area > .title {
+      color: #008ecd;
+      text-align: center;
+      font-size: 36px;
+      font-size: 3.6rem;
+      padding: 50px 0 20px;
+      margin: 0;
+      position: relative; }
+      .e-commerce-page .e-commerce-area > .title:before {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        width: 70px;
+        height: 1px;
+        background: #008ecd;
+        transform: translateX(-50%); }
+    .e-commerce-page .e-commerce-area .excerpt {
+      text-align: center;
+      font-size: 14px;
+      font-size: 1.4rem;
+      color: #222;
+      padding-top: 10px; }
+    .e-commerce-page .e-commerce-area .col-md-4 {
+      padding-bottom: 15px;
+      padding-top: 15px; }
+    .e-commerce-page .e-commerce-area .box {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      -webkit-box-flex: auto;
+      -webkit-flex: auto;
+      -moz-box-flex: auto;
+      -moz-flex: auto;
+      -ms-flex: auto;
+      flex: auto;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      height: 100%; }
+      .e-commerce-page .e-commerce-area .box .icon {
+        padding-top: 110px;
+        background-repeat: no-repeat;
+        backgrond-position: center left; }
+      .e-commerce-page .e-commerce-area .box .title {
+        margin: 0;
+        color: #008ecd;
+        padding: 15px 0;
+        font-size: 18px;
+        font-size: 1.8rem; }
+      .e-commerce-page .e-commerce-area .box .text {
+        margin: 0;
+        line-height: 25px;
+        font-size: 14px;
+        font-size: 1.4rem;
+        color: #222;
+        text-align: justify; }
+  .e-commerce-page .magneto-area {
+    background: #ed4b24;
+    min-height: 490px;
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    -moz-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    width: 100%; }
+    .e-commerce-page .magneto-area .container {
+      max-width: 90%;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-flex: auto;
+      -webkit-flex: auto;
+      -moz-box-flex: auto;
+      -moz-flex: auto;
+      -ms-flex: auto;
+      flex: auto;
+      height: 100%; }
+    .e-commerce-page .magneto-area .row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-flex: auto;
+      -webkit-flex: auto;
+      -moz-box-flex: auto;
+      -moz-flex: auto;
+      -ms-flex: auto;
+      flex: auto;
+      height: 100%;
+      width: 100%;
+      position: relative;
+      padding: 50px 0; }
+      .e-commerce-page .magneto-area .row:before {
+        content: "";
+        display: block;
+        width: 58.33%;
+        position: absolute;
+        height: 100%;
+        top: 0;
+        right: 0;
+        background: url(../images/services/magento-icon.png) no-repeat center;
+        background-size: 90% auto;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .e-commerce-page .magneto-area .row:before {
+            display: none; } }
+    .e-commerce-page .magneto-area .text-area {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-flex: auto;
+      -webkit-flex: auto;
+      -moz-box-flex: auto;
+      -moz-flex: auto;
+      -ms-flex: auto;
+      flex: auto;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      -moz-justify-content: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%; }
+      .e-commerce-page .magneto-area .text-area .title {
+        color: #fff;
+        font-size: 44px;
+        font-size: 4.4rem;
+        margin: 0;
+        padding: 0;
+        text-align: left; }
+      .e-commerce-page .magneto-area .text-area .text {
+        margin: 0;
+        padding: 20px 0;
+        line-height: 25px;
+        font-size: 18px;
+        font-size: 1.8rem;
+        color: #fff; }
+      .e-commerce-page .magneto-area .text-area .touch-button {
+        background-color: #fff;
+        color: #ed4b24;
+        font-weight: bold;
+        border-radius: 8px;
+        border: none;
+        padding: 10px 40px; }
 
 .project-page {
   position: relative;
@@ -18957,9 +19435,6 @@ body.page-site-index.header-min {
         body.page-site-index.header-min .app-root .header-wrapper {
           min-height: 100px;
           box-shadow: none; } }
-
-body.page-cms-content-index {
-  overflow: hidden; }
 
 .container {
   max-width: 80%;

@@ -21,7 +21,7 @@ if($this->context->border){
     $cls[] = 'page-header-border page-header-border-'.$this->context->border;
 }
 ?>
-<div id="page-header" class="<?= implode(' ', $cls) ?>">
+<div class="page-header <?= implode(' ', $cls) ?>">
     <div class="container">
         <h1 class="title"><?= $this->context->title ?></h1>
         <p class="text"><?= $this->context->text ?></p>

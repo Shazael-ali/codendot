@@ -26,7 +26,7 @@ try {
         'title' => $content->title,
         'text' => $content->excerpt,
         'bg' => 'white',
-        'border' => 'blue'
+        'border' => false
     ]);
 } catch (\Throwable $t) {
 }
@@ -47,7 +47,7 @@ $cid5 = Yii::$app->cms->getId('cms.content.ecommerce.magento');
 $magento = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->one($cid5);
 
 ?>
-    <div id="e-commerce-page">
+    <div class="e-commerce-page">
         <?php
         if (!empty($simples) && is_array($simples)) {
             ?>
