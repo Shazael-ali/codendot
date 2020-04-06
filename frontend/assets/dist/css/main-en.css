@@ -19032,7 +19032,8 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
   -moz-flex: auto;
   -ms-flex: auto;
   flex: auto;
-  overflow: hidden; }
+  overflow: hidden;
+  /* Custom, iPhone Retina */ }
   .project-page .slider, .project-page .info {
     width: 50%;
     min-width: 50%;
@@ -19041,7 +19042,14 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     -moz-box-flex: auto;
     -moz-flex: auto;
     -ms-flex: auto;
-    flex: auto; }
+    flex: auto;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .project-page .slider, .project-page .info {
+        width: 100%;
+        min-width: 100%;
+        height: 50%;
+        min-height: 50%; } }
   .project-page .slider {
     background: var(--color);
     display: -webkit-box;
@@ -19049,7 +19057,12 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     display: -moz-flex;
     display: -ms-flexbox;
     display: flex;
-    position: relative; }
+    position: relative;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .project-page .slider {
+        height: calc((100vh - 100px)/2);
+        min-height: calc((100vh - 100px)/2); } }
     .project-page .slider .wrapper {
       -webkit-box-flex: auto;
       -webkit-flex: auto;
@@ -19078,7 +19091,11 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
         background-image: var(--image);
         background-repeat: no-repeat;
         background-position: var(--position);
-        background-size: auto; }
+        background-size: auto;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .project-page .slider .wrapper .image {
+            background-size: contain; } }
     .project-page .slider .navigation {
       display: -webkit-box;
       display: -webkit-flex;
@@ -19151,7 +19168,8 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       transform: translateY(-50%);
       right: -12px;
       padding-top: 8px;
-      border-radius: 24px; }
+      border-radius: 24px;
+      /* Custom, iPhone Retina */ }
       .project-page .slider .dots > a {
         text-decoration: none;
         width: 10px;
@@ -19161,6 +19179,9 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
         margin-bottom: 8px; }
         .project-page .slider .dots > a:hover, .project-page .slider .dots > a:focus, .project-page .slider .dots > a:focus-within, .project-page .slider .dots > a.active {
           background: var(--color); }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .project-page .slider .dots {
+          right: 5px; } }
   .project-page .info {
     background: #333;
     display: -webkit-box;
@@ -19180,7 +19201,8 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     -moz-justify-content: center;
     justify-content: center;
     color: #fff;
-    padding-left: 100px; }
+    padding-left: 100px;
+    /* Custom, iPhone Retina */ }
     .project-page .info .bread-crumb {
       display: -webkit-box;
       display: -webkit-flex;
@@ -19395,7 +19417,11 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
         -moz-justify-content: center;
         justify-content: center;
         font-size: 22px;
-        font-size: 2.2rem; }
+        font-size: 2.2rem;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .project-page .info .share:before {
+            display: none; } }
       .project-page .info .share a {
         color: #fff;
         background: #707070;
@@ -19470,6 +19496,24 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
             -moz-align-items: center;
             align-items: center;
             visibility: visible; }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .project-page .info {
+        padding: 25px 25px 100px; } }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    .project-page {
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-flex: auto;
+      -webkit-flex: auto;
+      -moz-box-flex: auto;
+      -moz-flex: auto;
+      -ms-flex: auto;
+      flex: auto;
+      overflow-y: auto; } }
 
 .solutions-page {
   position: relative;

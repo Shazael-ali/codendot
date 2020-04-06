@@ -264,8 +264,8 @@ function goToSlide(index){
         index = 0;
     }
     if($('.slider .wrapper .image.active').index() !== index){
-        $('.slider .wrapper .image.active').removeClass('active').fadeOut();
-        $('.slider .wrapper .image.i-'+index).addClass('active').fadeIn();
+        $('.slider .wrapper .image.active').removeClass('active').hide();
+        $('.slider .wrapper .image.i-'+index).addClass('active').show();
         $('.slider .dots a.active').removeClass('active');
         $('.slider .dots a.d-'+index).addClass('active');
     }
