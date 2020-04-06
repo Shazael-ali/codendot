@@ -16,5 +16,8 @@
       text-transform: uppercase;
       text-align: center;
     }
+    @include phone{
+      min-height: 100px;
+    }
   }
 }

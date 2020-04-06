@@ -16,6 +16,9 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% auto;
+    @include phone{
+      display:none;
+    }
   }
 
   .info {
@@ -24,6 +27,12 @@
     @include flex-direction(column);
     color: $dark;
     overflow: hidden;
+    padding-bottom: 50px;
+    @include phone{
+      width: 100%;
+      min-width: 100%;
+      overflow-y: visible;
+    }
     .wrapper {
       @include flexbox;
       @include flex-direction(column);
@@ -31,6 +40,11 @@
       overflow-y: auto;
       height: calc(100vh - #{$header-height});
       min-height: calc(100vh - #{$header-height});
+      @include phone{
+        padding: 25px;
+        height: auto;
+        min-height: auto;
+      }
       .bread-crumb {
         @include flexbox;
         @include flex-direction(row);
@@ -58,6 +72,9 @@
         padding: 5px 0;
         font-weight: bold;
         @include font-size(1.6);
+        img{
+          max-width: 100%;
+        }
       }
 
       .image{
@@ -70,5 +87,10 @@
         }
       }
     }
+  }
+
+  @include phone{
+    overflow-y: visible;
+    display:block;
   }
 }
