@@ -27,6 +27,9 @@
         bottom: 20%;
         height: 3px;
         border-radius:3px;
+        @include phone{
+          display:none;
+        }
       }
       &:after {
         content: "";
@@ -34,6 +37,9 @@
         position: absolute;
         bottom: calc(20% + 1px);
         height: 1px;
+        @include phone{
+          display:none;
+        }
       }
       &:hover,
       &:focus,
@@ -50,11 +56,29 @@
           animation: menuLinkHoverAfter ease .6s 1 alternate forwards;
         }
       }
+      @include phone{
+        text-align:center;
+      }
+    }
+  }
+  @include phone{
+    @include flex-direction(column);
+    min-height: 100%;
+    width: 100%;
+    > li{
+      min-height: 60px;
+      width: 100%;
+      @include flex(none);
+      > a{
+        min-height: 60px;
+        width: 100%;
+        @include font-size(1.8);
+      }
     }
   }
 }
 
-body.page-site-index:not(.header-min) {
+body.page-site-index:not(.header-min):not(.mobile) {
   .menu {
     > li {
       > a {

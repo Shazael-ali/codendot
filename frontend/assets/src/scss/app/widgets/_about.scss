@@ -10,14 +10,23 @@
       color: $blue;
       opacity: 1;
       font-weight: bold;
+      @include phone{
+        @include font-size(4);
+      }
     }
     .text{
       padding: 20px 0;
-      font-size: 20px;
-      p {font-size: 20px;}
+      @include font-size(2);
+      p {
+        @include font-size(2);
+      }
     }
   }
   .video{
     box-shadow: 0 3px 6px #00000029;
+  }
+
+  @include phone{
+    padding: 0 0 25px 0;
   }
 }

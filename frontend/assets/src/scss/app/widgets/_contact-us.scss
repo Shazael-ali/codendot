@@ -93,6 +93,15 @@
         background: transparent;
       }
     }
+
+    @include phone{
+      .col-xs-6{
+        width: 50% !important;
+      }
+      img{
+        max-width: 100%;
+      }
+    }
   }
 
   .locations {

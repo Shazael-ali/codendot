@@ -3,6 +3,12 @@
   background: $white;
   padding-bottom: 50px;
 
+  .heading {
+    @include phone{
+      margin: 25px 0;
+    }
+  }
+
   .col-md-4 {
     &:nth-child(1),
     &:nth-child(2),

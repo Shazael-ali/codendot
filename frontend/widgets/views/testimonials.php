@@ -9,7 +9,9 @@
  */
 
 use cnd\cms\models\activerecords\Content;
+use common\components\MobileDetect;
 use frontend\widgets\Heading;
+use yii\helpers\Json;
 use yii\web\View;
 
 $tableName = Content::getTableSchema()->name;
@@ -65,13 +67,15 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
     }
     $this->endCache();
 }
+$detect = new MobileDetect();
+$slides = $detect->isMobile()?'1':'3';
 $ready = <<< JS
 $('.testimonials-intro .slider').slick({
     dots: false,
     arrows: false,
     infinite: true,
     speed: 300,
-    slidesToShow: 3,
+    slidesToShow: {$slides},
     adaptiveHeight: true,
     mobileFirst: true
 });

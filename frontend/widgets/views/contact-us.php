@@ -57,7 +57,7 @@ $maps = [];
             </div>
             <?= $form->field($model, 'body')->textarea(['placeholder' => $model->getAttributeLabel('body') . '*']) ?>
             <?= $form->field($model, 'verifyCode')->widget(Captcha::className(), [
-                'template' => '<div class="row"><div class="col-lg-9">{input}</div><div class="col-lg-3">{image}</div></div>',
+                'template' => '<div class="row"><div class="col-xs-6 col-lg-9">{input}</div><div class="col-xs-6 col-lg-3">{image}</div></div>',
                 'imageOptions' => [
                     'style' => 'position:relative;display:block;margin:0 auto;',
                 ],

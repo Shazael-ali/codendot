@@ -3,6 +3,12 @@
   background: #fafafa;
   padding-bottom: 50px;
 
+  .heading {
+    @include phone{
+      margin: 25px 0;
+    }
+  }
+
   .testimonials-intro {
     position: relative;
 
@@ -120,5 +126,9 @@
         }
       }
     }
+  }
+
+  @include phone{
+    padding-bottom: 0;
   }
 }

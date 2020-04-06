@@ -16151,15 +16151,33 @@
         text-decoration: none; }
     .contact-section .more-contacts .work-with-us {
       background: #5e5e5e;
-      padding-left: 10%; }
+      padding-left: 10%;
+      padding-right: 10%; }
     .contact-section .more-contacts .join-our-team {
       background: #707070;
       padding-right: 10%;
-      padding-left: 5%; }
+      padding-left: 5%;
+      /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .contact-section .more-contacts .join-our-team {
+          padding-left: 10%; } }
   .contact-section .form-container {
-    padding-top: 50px; }
+    padding-top: 50px;
+    /* Custom, iPhone Retina */ }
+    .contact-section .form-container .heading {
+      /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .contact-section .form-container .heading {
+          margin: 25px 0; } }
     .contact-section .form-container .form {
-      padding-left: 100px; }
+      padding-left: 100px;
+      /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .contact-section .form-container .form {
+          padding-left: 15px; } }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .contact-section .form-container {
+        padding-top: 0; } }
 
 .menu {
   margin: 0;
@@ -16175,7 +16193,8 @@
   -moz-flex-direction: row;
   -ms-flex-direction: row;
   flex-direction: row;
-  min-height: 100px; }
+  min-height: 100px;
+  /* Custom, iPhone Retina */ }
   .menu > li {
     list-style: none;
     flex: 1 1 0;
@@ -16208,20 +16227,29 @@
       font-size: 16px/18px;
       transition: all 0.5s;
       position: relative;
-      padding: 0 15px; }
+      padding: 0 15px;
+      /* Custom, iPhone Retina */ }
       .menu > li > a:before {
         content: "";
         display: block;
         position: absolute;
         bottom: 20%;
         height: 3px;
-        border-radius: 3px; }
+        border-radius: 3px;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .menu > li > a:before {
+            display: none; } }
       .menu > li > a:after {
         content: "";
         display: block;
         position: absolute;
         bottom: calc(20% + 1px);
-        height: 1px; }
+        height: 1px;
+        /* Custom, iPhone Retina */ }
+        @media only screen and (min-width: 320px) and (max-width: 767px) {
+          .menu > li > a:after {
+            display: none; } }
       .menu > li > a:hover, .menu > li > a:focus, .menu > li > a:focus-within, .menu > li > a:active {
         outline: none;
         color: #008ecd; }
@@ -16231,14 +16259,41 @@
         .menu > li > a:hover:after, .menu > li > a:focus:after, .menu > li > a:focus-within:after, .menu > li > a:active:after {
           background: #008ecd;
           animation: menuLinkHoverAfter ease .6s 1 alternate forwards; }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .menu > li > a {
+          text-align: center; } }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    .menu {
+      -webkit-box-direction: normal;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      min-height: 100%;
+      width: 100%; }
+      .menu > li {
+        min-height: 60px;
+        width: 100%;
+        -webkit-box-flex: none;
+        -webkit-flex: none;
+        -moz-box-flex: none;
+        -moz-flex: none;
+        -ms-flex: none;
+        flex: none; }
+        .menu > li > a {
+          min-height: 60px;
+          width: 100%;
+          font-size: 18px;
+          font-size: 1.8rem; } }
 
-body.page-site-index:not(.header-min) .menu > li > a {
+body.page-site-index:not(.header-min):not(.mobile) .menu > li > a {
   color: #fff; }
-  body.page-site-index:not(.header-min) .menu > li > a:hover, body.page-site-index:not(.header-min) .menu > li > a:focus, body.page-site-index:not(.header-min) .menu > li > a:focus-within, body.page-site-index:not(.header-min) .menu > li > a:active {
+  body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:hover, body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:focus, body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:focus-within, body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:active {
     color: #fff; }
-    body.page-site-index:not(.header-min) .menu > li > a:hover:before, body.page-site-index:not(.header-min) .menu > li > a:focus:before, body.page-site-index:not(.header-min) .menu > li > a:focus-within:before, body.page-site-index:not(.header-min) .menu > li > a:active:before {
+    body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:hover:before, body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:focus:before, body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:focus-within:before, body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:active:before {
       background: #fff; }
-    body.page-site-index:not(.header-min) .menu > li > a:hover:after, body.page-site-index:not(.header-min) .menu > li > a:focus:after, body.page-site-index:not(.header-min) .menu > li > a:focus-within:after, body.page-site-index:not(.header-min) .menu > li > a:active:after {
+    body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:hover:after, body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:focus:after, body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:focus-within:after, body.page-site-index:not(.header-min):not(.mobile) .menu > li > a:active:after {
       background: #fff; }
 
 @-webkit-keyframes menuLinkHoverBefore {
@@ -16800,7 +16855,8 @@ body.page-site-index:not(.header-min) .menu > li > a {
   flex-direction: row;
   width: 100%;
   min-width: 100%;
-  min-height: 100px; }
+  min-height: 100px;
+  /* Custom, iPhone Retina */ }
   .social-menu > li {
     list-style: none;
     flex: 1 1 0;
@@ -16855,8 +16911,16 @@ body.page-site-index:not(.header-min) .menu > li > a {
         -moz-align-items: flex-start;
         align-items: flex-start;
         min-height: auto; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    .social-menu {
+      margin-top: auto;
+      min-height: 40px; }
+      .social-menu > li {
+        min-height: 40px; }
+        .social-menu > li > a {
+          min-height: 40px; } }
 
-body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
+body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li > a {
   color: #fff; }
 
 .technologies-used {
@@ -16889,7 +16953,8 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
 
 #about-us {
   position: relative;
-  padding: 50px 0; }
+  padding: 50px 0;
+  /* Custom, iPhone Retina */ }
   #about-us .about {
     position: relative; }
     #about-us .about .excerpt {
@@ -16899,20 +16964,31 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
       letter-spacing: 0;
       color: #008ecd;
       opacity: 1;
-      font-weight: bold; }
+      font-weight: bold;
+      /* Custom, iPhone Retina */ }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        #about-us .about .excerpt {
+          font-size: 40px;
+          font-size: 4rem; } }
     #about-us .about .text {
       padding: 20px 0;
-      font-size: 20px; }
+      font-size: 20px;
+      font-size: 2rem; }
       #about-us .about .text p {
-        font-size: 20px; }
+        font-size: 20px;
+        font-size: 2rem; }
   #about-us .video {
     box-shadow: 0 3px 6px #00000029; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #about-us {
+      padding: 0 0 25px 0; } }
 
 #aida-widget {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  z-index: 100; }
+  z-index: 100;
+  /* Custom, iPhone Retina */ }
   #aida-widget .chat-window {
     display: none;
     display: -webkit-box;
@@ -17306,6 +17382,9 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
       animation: aida-radar 1s ease-in-out infinite;
       animation-delay: 0.5s;
       z-index: 2; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #aida-widget {
+      position: absolute; } }
 
 @-webkit-keyframes aida-radar {
   0% {
@@ -17497,11 +17576,20 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     opacity: 1; } }
 #clients {
   position: relative;
-  padding: 80px 0; }
-  #clients .col-md-3:nth-child(1), #clients .col-md-3:nth-child(2), #clients .col-md-3:nth-child(3), #clients .col-md-3:nth-child(4) {
-    margin-top: 0 !important; }
-  #clients .col-md-3:not(:nth-child(1)), #clients .col-md-3:not(:nth-child(2)), #clients .col-md-3:not(:nth-child(3)), #clients .col-md-3:not(:nth-child(4)) {
-    margin-top: 30px; }
+  padding: 80px 0;
+  /* Custom, iPhone Retina */ }
+  #clients .col-md-3 {
+    /* Custom, iPhone Retina */ }
+    #clients .col-md-3:nth-child(1), #clients .col-md-3:nth-child(2), #clients .col-md-3:nth-child(3), #clients .col-md-3:nth-child(4) {
+      margin-top: 0 !important; }
+    #clients .col-md-3:not(:nth-child(1)), #clients .col-md-3:not(:nth-child(2)), #clients .col-md-3:not(:nth-child(3)), #clients .col-md-3:not(:nth-child(4)) {
+      margin-top: 30px; }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #clients .col-md-3 {
+        margin: 0 !important;
+        padding-bottom: 25px; }
+        #clients .col-md-3:last-child {
+          padding-bottom: 0; } }
   #clients .client-box {
     border: 1px solid #c4c4c4;
     background-color: #fff;
@@ -17509,6 +17597,9 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     background-position: center;
     background-size: 100% auto;
     height: 150px; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #clients {
+      padding: 25px 0; } }
 
 .contact-us {
   position: relative;
@@ -17537,7 +17628,8 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     font-size: 1.5rem; }
   .contact-us .form-group {
     position: relative;
-    padding-top: 25px; }
+    padding-top: 25px;
+    /* Custom, iPhone Retina */ }
     .contact-us .form-group .control-label {
       display: none;
       color: #222; }
@@ -17604,6 +17696,11 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
         color: #008ecd;
         border: 1px solid #008ecd;
         background: transparent; }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .contact-us .form-group .col-xs-6 {
+        width: 50% !important; }
+      .contact-us .form-group img {
+        max-width: 100%; } }
   .contact-us .locations {
     padding-top: 50px;
     position: relative; }
@@ -17849,6 +17946,18 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
   .heading.dark {
     color: #fff; }
 
+.intro {
+  position: relative;
+  overflow: hidden; }
+  .intro video {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .intro video {
+        transform: scale(1.3); } }
+
 .page-header {
   position: relative;
   overflow: hidden;
@@ -17985,11 +18094,17 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
 
 .projects {
   position: relative;
-  padding-bottom: 50px; }
+  padding-bottom: 50px;
+  /* Custom, iPhone Retina */ }
   .projects + .projects {
     background: #fafafa; }
   .projects.tagged .heading {
     margin-bottom: 25px; }
+  .projects .heading {
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .projects .heading {
+        margin: 25px 0; } }
   .projects .categories-filter {
     margin: 0 0 20px 0;
     padding: 0;
@@ -18005,7 +18120,12 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
     -moz-flex-direction: row;
     -ms-flex-direction: row;
     flex-direction: row;
-    height: 50px; }
+    -webkit-flex-wrap: wrap;
+    -moz-flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    min-height: 50px;
+    /* Custom, iPhone Retina */ }
     .projects .categories-filter > li {
       list-style: none;
       height: 50px; }
@@ -18024,33 +18144,48 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
           color: #17a95b; }
         .projects .categories-filter > li > a.active {
           color: #008ecd; }
-  .projects .project-wrapper.padding {
-    padding-top: 30px; }
-  .projects .project-wrapper .hidden {
-    display: none; }
-  .projects .project-wrapper .project {
-    overflow: hidden; }
-    .projects .project-wrapper .project .cover {
-      padding-top: 86.2%;
-      width: 100%;
-      display: block;
-      text-decoration: none;
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: center;
-      box-shadow: 0px 1px 3px #00000029;
-      transition: all 2s ease; }
-  .projects .project-wrapper:hover:nth-child(3n+1) .project .cover, .projects .project-wrapper:focus:nth-child(3n+1) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+1) .project .cover {
-    transform: scale(1.2) rotate(-5deg); }
-  .projects .project-wrapper:hover:nth-child(3n+2) .project .cover, .projects .project-wrapper:focus:nth-child(3n+2) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+2) .project .cover {
-    transform: scale(1.2); }
-  .projects .project-wrapper:hover:nth-child(3n+3) .project .cover, .projects .project-wrapper:focus:nth-child(3n+3) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+3) .project .cover {
-    transform: scale(1.2) rotate(5deg); }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .projects .categories-filter {
+        display: none; } }
+  .projects .project-wrapper {
+    /* Custom, iPhone Retina */ }
+    .projects .project-wrapper.padding {
+      padding-top: 30px; }
+    .projects .project-wrapper .hidden {
+      display: none; }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .projects .project-wrapper {
+        padding-top: 0 !important;
+        padding-bottom: 25px; }
+        .projects .project-wrapper:last-child {
+          padding-bottom: 0 !important; } }
+    .projects .project-wrapper .project {
+      overflow: hidden; }
+      .projects .project-wrapper .project .cover {
+        padding-top: 86.2%;
+        width: 100%;
+        display: block;
+        text-decoration: none;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        box-shadow: 0px 1px 3px #00000029;
+        transition: all 2s ease; }
+    .projects .project-wrapper:hover:nth-child(3n+1) .project .cover, .projects .project-wrapper:focus:nth-child(3n+1) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+1) .project .cover {
+      transform: scale(1.2) rotate(-5deg); }
+    .projects .project-wrapper:hover:nth-child(3n+2) .project .cover, .projects .project-wrapper:focus:nth-child(3n+2) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+2) .project .cover {
+      transform: scale(1.2); }
+    .projects .project-wrapper:hover:nth-child(3n+3) .project .cover, .projects .project-wrapper:focus:nth-child(3n+3) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+3) .project .cover {
+      transform: scale(1.2) rotate(5deg); }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    .projects {
+      padding-bottom: 25px; } }
 
 #services {
   position: relative;
   background: #fafafa;
-  padding: 50px 0; }
+  padding: 50px 0;
+  /* Custom, iPhone Retina */ }
   #services .services {
     display: -webkit-box;
     display: -webkit-flex;
@@ -18095,7 +18230,8 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
       background: #fff;
       width: 32%;
       min-width: 32%;
-      box-shadow: 0px 1px 3px #00000029; }
+      box-shadow: 0px 1px 3px #00000029;
+      /* Custom, iPhone Retina */ }
       #services .services .service:not(:nth-child(1)), #services .services .service:not(:nth-child(2)), #services .services .service:not(:nth-child(3)) {
         margin-top: 30px; }
       #services .services .service .inner-service {
@@ -18139,6 +18275,13 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
           outline: none; }
           #services .services .service .inner-service:hover:after, #services .services .service .inner-service:focus:after, #services .services .service .inner-service:focus-within:after {
             animation: serviceArrow ease .4s infinite alternate forwards; }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        #services .services .service {
+          width: 100%;
+          min-width: 100%; } }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #services {
+      padding: 0 0 25px 0; } }
 
 @-webkit-keyframes serviceArrow {
   from {
@@ -18164,6 +18307,11 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
   position: relative;
   background: #fff;
   padding-bottom: 50px; }
+  #team .heading {
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #team .heading {
+        margin: 25px 0; } }
   #team .col-md-4:nth-child(1), #team .col-md-4:nth-child(2), #team .col-md-4:nth-child(3) {
     margin-top: 0 !important; }
   #team .col-md-4:not(:nth-child(1)), #team .col-md-4:not(:nth-child(2)), #team .col-md-4:not(:nth-child(3)) {
@@ -18205,7 +18353,13 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
 #testimonials {
   position: relative;
   background: #fafafa;
-  padding-bottom: 50px; }
+  padding-bottom: 50px;
+  /* Custom, iPhone Retina */ }
+  #testimonials .heading {
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #testimonials .heading {
+        margin: 25px 0; } }
   #testimonials .testimonials-intro {
     position: relative; }
     #testimonials .testimonials-intro .testimonial-client {
@@ -18319,6 +18473,9 @@ body.page-site-index:not(.header-min) .social-menu:not(.dark) > li > a {
           background: #008ecd;
           border-right: 1px solid #008ecd;
           border-bottom: 1px solid #008ecd; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    #testimonials {
+      padding-bottom: 0; } }
 
 .article-child {
   position: relative;
@@ -19427,7 +19584,8 @@ body {
     position: relative;
     display: block;
     z-index: 6;
-    min-height: 100px; }
+    min-height: 100px;
+    /* Custom, iPhone Retina */ }
     .app-root .header-wrapper .logo {
       display: -webkit-box;
       display: -webkit-flex;
@@ -19443,9 +19601,56 @@ body {
       height: 100px;
       min-height: 100px;
       background: url("../images/logo.svg") no-repeat left center;
-      background-size: 70% auto; }
+      background-size: 70% auto;
+      /* Custom, iPhone Retina */ }
       .app-root .header-wrapper .logo:hover, .app-root .header-wrapper .logo:focus, .app-root .header-wrapper .logo:focus-within, .app-root .header-wrapper .logo:active {
         outline: none; }
+      @media only screen and (min-width: 320px) and (max-width: 767px) {
+        .app-root .header-wrapper .logo {
+          background-position: center; } }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .app-root .header-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 75%;
+        background: #fff;
+        z-index: 200;
+        box-shadow: 0px 1px 3px #00000029;
+        display: none; }
+        .app-root .header-wrapper > .container {
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -moz-flex;
+          display: -ms-flexbox;
+          display: flex;
+          height: 100%;
+          padding: 0; }
+          .app-root .header-wrapper > .container .row {
+            -webkit-box-direction: normal;
+            -webkit-box-orient: vertical;
+            -webkit-flex-direction: column;
+            -moz-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            width: 100%;
+            margin: 0; }
+            .app-root .header-wrapper > .container .row .col-md-3 {
+              min-height: 100px;
+              height: 100px; }
+            .app-root .header-wrapper > .container .row .col-md-7 {
+              position: relative;
+              -webkit-box-flex: auto;
+              -webkit-flex: auto;
+              -moz-box-flex: auto;
+              -moz-flex: auto;
+              -ms-flex: auto;
+              flex: auto;
+              overflow-y: auto; }
+            .app-root .header-wrapper > .container .row .col-md-2 {
+              min-height: 40px;
+              height: 40px; } }
   .app-root .body-wrapper {
     position: relative;
     z-index: 5;
@@ -19510,22 +19715,22 @@ body {
         outline: none;
         color: #008ecd; }
 
-body.page-site-index:not(.header-min) .header-wrapper {
+body.page-site-index:not(.header-min):not(.mobile) .header-wrapper {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%; }
-  body.page-site-index:not(.header-min) .header-wrapper .logo {
+  body.page-site-index:not(.header-min):not(.mobile) .header-wrapper .logo {
     background-image: url("../images/logo-white.svg"); }
 
-body.page-site-index.header-min {
+body.page-site-index.header-min:not(.mobile) {
   padding-top: 50px; }
-  body.page-site-index.header-min .app-root {
+  body.page-site-index.header-min:not(.mobile) .app-root {
     /* Custom, iPhone Retina */ }
     @media only screen and (min-width: 320px) and (max-width: 767px) {
-      body.page-site-index.header-min .app-root {
+      body.page-site-index.header-min:not(.mobile) .app-root {
         padding-top: 0; } }
-    body.page-site-index.header-min .app-root .header-wrapper {
+    body.page-site-index.header-min:not(.mobile) .app-root .header-wrapper {
       position: fixed;
       top: 0;
       left: 0;
@@ -19534,23 +19739,28 @@ body.page-site-index.header-min {
       box-shadow: 0 0 2px #222;
       background: #fff;
       /* Custom, iPhone Retina */ }
-      body.page-site-index.header-min .app-root .header-wrapper .logo {
+      body.page-site-index.header-min:not(.mobile) .app-root .header-wrapper .logo {
         min-height: 50px !important;
         height: 50px !important;
         background-size: auto 90% !important; }
-      body.page-site-index.header-min .app-root .header-wrapper .menu, body.page-site-index.header-min .app-root .header-wrapper .social-menu {
+      body.page-site-index.header-min:not(.mobile) .app-root .header-wrapper .menu, body.page-site-index.header-min:not(.mobile) .app-root .header-wrapper .social-menu {
         min-height: 50px !important; }
-        body.page-site-index.header-min .app-root .header-wrapper .menu > li, body.page-site-index.header-min .app-root .header-wrapper .social-menu > li {
+        body.page-site-index.header-min:not(.mobile) .app-root .header-wrapper .menu > li, body.page-site-index.header-min:not(.mobile) .app-root .header-wrapper .social-menu > li {
           min-height: 50px !important; }
-          body.page-site-index.header-min .app-root .header-wrapper .menu > li > a, body.page-site-index.header-min .app-root .header-wrapper .social-menu > li > a {
+          body.page-site-index.header-min:not(.mobile) .app-root .header-wrapper .menu > li > a, body.page-site-index.header-min:not(.mobile) .app-root .header-wrapper .social-menu > li > a {
             min-height: 50px !important; }
       @media only screen and (min-width: 320px) and (max-width: 767px) {
-        body.page-site-index.header-min .app-root .header-wrapper {
+        body.page-site-index.header-min:not(.mobile) .app-root .header-wrapper {
           min-height: 100px;
           box-shadow: none; } }
 
 .container {
   max-width: 80%;
-  width: 80%; }
+  width: 80%;
+  /* Custom, iPhone Retina */ }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    .container {
+      max-width: 100%;
+      width: 100%; } }
 
 /*# sourceMappingURL=main-en.css.map */

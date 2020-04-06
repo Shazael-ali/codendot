@@ -361,6 +361,9 @@
       z-index: 2;
     }
   }
+  @include phone{
+    position: absolute;
+  }
 }
 
 @include keyframes(aida-radar) {

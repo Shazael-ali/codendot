@@ -43,9 +43,19 @@
       }
     }
   }
+  @include phone{
+    margin-top: auto;
+    min-height: 40px;
+    > li{
+      min-height: 40px;
+      > a{
+        min-height: 40px;
+      }
+    }
+  }
 }
 
-body.page-site-index:not(.header-min) {
+body.page-site-index:not(.header-min):not(.mobile) {
   .social-menu:not(.dark) {
     > li {
       > a {

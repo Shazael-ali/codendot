@@ -214,8 +214,8 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
         <?php
     }
     ?>
+    <?= $aida ?>
 </main>
-<?= $aida ?>
 <?php $this->endBody() ?>
 </body>
 </html>

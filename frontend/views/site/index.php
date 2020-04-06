@@ -164,7 +164,7 @@ let scrollTo = function(url, el = null){
         window.history.pushState({}, $('title').text(), url);
     }
 };
-let scrollDirection = 'down';
+/*let scrollDirection = 'down';
 let previousScroll = 0;
 $(window).scroll(function () {
     let weight = $(window).scrollTop();
@@ -182,7 +182,7 @@ $(window).scroll(function () {
         }
     }
     previousScroll = weight;
-});
+});*/
 
 scrollTo(document.location.href);
 JS;

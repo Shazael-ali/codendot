@@ -12,13 +12,20 @@
     }
   }
 
+  .heading {
+    @include phone{
+      margin: 25px 0;
+    }
+  }
+
   .categories-filter {
     margin: 0 0 20px 0;
     padding: 0;
     display: block;
     @include inline-flex;
     @include flex-direction(row);
-    height: 50px;
+    @include flex-wrap(wrap);
+    min-height: 50px;
 
     > li {
       list-style: none;
@@ -46,6 +53,9 @@
         }
       }
     }
+    @include phone{
+      display: none;
+    }
   }
 
   .project-wrapper {
@@ -54,6 +64,14 @@
     }
     .hidden{
       display:none;
+    }
+
+    @include phone{
+      padding-top: 0 !important;
+      padding-bottom: 25px;
+      &:last-child{
+        padding-bottom: 0 !important;
+      }
     }
 
     .project {
@@ -96,5 +114,7 @@
     }
   }
 
-
+  @include phone{
+    padding-bottom: 25px;
+  }
 }
