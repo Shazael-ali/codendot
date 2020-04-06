@@ -1,0 +1,34 @@
+.branch-info {
+  position: relative;
+  height: 100%;
+  @include flexbox;
+  @include flex-direction(column);
+
+  .title {
+    margin: 0;
+    padding: 0;
+    color: $blue;
+    @include font-size(1.8);
+    font-weight: bold;
+  }
+
+  .address {
+    color: #707070;
+    @include font-size(1.6);
+    padding-bottom: 15px;
+  }
+
+  .contact {
+    color: #707070;
+    @include font-size(1.6);
+    margin-top: auto;
+    .type {
+      color: $blue;
+      font-weight: bold;
+    }
+  }
+
+  @include phone{
+    padding-bottom: 25px;
+  }
+}

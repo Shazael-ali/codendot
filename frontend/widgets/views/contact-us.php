@@ -36,9 +36,7 @@ $maps = [];
                 ?>
                 <?= Heading::widget(['title' => 'GET IN TOUCH']) ?>
                 <p class="note">
-                    If you have business inquiries or other questions, please fill out the following form to contact us.
-                    Thank
-                    you.
+                    If you have business inquiries or other questions, please fill out the following form to contact us. Thank you.
                 </p>
                 <?php
             }
@@ -192,35 +190,4 @@ $('.branch-btn:first > a').trigger('click');
 JS;
 
     $this->registerJs($ready);
-
-    if (!empty($branches) && is_array($branches)) {
-        Yii::$app->jsonld->block(function ($jsonld) use ($branches) {
-            assert($jsonld instanceof JsonLd);
-            $jsonld->type('Organization')
-                ->add('name', 'Codendot')
-                ->add('foundingDate', '2007')
-                ->add('url', 'https://codendot.com')
-                ->child('address', function ($jsonld) use ($branches) {
-                    assert($jsonld instanceof JsonLd);
-                    foreach ($branches as $branch) {
-                        $jsonld->item(function ($jsonld) use ($branch) {
-                            assert($jsonld instanceof JsonLd);
-                            $address = $branch->attr('Address');
-                            $phone = $branch->attr('Phone');
-                            $mobile = $branch->attr('Mobile');
-                            $email = $branch->attr('Email');
-                            $jsonld->type('PostalAddress')
-                                ->add('telephone', $phone ? $phone : $mobile)
-                                ->add('email', $email)
-                                ->add('description', $address);
-                        });
-                    }
-                })->child('logo', function ($jsonld) {
-                    assert($jsonld instanceof JsonLd);
-                    $logo = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/logo.png');
-                    $jsonld->type('ImageObject')
-                        ->add('contentUrl', $logo);
-                });
-        });
-    }
 }

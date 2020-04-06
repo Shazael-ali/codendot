@@ -5,6 +5,7 @@
 /* @var $content string */
 
 use cnd\admin\models\activerecords\Setting;
+use common\components\JsonLd;
 use frontend\widgets\Aida;
 use yii\helpers\Html;
 use yii\bootstrap\Nav;
@@ -21,6 +22,43 @@ try {
     $aida = Aida::widget();
 } catch (Throwable $t) {
 }
+
+$branches = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.branches')->all();
+if (!empty($branches) && is_array($branches)) {
+    Yii::$app->jsonld->block(function ($jsonld) use ($branches) {
+        assert($jsonld instanceof JsonLd);
+        $jsonld->type('Organization')
+            ->add('name', 'Codendot')
+            ->add('foundingDate', '2007')
+            ->add('url', 'https://codendot.com')
+            ->child('address', function ($jsonld) use ($branches) {
+                assert($jsonld instanceof JsonLd);
+                foreach ($branches as $branch) {
+                    $jsonld->item(function ($jsonld) use ($branch) {
+                        assert($jsonld instanceof JsonLd);
+                        $address = $branch->attr('Address');
+                        $phone = $branch->attr('Phone');
+                        $mobile = $branch->attr('Mobile');
+                        $email = $branch->attr('Email');
+                        $jsonld->type('PostalAddress')
+                            ->add('telephone', $phone ? $phone : $mobile)
+                            ->add('email', $email)
+                            ->add('description', $address);
+                    });
+                }
+            })->child('logo', function ($jsonld) {
+                assert($jsonld instanceof JsonLd);
+                $logo = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/logo.png');
+                $jsonld->type('ImageObject')
+                    ->add('contentUrl', $logo);
+            });
+    });
+}
+
+$linkedin = Setting::get('social.url.linkedin', '#');
+$facebook = Setting::get('social.url.facebook', '#');
+$instagram = Setting::get('social.url.instagram', '#');
+$twitter = Setting::get('social.url.twitter', '#');
 
 //Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function($event) use($content){
 //$response = $event->sender;
@@ -148,16 +186,16 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
                 <div class="col-md-2">
                     <ul class="social-menu">
                         <li>
-                            <a href="#" class="mdi mdi-linkedin"></a>
+                            <a href="<?= $linkedin ?>" class="mdi mdi-linkedin" target="_blank"></a>
                         </li>
                         <li>
-                            <a href="#" class="mdi mdi-facebook"></a>
+                            <a href="<?= $facebook ?>" class="mdi mdi-facebook" target="_blank"></a>
                         </li>
                         <li>
-                            <a href="#" class="mdi mdi-instagram"></a>
+                            <a href="<?= $instagram ?>" class="mdi mdi-instagram" target="_blank"></a>
                         </li>
                         <li>
-                            <a href="#" class="mdi mdi-twitter"></a>
+                            <a href="<?= $twitter ?>" class="mdi mdi-twitter" target="_blank"></a>
                         </li>
                     </ul>
                 </div>
@@ -171,44 +209,99 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
     if (!isset($this->params['disableFooter'])) {
         ?>
         <footer class="footer-wrapper">
-            <div class="container">
-                <div class="col-md-3">
-                    <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
-                    <div class="phrase">A fast growing technology agency proofing success with big accomplishments</div>
-                </div>
-                <div class="col-md-7">
-
-                </div>
-                <div class="col-md-2">
-
-                </div>
-            </div>
-            <div class="container">
-                <div class="col-md-3">
-                    <ul class="social-menu dark">
-                        <li>
-                            <a href="#" class="mdi mdi-linkedin"></a>
-                        </li>
-                        <li>
-                            <a href="#" class="mdi mdi-facebook"></a>
-                        </li>
-                        <li>
-                            <a href="#" class="mdi mdi-instagram"></a>
-                        </li>
-                        <li>
-                            <a href="#" class="mdi mdi-twitter"></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-md-7">
-                    <div class="powered">
-                        &copy; All rights reserved. <strong>Codendot <?= date('Y') ?></strong>
+            <div class="container line-1">
+                <div class="row">
+                    <div class="col-md-3">
+                        <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
+                        <div class="phrase">A fast growing technology agency proofing success with big accomplishments
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <?php
+                        if (!empty($branches) && is_array($branches)) {
+                            ?>
+                            <div class="row">
+                                <?php
+                                foreach ($branches as $branch) {
+                                    $address = $branch->attr('Address');
+                                    $phone = $branch->attr('Phone');
+                                    $mobile = $branch->attr('Mobile');
+                                    $email = $branch->attr('Email');
+                                    ?>
+                                    <div class="col-md-4">
+                                        <div class="branch-info">
+                                            <h3 class="title"><?= $branch->title ?></h3>
+                                            <?php
+                                            if ($address) {
+                                                ?>
+                                                <p class="address"><?= $address ?></p>
+                                                <?php
+                                            }
+                                            if ($email) {
+                                                ?>
+                                                <p class="contact"><span class="type">E:</span>
+                                                    <bdi><?= $email ?></bdi>
+                                                </p>
+                                                <?php
+                                            }
+                                            if ($phone) {
+                                                ?>
+                                                <p class="contact"><span class="type">P:</span>
+                                                    <bdi><?= $phone ?></bdi>
+                                                </p>
+                                                <?php
+                                            }
+                                            if ($mobile) {
+                                                ?>
+                                                <p class="contact"><span class="type">M:</span>
+                                                    <bdi><?= $mobile ?></bdi>
+                                                </p>
+                                                <?php
+                                            }
+                                            ?>
+                                        </div>
+                                    </div>
+                                    <?php
+                                }
+                                ?>
+                            </div>
+                            <?php
+                        }
+                        ?>
+                    </div>
+                    <div class="col-md-2 links">
+                        <?= Html::a('Terms & Conditions', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.terms')], [
+                            'class' => 'link'
+                        ]) ?>
                     </div>
                 </div>
-                <div class="col-md-2">
-                    <?= Html::a('Terms & Conditions', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.terms')], [
-                        'class' => 'link'
-                    ]) ?>
+            </div>
+            <div class="container line-2">
+                <div class="row">
+                    <div class="col-md-3">
+                        <ul class="social-menu dark">
+                            <li>
+                                <a href="<?= $linkedin ?>" class="mdi mdi-linkedin" target="_blank"></a>
+                            </li>
+                            <li>
+                                <a href="<?= $facebook ?>" class="mdi mdi-facebook" target="_blank"></a>
+                            </li>
+                            <li>
+                                <a href="<?= $instagram ?>" class="mdi mdi-instagram" target="_blank"></a>
+                            </li>
+                            <li>
+                                <a href="<?= $twitter ?>" class="mdi mdi-twitter" target="_blank"></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="powered">
+                            &copy; All rights reserved. <strong>Codendot <?= date('Y') ?></strong>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
                 </div>
             </div>
         </footer>
