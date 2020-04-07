@@ -27,7 +27,6 @@
     @include flex-direction(column);
     color: $dark;
     overflow: hidden;
-    padding-bottom: 50px;
     @include phone{
       width: 100%;
       min-width: 100%;
