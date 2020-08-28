@@ -16087,6 +16087,10 @@
 .modal {
   z-index: 999999; }
 
+.row:after,
+.row:before {
+  display: none; }
+
 .branch-info {
   position: relative;
   height: 100%;
