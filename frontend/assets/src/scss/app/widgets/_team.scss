@@ -25,7 +25,10 @@
 
   .employee {
     position: relative;
-
+    .preload{
+        width: 0;
+        height: 0;
+    }
     .image {
       padding-top: 100%;
       display: block;

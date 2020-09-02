@@ -68,10 +68,10 @@ $this->registerMetaTag([
         ?>
     </div>
     <?php
-    //try {
-    echo Team::widget();
-    //} catch (Throwable $t) {
-    //}
+    try {
+        echo Team::widget();
+    } catch (Throwable $t) {
+    }
     try {
         echo Testimonials::widget();
     } catch (Throwable $t) {
