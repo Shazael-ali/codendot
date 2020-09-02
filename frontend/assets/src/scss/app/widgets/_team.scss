@@ -27,15 +27,17 @@
     position: relative;
 
     .image {
-      padding-top: 63.2%;
+      padding-top: 100%;
       display: block;
-      background-position: center -30px;
+      background-image: var(--background);
+      background-position: center;
       background-repeat: no-repeat;
       background-size: 100% auto;
       transition: all .5s;
       &:hover, &:focus, &:focus-within {
         outline: none;
-        background-size: 110% auto;
+        background-image: var(--background-hover);
+        background-size: 102% auto;
       }
     }
 

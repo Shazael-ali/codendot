@@ -33,98 +33,98 @@ $this->registerMetaTag([
 ]);
 
 ?>
-    <div class="page-home">
+<div class="page-home">
+    <?php
+    try {
+        echo Intro::widget();
+    } catch (Throwable $t) {
+    }
+    try {
+        echo About::widget();
+    } catch (Throwable $t) {
+    }
+    try {
+        echo Services::widget();
+    } catch (Throwable $t) {
+    }
+    ?>
+    <div id="portfolio" class="main-section">
         <?php
         try {
-            echo Intro::widget();
+            echo Projects::widget([
+                'title' => 'Featured Projects',
+                'categoryId' => 'cms.category.projects',
+            ]);
         } catch (Throwable $t) {
         }
         try {
-            echo About::widget();
-        } catch (Throwable $t) {
-        }
-        try {
-            echo Services::widget();
+            echo Projects::widget([
+                'title' => 'Codendot Products',
+                'categoryId' => 'cms.category.products',
+                'isProducts' => true,
+            ]);
         } catch (Throwable $t) {
         }
         ?>
-        <div id="portfolio" class="main-section">
-            <?php
-            try {
-                echo Projects::widget([
-                    'title' => 'Featured Projects',
-                    'categoryId' => 'cms.category.projects',
-                ]);
-            } catch (Throwable $t) {
-            }
-            try {
-                echo Projects::widget([
-                    'title' => 'Codendot Products',
-                    'categoryId' => 'cms.category.products',
-                    'isProducts' => true,
-                ]);
-            } catch (Throwable $t) {
-            }
-            ?>
-        </div>
-        <?php
-        try {
-            echo Team::widget();
-        } catch (Throwable $t) {
-        }
-        try {
-            echo Testimonials::widget();
-        } catch (Throwable $t) {
-        }
-        try {
-            echo Clients::widget();
-        } catch (Throwable $t) {
-        }
-        ?>
-        <div class="contact-section main-section" id="contact">
-            <div class="more-contacts">
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-6 work-with-us">
-                            <?= Heading::widget([
-                                'title' => 'WANT TO WORK WITH US?',
-                                'before' => 'Get in touch',
-                                'dark' => true,
-                            ]) ?>
-                            <?= Html::a('Contact Us', ['site/work-with-us'], ['class' => 'go-link']) ?>
-                        </div>
-                        <div class="col-md-6 join-our-team">
-                            <?= Heading::widget([
-                                'title' => 'WANT TO JOIN OUR TEAM?',
-                                'before' => 'Get hired',
-                                'dark' => true,
-                            ]) ?>
-                            <?= Html::a('Send Resume', ['site/join-our-team'], ['class' => 'go-link']) ?>
-                        </div>
+    </div>
+    <?php
+    //try {
+    echo Team::widget();
+    //} catch (Throwable $t) {
+    //}
+    try {
+        echo Testimonials::widget();
+    } catch (Throwable $t) {
+    }
+    try {
+        echo Clients::widget();
+    } catch (Throwable $t) {
+    }
+    ?>
+    <div class="contact-section main-section" id="contact">
+        <div class="more-contacts">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6 work-with-us">
+                        <?= Heading::widget([
+                            'title' => 'WANT TO WORK WITH US?',
+                            'before' => 'Get in touch',
+                            'dark' => true,
+                        ]) ?>
+                        <?= Html::a('Contact Us', ['site/work-with-us'], ['class' => 'go-link']) ?>
+                    </div>
+                    <div class="col-md-6 join-our-team">
+                        <?= Heading::widget([
+                            'title' => 'WANT TO JOIN OUR TEAM?',
+                            'before' => 'Get hired',
+                            'dark' => true,
+                        ]) ?>
+                        <?= Html::a('Send Resume', ['site/join-our-team'], ['class' => 'go-link']) ?>
                     </div>
                 </div>
             </div>
-            <div class="container form-container">
-                <div class="row">
-                    <div class="col-md-2">
-                        <?= Heading::widget(['title' => 'WE LOVE TO HEAR FROM YOU', 'before' => 'Share your throughts']) ?>
-                    </div>
-                    <div class="col-md-10 form">
-                        <?php
-                        try {
-                            echo ContactUs::widget([
-                                'showMap' => false,
-                                'showFormTitle' => false,
-                                'useContainer' => false,
-                            ]);
-                        } catch (Throwable $t) {
-                        }
-                        ?>
-                    </div>
+        </div>
+        <div class="container form-container">
+            <div class="row">
+                <div class="col-md-2">
+                    <?= Heading::widget(['title' => 'WE LOVE TO HEAR FROM YOU', 'before' => 'Share your throughts']) ?>
+                </div>
+                <div class="col-md-10 form">
+                    <?php
+                    try {
+                        echo ContactUs::widget([
+                            'showMap' => false,
+                            'showFormTitle' => false,
+                            'useContainer' => false,
+                        ]);
+                    } catch (Throwable $t) {
+                    }
+                    ?>
                 </div>
             </div>
         </div>
     </div>
+</div>
 <?php
 
 $ready = <<< JS
@@ -159,7 +159,7 @@ let scrollTo = function(url, el = null){
         $("html, body").animate({ scrollTop: y }, 1000, () => {
             viaLink = false;
             scrollActivated = false;
-        }); 
+        });
         $('.navbar-nav .active').removeClass('active');
         el.parent().addClass('active');
         window.history.pushState({}, $('title').text(), url);
@@ -188,4 +188,3 @@ $(window).scroll(function () {
 scrollTo(document.location.href);
 JS;
 $this->registerJs($ready);
-
