@@ -18178,6 +18178,7 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
 .projects {
   position: relative;
   padding-bottom: 50px;
+  overflow: hidden;
   /* Custom, iPhone Retina */ }
   .projects + .projects {
     background: #fafafa; }
@@ -18192,7 +18193,7 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     text-align: center;
     font-size: 24px;
     font-size: 2.4rem;
-    color: #ba282e; }
+    color: #BDBDBD; }
   .projects .categories-filter {
     margin: 0 0 20px 0;
     padding: 0;
@@ -18268,6 +18269,35 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       transform: scale(1.2); }
     .projects .project-wrapper:hover:nth-child(3n + 3) .project .cover, .projects .project-wrapper:focus:nth-child(3n + 3) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n + 3) .project .cover {
       transform: scale(1.2) rotate(5deg); }
+  .projects .pagination {
+    position: relative;
+    margin: 20px auto;
+    display: block;
+    border-radius: 0;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: horizontal;
+    -webkit-flex-direction: row;
+    -moz-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row; }
+    .projects .pagination > li {
+      margin-right: 5px;
+      position: relative;
+      display: block; }
+      .projects .pagination > li > a {
+        border-radius: 0;
+        font-size: 16px;
+        font-size: 1.6rem;
+        color: #008ecd; }
+      .projects .pagination > li.active > a {
+        background: #17a95b;
+        border: 1px solid #17a95b;
+        color: #fff; }
   @media only screen and (min-width: 320px) and (max-width: 767px) {
     .projects {
       padding-bottom: 25px; } }

@@ -50,13 +50,13 @@ $this->registerMetaTag([
     ?>
     <div id="portfolio" class="main-section">
         <?php
-        //try {
-        echo Projects::widget([
-            'title' => 'Featured Projects',
-            'categoryId' => 'cms.category.projects',
-        ]);
-        //} catch (Throwable $t) {
-        //}
+        try {
+            echo Projects::widget([
+                'title' => 'Featured Projects',
+                'categoryId' => 'cms.category.projects',
+            ]);
+        } catch (Throwable $t) {
+        }
         try {
             echo Projects::widget([
                 'title' => 'Codendot Products',
@@ -165,26 +165,6 @@ let scrollTo = function(url, el = null){
         window.history.pushState({}, $('title').text(), url);
     }
 };
-/*let scrollDirection = 'down';
-let previousScroll = 0;
-$(window).scroll(function () {
-    let weight = $(window).scrollTop();
-    if (weight > previousScroll){
-       scrollDirection = 'down';
-   } else {
-      scrollDirection = 'up';
-   }
-    if(!viaLink){
-        if(weight > 0 && weight < $(window).height() && scrollDirection === 'down'){
-            if(!scrollActivated){
-                scrollActivated = true;
-                scrollTo('#about-us', $('#about-us'));
-            }
-        }
-    }
-    previousScroll = weight;
-});*/
-
 scrollTo(document.location.href);
 JS;
 $this->registerJs($ready);

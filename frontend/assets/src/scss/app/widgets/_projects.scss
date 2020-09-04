@@ -1,6 +1,7 @@
 .projects {
     position: relative;
     padding-bottom: 50px;
+    overflow: hidden;
 
     & + .projects {
         background: #fafafa;
@@ -18,10 +19,10 @@
         }
     }
 
-    .loader{
+    .loader {
         text-align: center;
         @include font-size(2.4);
-        color: $red;
+        color: #BDBDBD;
     }
 
     .categories-filter {
@@ -123,6 +124,32 @@
                     .cover {
                         transform: scale(1.2) rotate(5deg);
                     }
+                }
+            }
+        }
+    }
+
+    .pagination {
+        position: relative;
+        margin: 20px auto;
+        display: block;
+        border-radius: 0;
+        @include flexbox;
+        @include flex-direction(row);
+        > li {
+            margin-right: 5px;
+            position: relative;
+            display: block;
+            > a {
+                border-radius: 0;
+                @include font-size(1.6);
+                color: $blue;
+            }
+            &.active {
+                > a {
+                    background: $green;
+                    border: 1px solid $green;
+                    color: $white;
                 }
             }
         }

@@ -13,6 +13,7 @@ use frontend\models\ContactForm;
 use Google\Cloud\Dialogflow\V2\QueryInput;
 use Google\Cloud\Dialogflow\V2\SessionsClient;
 use Google\Cloud\Dialogflow\V2\TextInput;
+use yii\db\Expression;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -133,21 +134,38 @@ class SiteController extends Controller
         }
     }
 
-    public function actionContents($categoryId, $page, $pageSize)
+    private function getCategoriesIds($categoryId)
+    {
+        if (!is_numeric($categoryId) && !is_null($categoryId)) {
+            $categoryId = Yii::$app->cms->getId($categoryId);
+        }
+        $contentTable = Content::getTableSchema()->name;
+        $sql = <<< SQL
+    select group_concat(categories) from {$contentTable} where category_id = {$categoryId}
+SQL;
+        $ids = array_unique(explode(',', Yii::$app->db->createCommand($sql)->queryScalar()));
+        return $ids;
+    }
+
+    public function actionContents($categoryId, $subCategory = 0, $page = 1, $pageSize = 10)
     {
         Yii::$app->response->format = "json";
         $query = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($categoryId)->query;
+        if ($subCategory > 0) {
+            $query->andWhere(new Expression('FIND_IN_SET("' . $subCategory . '",categories)>0'));
+        }
 
         $count = $query->count();
         $contents = $query->limit($pageSize)->offset(($page - 1) * $pageSize)->all();
 
-        $ids = [];
+        /*$ids = [];
         if (!empty($contents) && is_array($contents)) {
             foreach ($contents as $content) {
                 $ids = array_merge($ids, $content->categories);
             }
         }
-        $ids = array_unique($ids);
+        $ids = array_unique($ids);*/
+        $ids = $this->getCategoriesIds($categoryId);
         $categories = Category::find()->where(['id' => $ids])->all();
         return [
             "count" => $count,

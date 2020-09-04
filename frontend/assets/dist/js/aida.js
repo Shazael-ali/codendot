@@ -50,6 +50,7 @@
       },
       created() {
         Tawk_API.onChatMaximized = () => {
+          console.log(this.tawkIsOpened)
           if (!this.tawkIsOpened) {
             Tawk_API.hideWidget()
             Tawk_API.minimize()

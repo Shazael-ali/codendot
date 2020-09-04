@@ -61,7 +61,7 @@ $(document).ready(function () {
     }
   })
 
-  $(".projects .categories-filter a").on("click", function (event) {
+  /*$(".projects .categories-filter a").on("click", function (event) {
     event.preventDefault()
     const id = parseInt($(this).data("id"))
     if (id > 0) {
@@ -93,7 +93,7 @@ $(document).ready(function () {
         }
       })
   })
-  $(".projects .categories-filter li:first a").trigger("click")
+  $(".projects .categories-filter li:first a").trigger("click")*/
 })
 
 function isMobile() {
@@ -174,13 +174,13 @@ function uuid() {
   return uuid
 }
 
-function contentsByCategory(categoryId, page, pageSize = 10) {
+function contentsByCategory(categoryId, subCategory = 0, page = 1, pageSize = 10) {
   return new Promise((resolve, reject) => {
     $.ajax({
       url: "site/contents",
       type: "GET",
       dataType: "json",
-      data: { categoryId, page, pageSize },
+      data: { categoryId, subCategory, page, pageSize },
       success: function (response) {
         resolve(response)
       },

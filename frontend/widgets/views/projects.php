@@ -40,16 +40,22 @@ $ready = <<< JS
 {$var}_fetch();
 $('#{$id}-pagination').on('click','a', function(e){
     e.preventDefault();
-    e.stopPropagation();
     {$var}_page = parseInt($(this).data('page'));
+    {$var}_fetch();
+});
+$('#{$id}-categories').on('click', 'a', function(e){
+    e.preventDefault();
+    {$var}_subCategory = parseInt($(this).data('id'));
+    {$var}_page = 1;
     {$var}_fetch();
 });
 JS;
 $script = <<< JS
 let {$var}_page = 1;
-let {$var}_perPage = 3;
+let {$var}_perPage = 6;
 let {$var}_total = 1;
 let {$var}_paginationShow = 5;
+let {$var}_subCategory = 0;
 let {$var}_loading = new Proxy({value: false}, {
     set: function(target, key, value){
         target[key] = value;
@@ -59,7 +65,7 @@ let {$var}_loading = new Proxy({value: false}, {
 });
 function {$var}_fetch(){
     {$var}_loading.value = true;
-    contentsByCategory('{$categoryId}', {$var}_page, {$var}_perPage).then((data) => {
+    contentsByCategory('{$categoryId}', {$var}_subCategory, {$var}_page, {$var}_perPage).then((data) => {
         {$var}_total = parseInt(data.count);
         // render Contents
         const contents = [];
@@ -75,17 +81,18 @@ function {$var}_fetch(){
         $('#{$id}').html(contents.join(''));
         // render Categories
         const categories = [];
+        data.categories.sort((a,b) => a.name >= b.name ? 1 : -1);
         data.categories.forEach(model => {
             categories.push(`
                 <li>
-                    <a href="#" data-id="\${model.id}">\${model.name}</a>
+                    <a href="#" data-id="\${model.id}" class="\${[model.id].includes({$var}_subCategory)?'active':''}">\${model.name}</a>
                 </li>
             `);
         });
         if(categories.length > 0){
             categories.unshift(`
                 <li>
-                    <a href="#" data-id="0" class="active">All</a>
+                    <a href="#" data-id="0" class="\${{$var}_subCategory === 0?'active':''}">All</a>
                 </li>
             `);
             $('#{$id}-categories').html(categories.join(''));
@@ -104,11 +111,12 @@ function {$var}_fetch(){
             `);
         })
         if(pages.length > 1){
-            $('#{$id}-pagination').html(pages.join(''));
+            $('#{$id}-pagination').html(pages.join('')).show();
         }else{
-            $('#{$id}-pagination').remove();
+            $('#{$id}-pagination').hide();
         }
-        $('#{$id}-projects').height($('#{$id}-projects').height());
+        $('#{$id}-pagination').width($('#{$id}-pagination').width());
+        $('#{$id}-loader').height($('#{$id}-projects .row').height());
     }).catch(msg => {
         console.log("ERROR : ", msg);
         {$var}_loading.value = false;
