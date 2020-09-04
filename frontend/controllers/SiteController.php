@@ -2,6 +2,8 @@
 
 namespace frontend\controllers;
 
+use cnd\cms\models\activerecords\Category;
+use cnd\cms\models\activerecords\Content;
 use Yii;
 use yii\helpers\Json;
 use yii\web\Controller;
@@ -11,6 +13,7 @@ use frontend\models\ContactForm;
 use Google\Cloud\Dialogflow\V2\QueryInput;
 use Google\Cloud\Dialogflow\V2\SessionsClient;
 use Google\Cloud\Dialogflow\V2\TextInput;
+use yii\helpers\ArrayHelper;
 
 /**
  * Site controller
@@ -95,7 +98,8 @@ class SiteController extends Controller
         return $this->render('contact');
     }
 
-    public function actionAida(){
+    public function actionAida()
+    {
         Yii::$app->response->format = 'json';
         try {
             $credentials = file_get_contents(Yii::$app->helper->getAssetUrl('@root/client_secret.json'));
@@ -120,13 +124,35 @@ class SiteController extends Controller
             $response = $sessionsClient->detectIntent($sessionPath, $queryInput);
             $sessionsClient->close();
             return Json::decode($response->serializeToJsonString());
-
-        }catch(\Throwable $t){
-            Yii::trace($t, 'Dialog flow V2');
+        } catch (\Throwable $t) {
+            Yii::debug($t, 'Dialog flow V2');
             return $t->getMessage();
-        }catch (\Exception $e){
-            Yii::trace($e, 'Dialog flow V2');
+        } catch (\Exception $e) {
+            Yii::debug($e, 'Dialog flow V2');
             return $e->getMessage();
         }
+    }
+
+    public function actionContents($categoryId, $page, $pageSize)
+    {
+        Yii::$app->response->format = "json";
+        $query = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($categoryId)->query;
+
+        $count = $query->count();
+        $contents = $query->limit($pageSize)->offset(($page - 1) * $pageSize)->all();
+
+        $ids = [];
+        if (!empty($contents) && is_array($contents)) {
+            foreach ($contents as $content) {
+                $ids = array_merge($ids, $content->categories);
+            }
+        }
+        $ids = array_unique($ids);
+        $categories = Category::find()->where(['id' => $ids])->all();
+        return [
+            "count" => $count,
+            "contents" => $contents,
+            "categories" => $categories,
+        ];
     }
 }

@@ -18188,6 +18188,11 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     @media only screen and (min-width: 320px) and (max-width: 767px) {
       .projects .heading {
         margin: 25px 0; } }
+  .projects .loader {
+    text-align: center;
+    font-size: 24px;
+    font-size: 2.4rem;
+    color: #ba282e; }
   .projects .categories-filter {
     margin: 0 0 20px 0;
     padding: 0;
@@ -18231,7 +18236,10 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       .projects .categories-filter {
         display: none; } }
   .projects .project-wrapper {
+    margin-bottom: 30px;
     /* Custom, iPhone Retina */ }
+    .projects .project-wrapper:nth-last-child(-n + 3) {
+      margin-bottom: 0; }
     .projects .project-wrapper.padding {
       padding-top: 30px; }
     .projects .project-wrapper .hidden {
@@ -18254,11 +18262,11 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
         background-position: center;
         box-shadow: 0px 1px 3px #00000029;
         transition: all 2s ease; }
-    .projects .project-wrapper:hover:nth-child(3n+1) .project .cover, .projects .project-wrapper:focus:nth-child(3n+1) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+1) .project .cover {
+    .projects .project-wrapper:hover:nth-child(3n + 1) .project .cover, .projects .project-wrapper:focus:nth-child(3n + 1) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n + 1) .project .cover {
       transform: scale(1.2) rotate(-5deg); }
-    .projects .project-wrapper:hover:nth-child(3n+2) .project .cover, .projects .project-wrapper:focus:nth-child(3n+2) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+2) .project .cover {
+    .projects .project-wrapper:hover:nth-child(3n + 2) .project .cover, .projects .project-wrapper:focus:nth-child(3n + 2) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n + 2) .project .cover {
       transform: scale(1.2); }
-    .projects .project-wrapper:hover:nth-child(3n+3) .project .cover, .projects .project-wrapper:focus:nth-child(3n+3) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n+3) .project .cover {
+    .projects .project-wrapper:hover:nth-child(3n + 3) .project .cover, .projects .project-wrapper:focus:nth-child(3n + 3) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n + 3) .project .cover {
       transform: scale(1.2) rotate(5deg); }
   @media only screen and (min-width: 320px) and (max-width: 767px) {
     .projects {

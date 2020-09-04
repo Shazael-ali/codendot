@@ -1,114 +1,130 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: beta.codendot
  * Company: Codendot <https://codendot.com>
  * User: User
- * Date: 3/30/2020
- * Time: 10:11 AM
+ * Date: 09/04/2020
+ * Time: 10:08 AM
  */
 
 use cnd\cms\models\activerecords\Category;
-use cnd\cms\models\activerecords\Content;
-use common\components\JsonLd;
 use frontend\widgets\Heading;
 use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
-use yii\helpers\Json;
+use yii\helpers\Inflector;
+use yii\web\View;
 
-$tableName = Content::getTableSchema()->name;
-
-$cid = Yii::$app->cms->getId($this->context->categoryId);
-
-$dependency = [
-    'class' => 'yii\caching\DbDependency',
-    'sql' => 'SELECT MAX(updated_at) FROM ' . $tableName . ' WHERE (category_id = ' . $cid . ' OR FIND_IN_SET("' . $cid . '",categories)>0) AND status in (' . Content::STATUS_PUBLISH . ',' . Content::STATUS_HOT . ')',
-];
-
-if ($this->beginCache('portfolio-' . $cid, ['dependency' => $dependency])) {
-    $projects = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
-    if (!empty($projects) && is_array($projects)) {
-        $categoriesIds = [];
-        ob_start();
-        foreach ($projects as $project) {
-            /**
-             * @var $project Content
-             */
-            $dataCategories = [];
-            if (!empty($project->categories) && is_array($project->categories)) {
-                foreach ($project->categories as $categoryId) {
-                    $dataCategories[] = 'category-' . $categoryId . '="' . $categoryId . '"';
-                }
-            }
-            ?>
-            <div class="col-md-4 project-wrapper" <?= implode(' ', $dataCategories) ?>>
-                <div class="project">
-                    <?= Html::a('', ['/cms/content/index', 'id' => $project->id], [
-                        'style' => 'background-image:url(' . $project->cover . ')',
-                        'class' => 'cover',
-                    ]) ?>
-                </div>
-
-            </div>
-            <?php
-            $categoriesIds = array_unique(array_merge($categoriesIds, $project->categories));
-            if ($this->context->isProducts) {
-                Yii::$app->jsonld->block(function ($jsonld) use ($project) {
-                    assert($jsonld instanceof JsonLd);
-                    $jsonld->type('Product')
-                        ->add('image', $project->cover)
-                        ->add('name', $project->title)
-                        ->add('category', $project->category ? $project->category->name : '--')
-                        ->add('description', $project->excerpt);
-                });
-            }else{
-                Yii::$app->jsonld->block(function ($jsonld) use ($project) {
-                    assert($jsonld instanceof JsonLd);
-                    $jsonld->type('WebPage')
-                        ->add('name', $project->title)
-                        ->add('description', $project->excerpt);
-                });
-            }
-        }
-        $items = ob_get_clean();
-        ?>
-        <div class="projects<?= count(array_filter($categoriesIds)) > 0 ? ' tagged' : '' ?>">
-            <div class="container">
-                <?php
-                try {
-                    echo Heading::widget(['title' => $this->context->title]);
-                } catch (\Throwable $t) {
-
-                }
-                $categories = ArrayHelper::map(Category::find()->where(['id' => $categoriesIds])->all(), 'id', 'name');
-                if (!empty($categories) && is_array($categories)) {
-                    ?>
-                    <ul class="categories-filter">
-                        <li>
-                            <a href="#" data-id="0" class="active">All</a>
-                        </li>
-                        <?php
-                        foreach ($categories as $id => $name) {
-                            ?>
-                            <li>
-                                <a href="#" data-id="<?= $id ?>"><?= $name ?></a>
-                            </li>
-                            <?php
-                        }
-                        ?>
-                    </ul>
-                    <?php
-                }
-                echo Html::tag('div', $items, [
-                    'class' => 'row',
-                    'data' => [
-                        'categories' => Json::encode($categories),
-                    ],
-                ])
-                ?>
-            </div>
-        </div>
+$id = Inflector::slug($this->context->title);
+?>
+<div class="projects" id="<?= $id ?>-projects">
+    <div class="container">
         <?php
+        try {
+            echo Heading::widget(['title' => $this->context->title]);
+        } catch (\Throwable $t) {
+        }
+        ?>
+        <ul class="categories-filter" id="<?= $id ?>-categories"></ul>
+        <div class="row" id="<?= $id ?>"></div>
+        <div class="loader" id="<?= $id ?>-loader">
+            Loading <?= $this->context->title ?>...
+        </div>
+        <ul class="pagination" id="<?= $id ?>-pagination"></ul>
+    </div>
+</div>
+<?php
+$categoryId = $this->context->categoryId;
+$var = str_replace('-', '_', $id);
+$ready = <<< JS
+{$var}_fetch();
+$('#{$id}-pagination').on('click','a', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    {$var}_page = parseInt($(this).data('page'));
+    {$var}_fetch();
+});
+JS;
+$script = <<< JS
+let {$var}_page = 1;
+let {$var}_perPage = 3;
+let {$var}_total = 1;
+let {$var}_paginationShow = 5;
+let {$var}_loading = new Proxy({value: false}, {
+    set: function(target, key, value){
+        target[key] = value;
+        {$var}_loader(value);
+        return true;
     }
-    $this->endCache();
+});
+function {$var}_fetch(){
+    {$var}_loading.value = true;
+    contentsByCategory('{$categoryId}', {$var}_page, {$var}_perPage).then((data) => {
+        {$var}_total = parseInt(data.count);
+        // render Contents
+        const contents = [];
+        data.contents.forEach( model => {
+            contents.push( `
+                <div class="col-md-4 project-wrapper">
+                    <div class="project">
+                        <a href="cms/content/index?id=\${model.id}" class="cover" style="background-image:url(\${model.cover})"></a>
+                    </div>
+                </div>
+            `);
+        });
+        $('#{$id}').html(contents.join(''));
+        // render Categories
+        const categories = [];
+        data.categories.forEach(model => {
+            categories.push(`
+                <li>
+                    <a href="#" data-id="\${model.id}">\${model.name}</a>
+                </li>
+            `);
+        });
+        if(categories.length > 0){
+            categories.unshift(`
+                <li>
+                    <a href="#" data-id="0" class="active">All</a>
+                </li>
+            `);
+            $('#{$id}-categories').html(categories.join(''));
+        }else{
+            $('#{$id}-categories').remove();
+        }
+        {$var}_loading.value = false;
+        // render pagination
+        const numbers = generateItems({$var}_page, {$var}_perPage, {$var}_total, {$var}_paginationShow);
+        const pages = [];
+        numbers.forEach(page => {
+            pages.push(`
+                <li class="page page-\${page} \${{$var}_page === page?'active':''}">
+                    <a href="#" data-page="\${page}">\${page}</a>
+                </li>
+            `);
+        })
+        if(pages.length > 1){
+            $('#{$id}-pagination').html(pages.join(''));
+        }else{
+            $('#{$id}-pagination').remove();
+        }
+        $('#{$id}-projects').height($('#{$id}-projects').height());
+    }).catch(msg => {
+        console.log("ERROR : ", msg);
+        {$var}_loading.value = false;
+    })
 }
+function {$var}_loader(loading){
+    if(loading){
+        $('#{$id}').hide();
+        //$('#{$id}-categories').hide();
+        $('#{$id}-loader').show();
+    }else{
+        $('#{$id}').show();
+        //$('#{$id}-categories').show();
+        $('#{$id}-loader').hide();
+    }
+}
+JS;
+$this->registerJs($ready);
+$this->registerJs($script, View::POS_END);

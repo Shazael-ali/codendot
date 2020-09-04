@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: beta.codendot
@@ -20,7 +21,8 @@ class Projects extends Widget
     public $categoryId;
     public $isProducts = false;
 
-    public function run(){
+    public function run()
+    {
         return $this->render('projects');
     }
 }

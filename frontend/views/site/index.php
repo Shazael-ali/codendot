@@ -50,13 +50,13 @@ $this->registerMetaTag([
     ?>
     <div id="portfolio" class="main-section">
         <?php
-        try {
-            echo Projects::widget([
-                'title' => 'Featured Projects',
-                'categoryId' => 'cms.category.projects',
-            ]);
-        } catch (Throwable $t) {
-        }
+        //try {
+        echo Projects::widget([
+            'title' => 'Featured Projects',
+            'categoryId' => 'cms.category.projects',
+        ]);
+        //} catch (Throwable $t) {
+        //}
         try {
             echo Projects::widget([
                 'title' => 'Codendot Products',
