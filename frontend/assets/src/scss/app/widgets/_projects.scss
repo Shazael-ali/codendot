@@ -20,7 +20,6 @@
     }
 
     .loader {
-        text-align: center;
         @include font-size(2.4);
         color: #BDBDBD;
         @include flexbox;
