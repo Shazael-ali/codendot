@@ -104,10 +104,14 @@ $backgroundColor = $colors[1];
                 </div>
             <?php
             }
+            if ($content->attr('Technology', '')) {
             ?>
-            <div class="attrs">
-                <div class="name">#<?= $content->attr('Technology', '') ?></div>
-            </div>
+                <div class="attrs">
+                    <div class="name">#<?= $content->attr('Technology', '') ?></div>
+                </div>
+            <?php
+            }
+            ?>
         </div>
         <h1 class="title"><?= $content->title ?></h1>
         <div class="text">
