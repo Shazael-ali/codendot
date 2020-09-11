@@ -16025,7 +16025,7 @@
   -o-filter: saturate(3);
   filter: saturate(3); }
 
-.grayscale {
+.grayscale, #clients .client-box {
   -webkit-filter: grayscale(100%);
   -moz-filter: grayscale(100%);
   -ms-filter: grayscale(100%);
@@ -17677,7 +17677,16 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% auto;
-    height: 150px; }
+    height: 150px;
+    opacity: .5; }
+    #clients .client-box:hover {
+      -webkit-filter: none;
+      -moz-filter: none;
+      -ms-filter: none;
+      -o-filter: none;
+      filter: none;
+      transition: all .5s;
+      opacity: 1; }
   @media only screen and (min-width: 320px) and (max-width: 767px) {
     #clients {
       padding: 25px 0; } }
