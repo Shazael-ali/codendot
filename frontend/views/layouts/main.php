@@ -271,7 +271,9 @@ $favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist
                             }
                             ?>
                         </div>
-                        <div class="col-md-4 packndot"></div>
+                        <div class="col-md-4 packndot">
+                            <a href="https://packndot.com/" target="_blank"></a>
+                        </div>
                     </div>
                 </div>
                 <div class="container line-2">

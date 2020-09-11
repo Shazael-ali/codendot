@@ -1,317 +1,346 @@
-html, body {
-  direction: $direction;
+html,
+body {
+    direction: $direction;
 }
 
 html {
-  height: 100%;
+    height: 100%;
 }
 
 body {
-  overflow-x: hidden;
-  overflow-y: auto;
-  height: 100%;
-  min-height: 100%;
-  background: $white;
-  font-family: $font-family, sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: 100%;
+    min-height: 100%;
+    background: $white;
+    font-family: $font-family, sans-serif;
 
-  @include phone {
-    height: auto;
-  }
+    @include phone {
+        height: auto;
+    }
 }
 
 .app-root {
-  position: relative;
-  @include flexbox;
-  @include flex-direction(column);
-  min-height: 100vh;
-  box-sizing: border-box;
-  transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
-  overflow-x: hidden;
-  @include phone {
-    padding-top: 0;
-  }
-
-  .drawer-btn {
-    display: none;
-    position: fixed;
-    left: 0;
-    top: 25%;
-    background: rgba($white, 0.6);
-    border: none;
-    z-index: 20;
-    @include font-size(4);
-    width: 40px;
-    height: 40px;
-    color: rgba($blue, 0.6);
-    cursor: pointer;
-
-    &:before {
-      width: 40px;
-      height: 40px;
-      @include flexbox;
-      @include flex-direction(column);
-      @include justify-content(center);
-      @include align-items(center);
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-
-    &:hover, &:focus, &:focus-within {
-      outline: none;
-    }
-
-    &.active {
-      background: $blue;
-      color: $white;
-    }
-
-    @include phone {
-      display: block;
-    }
-  }
-
-  .header-wrapper {
     position: relative;
-    display: block;
-    z-index: 6;
-    min-height: $header-height;
-    transition: all .5s;
-
-    .logo {
-      @include flexbox;
-      @include flex-direction(column);
-      height: $header-height;
-      min-height: $header-height;
-      background: url("#{$images}/logo.svg") no-repeat left center;
-      background-size: 70% auto;
-
-      &:hover,
-      &:focus,
-      &:focus-within,
-      &:active {
-        outline: none;
-      }
-
-      @include phone {
-        background-position: center;
-      }
-    }
-
-    @include phone {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      background: $white;
-      z-index: 200;
-      box-shadow: 0px 1px 3px #00000029;
-      overflow: hidden;
-      > .container {
-        @include flexbox;
-        height: 100%;
-        padding: 0;
-
-        .row {
-          @include flex-direction(column);
-          width: 100%;
-          margin: 0;
-
-          .col-md-3 {
-            min-height: 100px;
-            height: 100px;
-          }
-
-          .col-md-7 {
-            position: relative;
-            @include flex(auto);
-            overflow-y: auto;
-          }
-
-          .col-md-2 {
-            min-height: 40px;
-            height: 40px;
-          }
-        }
-      }
-    }
-  }
-
-
-  .body-wrapper {
-    position: relative;
-    z-index: 5;
-    @include flex(auto);
     @include flexbox;
     @include flex-direction(column);
-  }
-
-  .footer-wrapper {
-    position: relative;
-    padding: 25px 0;
-    z-index: 6;
-    background: #fafafa;
-
-    .line-2 {
-      padding-top: 25px;
-      padding-bottom: 25px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    overflow-x: hidden;
+    @include phone {
+        padding-top: 0;
     }
 
-    .logo {
-      @include flexbox;
-      @include flex-direction(column);
-      height: 70px;
-      min-height: 70px;
-      background: url("#{$images}/logo.svg") no-repeat left center;
-      background-size: 70% auto;
+    .drawer-btn {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 25%;
+        background: rgba($white, 0.6);
+        border: none;
+        z-index: 20;
+        @include font-size(4);
+        width: 40px;
+        height: 40px;
+        color: rgba($blue, 0.6);
+        cursor: pointer;
 
-      &:hover,
-      &:focus,
-      &:focus-within,
-      &:active {
-        outline: none;
-      }
+        &:before {
+            width: 40px;
+            height: 40px;
+            @include flexbox;
+            @include flex-direction(column);
+            @include justify-content(center);
+            @include align-items(center);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
 
-      @include phone {
-        background-position: center;
-      }
-    }
+        &:hover,
+        &:focus,
+        &:focus-within {
+            outline: none;
+        }
 
-    .phrase {
-      text-align: left;
-      font: Regular 12px/17px Maven Pro;
-      letter-spacing: 0;
-      color: #707070;
-      padding: 25px 0;
-      @include phone {
-        text-align: center;
-      }
-    }
-
-    .powered {
-      text-align: center;
-      font: Regular 12px/17px Maven Pro;
-      letter-spacing: 0;
-      color: #707070;
-      @include phone {
-        padding: 10px 0;
-      }
-    }
-
-    .links {
-      @include flexbox;
-      @include flex-direction(column);
-      .link {
-        display: block;
-        text-decoration: none;
-        text-align: center;
-        font: Regular 12px/17px Maven Pro;
-        @include font-size(1.8);
-        letter-spacing: 0;
-        color: #707070;
-        margin-top: auto;
-        font-weight: bold;
-
-        &:hover, &:focus {
-          outline: none;
-          color: $blue;
+        &.active {
+            background: $blue;
+            color: $white;
         }
 
         @include phone {
-          text-align: center;
-          padding: 10px 0;
+            display: block;
         }
-      }
-    }
-
-    .packndot{
-        background: url(../images/packndot.svg) no-repeat center 3px;
-        background-size: 60% auto;
-    }
-
-    @include phone {
-      margin-bottom: 50px;
-    }
-
-  }
-}
-
-body.page-site-index:not(.header-min):not(.mobile) {
-  .header-wrapper {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-
-    .logo {
-      background-image: url("#{$images}/logo-white.svg");
-    }
-  }
-}
-
-body.page-site-index.header-min:not(.mobile) {
-  padding-top: 50px;
-
-  .app-root {
-    @include phone {
-      padding-top: 0;
     }
 
     .header-wrapper {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      min-height: 50px;
-      box-shadow: 0 0 2px $black;
-      background: $white;
-      transition: all .5s;
-
-      .logo {
-        min-height: 50px !important;
-        height: 50px !important;
-        background-size: auto 90% !important;
-      }
-
-      .menu, .social-menu {
-        min-height: 50px !important;
-
-        > li {
-          min-height: 50px !important;
-
-          > a {
-            min-height: 50px !important;
-          }
-        }
-      }
-
-      @include phone {
+        position: relative;
+        display: block;
+        z-index: 6;
         min-height: $header-height;
-        box-shadow: none;
-      }
+        transition: all 0.5s;
+
+        .logo {
+            @include flexbox;
+            @include flex-direction(column);
+            height: $header-height;
+            min-height: $header-height;
+            background: url("#{$images}/logo.svg") no-repeat left center;
+            background-size: 70% auto;
+
+            &:hover,
+            &:focus,
+            &:focus-within,
+            &:active {
+                outline: none;
+            }
+
+            @include phone {
+                background-position: center;
+            }
+        }
+
+        @include phone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            background: $white;
+            z-index: 200;
+            box-shadow: 0px 1px 3px #00000029;
+            overflow: hidden;
+            > .container {
+                @include flexbox;
+                height: 100%;
+                padding: 0;
+
+                .row {
+                    @include flex-direction(column);
+                    width: 100%;
+                    margin: 0;
+
+                    .col-md-3 {
+                        min-height: 100px;
+                        height: 100px;
+                    }
+
+                    .col-md-7 {
+                        position: relative;
+                        @include flex(auto);
+                        overflow-y: auto;
+                    }
+
+                    .col-md-2 {
+                        min-height: 40px;
+                        height: 40px;
+                    }
+                }
+            }
+        }
     }
-  }
+
+    .body-wrapper {
+        position: relative;
+        z-index: 5;
+        @include flex(auto);
+        @include flexbox;
+        @include flex-direction(column);
+    }
+
+    .footer-wrapper {
+        position: relative;
+        padding: 25px 0;
+        z-index: 6;
+        background: #fafafa;
+
+        .line-2 {
+            padding-top: 25px;
+            padding-bottom: 25px;
+        }
+
+        .phrase,
+        .branch-info {
+            display: none;
+        }
+
+        .powered {
+            text-align: center;
+            font: Regular 12px/17px Maven Pro;
+            letter-spacing: 0;
+            color: #707070;
+            @include phone {
+                padding: 10px 0;
+            }
+        }
+
+        .links {
+            @include flexbox;
+            @include flex-direction(column);
+            .link {
+                display: block;
+                text-decoration: none;
+                text-align: center;
+                font: Regular 12px/17px Maven Pro;
+                @include font-size(1.8);
+                letter-spacing: 0;
+                color: #707070;
+                margin-top: auto;
+                font-weight: bold;
+
+                &:hover,
+                &:focus {
+                    outline: none;
+                    color: $blue;
+                }
+
+                @include phone {
+                    text-align: center;
+                    padding: 10px 0;
+                }
+            }
+        }
+
+        @include phone {
+            margin-bottom: 50px;
+        }
+    }
+}
+
+body.page-site-index:not(.header-min):not(.mobile) {
+    .header-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+
+        .logo {
+            background-image: url("#{$images}/logo-white.svg");
+        }
+    }
+}
+body.page-site-index {
+    .contact-us {
+        padding: 0 0 35px !important;
+    }
+    .footer-wrapper {
+        .logo {
+            @include flexbox;
+            @include flex-direction(column);
+            height: 70px;
+            min-height: 70px;
+            background: url("#{$images}/logo.svg") no-repeat left center;
+            background-size: 70% auto;
+
+            &:hover,
+            &:focus,
+            &:focus-within,
+            &:active {
+                outline: none;
+            }
+
+            @include phone {
+                background-position: center;
+            }
+        }
+
+        .phrase {
+            text-align: left;
+            font: Regular 12px/17px Maven Pro;
+            letter-spacing: 0;
+            color: #707070;
+            padding: 25px 0;
+            display: block;
+            @include phone {
+                text-align: center;
+            }
+        }
+
+        .branch-info {
+            @include flexbox;
+        }
+
+        .packndot {
+            background: url(../images/packndot.svg) no-repeat center 3px;
+            background-size: 60% auto;
+            position: relative;
+            > a {
+                display: block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+body.page-site-index.header-min:not(.mobile) {
+    padding-top: 50px;
+
+    .app-root {
+        @include phone {
+            padding-top: 0;
+        }
+
+        .header-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 50px;
+            box-shadow: 0 0 2px $black;
+            background: $white;
+            transition: all 0.5s;
+
+            .logo {
+                min-height: 50px !important;
+                height: 50px !important;
+                background-size: auto 90% !important;
+            }
+
+            .menu,
+            .social-menu {
+                min-height: 50px !important;
+
+                > li {
+                    min-height: 50px !important;
+
+                    > a {
+                        min-height: 50px !important;
+                    }
+                }
+            }
+
+            @include phone {
+                min-height: $header-height;
+                box-shadow: none;
+            }
+        }
+    }
 }
 
 body.mobile:not(.page-site-index) {
-  .app-root {
-    &:before {
-      content: "";
-      display: block;
-      height: 100px;
-      width: 100%;
-      background: url('#{$images}/logo.svg') no-repeat center $white;
-      background-size: auto 70%;
+    .app-root {
+        &:before {
+            content: "";
+            display: block;
+            height: 100px;
+            width: 100%;
+            background: url("#{$images}/logo.svg") no-repeat center $white;
+            background-size: auto 70%;
+        }
     }
-  }
 }
 
 .container {
-  max-width: 80%;
-  width: 80%;
-  @include phone {
-    max-width: 100%;
-    width: 100%;
-  }
+    max-width: 80%;
+    width: 80%;
+    @include phone {
+        max-width: 100%;
+        width: 100%;
+    }
 }

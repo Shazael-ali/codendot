@@ -1,68 +1,82 @@
 .contact-section {
-  .more-contacts {
-    position: relative;
+    .more-contacts {
+        position: relative;
 
-    .work-with-us, .join-our-team {
-      @include flexbox;
-      @include flex-direction(column);
-      @include justify-content(center);
-      @include align-items(flex-start);
-      height: 400px;
-      .heading{
-        width: 300px;
-        margin: 0;
-      }
-      .go-link{
-        display:block;
-        width: 236px;
-        height: 70px;
-        @include flexbox;
-        @include flex-direction(column);
-        @include justify-content(center);
-        @include align-items(center);
-        color:$white;
-        border:1px solid $white;
-        text-transform: uppercase;
-        @include font-size(1.7);
-        margin-top: 40px;
-        text-decoration:none;
-      }
+        .work-with-us,
+        .join-our-team {
+            @include flexbox;
+            @include flex-direction(column);
+            @include justify-content(center);
+            @include align-items(flex-start);
+            height: 400px;
+            .heading {
+                width: 300px;
+                margin: 0;
+            }
+            .go-link {
+                display: block;
+                width: 236px;
+                height: 70px;
+                @include flexbox;
+                @include flex-direction(column);
+                @include justify-content(center);
+                @include align-items(center);
+                color: $white;
+                border: 1px solid $white;
+                text-transform: uppercase;
+                @include font-size(1.7);
+                margin-top: 40px;
+                text-decoration: none;
+                &:hover {
+                    background: $white;
+                }
+            }
+        }
+
+        .work-with-us {
+            background: #5e5e5e;
+            padding-left: 10%;
+            padding-right: 10%;
+            .go-link {
+                &:hover {
+                    color: #5e5e5e;
+                }
+            }
+        }
+
+        .join-our-team {
+            background: #707070;
+            padding-right: 10%;
+            padding-left: 5%;
+            .go-link {
+                &:hover {
+                    color: #707070;
+                }
+            }
+            @include phone {
+                padding-left: 10%;
+            }
+        }
     }
 
-    .work-with-us {
-      background: #5e5e5e;
-      padding-left: 10%;
-      padding-right: 10%;
-    }
+    .form-container {
+        padding-top: 50px;
 
-    .join-our-team {
-      background: #707070;
-      padding-right: 10%;
-      padding-left: 5%;
-      @include phone{
-        padding-left: 10%;
-      }
-    }
-  }
+        .heading {
+            @include phone {
+                margin: 25px 0;
+            }
+        }
 
-  .form-container {
-    padding-top: 50px;
+        .form {
+            padding-left: 100px;
+            @include phone {
+                padding-left: 15px;
+            }
+        }
 
-    .heading {
-      @include phone{
-        margin: 25px 0;
-      }
+        @include phone {
+            padding-top: 0;
+        }
     }
-
-    .form {
-      padding-left: 100px;
-      @include phone{
-        padding-left: 15px;
-      }
-    }
-
-    @include phone{
-      padding-top: 0;
-    }
-  }
 }
