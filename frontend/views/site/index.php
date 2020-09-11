@@ -103,7 +103,7 @@ $this->registerMetaTag([
         <div class="container form-container">
             <div class="row">
                 <div class="col-md-2">
-                    <?= Heading::widget(['title' => 'WE LOVE TO HEAR FROM YOU', 'before' => 'Share your throughts']) ?>
+                    <?= Heading::widget(['title' => 'WE Would LOVE TO HEAR FROM YOU', 'before' => 'Share your throughts']) ?>
                 </div>
                 <div class="col-md-10 form">
                     <?php

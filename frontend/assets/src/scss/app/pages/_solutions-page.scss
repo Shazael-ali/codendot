@@ -1,95 +1,99 @@
-.solutions-page{
-  position: relative;
-  @include flexbox;
-  @include flex-direction(row);
-  @include flex(auto);
-  overflow: hidden;
-
-  .cover, .info {
-    width: 50%;
-    min-width: 50%;
-    @include flex(auto);
-  }
-
-  .cover{
-    background-image: var(--image);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% auto;
-    @include phone{
-      display:none;
-    }
-  }
-
-  .info {
-    background: #fafafa;
+.solutions-page {
+    position: relative;
     @include flexbox;
-    @include flex-direction(column);
-    color: $dark;
+    @include flex-direction(row);
+    @include flex(auto);
     overflow: hidden;
-    @include phone{
-      width: 100%;
-      min-width: 100%;
-      overflow-y: visible;
+
+    .cover,
+    .info {
+        width: 50%;
+        min-width: 50%;
+        @include flex(auto);
     }
-    .wrapper {
-      @include flexbox;
-      @include flex-direction(column);
-      padding: 50px 50px 50px 100px;
-      overflow-y: auto;
-      height: calc(100vh - #{$header-height});
-      min-height: calc(100vh - #{$header-height});
-      @include phone{
-        padding: 25px;
-        height: auto;
-        min-height: auto;
-      }
-      .bread-crumb {
-        @include flexbox;
-        @include flex-direction(row);
-        color: #707070;
-        @include font-size(2);
 
-        .name {
-          font-weight: bold;
-          padding-left: 5px;
+    .cover {
+        background-image: var(--image);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100% auto;
+        @include phone {
+            display: none;
         }
-      }
+    }
 
-      .title {
-        min-height: 100px;
+    .info {
+        background: #fafafa;
         @include flexbox;
         @include flex-direction(column);
-        @include justify-content(center);
-        @include font-size(3);
-        font-weight: bold;
-        margin: 0;
-        padding: 0;
-      }
-
-      .text {
-        padding: 5px 0;
-        font-weight: bold;
-        @include font-size(1.6);
-        img{
-          max-width: 100%;
+        color: $dark;
+        overflow: hidden;
+        @include phone {
+            width: 100%;
+            min-width: 100%;
+            overflow-y: visible;
         }
-      }
+        .wrapper {
+            @include flexbox;
+            @include flex-direction(column);
+            padding: 50px 50px 50px 100px;
+            overflow-y: auto;
+            height: calc(100vh - #{$header-height});
+            min-height: calc(100vh - #{$header-height});
+            @include phone {
+                padding: 25px;
+                height: auto;
+                min-height: auto;
+            }
+            .bread-crumb {
+                @include flexbox;
+                @include flex-direction(row);
+                color: #707070;
+                @include font-size(2);
 
-      .image{
-        max-width:80%;
-        position:relative;
-        margin: 0 auto;
-        img{
-          display:block;
-          max-width: 100%;
+                .name {
+                    font-weight: bold;
+                    padding-left: 5px;
+                }
+            }
+
+            .title {
+                min-height: 100px;
+                @include flexbox;
+                @include flex-direction(column);
+                @include justify-content(center);
+                @include font-size(3);
+                font-weight: bold;
+                margin: 0;
+                padding: 0;
+            }
+
+            .text {
+                padding: 5px 0;
+                font-weight: bold;
+                @include font-size(1.6);
+                img {
+                    max-width: 100%;
+                    position: relative;
+                    margin: 0 auto;
+                    display: block;
+                }
+            }
+
+            .image {
+                max-width: 80%;
+                position: relative;
+                margin: 0 auto;
+                img {
+                    display: block;
+                    max-width: 100%;
+                }
+            }
         }
-      }
     }
-  }
 
-  @include phone{
-    overflow-y: visible;
-    display:block;
-  }
+    @include phone {
+        overflow-y: visible;
+        display: block;
+    }
 }

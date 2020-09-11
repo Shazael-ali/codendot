@@ -17638,7 +17638,7 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     opacity: 1; } }
 #clients {
   position: relative;
-  padding: 80px 0;
+  padding: 0 0 80px;
   /* Custom, iPhone Retina */ }
   #clients .col-md-3 {
     /* Custom, iPhone Retina */ }
@@ -19270,7 +19270,7 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
         background-image: var(--image);
         background-repeat: no-repeat;
         background-position: var(--position);
-        background-size: auto;
+        background-size: 90% auto;
         /* Custom, iPhone Retina */ }
         @media only screen and (min-width: 320px) and (max-width: 767px) {
           .project-page .slider .wrapper .image {
@@ -19715,7 +19715,8 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
   flex: auto;
   overflow: hidden;
   /* Custom, iPhone Retina */ }
-  .solutions-page .cover, .solutions-page .info {
+  .solutions-page .cover,
+  .solutions-page .info {
     width: 50%;
     min-width: 50%;
     -webkit-box-flex: auto;
@@ -19823,7 +19824,10 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
         font-size: 16px;
         font-size: 1.6rem; }
         .solutions-page .info .wrapper .text img {
-          max-width: 100%; }
+          max-width: 100%;
+          position: relative;
+          margin: 0 auto;
+          display: block; }
       .solutions-page .info .wrapper .image {
         max-width: 80%;
         position: relative;

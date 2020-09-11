@@ -39,7 +39,7 @@
         background-image: var(--image);
         background-repeat: no-repeat;
         background-position:  var(--position);
-        background-size: auto;
+        background-size: 90% auto;
         @include phone{
           background-size: contain;
         }

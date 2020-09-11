@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: codendot
@@ -26,12 +27,12 @@ $dependency = [
 if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependency])) {
     $testimonials = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
     if (!empty($testimonials) && is_array($testimonials)) {
-        ?>
+?>
         <div id="testimonials" class="main-section">
             <div class="container">
                 <?php
                 try {
-                    echo Heading::widget(['title' => 'What Clients Say']);
+                    echo Heading::widget(['title' => 'What Our Clients Say']);
                 } catch (\Throwable $t) {
                 }
                 ?>
@@ -39,14 +40,13 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
                     <div class="slider">
                         <?php
                         foreach ($testimonials as $testimonial) {
-                            ?>
+                        ?>
                             <div class="testimonial-client">
                                 <div class="item">
                                     <div class="text"><?= $testimonial->html ?></div>
                                     <div class="client">
                                         <div class="avatar">
-                                            <img src="<?= $testimonial->cover ?>"
-                                                 alt="<?= $testimonial->title ?>">
+                                            <img src="<?= $testimonial->cover ?>" alt="<?= $testimonial->title ?>">
                                         </div>
                                         <div class="info">
                                             <h3 class="name"><?= $testimonial->title ?></h3>
@@ -56,19 +56,19 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
                                     </div>
                                 </div>
                             </div>
-                            <?php
+                        <?php
                         }
                         ?>
                     </div>
                 </div>
             </div>
         </div>
-        <?php
+<?php
     }
     $this->endCache();
 }
 $detect = new MobileDetect();
-$slides = $detect->isMobile()?'1':'3';
+$slides = $detect->isMobile() ? '1' : '3';
 $ready = <<< JS
 $('.testimonials-intro .slider').slick({
     dots: false,
