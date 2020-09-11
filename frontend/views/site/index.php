@@ -6,16 +6,12 @@ use cnd\admin\models\activerecords\Setting;
 use frontend\widgets\About;
 use frontend\widgets\Clients;
 use frontend\widgets\ContactUs;
-use frontend\widgets\FacebookFeeds;
 use frontend\widgets\Heading;
 use frontend\widgets\Intro;
-use frontend\widgets\Portfolio;
 use frontend\widgets\Projects;
 use frontend\widgets\Services;
-use frontend\widgets\Team;
-use frontend\widgets\TeamParallax;
+use frontend\widgets\TeamPhoto;
 use frontend\widgets\Testimonials;
-use frontend\widgets\WorkProcess;
 use yii\helpers\Html;
 
 $this->title = Setting::get('home.title', 'website development Lebanon,mobile apps,applications,ecommerce,chatbot');
@@ -69,15 +65,15 @@ $this->registerMetaTag([
     </div>
     <?php
     try {
-        echo Team::widget();
-    } catch (Throwable $t) {
-    }
-    try {
         echo Testimonials::widget();
     } catch (Throwable $t) {
     }
     try {
         echo Clients::widget();
+    } catch (Throwable $t) {
+    }
+    try {
+        echo TeamPhoto::widget();
     } catch (Throwable $t) {
     }
     ?>

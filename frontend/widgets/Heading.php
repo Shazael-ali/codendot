@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: beta.codendot
@@ -19,8 +20,10 @@ class Heading extends Widget
     public $before = false;
     public $after = false;
     public $dark = false;
+    public $center = false;
 
-    public function run(){
+    public function run()
+    {
         return $this->render('heading');
     }
 }

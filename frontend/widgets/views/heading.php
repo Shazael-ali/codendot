@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: beta.codendot
@@ -9,20 +10,20 @@
  */
 
 ?>
-<div class="heading<?= $this->context->dark?' dark':'' ?>">
+<div class="heading<?= $this->context->dark ? ' dark' : '' ?><?= $this->context->center ? ' center' : '' ?>">
     <?php
-    if($this->context->before){
-        ?>
+    if ($this->context->before) {
+    ?>
         <div class="before"><?= $this->context->before ?></div>
-        <?php
+    <?php
     }
     ?>
     <div class="title"><?= $this->context->title ?></div>
     <?php
-    if($this->context->after){
-        ?>
+    if ($this->context->after) {
+    ?>
         <div class="after"><?= $this->context->after ?></div>
-        <?php
+    <?php
     }
     ?>
 </div>

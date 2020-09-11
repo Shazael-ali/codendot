@@ -32,19 +32,13 @@ if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
 ?>
         <div id="team" class="main-section">
             <div class="container">
-                <?php
-                try {
-                    echo Heading::widget(['title' => 'Our Geek Crew']);
-                } catch (\Throwable $t) {
-                }
-                ?>
                 <div class="row">
                     <?php
                     foreach ($team as $employee) {
                         $cover = $employee->images[0]->url ?? Yii::$app->image->defaultUser;
                         $coverHover = $employee->images[1]->url ?? Yii::$app->image->defaultUser;
                     ?>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="employee">
                                 <img src="<?= $cover ?>" class="preload">
                                 <img src="<?= $coverHover ?>" class="preload">

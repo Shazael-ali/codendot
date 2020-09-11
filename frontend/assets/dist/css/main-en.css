@@ -16130,11 +16130,38 @@
     .branch-info {
       padding-bottom: 25px; } }
 
-.contact-section {
-  background: #fafafa; }
-  .contact-section .more-contacts {
-    position: relative; }
-    .contact-section .more-contacts .work-with-us, .contact-section .more-contacts .join-our-team {
+.contact-section .more-contacts {
+  position: relative; }
+  .contact-section .more-contacts .work-with-us, .contact-section .more-contacts .join-our-team {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    -moz-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    justify-content: center;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    -webkit-align-items: flex-start;
+    -moz-align-items: flex-start;
+    align-items: flex-start;
+    height: 400px; }
+    .contact-section .more-contacts .work-with-us .heading, .contact-section .more-contacts .join-our-team .heading {
+      width: 300px;
+      margin: 0; }
+    .contact-section .more-contacts .work-with-us .go-link, .contact-section .more-contacts .join-our-team .go-link {
+      display: block;
+      width: 236px;
+      height: 70px;
       display: -webkit-box;
       display: -webkit-flex;
       display: -moz-flex;
@@ -16151,76 +16178,47 @@
       -webkit-justify-content: center;
       -moz-justify-content: center;
       justify-content: center;
-      -webkit-box-align: start;
-      -ms-flex-align: start;
-      -webkit-align-items: flex-start;
-      -moz-align-items: flex-start;
-      align-items: flex-start;
-      height: 400px; }
-      .contact-section .more-contacts .work-with-us .heading, .contact-section .more-contacts .join-our-team .heading {
-        width: 300px;
-        margin: 0; }
-      .contact-section .more-contacts .work-with-us .go-link, .contact-section .more-contacts .join-our-team .go-link {
-        display: block;
-        width: 236px;
-        height: 70px;
-        display: -webkit-box;
-        display: -webkit-flex;
-        display: -moz-flex;
-        display: -ms-flexbox;
-        display: flex;
-        -webkit-box-direction: normal;
-        -webkit-box-orient: vertical;
-        -webkit-flex-direction: column;
-        -moz-flex-direction: column;
-        -ms-flex-direction: column;
-        flex-direction: column;
-        -webkit-box-pack: center;
-        -ms-flex-pack: center;
-        -webkit-justify-content: center;
-        -moz-justify-content: center;
-        justify-content: center;
-        -webkit-box-align: center;
-        -ms-flex-align: center;
-        -webkit-align-items: center;
-        -moz-align-items: center;
-        align-items: center;
-        color: #fff;
-        border: 1px solid #fff;
-        text-transform: uppercase;
-        font-size: 17px;
-        font-size: 1.7rem;
-        margin-top: 40px;
-        text-decoration: none; }
-    .contact-section .more-contacts .work-with-us {
-      background: #5e5e5e;
-      padding-left: 10%;
-      padding-right: 10%; }
-    .contact-section .more-contacts .join-our-team {
-      background: #707070;
-      padding-right: 10%;
-      padding-left: 5%;
-      /* Custom, iPhone Retina */ }
-      @media only screen and (min-width: 320px) and (max-width: 767px) {
-        .contact-section .more-contacts .join-our-team {
-          padding-left: 10%; } }
-  .contact-section .form-container {
-    padding-top: 50px;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      -webkit-align-items: center;
+      -moz-align-items: center;
+      align-items: center;
+      color: #fff;
+      border: 1px solid #fff;
+      text-transform: uppercase;
+      font-size: 17px;
+      font-size: 1.7rem;
+      margin-top: 40px;
+      text-decoration: none; }
+  .contact-section .more-contacts .work-with-us {
+    background: #5e5e5e;
+    padding-left: 10%;
+    padding-right: 10%; }
+  .contact-section .more-contacts .join-our-team {
+    background: #707070;
+    padding-right: 10%;
+    padding-left: 5%;
     /* Custom, iPhone Retina */ }
-    .contact-section .form-container .heading {
-      /* Custom, iPhone Retina */ }
-      @media only screen and (min-width: 320px) and (max-width: 767px) {
-        .contact-section .form-container .heading {
-          margin: 25px 0; } }
-    .contact-section .form-container .form {
-      padding-left: 100px;
-      /* Custom, iPhone Retina */ }
-      @media only screen and (min-width: 320px) and (max-width: 767px) {
-        .contact-section .form-container .form {
-          padding-left: 15px; } }
     @media only screen and (min-width: 320px) and (max-width: 767px) {
-      .contact-section .form-container {
-        padding-top: 0; } }
+      .contact-section .more-contacts .join-our-team {
+        padding-left: 10%; } }
+.contact-section .form-container {
+  padding-top: 50px;
+  /* Custom, iPhone Retina */ }
+  .contact-section .form-container .heading {
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .contact-section .form-container .heading {
+        margin: 25px 0; } }
+  .contact-section .form-container .form {
+    padding-left: 100px;
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .contact-section .form-container .form {
+        padding-left: 15px; } }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    .contact-section .form-container {
+      padding-top: 0; } }
 
 .menu {
   margin: 0;
@@ -18011,6 +18009,8 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     font-weight: bold; }
   .heading.dark {
     color: #fff; }
+  .heading.center {
+    text-align: center; }
 
 .intro {
   position: relative;
@@ -18444,6 +18444,79 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     right: 30px; }
   to {
     right: 20px; } }
+.team-photo {
+  position: relative;
+  background: var(--cover) no-repeat center;
+  height: calc(100vw * 511 / 1920);
+  background-size: cover;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-direction: normal;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -moz-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  -moz-justify-content: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  align-items: center; }
+  .team-photo .heading {
+    margin: 50px 0 auto;
+    /* Small Devices, Tablets */
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 768px) and (max-width: 991px) {
+      .team-photo .heading {
+        margin: 15px 0 auto; } }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      .team-photo .heading {
+        margin: 10px 0 auto; } }
+  .team-photo .show-team-btn {
+    width: 200px;
+    height: 50px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    -moz-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    -moz-align-items: center;
+    align-items: center;
+    position: relative;
+    margin: auto 0 25px;
+    background: #008ecd;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 18px;
+    font-size: 1.8rem;
+    border-radius: 10px; }
+    .team-photo .show-team-btn:hover {
+      background: #17a95b;
+      transition: all 0.5s; }
+
 #team {
   position: relative;
   background: #fff;
@@ -19947,6 +20020,7 @@ body {
     position: relative;
     padding: 25px 0;
     z-index: 6;
+    background: #fafafa;
     /* Custom, iPhone Retina */ }
     .app-root .footer-wrapper .line-2 {
       padding-top: 25px;

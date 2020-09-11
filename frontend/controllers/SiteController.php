@@ -173,4 +173,9 @@ SQL;
             "categories" => $categories,
         ];
     }
+
+    public function actionTeam()
+    {
+        return $this->render('team');
+    }
 }

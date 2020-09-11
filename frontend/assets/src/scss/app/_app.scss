@@ -150,10 +150,7 @@ body {
     position: relative;
     padding: 25px 0;
     z-index: 6;
-
-    .line-1 {
-
-    }
+    background: #fafafa;
 
     .line-2 {
       padding-top: 25px;
@@ -309,4 +306,3 @@ body.mobile:not(.page-site-index) {
     width: 100%;
   }
 }
-
