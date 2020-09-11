@@ -18302,12 +18302,12 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
         background-position: center;
         box-shadow: 0px 1px 3px #00000029;
         transition: all 2s ease; }
-    .projects .project-wrapper:hover:nth-child(3n + 1) .project .cover, .projects .project-wrapper:focus:nth-child(3n + 1) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n + 1) .project .cover {
-      transform: scale(1.2) rotate(-5deg); }
-    .projects .project-wrapper:hover:nth-child(3n + 2) .project .cover, .projects .project-wrapper:focus:nth-child(3n + 2) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n + 2) .project .cover {
-      transform: scale(1.2); }
-    .projects .project-wrapper:hover:nth-child(3n + 3) .project .cover, .projects .project-wrapper:focus:nth-child(3n + 3) .project .cover, .projects .project-wrapper:focus-within:nth-child(3n + 3) .project .cover {
-      transform: scale(1.2) rotate(5deg); }
+    .projects .project-wrapper:hover:nth-child(3n + 1) .project .cover {
+      transform: scale(1.05) rotate(-2deg); }
+    .projects .project-wrapper:hover:nth-child(3n + 2) .project .cover {
+      transform: scale(1.05); }
+    .projects .project-wrapper:hover:nth-child(3n + 3) .project .cover {
+      transform: scale(1.05) rotate(2deg); }
   .projects .pagination {
     position: relative;
     margin: 20px auto;
@@ -18612,7 +18612,8 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
           border: 1px solid #c8c8c8;
           padding: 90px 30px 30px;
           font-size: 15px;
-          font-size: 1.5rem; }
+          font-size: 1.5rem;
+          min-height: 250px; }
           #testimonials .testimonials-intro .testimonial-client .item .text:before {
             content: "";
             display: block;
@@ -18623,6 +18624,8 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
             height: 30px;
             background: url("../images/quote.svg") no-repeat center;
             background-size: cover; }
+          #testimonials .testimonials-intro .testimonial-client .item .text * {
+            text-align: left !important; }
           #testimonials .testimonials-intro .testimonial-client .item .text:after {
             content: "";
             display: block;

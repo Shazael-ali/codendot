@@ -26,6 +26,7 @@
           border: 1px solid #c8c8c8;
           padding: 90px 30px 30px;
           @include font-size(1.5);
+          min-height: 250px;
 
           &:before {
             content: "";
@@ -37,6 +38,10 @@
             height: 30px;
             background: url('#{$images}/quote.svg') no-repeat center;
             background-size: cover;
+          }
+
+          *{
+              text-align: left !important;
           }
 
           &:after{

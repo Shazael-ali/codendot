@@ -105,27 +105,25 @@
             }
         }
 
-        &:hover,
-        &:focus,
-        &:focus-within {
+        &:hover {
             &:nth-child(3n + 1) {
                 .project {
                     .cover {
-                        transform: scale(1.2) rotate(-5deg);
+                        transform: scale(1.05) rotate(-2deg);
                     }
                 }
             }
             &:nth-child(3n + 2) {
                 .project {
                     .cover {
-                        transform: scale(1.2);
+                        transform: scale(1.05);
                     }
                 }
             }
             &:nth-child(3n + 3) {
                 .project {
                     .cover {
-                        transform: scale(1.2) rotate(5deg);
+                        transform: scale(1.05) rotate(2deg);
                     }
                 }
             }
