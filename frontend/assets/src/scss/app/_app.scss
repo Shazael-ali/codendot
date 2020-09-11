@@ -76,6 +76,7 @@ body {
     display: block;
     z-index: 6;
     min-height: $header-height;
+    transition: all .5s;
 
     .logo {
       @include flexbox;
@@ -258,6 +259,7 @@ body.page-site-index.header-min:not(.mobile) {
       min-height: 50px;
       box-shadow: 0 0 2px $black;
       background: $white;
+      transition: all .5s;
 
       .logo {
         min-height: 50px !important;

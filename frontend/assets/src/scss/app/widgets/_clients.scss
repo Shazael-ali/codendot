@@ -30,12 +30,14 @@
         background-position: center;
         background-size: 100% auto;
         height: 150px;
-        @extend .grayscale;
-        opacity: .5;
-        &:hover{
-            @include filter(none);
-            transition:all .5s;
-            opacity: 1;
+        @include desktop {
+            @include filter(grayscale, 100%);
+            opacity: 0.5;
+            &:hover {
+                @include filter(none);
+                transition: all 0.5s;
+                opacity: 1;
+            }
         }
     }
 
