@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: codendot
@@ -22,158 +23,163 @@ assert($this instanceof View);
 assert($content instanceof Content);
 $this->params['disableFooter'] = true;
 
+$colors = explode(',', $content->attr('Color', '#FFF'));
+$textColor = $colors[0];
+if (!isset($colors[1])) {
+    $colors[1] = $textColor;
+}
+$backgroundColor = $colors[1];
 ?>
-    <div class="project-page">
-        <div class="slider" style="--color:<?= $content->attr('Color', '#FFF') ?>">
-            <?php
-            if ($content->advancedGallery) {
-                $images = $content->advancedGallery->media;
-                $dots = [];
-                if (!empty($images) && is_array($images)) {
-                    ?>
-                    <div class="wrapper">
-                        <?php
-                        $i = 0;
-                        foreach ($images as $image) {
-                            if (isset($image->file[0])) {
-                                $m = $image->file[0];
-                                if (!is_array($m) && Yii::$app->helper->isJson($m)) {
-                                    $m = Json::decode($m);
-                                }
-                                echo Html::tag('div', '', [
-                                    'class' => 'image i-' . $i,
-                                    'style' => '--image:url("' . $m['url'] . '");--position:'.$image->description.';',
-                                ]);
-                                $dots[] = '<a href="#" class="dot d-' . $i . '" data-index="' . $i . '" style="--color:' . $content->attr('Color', '#FFF') . '"></a>';
-                                $i++;
-                            }
-                        }
-                        ?>
-                    </div>
-                    <div class="navigation">
-                        <a href="#" class="mdi mdi-arrow-left left"></a>
-                        <a href="#" class="mdi mdi-arrow-right right"></a>
-                    </div>
-                    <div class="dots"><?= implode('', $dots) ?></div>
+<div class="project-page">
+    <div class="slider" style="--color:<?= $backgroundColor ?>">
+        <?php
+        if ($content->advancedGallery) {
+            $images = $content->advancedGallery->media;
+            $dots = [];
+            if (!empty($images) && is_array($images)) {
+        ?>
+                <div class="wrapper">
                     <?php
-                }
+                    $i = 0;
+                    foreach ($images as $image) {
+                        if (isset($image->file[0])) {
+                            $m = $image->file[0];
+                            if (!is_array($m) && Yii::$app->helper->isJson($m)) {
+                                $m = Json::decode($m);
+                            }
+                            echo Html::tag('div', '', [
+                                'class' => 'image i-' . $i,
+                                'style' => '--image:url("' . $m['url'] . '");--position:' . $image->description . ';',
+                            ]);
+                            $dots[] = '<a href="#" class="dot d-' . $i . '" data-index="' . $i . '" style="--color:' . $textColor . '"></a>';
+                            $i++;
+                        }
+                    }
+                    ?>
+                </div>
+                <div class="navigation">
+                    <a href="#" class="mdi mdi-arrow-left left"></a>
+                    <a href="#" class="mdi mdi-arrow-right right"></a>
+                </div>
+                <div class="dots"><?= implode('', $dots) ?></div>
+        <?php
+            }
+        }
+        ?>
+    </div>
+    <div class="info">
+        <div class="bread-crumb">
+            <div class="up">Projects /</div>
+            <div class="name"><?= $content->title ?></div>
+        </div>
+        <div class="groups">
+            <?php
+            $categories = Category::find()->where(['id' => $content->categories])->all();
+            if (!empty($categories) && is_array($categories)) {
+            ?>
+                <div class="categories">
+                    <?php
+                    foreach ($categories as $category) {
+                    ?>
+                        <div class="name" style="--color:<?= $textColor ?>"><?= $category->name ?></div>
+                    <?php
+                    }
+                    ?>
+                </div>
+            <?php
+            }
+            $tags = Tag::find()->where(['id' => $content->tags])->all();
+            if (!empty($tags) && is_array($tags)) {
+            ?>
+                <div class="tags">
+                    <?php
+                    foreach ($tags as $tag) {
+                    ?>
+                        <div class="name">#<?= $tag->name ?></div>
+                    <?php
+                    }
+                    ?>
+                </div>
+            <?php
             }
             ?>
+            <div class="attrs">
+                <div class="name">#<?= $content->attr('Technology', '') ?></div>
+            </div>
         </div>
-        <div class="info">
-            <div class="bread-crumb">
-                <div class="up">Projects /</div>
-                <div class="name"><?= $content->title ?></div>
-            </div>
-            <div class="groups">
-                <?php
-                $categories = Category::find()->where(['id' => $content->categories])->all();
-                if (!empty($categories) && is_array($categories)) {
-                    ?>
-                    <div class="categories">
-                        <?php
-                        foreach ($categories as $category) {
-                            ?>
-                            <div class="name"
-                                 style="--color:<?= $content->attr('Color', '#FFF') ?>"><?= $category->name ?></div>
-                            <?php
-                        }
-                        ?>
-                    </div>
-                    <?php
-                }
-                $tags = Tag::find()->where(['id' => $content->tags])->all();
-                if (!empty($tags) && is_array($tags)) {
-                    ?>
-                    <div class="tags">
-                        <?php
-                        foreach ($tags as $tag) {
-                            ?>
-                            <div class="name">#<?= $tag->name ?></div>
-                            <?php
-                        }
-                        ?>
-                    </div>
-                    <?php
-                }
-                ?>
-                <div class="attrs">
-                    <div class="name">#<?= $content->attr('Technology', '') ?></div>
-                </div>
-            </div>
-            <h1 class="title"><?= $content->title ?></h1>
-            <div class="text">
-                <?= \yii\helpers\HtmlPurifier::process($content->html) ?>
-            </div>
-            <div class="website">
-                <?= Html::a(
-                    $content->attr('Link', ''),
-                    $content->attr('Link', ''),
-                    [
-                        'style' => '--color:' . $content->attr('Color', '#FFF'),
-                        'target' => '_blank'
+        <h1 class="title"><?= $content->title ?></h1>
+        <div class="text">
+            <?= \yii\helpers\HtmlPurifier::process($content->html) ?>
+        </div>
+        <div class="website">
+            <?= Html::a(
+                $content->attr('Link', ''),
+                $content->attr('Link', ''),
+                [
+                    'style' => '--color:' . $textColor,
+                    'target' => '_blank'
 
-                    ]
-                ) ?>
-            </div>
-            <div class="share">
-                <?= Html::a(
-                    '',
-                    ShareUrl::linkedin(Url::canonical(), $content->title),
-                    [
-                        'class' => 'linkedin mdi mdi-linkedin',
-                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Linkedin";',
-                        'target' => '_blank'
-                    ]
-                ) ?>
-                <?= Html::a(
-                    '',
-                    ShareUrl::whatsapp(Url::canonical(), $content->title),
-                    [
-                        'class' => 'whatsapp mdi mdi-whatsapp',
-                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Whatsapp";',
-                        'target' => '_blank'
-                    ]
-                ) ?>
-                <?= Html::a(
-                    '',
-                    ShareUrl::facebook(Url::canonical()),
-                    [
-                        'class' => 'facebook mdi mdi-facebook',
-                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Facebook";',
-                        'target' => '_blank'
-                    ]
-                ) ?>
-                <?= Html::a(
-                    '',
-                    ShareUrl::twitter(Url::canonical(), $content->title, 'Codendot'),
-                    [
-                        'class' => 'twitter mdi mdi-twitter',
-                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Twitter";',
-                        'target' => '_blank'
-                    ]
-                ) ?>
-                <?= Html::a(
-                    '',
-                    ShareUrl::pinterest(Url::canonical(), $content->title, $content->cover),
-                    [
-                        'class' => 'pinterest mdi mdi-pinterest',
-                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Pinterest";',
-                        'target' => '_blank'
-                    ]
-                ) ?>
-                <?= Html::a(
-                    '',
-                    ShareUrl::email(Url::canonical(), $content->title),
-                    [
-                        'class' => 'email mdi mdi-email',
-                        'style' => '--color:' . $content->attr('Color', '#FFF') . ';--title:"Email";',
-                        'target' => '_blank'
-                    ]
-                ) ?>
-            </div>
+                ]
+            ) ?>
+        </div>
+        <div class="share">
+            <?= Html::a(
+                '',
+                ShareUrl::linkedin(Url::canonical(), $content->title),
+                [
+                    'class' => 'linkedin mdi mdi-linkedin',
+                    'style' => '--color:' . $textColor . ';--title:"Linkedin";',
+                    'target' => '_blank'
+                ]
+            ) ?>
+            <?= Html::a(
+                '',
+                ShareUrl::whatsapp(Url::canonical(), $content->title),
+                [
+                    'class' => 'whatsapp mdi mdi-whatsapp',
+                    'style' => '--color:' . $textColor . ';--title:"Whatsapp";',
+                    'target' => '_blank'
+                ]
+            ) ?>
+            <?= Html::a(
+                '',
+                ShareUrl::facebook(Url::canonical()),
+                [
+                    'class' => 'facebook mdi mdi-facebook',
+                    'style' => '--color:' . $textColor . ';--title:"Facebook";',
+                    'target' => '_blank'
+                ]
+            ) ?>
+            <?= Html::a(
+                '',
+                ShareUrl::twitter(Url::canonical(), $content->title, 'Codendot'),
+                [
+                    'class' => 'twitter mdi mdi-twitter',
+                    'style' => '--color:' . $textColor . ';--title:"Twitter";',
+                    'target' => '_blank'
+                ]
+            ) ?>
+            <?= Html::a(
+                '',
+                ShareUrl::pinterest(Url::canonical(), $content->title, $content->cover),
+                [
+                    'class' => 'pinterest mdi mdi-pinterest',
+                    'style' => '--color:' . $textColor . ';--title:"Pinterest";',
+                    'target' => '_blank'
+                ]
+            ) ?>
+            <?= Html::a(
+                '',
+                ShareUrl::email(Url::canonical(), $content->title),
+                [
+                    'class' => 'email mdi mdi-email',
+                    'style' => '--color:' . $textColor . ';--title:"Email";',
+                    'target' => '_blank'
+                ]
+            ) ?>
         </div>
     </div>
+</div>
 <?php
 $images = [];
 if (!empty($content->gallery) && is_array($content->gallery)) {
@@ -279,5 +285,3 @@ function goToSlide(index){
 JS;
 $this->registerJs($ready);
 $this->registerJs($script, View::POS_END);
-
-
