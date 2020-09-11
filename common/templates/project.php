@@ -94,9 +94,11 @@ $backgroundColor = $colors[1];
                 <div class="tags">
                     <?php
                     foreach ($tags as $tag) {
+                        if ($tag->name) {
                     ?>
-                        <div class="name">#<?= $tag->name ?></div>
+                            <div class="name">#<?= $tag->name ?></div>
                     <?php
+                        }
                     }
                     ?>
                 </div>
