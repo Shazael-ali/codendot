@@ -18546,7 +18546,7 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       #team .employee .image:hover, #team .employee .image:focus, #team .employee .image:focus-within {
         outline: none;
         background-image: var(--background-hover);
-        background-size: 102% auto; }
+        transition: all .6s; }
     #team .employee .info {
       padding-top: 10px; }
       #team .employee .info .name {

@@ -40,7 +40,8 @@
       &:hover, &:focus, &:focus-within {
         outline: none;
         background-image: var(--background-hover);
-        background-size: 102% auto;
+        // background-size: 102% auto;
+        transition: all .6s;
       }
     }
 
