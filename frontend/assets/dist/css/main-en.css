@@ -20125,11 +20125,14 @@ body {
       .app-root .footer-wrapper .links .link {
         display: block;
         text-decoration: none;
-        text-align: right;
+        text-align: center;
         font: Regular 12px/17px Maven Pro;
+        font-size: 18px;
+        font-size: 1.8rem;
         letter-spacing: 0;
         color: #707070;
         margin-top: auto;
+        font-weight: bold;
         /* Custom, iPhone Retina */ }
         .app-root .footer-wrapper .links .link:hover, .app-root .footer-wrapper .links .link:focus {
           outline: none;
@@ -20138,6 +20141,9 @@ body {
           .app-root .footer-wrapper .links .link {
             text-align: center;
             padding: 10px 0; } }
+    .app-root .footer-wrapper .packndot {
+      background: url(../images/packndot.svg) no-repeat center 3px;
+      background-size: 60% auto; }
     @media only screen and (min-width: 320px) and (max-width: 767px) {
       .app-root .footer-wrapper {
         margin-bottom: 50px; } }

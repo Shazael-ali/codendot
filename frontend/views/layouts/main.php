@@ -70,11 +70,11 @@ Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function ($event) use ($con
 Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
     $googleAnalyticsId = Setting::get('google.analytics.id', 'UA-52583156-1');
     ob_start();
-    ?>
+?>
     <script defer="defer">
-        (function (i, s, o, g, r, a, m) {
+        (function(i, s, o, g, r, a, m) {
             i['GoogleAnalyticsObject'] = r;
-            i[r] = i[r] || function () {
+            i[r] = i[r] || function() {
                 (i[r].q = i[r].q || []).push(arguments)
             }, i[r].l = 1 * new Date();
             a = s.createElement(o),
@@ -87,7 +87,7 @@ Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
         ga('create', '<?= $googleAnalyticsId ?>', 'auto');
         ga('send', 'pageview');
     </script>
-    <?php
+<?php
     echo ob_get_clean();
 });
 
@@ -100,14 +100,15 @@ $menuItems = [
     ['label' => Yii::t('app', 'Contact'), 'url' => ['/site/contact']],
 ];
 
-$favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/favicon');
+$favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist/favicon');
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
 <html lang="<?= Yii::$app->language ?>">
+
 <head>
     <meta charset="<?= Yii::$app->charset ?>">
-    <meta http-equiv="x-dns-prefetch-control" content="on"/>
+    <meta http-equiv="x-dns-prefetch-control" content="on" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -129,9 +130,10 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
     <?php $this->head() ?>
     <?= Yii::$app->jsonld->render() ?>
 </head>
+
 <body class="loader-init <?= Yii::$app->mobileDetect->isMobile() ? 'mobile' : '' ?> page-<?= str_replace('/', '-', Yii::$app->controller->action->uniqueId) ?>">
-<?php $this->beginBody() ?>
-<!--[if lt IE 10]>
+    <?php $this->beginBody() ?>
+    <!--[if lt IE 10]>
 <div class="outdaded-browser">
     <div class="chrome-frame">
         <div class="logo"></div>
@@ -143,143 +145,48 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
     }</style>
 </div>
 <![endif]-->
-<div id="loader-wrapper">
-    <div id="loader">
-        <div class="loader-blue"></div>
-        <div class="loader-green"></div>
-        <div class="loader-yellow"></div>
-        <div class="loader-red"></div>
-    </div>
-    <div class="loader-section section-left"></div>
-    <div class="loader-section section-right"></div>
-</div>
-<main class="app-root" itemscope itemtype="https://schema.org/WebPage">
-    <button type="button" class="mdi mdi-menu drawer-btn"></button>
-    <header class="header-wrapper">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-3">
-                    <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
-                </div>
-                <div class="col-md-7">
-                    <ul class="menu">
-                        <li>
-                            <?= Html::a('Home', Yii::$app->homeUrl . '#intro', ['class' => 'scroll-link']) ?>
-                        </li>
-                        <li>
-                            <?= Html::a('About', Yii::$app->homeUrl . '#about-us', ['class' => 'scroll-link']) ?>
-                        </li>
-                        <li>
-                            <?= Html::a('Services', Yii::$app->homeUrl . '#services', ['class' => 'scroll-link']) ?>
-                        </li>
-                        <li>
-                            <?= Html::a('Portfolio', Yii::$app->homeUrl . '#portfolio', ['class' => 'scroll-link']) ?>
-                        </li>
-                        <li>
-                            <?= Html::a('Team', Yii::$app->homeUrl . '#team', ['class' => 'scroll-link']) ?>
-                        </li>
-                        <li>
-                            <?= Html::a('Contact', ['/site/contact']) ?>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-md-2">
-                    <ul class="social-menu">
-                        <li>
-                            <a href="<?= $linkedin ?>" class="mdi mdi-linkedin" target="_blank"></a>
-                        </li>
-                        <li>
-                            <a href="<?= $facebook ?>" class="mdi mdi-facebook" target="_blank"></a>
-                        </li>
-                        <li>
-                            <a href="<?= $instagram ?>" class="mdi mdi-instagram" target="_blank"></a>
-                        </li>
-                        <li>
-                            <a href="<?= $twitter ?>" class="mdi mdi-twitter" target="_blank"></a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+    <div id="loader-wrapper">
+        <div id="loader">
+            <div class="loader-blue"></div>
+            <div class="loader-green"></div>
+            <div class="loader-yellow"></div>
+            <div class="loader-red"></div>
         </div>
-    </header>
-    <section class="body-wrapper">
-        <?= $content ?>
-    </section>
-    <?php
-    if (!isset($this->params['disableFooter'])) {
-        ?>
-        <footer class="footer-wrapper">
-            <div class="container line-1">
+        <div class="loader-section section-left"></div>
+        <div class="loader-section section-right"></div>
+    </div>
+    <main class="app-root" itemscope itemtype="https://schema.org/WebPage">
+        <button type="button" class="mdi mdi-menu drawer-btn"></button>
+        <header class="header-wrapper">
+            <div class="container">
                 <div class="row">
                     <div class="col-md-3">
                         <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
-                        <div class="phrase">A fast growing technology agency proofing success with big accomplishments
-                        </div>
                     </div>
                     <div class="col-md-7">
-                        <?php
-                        if (!empty($branches) && is_array($branches)) {
-                            ?>
-                            <div class="row">
-                                <?php
-                                foreach ($branches as $branch) {
-                                    $address = $branch->attr('Address');
-                                    $phone = $branch->attr('Phone');
-                                    $mobile = $branch->attr('Mobile');
-                                    $email = $branch->attr('Email');
-                                    ?>
-                                    <div class="col-md-4">
-                                        <div class="branch-info">
-                                            <h3 class="title"><?= $branch->title ?></h3>
-                                            <?php
-                                            if ($address) {
-                                                ?>
-                                                <p class="address"><?= $address ?></p>
-                                                <?php
-                                            }
-                                            if ($email) {
-                                                ?>
-                                                <p class="contact"><span class="type">E:</span>
-                                                    <bdi><?= $email ?></bdi>
-                                                </p>
-                                                <?php
-                                            }
-                                            if ($phone) {
-                                                ?>
-                                                <p class="contact"><span class="type">P:</span>
-                                                    <bdi><?= $phone ?></bdi>
-                                                </p>
-                                                <?php
-                                            }
-                                            if ($mobile) {
-                                                ?>
-                                                <p class="contact"><span class="type">M:</span>
-                                                    <bdi><?= $mobile ?></bdi>
-                                                </p>
-                                                <?php
-                                            }
-                                            ?>
-                                        </div>
-                                    </div>
-                                    <?php
-                                }
-                                ?>
-                            </div>
-                            <?php
-                        }
-                        ?>
+                        <ul class="menu">
+                            <li>
+                                <?= Html::a('Home', Yii::$app->homeUrl . '#intro', ['class' => 'scroll-link']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('About', Yii::$app->homeUrl . '#about-us', ['class' => 'scroll-link']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('Services', Yii::$app->homeUrl . '#services', ['class' => 'scroll-link']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('Portfolio', Yii::$app->homeUrl . '#portfolio', ['class' => 'scroll-link']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('Team', Yii::$app->homeUrl . '#team', ['class' => 'scroll-link']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('Contact', ['/site/contact']) ?>
+                            </li>
+                        </ul>
                     </div>
-                    <div class="col-md-2 links">
-                        <?= Html::a('Terms & Conditions', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.terms')], [
-                            'class' => 'link'
-                        ]) ?>
-                    </div>
-                </div>
-            </div>
-            <div class="container line-2">
-                <div class="row">
-                    <div class="col-md-3">
-                        <ul class="social-menu dark">
+                    <div class="col-md-2">
+                        <ul class="social-menu">
                             <li>
                                 <a href="<?= $linkedin ?>" class="mdi mdi-linkedin" target="_blank"></a>
                             </li>
@@ -294,23 +201,117 @@ $favPath = './favicon/';//Yii::$app->helper->getAssetUrl('@frontend/assets/dist/
                             </li>
                         </ul>
                     </div>
-                    <div class="col-md-6">
-                        <div class="powered">
-                            &copy; All rights reserved. <strong>Codendot <?= date('Y') ?></strong>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-
-                    </div>
                 </div>
             </div>
-        </footer>
+        </header>
+        <section class="body-wrapper">
+            <?= $content ?>
+        </section>
         <?php
-    }
-    ?>
-    <?= $aida ?>
-</main>
-<?php $this->endBody() ?>
+        if (!isset($this->params['disableFooter'])) {
+        ?>
+            <footer class="footer-wrapper">
+                <div class="container line-1">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <?= Html::a('', Yii::$app->homeUrl, ['class' => 'logo']) ?>
+                            <div class="phrase">A fast growing technology agency proofing success with big accomplishments
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <?php
+                            if (!empty($branches) && is_array($branches)) {
+                            ?>
+                                <div class="row">
+                                    <?php
+                                    foreach ($branches as $branch) {
+                                        $address = $branch->attr('Address');
+                                        $phone = $branch->attr('Phone');
+                                        $mobile = $branch->attr('Mobile');
+                                        $email = $branch->attr('Email');
+                                    ?>
+                                        <div class="col-md-6">
+                                            <div class="branch-info">
+                                                <h3 class="title"><?= $branch->title ?></h3>
+                                                <?php
+                                                if ($address) {
+                                                ?>
+                                                    <p class="address"><?= $address ?></p>
+                                                <?php
+                                                }
+                                                if ($email) {
+                                                ?>
+                                                    <p class="contact"><span class="type">E:</span>
+                                                        <bdi><?= $email ?></bdi>
+                                                    </p>
+                                                <?php
+                                                }
+                                                if ($phone) {
+                                                ?>
+                                                    <p class="contact"><span class="type">P:</span>
+                                                        <bdi><?= $phone ?></bdi>
+                                                    </p>
+                                                <?php
+                                                }
+                                                if ($mobile) {
+                                                ?>
+                                                    <p class="contact"><span class="type">M:</span>
+                                                        <bdi><?= $mobile ?></bdi>
+                                                    </p>
+                                                <?php
+                                                }
+                                                ?>
+                                            </div>
+                                        </div>
+                                    <?php
+                                    }
+                                    ?>
+                                </div>
+                            <?php
+                            }
+                            ?>
+                        </div>
+                        <div class="col-md-4 packndot"></div>
+                    </div>
+                </div>
+                <div class="container line-2">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <ul class="social-menu dark">
+                                <li>
+                                    <a href="<?= $linkedin ?>" class="mdi mdi-linkedin" target="_blank"></a>
+                                </li>
+                                <li>
+                                    <a href="<?= $facebook ?>" class="mdi mdi-facebook" target="_blank"></a>
+                                </li>
+                                <li>
+                                    <a href="<?= $instagram ?>" class="mdi mdi-instagram" target="_blank"></a>
+                                </li>
+                                <li>
+                                    <a href="<?= $twitter ?>" class="mdi mdi-twitter" target="_blank"></a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="powered">
+                                &copy; All rights reserved. <strong>Codendot <?= date('Y') ?></strong>
+                            </div>
+                        </div>
+                        <div class="col-md-3 links">
+                            <?= Html::a('Terms & Conditions', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.terms')], [
+                                'class' => 'link'
+                            ]) ?>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        <?php
+        }
+        ?>
+        <?= $aida ?>
+    </main>
+    <?php $this->endBody() ?>
 </body>
+
 </html>
 <?php $this->endPage() ?>

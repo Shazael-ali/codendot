@@ -205,11 +205,13 @@ body {
       .link {
         display: block;
         text-decoration: none;
-        text-align: right;
+        text-align: center;
         font: Regular 12px/17px Maven Pro;
+        @include font-size(1.8);
         letter-spacing: 0;
         color: #707070;
         margin-top: auto;
+        font-weight: bold;
 
         &:hover, &:focus {
           outline: none;
@@ -221,6 +223,11 @@ body {
           padding: 10px 0;
         }
       }
+    }
+
+    .packndot{
+        background: url(../images/packndot.svg) no-repeat center 3px;
+        background-size: 60% auto;
     }
 
     @include phone {
