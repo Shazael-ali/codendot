@@ -17017,11 +17017,28 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
   padding: 50px 0;
   /* Custom, iPhone Retina */ }
   #about-us .about {
-    position: relative; }
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    -moz-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    -moz-justify-content: center;
+    justify-content: center;
+    height: 100%; }
     #about-us .about .excerpt {
       text-align: left;
-      font-size: 70px;
-      font-size: 7rem;
+      font-size: 40px;
+      font-size: 4rem;
       letter-spacing: 0;
       color: #008ecd;
       opacity: 1;
@@ -17029,17 +17046,19 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       /* Custom, iPhone Retina */ }
       @media only screen and (min-width: 320px) and (max-width: 767px) {
         #about-us .about .excerpt {
-          font-size: 40px;
-          font-size: 4rem; } }
+          font-size: 30px;
+          font-size: 3rem; } }
     #about-us .about .text {
       padding: 20px 0;
-      font-size: 20px;
-      font-size: 2rem; }
+      font-size: 18px;
+      font-size: 1.8rem; }
       #about-us .about .text p {
-        font-size: 20px;
-        font-size: 2rem; }
-  #about-us .video {
-    box-shadow: 0 3px 6px #00000029; }
+        font-size: 18px;
+        font-size: 1.8rem; }
+  #about-us .about-bg {
+    background: url(../images/about.jpg) no-repeat center;
+    background-size: auto 100%;
+    min-height: 500px; }
   @media only screen and (min-width: 320px) and (max-width: 767px) {
     #about-us {
       padding: 0 0 25px 0; } }

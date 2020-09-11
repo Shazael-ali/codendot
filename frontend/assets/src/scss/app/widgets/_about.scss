@@ -3,27 +3,33 @@
   padding: 50px 0;
   .about{
     position:relative;
+    @include flexbox;
+    @include flex-direction(column);
+    @include justify-content(center);
+    height: 100%;
     .excerpt{
       text-align: left;
-      @include font-size(7);
+      @include font-size(4);
       letter-spacing: 0;
       color: $blue;
       opacity: 1;
       font-weight: bold;
       @include phone{
-        @include font-size(4);
+        @include font-size(3);
       }
     }
     .text{
       padding: 20px 0;
-      @include font-size(2);
+      @include font-size(1.8);
       p {
-        @include font-size(2);
+        @include font-size(1.8);
       }
     }
   }
-  .video{
-    box-shadow: 0 3px 6px #00000029;
+  .about-bg{
+      background: url(../images/about.jpg) no-repeat center;
+      background-size: auto 100%;
+      min-height: 500px;
   }
 
   @include phone{
