@@ -19397,7 +19397,7 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
         background-image: var(--image);
         background-repeat: no-repeat;
         background-position: var(--position);
-        background-size: 90% auto;
+        background-size: 100% auto;
         /* Custom, iPhone Retina */ }
         @media only screen and (min-width: 320px) and (max-width: 767px) {
           .project-page .slider .wrapper .image {
