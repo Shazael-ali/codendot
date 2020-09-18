@@ -1,4 +1,5 @@
 <?php
+
 use yii\web\Request;
 
 return [
@@ -14,7 +15,7 @@ return [
         [
             'class' => 'cnd\core\BootstrapLanguage',
             'supportedLanguages' => [
-                'en'=>['English','ltr'],
+                'en' => ['English', 'ltr'],
             ],
         ],
     ],
@@ -36,8 +37,12 @@ return [
                     'title' => 'None',
                     'path' => false,
                 ],
+                'content' => [
+                    'title' => 'Single Content',
+                    'path' => '@common/templates/content.php',
+                ],
                 'article-child' => [
-                    'title' => 'Content',
+                    'title' => 'Content With Side Menu',
                     'path' => '@common/templates/article-child.php',
                 ],
                 'solutions' => [
@@ -52,6 +57,7 @@ return [
                     'title' => 'Project',
                     'path' => '@common/templates/project.php',
                 ],
+
                 'article' => false,
                 'news' => false,
                 'event' => false,
@@ -62,7 +68,7 @@ return [
             'introsTemplate' => '@common/templates/intros.php',
             'introTemplate' => '@common/templates/intro.php',
             'introCol' => 6,
-            'afterContentSave' => function($models,$isNewRecord){
+            'afterContentSave' => function ($models, $isNewRecord) {
                 $model = $models['original'];
                 $section = $model->section;
                 if ($section) {
@@ -77,47 +83,47 @@ return [
                     }
                 }
             },
-            'beforeContentSave' => function(&$models){
+            'beforeContentSave' => function (&$models) {
                 $model = &$models['original'];
                 $date = strtotime($model->extraGlobal('date'));
-                if($date) {
+                if ($date) {
                     $model->created_at = $date;
                 }
             },
             'extraContentFields' => [
-                "titleImages" => function($form, $models, $language){
-                    if($language == "original"){
+                "titleImages" => function ($form, $models, $language) {
+                    if ($language == "original") {
                         $extra_global = $models[$language]->extra_global;
-                        if(isset($models[$language]->extra_global['titleImages']) && is_array($models[$language]->extra_global['titleImages'])){
+                        if (isset($models[$language]->extra_global['titleImages']) && is_array($models[$language]->extra_global['titleImages'])) {
                             $extra_global['titleImages'] = \yii\helpers\Json::encode($extra_global['titleImages']);
-                        }else{
+                        } else {
                             $extra_global['titleImages'] = null;
                         }
                         $models[$language]->extra_global = $extra_global;
                         return \cnd\filemanager\widgets\MediaInput::widget([
                             'title' => 'Title Images',
                             'model' => $models[$language],
-                            'attr' => '['.$language.']extra_global[titleImages]',
+                            'attr' => '[' . $language . ']extra_global[titleImages]',
                             'attrSub' => 'titleImages',
                         ]);
                     }
                     return null;
                 },
-                "date" => function($form, $models, $language){
-                    if($language == "original"){
-                        return $form->field($models[$language],'['.$language.']extra_global[date]')->dateTimeInput()->label('Creation Date');
+                "date" => function ($form, $models, $language) {
+                    if ($language == "original") {
+                        return $form->field($models[$language], '[' . $language . ']extra_global[date]')->dateTimeInput()->label('Creation Date');
                     }
                     return null;
                 },
             ],
-            'categoryViewContentsQuery' => function($query, $id, $partial = false){
+            'categoryViewContentsQuery' => function ($query, $id, $partial = false) {
                 $cms = Yii::$app->cms;
                 $sid = Yii::$app->request->get('sid');
-                if(!$sid && in_array($id,[$cms->getId('cms.category.encaustic.square'),$cms->getId('cms.category.encaustic.othershapes')])){
+                if (!$sid && in_array($id, [$cms->getId('cms.category.encaustic.square'), $cms->getId('cms.category.encaustic.othershapes')])) {
                     $sid = $cms->getId('cms.category.encaustic.sub.traditional');
                 }
-                if($sid){
-                    $query->condition('FIND_IN_SET("'.$sid.'",categories)>0');
+                if ($sid) {
+                    $query->condition('FIND_IN_SET("' . $sid . '",categories)>0');
                 }
                 return $query;
             }
@@ -129,12 +135,9 @@ return [
         'setting' => [
             'class' => 'cnd\core\components\Setting',
             'definitions' => [
-                'user' => [
-                ],
-                'page' => [
-                ],
-                'app' => [
-                ],
+                'user' => [],
+                'page' => [],
+                'app' => [],
             ],
         ],
         'helper' => [
@@ -156,33 +159,33 @@ return [
             'emailsTemplates' => [
                 'userForgotPassword' => [
                     'title' => 'User Forgot Password',
-                    'data' => ['link','username'],
+                    'data' => ['link', 'username'],
                 ],
                 'userResetPassword' => [
                     'title' => 'User Reset Password',
-                    'data' => ['username','email','password'],
+                    'data' => ['username', 'email', 'password'],
                 ],
             ],
         ],
         'notification' => [
             'class' => 'cnd\notification\components\Notification',
             'messageTemplates' => [
-                'default' => function($name, $data){
-                    return '<div class="text-muted">'.$data['message'].'</div>';
+                'default' => function ($name, $data) {
+                    return '<div class="text-muted">' . $data['message'] . '</div>';
                 },
             ],
-            'template' => function($content,$notification,$notificationUser){
+            'template' => function ($content, $notification, $notificationUser) {
                 ob_start();
-                ?>
-                <div class="notification-box notification-box-<?= strtolower($notificationUser->status_label) ?>">
-                    <div class="notification-header">
-                        <span class="date"><?= date('l, d F, Y @H:i',strtotime($notificationUser->date)) ?></span>
-                    </div>
-                    <div class="notification-body">
-                        <?= $content ?>
-                    </div>
-                </div>
-                <?php
+?>
+    <div class="notification-box notification-box-<?= strtolower($notificationUser->status_label) ?>">
+        <div class="notification-header">
+            <span class="date"><?= date('l, d F, Y @H:i', strtotime($notificationUser->date)) ?></span>
+        </div>
+        <div class="notification-body">
+            <?= $content ?>
+        </div>
+    </div>
+<?php
                 return ob_get_clean();
             },
         ],
@@ -193,7 +196,7 @@ return [
             'iosPassPhrase' => 'pass*123',
             'env' => 'prod',
             'data' => [
-                'default' => function($name, $data){
+                'default' => function ($name, $data) {
                     return [
                         'message' => $data['message'],
                         'name' => $name,

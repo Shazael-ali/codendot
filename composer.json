@@ -47,7 +47,7 @@
   },
   "config": {
     "sort-packages": true,
-    "process-timeout": 1800,
+    "process-timeout": 0,
     "fxp-asset": {
       "enabled": true
     },
@@ -74,7 +74,8 @@
       "php yii migrate --migrationPath=@cnd/notification/migrations --interactive=0",
       "php yii migrate --migrationPath=@cnd/cms/migrations --interactive=0",
       "php yii migrate --interactive=0"
-    ]
+    ],
+    "sass": "sass -r sass-globbing --watch ./frontend/assets/src/scss:./frontend/assets/dist/css"
   },
   "repositories": [
     {

@@ -13,7 +13,7 @@ class AppAsset extends AssetBundle
     public $sourcePath = '@frontend/assets/dist';
     public $basePath = '@app/assets';
     public $css = [
-
+        'js/splide/css/splide.min.css',
     ];
     public $js = [
         'js/main.js',
@@ -22,7 +22,8 @@ class AppAsset extends AssetBundle
         'js/jssor.utils.js',
         'js/jssor.slider.js',
         'js/tilt.jquery.min.js',
-        'js/slick/slick.min.js',
+        // 'js/slick/slick.min.js',
+        'js/splide/js/splide.min.js',
     ];
     public $depends = [
         'yii\web\YiiAsset',

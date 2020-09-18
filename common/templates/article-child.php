@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: codendot
@@ -56,31 +57,31 @@ if ($subCategoryId) {
         } catch (\Throwable $t) {
         }
         $count = count($articles);
-        ?>
+?>
         <div class="article-child">
             <div class="container">
                 <div class="row">
                     <?php
-                    if($count > 1) {
-                        ?>
+                    if ($count > 1) {
+                    ?>
                         <div class="col-md-3">
                             <ul class="articles-list">
                                 <?php
                                 foreach ($articles as $article) {
-                                    ?>
+                                ?>
                                     <li <?= $article->id === $content->id ? 'class="active"' : '' ?>>
                                         <?= $article->url($article->title) ?>
                                     </li>
-                                    <?php
+                                <?php
                                 }
                                 ?>
                             </ul>
                         </div>
-                        <?php
+                    <?php
                     }
                     ?>
-                    <div class="col-md-<?= $count > 1?'9':'12' ?>">
-                        <div class="article">
+                    <div class="col-md-<?= $count > 1 ? '9' : '12' ?>">
+                        <div class="article-view">
                             <picture class="cover">
                                 <img src="<?= $content->cover ?>" alt="Flowers" style="width:auto;">
                             </picture>
@@ -92,7 +93,7 @@ if ($subCategoryId) {
                 </div>
             </div>
         </div>
-        <?php
+<?php
         try {
             echo ContactUs::widget();
         } catch (Throwable $t) {

@@ -37,28 +37,32 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
                 }
                 ?>
                 <div class="testimonials-intro">
-                    <div class="slider">
-                        <?php
-                        foreach ($testimonials as $testimonial) {
-                        ?>
-                            <div class="testimonial-client">
-                                <div class="item">
-                                    <div class="text"><?= $testimonial->html ?></div>
-                                    <div class="client">
-                                        <div class="avatar">
-                                            <img src="<?= $testimonial->cover ?>" alt="<?= $testimonial->title ?>">
+                    <div class="splide">
+                        <div class="splide__track">
+                            <ul class="splide__list">
+                                <?php
+                                foreach ($testimonials as $testimonial) {
+                                ?>
+                                    <li class="splide__slide testimonial-client">
+                                        <div class="item">
+                                            <div class="text"><?= $testimonial->html ?></div>
+                                            <div class="client">
+                                                <div class="avatar">
+                                                    <img src="<?= $testimonial->cover ?>" alt="<?= $testimonial->title ?>">
+                                                </div>
+                                                <div class="info">
+                                                    <h3 class="name"><?= $testimonial->title ?></h3>
+                                                    <h4 class="position"><?= $testimonial->attr('Position') ?></h4>
+                                                    <h5 class="project"><?= $testimonial->attr('Project') ?></h5>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="info">
-                                            <h3 class="name"><?= $testimonial->title ?></h3>
-                                            <h4 class="position"><?= $testimonial->attr('Position') ?></h4>
-                                            <h5 class="project"><?= $testimonial->attr('Project') ?></h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        <?php
-                        }
-                        ?>
+                                    </li>
+                                <?php
+                                }
+                                ?>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -70,15 +74,18 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
 $detect = new MobileDetect();
 $slides = $detect->isMobile() ? '1' : '3';
 $ready = <<< JS
-$('.testimonials-intro .slider').slick({
-    dots: false,
+const splideOptions = {
+    type   : 'loop',
+    perPage: {$slides},
+    autoHeight: true,
+    perMove: 1,
+    focus: 'center',
+    start: 1,
+    gap: '1em',
     arrows: false,
-    infinite: true,
-    speed: 300,
-    slidesToShow: {$slides},
-    adaptiveHeight: true,
-    mobileFirst: true
-});
-$('.no-fouc').removeClass('no-fouc');
+    pagination: false,
+};
+const splide = new Splide( '.splide', splideOptions );
+splide.mount();
 JS;
 $this->registerJs($ready);

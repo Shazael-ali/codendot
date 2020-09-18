@@ -44,7 +44,7 @@ if ($this->beginCache('clients-' . $cid, ['dependency' => $dependency])) {
                     <?php
                     foreach ($clients as $client) {
                     ?>
-                        <div class="col-md-3">
+                        <div class="col-6 col-md-3">
                             <div class="client-box" style="background-image:url(<?= $client->cover ?>);"></div>
                         </div>
                     <?php
