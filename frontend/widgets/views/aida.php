@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: codendot
@@ -21,7 +22,7 @@ assert($this->context instanceof Aida);
 $intro = Yii::$app->cms->getContent()->publishedAndHotest()->one('cms.content.aida.intro');
 $aidaCover = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/aida/cover.jpg');
 if ($intro) {
-    ?>
+?>
     <div id="aida-widget">
         <div class="chat-window" v-if="enabled && maximized">
             <div class="header">
@@ -41,15 +42,12 @@ if ($intro) {
                 </button>
             </div>
             <div class="body" ref="messages">
-                <div v-for="(message, index) in messages" :key="'message-'+index"
-                     :class="{message:true, aida: message.user === 'aida', client: message.user === 'client'}">
+                <div v-for="(message, index) in messages" :key="'message-'+index" :class="{message:true, aida: message.user === 'aida', client: message.user === 'client'}">
                     <div class="text" v-html="message.text"></div>
                 </div>
             </div>
             <div :class="{footer:true,'footer-1':(footerHeight === 1),'footer-2':(footerHeight === 2),'footer-3':(footerHeight === 3),'footer-4':(footerHeight >= 4)}">
-                <textarea v-model="question" class="question" placeholder="Type a question" @keydown.enter.exact.prevent
-                          @keyup.enter.exact="sendMessage" @keydown.enter.shift.exact="sendMessageNewLine"
-                          ref="question" :style="{'line-height':questionLineHeight}"></textarea>
+                <textarea v-model="question" class="question" placeholder="Type a question" @keydown.enter.exact.prevent @keyup.enter.exact="sendMessage" @keydown.enter.shift.exact="sendMessageNewLine" ref="question" :style="{'line-height':questionLineHeight}"></textarea>
                 <button class="send" @click="sendMessage" v-if="question.trim() !== ''">
                     <i class="mdi mdi-send"></i>
                 </button>
@@ -72,7 +70,7 @@ if ($intro) {
     $data = Json::encode($intro->toArray());
     $videoUrl = Json::encode(Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/aida'));
     $remoteUrl = Json::encode(Url::to(['/site/aida']));
-    $humanAgentMessage = Json::encode(Setting::get('aida.human.agent.message','It seems that our conversation is not progressing as smooth as expected, I prefer to transfer you to our human live agent.'));
+    $humanAgentMessage = Json::encode(Setting::get('aida.human.agent.message', 'It seems that our conversation is not progressing as smooth as expected, I prefer to transfer you to our human live agent.'));
     $ready = <<< JS
 aida({
     selector: '#aida-widget',
@@ -92,8 +90,32 @@ JS;
         'depends' => JqueryAsset::className(),
     ]);
 
-    Yii::$app->view->on(View::EVENT_BEGIN_BODY, function($event){
-        $tawkId = Setting::get('tawk.id','55695697f81778866e5ea74e');
+    Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
+        ob_start();
+    ?>
+        <div id="fb-root"></div>
+        <div class="fb-customerchat" attribution=setup_tool page_id="315481828524756" theme_color="#008ecd"></div>
+        <script>
+            window.fbAsyncInit = function() {
+                FB.init({
+                    // appId: 1652166451469970,
+                    xfbml: true,
+                    version: 'v8.0'
+                });
+            };
+            (function(d, s, id) {
+                var js, fjs = d.getElementsByTagName(s)[0];
+                if (d.getElementById(id))
+                    return;
+                js = d.createElement(s);
+                js.id = id;
+                js.src = "https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js";
+                fjs.parentNode.insertBefore(js, fjs);
+            }(document, 'script', 'facebook-jssdk'));
+        </script>
+<?php
+        echo ob_get_clean();
+        /*$tawkId = Setting::get('tawk.id','55695697f81778866e5ea74e');
         ob_start();
         ?>
         <script defer="defer">
@@ -123,6 +145,6 @@ JS;
             };
         </script>
         <?php
-        echo ob_get_clean();
+        echo ob_get_clean();*/
     });
 }
