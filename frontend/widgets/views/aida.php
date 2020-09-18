@@ -94,7 +94,6 @@ JS;
         ob_start();
     ?>
         <div id="fb-root"></div>
-        <div class="fb-customerchat" attribution=setup_tool page_id="315481828524756" theme_color="#008ecd"></div>
         <script>
             window.fbAsyncInit = function() {
                 FB.init({
@@ -113,6 +112,7 @@ JS;
                 fjs.parentNode.insertBefore(js, fjs);
             }(document, 'script', 'facebook-jssdk'));
         </script>
+        <div class="fb-customerchat" attribution=setup_tool page_id="315481828524756" theme_color="#008ecd"></div>
 <?php
         echo ob_get_clean();
         /*$tawkId = Setting::get('tawk.id','55695697f81778866e5ea74e');
