@@ -59,15 +59,6 @@ Yii::$app->jsonld->block(function ($jsonld) {
             ->item(function ($jsonld) {
                 assert($jsonld instanceof JsonLd);
                 $jsonld->type('ListItem')
-                    ->add('position', 2)
-                    ->child('item', function ($jsonld) {
-                        assert($jsonld instanceof JsonLd);
-                        $jsonld->id(Url::to(['/site/index'], true) . '#services')->add('name', 'Services');
-                    });
-            })
-            ->item(function ($jsonld) {
-                assert($jsonld instanceof JsonLd);
-                $jsonld->type('ListItem')
                     ->add('position', 3)
                     ->child('item', function ($jsonld) {
                         assert($jsonld instanceof JsonLd);
