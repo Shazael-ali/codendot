@@ -23,6 +23,13 @@ try {
 } catch (Throwable $t) {
 }
 
+Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function ($event) use ($content) {
+    $response = $event->sender;
+    if (YII_ENV === 'prod') {
+        $response->data = str_replace('http://', 'https://', $response->data);
+    }
+});
+
 $branches = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.branches')->all();
 if (!empty($branches) && is_array($branches)) {
     Yii::$app->jsonld->block(function ($jsonld) use ($branches) {

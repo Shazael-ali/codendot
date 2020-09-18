@@ -66,7 +66,7 @@ if ($intro) {
         </div>
     </div>
 
-    <?php
+<?php
     $data = Json::encode($intro->toArray());
     $videoUrl = Json::encode(Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/aida'));
     $remoteUrl = Json::encode(Url::to(['/site/aida']));
@@ -89,33 +89,34 @@ JS;
     $this->registerJsFile(Yii::$app->helper->getAssetUrl('@frontend/assets/dist/js/aida.js'), [
         'depends' => JqueryAsset::className(),
     ]);
-
-    Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
-        ob_start();
-    ?>
-        <div id="fb-root"></div>
-        <script>
-            window.fbAsyncInit = function() {
-                FB.init({
-                    // appId: 1652166451469970,
-                    xfbml: true,
-                    version: 'v8.0'
-                });
-            };
-            (function(d, s, id) {
-                var js, fjs = d.getElementsByTagName(s)[0];
-                if (d.getElementById(id))
-                    return;
-                js = d.createElement(s);
-                js.id = id;
-                js.src = "https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js";
-                fjs.parentNode.insertBefore(js, fjs);
-            }(document, 'script', 'facebook-jssdk'));
-        </script>
-        <div class="fb-customerchat" attribution=setup_tool page_id="315481828524756" theme_color="#008ecd"></div>
+}
+Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
+    ob_start();
+?>
+    <div id="fb-root"></div>
+    <div class="fb-customerchat" attribution=setup_tool page_id="315481828524756" theme_color="#008ecd"></div>
+    <script>
+        window.fbAsyncInit = function() {
+            FB.init({
+                // appId: 1652166451469970,
+                autoLogAppEvents: true,
+                xfbml: true,
+                version: 'v8.0'
+            });
+        };
+        (function(d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id))
+                return;
+            js = d.createElement(s);
+            js.id = id;
+            js.src = "https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+    </script>
 <?php
-        echo ob_get_clean();
-        /*$tawkId = Setting::get('tawk.id','55695697f81778866e5ea74e');
+    echo ob_get_clean();
+    /*$tawkId = Setting::get('tawk.id','55695697f81778866e5ea74e');
         ob_start();
         ?>
         <script defer="defer">
@@ -146,5 +147,4 @@ JS;
         </script>
         <?php
         echo ob_get_clean();*/
-    });
-}
+});
