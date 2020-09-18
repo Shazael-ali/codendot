@@ -49,13 +49,12 @@
         }
       },
       created() {
-        /*Tawk_API.onChatMaximized = () => {
-          console.log(this.tawkIsOpened)
+        Tawk_API.onChatMaximized = () => {
           if (!this.tawkIsOpened) {
             Tawk_API.hideWidget()
             Tawk_API.minimize()
           }
-        }*/
+        }
       },
       mounted() {
         this.showNotice = aidaNotice === "yes"
@@ -92,10 +91,8 @@
         },
         enabled(value) {
           if (value) {
-            // Tawk_API.hideWidget()
-            //Tawk_API.minimize()
-            //FB.CustomerChat.hide()
-            //FB.CustomerChat.hideDialog()
+            Tawk_API.hideWidget()
+            Tawk_API.minimize()
           }
         },
       },
@@ -298,20 +295,16 @@
           this.tawkIsOpened = true
           this.hide()
           this.minimizeChatWindow()
-          //Tawk_API.showWidget()
-          //Tawk_API.maximize()
-          //FB.CustomerChat.show()
-          //FB.CustomerChat.showDialog()
+          Tawk_API.showWidget()
+          Tawk_API.maximize()
         },
         closeTawk() {
           setTimeout(() => {
             this.tawkIsOpened = false
           }, 5000)
           this.show()
-          //Tawk_API.hideWidget()
-          //Tawk_API.minimize()
-          //FB.CustomerChat.hide()
-          //FB.CustomerChat.hideDialog()
+          Tawk_API.hideWidget()
+          Tawk_API.minimize()
         },
       },
     })

@@ -39,9 +39,12 @@
                 opacity: 1;
             }
         }
+         @include phone {
+             height: 70px;
+         }
     }
 
     @include phone {
-        padding: 25px 0;
+        padding: 0;
     }
 }

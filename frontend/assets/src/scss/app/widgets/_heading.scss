@@ -1,19 +1,23 @@
-.heading{
-  position:relative;
-  margin: 50px 0;
-  color: $blue;
-  .before, .after{
-    @include font-size(1.8);
-    font-weight:bold;
-  }
-  .title{
-    @include font-size(3.5);
-    font-weight:bold;
-  }
-  &.dark{
-    color: $white;
-  }
-  &.center{
-      text-align: center;
-  }
+.heading {
+    position: relative;
+    margin: 50px 0;
+    color: $blue;
+    .before,
+    .after {
+        @include font-size(1.8);
+        font-weight: bold;
+    }
+    .title {
+        @include font-size(3.5);
+        font-weight: bold;
+    }
+    &.dark {
+        color: $white;
+    }
+    &.center {
+        text-align: center;
+    }
+    @include phone {
+        margin: 20px 0;
+    }
 }

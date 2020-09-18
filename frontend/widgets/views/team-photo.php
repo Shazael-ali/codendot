@@ -11,20 +11,27 @@ $dependency = [
     'class' => 'yii\caching\DbDependency',
     'sql' => 'SELECT updated_at FROM ' . $tableName . ' WHERE id = ' . $id,
 ];
-if ($this->beginCache('team-photo-' . $id, ['dependency' => $dependency])) {
-    $content = Yii::$app->cms->getContent()->publishedAndHotest()->one($id);
-    if ($content) {
-?>
-        <div class="team-photo" style="--cover: url('<?= $content->cover ?>')">
-            <?php
-            try {
-                echo Heading::widget(['title' => 'The Warriors', 'center' => true]);
-            } catch (\Throwable $t) {
-            }
-            ?>
-            <?= Html::a("Meet The Team", ["/site/team"], ['class' => 'show-team-btn']) ?>
-        </div>
-<?php
+//if ($this->beginCache('team-photo-' . $id, ['dependency' => $dependency])) {
+$content = Yii::$app->cms->getContent()->publishedAndHotest()->one($id);
+if ($content) {
+    $image = $content->cover;
+    $isMobile = Yii::$app->mobileDetect->isMobile();
+    if (Yii::$app->mobileDetect->isMobile()) {
+        if (isset($content->images[1])) {
+            $image = $content->images[1]->url;
+        }
     }
-    $this->endCache();
+?>
+    <div class="team-photo<?= $isMobile ? ' team-mobile' : '' ?>" style="--cover: url('<?= $image ?>')">
+        <?php
+        try {
+            echo Heading::widget(['title' => 'The Team', 'center' => true]);
+        } catch (\Throwable $t) {
+        }
+        ?>
+        <?= Html::a("Meet The Team", ["/site/team"], ['class' => 'show-team-btn']) ?>
+    </div>
+<?php
 }
+    //$this->endCache();
+//}

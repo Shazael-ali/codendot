@@ -17775,7 +17775,8 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     background-position: center;
     background-size: 100% auto;
     height: 150px;
-    /* Small Devices, Tablets */ }
+    /* Small Devices, Tablets */
+    /* Custom, iPhone Retina */ }
     @media only screen and (min-width: 992px) {
       #clients .client-box {
         -webkit-filter: grayscale(100%);
@@ -17792,9 +17793,12 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
           filter: none;
           transition: all 0.5s;
           opacity: 1; } }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #clients .client-box {
+        height: 70px; } }
   @media only screen and (min-width: 320px) and (max-width: 767px) {
     #clients {
-      padding: 25px 0; } }
+      padding: 0; } }
 
 .contact-us {
   position: relative;
@@ -18134,8 +18138,10 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
 .heading {
   position: relative;
   margin: 50px 0;
-  color: #008ecd; }
-  .heading .before, .heading .after {
+  color: #008ecd;
+  /* Custom, iPhone Retina */ }
+  .heading .before,
+  .heading .after {
     font-size: 18px;
     font-size: 1.8rem;
     font-weight: bold; }
@@ -18147,6 +18153,9 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     color: #fff; }
   .heading.center {
     text-align: center; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    .heading {
+      margin: 20px 0; } }
 
 .intro {
   position: relative;
@@ -18652,6 +18661,28 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     .team-photo .show-team-btn:hover {
       background: #17a95b;
       transition: all 0.5s; }
+  .team-photo.team-mobile {
+    height: 75vw;
+    position: relative; }
+    .team-photo.team-mobile:before {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1; }
+    .team-photo.team-mobile .heading {
+      display: none; }
+    .team-photo.team-mobile .show-team-btn {
+      background: rgba(0, 142, 205, 0.5);
+      margin: 0;
+      position: relative;
+      z-index: 2; }
+      .team-photo.team-mobile .show-team-btn:hover {
+        background: rgba(23, 169, 91, 0.5); }
 
 #team {
   position: relative;
