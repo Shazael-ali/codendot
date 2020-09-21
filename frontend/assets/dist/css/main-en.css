@@ -20245,82 +20245,67 @@ body.page-site-index:not(.header-min):not(.mobile) .header-wrapper {
 
 body.page-site-index .contact-us {
   padding: 0 0 35px !important; }
-body.page-site-index .footer-wrapper {
-  /*.packndot {
-      background: url(../images/packndot.svg) no-repeat center 3px;
-      background-size: 60% auto;
-      position: relative;
-      > a {
-          display: block;
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          text-decoration: none;
-      }
-  }*/ }
-  body.page-site-index .footer-wrapper .logo {
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-flex;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-direction: normal;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    -moz-flex-direction: column;
-    -ms-flex-direction: column;
-    flex-direction: column;
-    height: 70px;
-    min-height: 70px;
-    background: url("../images/logo.svg") no-repeat left center;
-    background-size: 70% auto;
-    /* Custom, iPhone Retina */ }
-    body.page-site-index .footer-wrapper .logo:hover, body.page-site-index .footer-wrapper .logo:focus, body.page-site-index .footer-wrapper .logo:focus-within, body.page-site-index .footer-wrapper .logo:active {
-      outline: none; }
-    @media only screen and (min-width: 320px) and (max-width: 767px) {
-      body.page-site-index .footer-wrapper .logo {
-        background-position: center; } }
-  body.page-site-index .footer-wrapper .packndot-logo {
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-flex;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-direction: normal;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    -moz-flex-direction: column;
-    -ms-flex-direction: column;
-    flex-direction: column;
-    height: 70px;
-    min-height: 70px;
-    background: url("../images/packndot.svg") no-repeat left center;
-    background-size: 60% auto;
-    /* Custom, iPhone Retina */ }
-    body.page-site-index .footer-wrapper .packndot-logo:hover, body.page-site-index .footer-wrapper .packndot-logo:focus, body.page-site-index .footer-wrapper .packndot-logo:focus-within, body.page-site-index .footer-wrapper .packndot-logo:active {
-      outline: none; }
-    @media only screen and (min-width: 320px) and (max-width: 767px) {
-      body.page-site-index .footer-wrapper .packndot-logo {
-        background-position: center; } }
-  body.page-site-index .footer-wrapper .phrase {
-    text-align: left;
-    font: Regular 12px/17px Maven Pro;
-    letter-spacing: 0;
-    color: #707070;
-    padding: 25px 0;
-    display: block;
-    /* Custom, iPhone Retina */ }
-    @media only screen and (min-width: 320px) and (max-width: 767px) {
-      body.page-site-index .footer-wrapper .phrase {
-        text-align: center; } }
-  body.page-site-index .footer-wrapper .branch-info {
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-flex;
-    display: -ms-flexbox;
-    display: flex; }
+body.page-site-index .footer-wrapper .logo {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-direction: normal;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -moz-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  height: 70px;
+  min-height: 70px;
+  background: url("../images/logo.svg") no-repeat left center;
+  background-size: 70% auto;
+  /* Custom, iPhone Retina */ }
+  body.page-site-index .footer-wrapper .logo:hover, body.page-site-index .footer-wrapper .logo:focus, body.page-site-index .footer-wrapper .logo:focus-within, body.page-site-index .footer-wrapper .logo:active {
+    outline: none; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    body.page-site-index .footer-wrapper .logo {
+      background-position: center; } }
+body.page-site-index .footer-wrapper .packndot-logo {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-direction: normal;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -moz-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  height: 70px;
+  min-height: 70px;
+  background: url("../images/packndot.svg") no-repeat left center;
+  background-size: 60% auto;
+  /* Custom, iPhone Retina */ }
+  body.page-site-index .footer-wrapper .packndot-logo:hover, body.page-site-index .footer-wrapper .packndot-logo:focus, body.page-site-index .footer-wrapper .packndot-logo:focus-within, body.page-site-index .footer-wrapper .packndot-logo:active {
+    outline: none; }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    body.page-site-index .footer-wrapper .packndot-logo {
+      background-position: center; } }
+body.page-site-index .footer-wrapper .phrase {
+  text-align: left;
+  font: Regular 12px/17px Maven Pro;
+  letter-spacing: 0;
+  color: #707070;
+  padding: 25px 0;
+  display: block;
+  /* Custom, iPhone Retina */ }
+  @media only screen and (min-width: 320px) and (max-width: 767px) {
+    body.page-site-index .footer-wrapper .phrase {
+      text-align: center; } }
+body.page-site-index .footer-wrapper .branch-info {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-flex;
+  display: -ms-flexbox;
+  display: flex; }
 
 body.page-site-index.header-min:not(.mobile) {
   padding-top: 50px; }
