@@ -24,10 +24,10 @@ if ($content) {
 ?>
     <div class="team-photo<?= $isMobile ? ' team-mobile' : '' ?>" style="--cover: url('<?= $image ?>')">
         <?php
-        try {
+        /*try {
             echo Heading::widget(['title' => 'The Team', 'center' => true]);
         } catch (\Throwable $t) {
-        }
+        }*/
         ?>
         <?= Html::a("Meet The Team", ["/site/team"], ['class' => 'show-team-btn']) ?>
     </div>

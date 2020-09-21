@@ -3,11 +3,11 @@
 use frontend\widgets\PageTitle;
 use frontend\widgets\Team;
 
-$this->title = 'Our Geek Crew';
+$this->title = 'Our Team';
 
 try {
     echo PageTitle::widget([
-        'title' => 'Our Geek Crew'
+        'title' => 'Our Team'
     ]);
 } catch (Throwable $t) {
 }

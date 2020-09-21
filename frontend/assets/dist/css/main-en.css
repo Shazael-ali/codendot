@@ -20208,22 +20208,21 @@ body {
       display: -ms-flexbox;
       display: flex;
       -webkit-box-direction: normal;
-      -webkit-box-orient: vertical;
-      -webkit-flex-direction: column;
-      -moz-flex-direction: column;
-      -ms-flex-direction: column;
-      flex-direction: column; }
+      -webkit-box-orient: horizontal;
+      -webkit-flex-direction: row;
+      -moz-flex-direction: row;
+      -ms-flex-direction: row;
+      flex-direction: row; }
       .app-root .footer-wrapper .links .link {
         display: block;
         text-decoration: none;
         text-align: center;
         font: Regular 12px/17px Maven Pro;
-        font-size: 18px;
-        font-size: 1.8rem;
+        font-size: 16px;
+        font-size: 1.6rem;
         letter-spacing: 0;
         color: #707070;
         margin-top: auto;
-        font-weight: bold;
         /* Custom, iPhone Retina */ }
         .app-root .footer-wrapper .links .link:hover, .app-root .footer-wrapper .links .link:focus {
           outline: none;

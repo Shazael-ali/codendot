@@ -177,17 +177,16 @@ body {
 
         .links {
             @include flexbox;
-            @include flex-direction(column);
+            @include flex-direction(row);
             .link {
                 display: block;
                 text-decoration: none;
                 text-align: center;
                 font: Regular 12px/17px Maven Pro;
-                @include font-size(1.8);
+                @include font-size(1.6);
                 letter-spacing: 0;
                 color: #707070;
                 margin-top: auto;
-                font-weight: bold;
 
                 &:hover,
                 &:focus {
