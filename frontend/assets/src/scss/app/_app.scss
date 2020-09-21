@@ -244,6 +244,26 @@ body.page-site-index {
             }
         }
 
+        .packndot-logo {
+            @include flexbox;
+            @include flex-direction(column);
+            height: 70px;
+            min-height: 70px;
+            background: url("#{$images}/packndot.svg") no-repeat left center;
+            background-size: 60% auto;
+
+            &:hover,
+            &:focus,
+            &:focus-within,
+            &:active {
+                outline: none;
+            }
+
+            @include phone {
+                background-position: center;
+            }
+        }
+
         .phrase {
             text-align: left;
             font: Regular 12px/17px Maven Pro;
@@ -260,7 +280,7 @@ body.page-site-index {
             @include flexbox;
         }
 
-        .packndot {
+        /*.packndot {
             background: url(../images/packndot.svg) no-repeat center 3px;
             background-size: 60% auto;
             position: relative;
@@ -273,7 +293,7 @@ body.page-site-index {
                 height: 100%;
                 text-decoration: none;
             }
-        }
+        }*/
     }
 }
 

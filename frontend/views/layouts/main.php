@@ -225,7 +225,7 @@ $favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist
                             <div class="phrase">A fast growing technology agency proofing success with big accomplishments
                             </div>
                         </div>
-                        <div class="col-md-5">
+                        <div class="col-md-6">
                             <?php
                             if (!empty($branches) && is_array($branches)) {
                             ?>
@@ -278,8 +278,10 @@ $favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist
                             }
                             ?>
                         </div>
-                        <div class="col-md-4 packndot">
+                        <div class="col-md-3">
                             <a href="https://packndot.com/" target="_blank"></a>
+                            <?= Html::a('', 'https://packndot.com/', ['class' => 'packndot-logo', 'target' => '_blank']) ?>
+                            <div class="phrase">Our Graphic Design & Branding Arm.<br>A sister company of Codendot.</div>
                         </div>
                     </div>
                 </div>
@@ -311,7 +313,7 @@ $favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist
                                 'class' => 'link'
                             ]) ?>
                             &nbsp;&nbsp;&nbsp;
-                             <?= Html::a('Privacy Policy', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.privacy')], [
+                            <?= Html::a('Privacy Policy', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.privacy')], [
                                 'class' => 'link'
                             ]) ?>
                         </div>
