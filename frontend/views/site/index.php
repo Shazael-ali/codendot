@@ -2,7 +2,6 @@
 
 /* @var $this yii\web\View */
 
-use cnd\admin\models\activerecords\Setting;
 use frontend\widgets\About;
 use frontend\widgets\Clients;
 use frontend\widgets\ContactUs;

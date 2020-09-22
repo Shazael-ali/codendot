@@ -107,20 +107,6 @@ $menuItems = [
     ['label' => Yii::t('app', 'Contact'), 'url' => ['/site/contact']],
 ];
 
-// SEO Meta
-$this->registerMetaTag([
-    'name' => 'title',
-    'content' => $this->title . ', ' . Setting::get('seo.title', 'website development Lebanon,mobile apps,applications,ecommerce,chatbot')
-]);
-$this->registerMetaTag([
-    'name' => 'description',
-    'content' => Setting::get('seo.description', 'Codendot is a web design company located in Lebanon provides ecommerce solutions, website development, customized web solutions, mobile applications, mobile apps, SEO and hosting services')
-]);
-$this->registerMetaTag([
-    'name' => 'keywords',
-    'content' => Setting::get('seo.keywords', 'web development,mobile apps,ecommerce,mobile app ecommerce,SEO,customized web solutions,hosting,mobile applications,chatbot,graphic design,Lebanon,beirut,uae,dubai,ksa,riyadh')
-]);
-
 $favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist/favicon');
 ?>
 <?php $this->beginPage() ?>

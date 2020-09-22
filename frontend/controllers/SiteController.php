@@ -166,13 +166,6 @@ SQL;
             }
         }
 
-        /*$ids = [];
-        if (!empty($contents) && is_array($contents)) {
-            foreach ($contents as $content) {
-                $ids = array_merge($ids, $content->categories);
-            }
-        }
-        $ids = array_unique($ids);*/
         $ids = $this->getCategoriesIds($categoryId);
         $categories = Category::find()->where(['id' => $ids])->all();
         return [
