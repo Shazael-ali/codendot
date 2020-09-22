@@ -66,9 +66,10 @@ class SeoBootstrap implements BootstrapInterface
             ]);
 
             // description
+            $description = $description ?? Setting::get('seo.description', 'Codendot is a web design company located in Lebanon provides ecommerce solutions, website development, customized web solutions, mobile applications, mobile apps, SEO and hosting services');
             $view->registerMetaTag([
                 'name' => 'description',
-                'content' => $description ?? Setting::get('seo.description', 'Codendot is a web design company located in Lebanon provides ecommerce solutions, website development, customized web solutions, mobile applications, mobile apps, SEO and hosting services'),
+                'content' => $description,
             ]);
 
             // keywords
@@ -81,6 +82,18 @@ class SeoBootstrap implements BootstrapInterface
                 'name' => 'keywords',
                 'content' => implode(', ', array_unique(array_map('trim', $keys))),
             ]);
+
+            // json-ld
+            $app->jsonld->block(function ($jsonld) use ($view, $description) {
+                $jsonld->type('WebSite')
+                    ->add('name', 'Codendot')
+                    ->add('description', 'https://codendot.com');
+            });
+            $app->jsonld->block(function ($jsonld) use ($view, $description) {
+                $jsonld->type('WebPage')
+                    ->add('name', $view->title)
+                    ->add('description', $description);
+            });
         });
     }
 }
