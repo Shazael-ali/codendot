@@ -15,6 +15,7 @@ use Google\Cloud\Dialogflow\V2\SessionsClient;
 use Google\Cloud\Dialogflow\V2\TextInput;
 use yii\db\Expression;
 use yii\helpers\ArrayHelper;
+use yii\helpers\Url;
 
 /**
  * Site controller
@@ -157,6 +158,13 @@ SQL;
 
         $count = $query->count();
         $contents = $query->limit($pageSize)->offset(($page - 1) * $pageSize)->all();
+
+        if (!empty($contents) && is_array($contents)) {
+            foreach ($contents as &$content) {
+                $content = $content->toArray();
+                $content['url'] = Url::to(['/cms/content/index', 'id' => $content['id']], true);
+            }
+        }
 
         /*$ids = [];
         if (!empty($contents) && is_array($contents)) {

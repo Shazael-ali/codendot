@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: codendot
@@ -9,7 +10,7 @@
  */
 
 ?>
-<div class="intro main-section" id="intro">
+<div class="intro main-section intro-section" id="intro">
     <video autoplay muted loop>
         <source src="videos/intro.mp4" type="video/mp4">
     </video>

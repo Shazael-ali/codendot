@@ -14,19 +14,7 @@ use frontend\widgets\TeamPhoto;
 use frontend\widgets\Testimonials;
 use yii\helpers\Html;
 
-$this->title = Setting::get('home.title', 'website development Lebanon,mobile apps,applications,ecommerce,chatbot');
-$this->registerMetaTag([
-    'name' => 'title',
-    'content' => Setting::get('seo.title', 'website development Lebanon,mobile apps,applications,ecommerce,chatbot')
-]);
-$this->registerMetaTag([
-    'name' => 'description',
-    'content' => Setting::get('seo.description', 'Codendot is a web design company located in Lebanon provides ecommerce solutions, website development, customized web solutions, mobile applications, mobile apps, SEO and hosting services')
-]);
-$this->registerMetaTag([
-    'name' => 'keywords',
-    'content' => Setting::get('seo.keywords', 'web development,mobile apps,ecommerce,mobile app ecommerce,SEO,customized web solutions,hosting,mobile applications,chatbot,graphic design,Lebanon,beirut,uae,dubai,ksa,riyadh')
-]);
+$this->title = 'Codendot';
 
 ?>
 <div class="page-home">

@@ -73,7 +73,7 @@ function {$var}_fetch(){
             contents.push( `
                 <div class="col-md-4 project-wrapper">
                     <div class="project">
-                        <a href="cms/content/index?id=\${model.id}" class="cover" style="background-image:url(\${model.cover})"></a>
+                        <a href="\${model.url}" class="cover" style="background-image:url(\${model.cover})"></a>
                     </div>
                 </div>
             `);
