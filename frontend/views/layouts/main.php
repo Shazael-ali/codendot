@@ -30,14 +30,21 @@ Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function ($event) use ($con
     }
 });
 
+
+$linkedin = Setting::get('social.url.linkedin', '#');
+$facebook = Setting::get('social.url.facebook', '#');
+$instagram = Setting::get('social.url.instagram', '#');
+$twitter = Setting::get('social.url.twitter', '#');
+
 $branches = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category('cms.category.branches')->all();
 if (!empty($branches) && is_array($branches)) {
-    Yii::$app->jsonld->block(function ($jsonld) use ($branches) {
+    Yii::$app->jsonld->block(function ($jsonld) use ($branches, $linkedin, $facebook, $instagram, $twitter) {
         assert($jsonld instanceof JsonLd);
         $jsonld->type('Organization')
             ->add('name', 'Codendot')
             ->add('foundingDate', '2007')
             ->add('url', 'https://codendot.com')
+            ->add('sameAs', [$linkedin, $facebook, $instagram, $twitter])
             ->child('address', function ($jsonld) use ($branches) {
                 assert($jsonld instanceof JsonLd);
                 foreach ($branches as $branch) {
@@ -62,10 +69,6 @@ if (!empty($branches) && is_array($branches)) {
     });
 }
 
-$linkedin = Setting::get('social.url.linkedin', '#');
-$facebook = Setting::get('social.url.facebook', '#');
-$instagram = Setting::get('social.url.instagram', '#');
-$twitter = Setting::get('social.url.twitter', '#');
 
 Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function ($event) use ($content) {
     $response = $event->sender;

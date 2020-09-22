@@ -9,9 +9,7 @@
  * Time: 10:08 AM
  */
 
-use cnd\cms\models\activerecords\Category;
 use frontend\widgets\Heading;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
 use yii\web\View;
 
