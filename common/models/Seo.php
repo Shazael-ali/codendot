@@ -9,6 +9,7 @@ use Yii;
  * This is the model class for table "{{%seo}}".
  *
  * @property int $id
+ * @property string $code
  * @property string $name
  * @property string $title
  * @property string $description
@@ -33,8 +34,8 @@ class Seo extends ActiveRecord
     {
         return [
             [['description', 'keywords'], 'string'],
-            [['name', 'title'], 'string', 'max' => 255],
-            [['name'], 'unique'],
+            [['code', 'name', 'title'], 'string', 'max' => 255],
+            [['code'], 'unique'],
         ];
     }
 
@@ -45,6 +46,7 @@ class Seo extends ActiveRecord
     {
         return [
             'id' => 'ID',
+            'code' => 'Code',
             'name' => 'Name',
             'title' => 'Title',
             'description' => 'Description',

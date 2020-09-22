@@ -15,7 +15,7 @@ return [
     'id' => 'codendot-frontend',
     'name' => 'Codendot',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log', 'frontend\components\Bootstrap',],
+    'bootstrap' => ['log', 'frontend\components\SeoBootstrap',],
     'controllerNamespace' => 'frontend\controllers',
     'defaultRoute' => 'site/index',
     'modules' => [

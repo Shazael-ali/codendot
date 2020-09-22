@@ -14,7 +14,8 @@ class m200922_073056_add_seo_table extends Migration
     {
         $this->createTable('seo', [
             'id' => $this->primaryKey(),
-            'name' => $this->string()->unique(),
+            'code' => $this->string()->unique(),
+            'name' => $this->string(),
             'title' => $this->string(),
             'description' => $this->text(),
             'keywords' => $this->text(),

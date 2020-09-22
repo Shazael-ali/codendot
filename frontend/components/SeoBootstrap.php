@@ -1,0 +1,86 @@
+<?php
+
+/**
+ * Created by PhpStorm.
+ * Project: codendot
+ * Company: Codendot <https://codendot.com>
+ * User: Jawdat Sobh <jawdat@codendot.com>
+ * Date: 5/3/2019
+ * Time: 4:55 PM
+ */
+
+namespace frontend\components;
+
+use cnd\admin\models\activerecords\Setting;
+use yii\base\BootstrapInterface;
+use common\models\Seo;
+use yii\helpers\Json;
+use yii\web\View;
+
+class SeoBootstrap implements BootstrapInterface
+{
+    public function bootstrap($app)
+    {
+        $app->view->on(View::EVENT_BEGIN_PAGE, function ($event) use ($app) {
+            $view = $event->sender;
+
+            $params = $app->request->get();
+            ksort($params);
+            $urlData = [
+                'route' => $app->controller->route,
+                'params' => $params,
+            ];
+            $pageId = md5(Json::encode($urlData));
+
+            $app->params['page-id'] = $pageId;
+            $view->registerMetaTag([
+                'name' => 'page-id',
+                'content' => $pageId,
+            ]);
+
+            $title = null;
+            $description = null;
+            $keywords = null;
+
+            $seo = Seo::find()->where(['code' => $pageId])->one();
+            if ($seo) {
+                $title = $seo->title;
+                $description = $seo->description;
+                $keywords = $seo->keywords;
+                $app->params['page-seo'] = $seo;
+            }
+
+            // title
+            $titles = [];
+            if ($view->title) {
+                $titles = array_merge($titles, explode(',', $view->title));
+            }
+            if ($title) {
+                $titles = array_merge($titles, explode(',', $title));
+            }
+            $titles =
+                array_merge($titles, explode(',', Setting::get('seo.title', 'website development Lebanon,mobile apps,applications,ecommerce,chatbot')));
+            $view->registerMetaTag([
+                'name' => 'title',
+                'content' => implode(', ', array_unique(array_map('trim', $titles))),
+            ]);
+
+            // description
+            $view->registerMetaTag([
+                'name' => 'description',
+                'content' => $description ?? Setting::get('seo.description', 'Codendot is a web design company located in Lebanon provides ecommerce solutions, website development, customized web solutions, mobile applications, mobile apps, SEO and hosting services'),
+            ]);
+
+            // keywords
+            $keys = [];
+            if ($keywords) {
+                $keys = array_merge($keys, explode(',', $keywords));
+            }
+            $keys = array_merge($keys, explode(',', Setting::get('seo.keywords', 'web development,mobile apps,ecommerce,mobile app ecommerce,SEO,customized web solutions,hosting,mobile applications,chatbot,graphic design,Lebanon,beirut,uae,dubai,ksa,riyadh')));
+            $view->registerMetaTag([
+                'name' => 'keywords',
+                'content' => implode(', ', array_unique(array_map('trim', $keys))),
+            ]);
+        });
+    }
+}
