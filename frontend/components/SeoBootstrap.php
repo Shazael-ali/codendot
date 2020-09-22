@@ -66,7 +66,7 @@ class SeoBootstrap implements BootstrapInterface
             ]);
 
             // description
-            $description = $description ?? Setting::get('seo.description', 'Codendot is a web design company located in Lebanon provides ecommerce solutions, website development, customized web solutions, mobile applications, mobile apps, SEO and hosting services');
+            $description = $description ? $description : Setting::get('seo.description', 'Codendot is a web design company located in Lebanon provides ecommerce solutions, website development, customized web solutions, mobile applications, mobile apps, SEO and hosting services');
             $view->registerMetaTag([
                 'name' => 'description',
                 'content' => $description,
