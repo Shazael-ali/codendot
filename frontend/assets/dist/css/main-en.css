@@ -18684,58 +18684,6 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       .team-photo.team-mobile .show-team-btn:hover {
         background: rgba(23, 169, 91, 0.5); }
 
-#team {
-  position: relative;
-  background: #fff;
-  padding-bottom: 50px; }
-  #team .heading {
-    /* Custom, iPhone Retina */ }
-    @media only screen and (min-width: 320px) and (max-width: 767px) {
-      #team .heading {
-        margin: 25px 0; } }
-  #team .col-md-4:nth-child(1), #team .col-md-4:nth-child(2), #team .col-md-4:nth-child(3) {
-    margin-top: 0 !important; }
-  #team .col-md-4:not(:nth-child(1)), #team .col-md-4:not(:nth-child(2)), #team .col-md-4:not(:nth-child(3)) {
-    margin-top: 30px; }
-  #team .employee {
-    position: relative; }
-    #team .employee .preload {
-      width: 0;
-      height: 0; }
-    #team .employee .image {
-      padding-top: 100%;
-      display: block;
-      background-image: var(--background);
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: 100% auto;
-      transition: all .5s; }
-      #team .employee .image:hover, #team .employee .image:focus, #team .employee .image:focus-within {
-        outline: none;
-        background-image: var(--background-hover);
-        transition: all .6s; }
-    #team .employee .info {
-      padding-top: 10px; }
-      #team .employee .info .name {
-        color: #222;
-        font-size: 20px;
-        font-size: 2rem;
-        font-weight: bold;
-        margin: 0;
-        padding: 0; }
-      #team .employee .info .role {
-        color: #222;
-        font-size: 17px;
-        font-size: 1.7rem;
-        margin: 0;
-        padding: 0;
-        text-transform: uppercase; }
-      #team .employee .info .description {
-        color: #222;
-        font-size: 15px;
-        font-size: 1.5rem;
-        margin: 15px 0; }
-
 #testimonials {
   position: relative;
   background: #fafafa;
@@ -18913,6 +18861,58 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
   @media only screen and (min-width: 320px) and (max-width: 767px) {
     #testimonials {
       padding-bottom: 0; } }
+
+#the-team {
+  position: relative;
+  background: #fff;
+  padding-bottom: 50px; }
+  #the-team .heading {
+    /* Custom, iPhone Retina */ }
+    @media only screen and (min-width: 320px) and (max-width: 767px) {
+      #the-team .heading {
+        margin: 25px 0; } }
+  #the-team .col-md-4:nth-child(1), #the-team .col-md-4:nth-child(2), #the-team .col-md-4:nth-child(3) {
+    margin-top: 0 !important; }
+  #the-team .col-md-4:not(:nth-child(1)), #the-team .col-md-4:not(:nth-child(2)), #the-team .col-md-4:not(:nth-child(3)) {
+    margin-top: 30px; }
+  #the-team .employee {
+    position: relative; }
+    #the-team .employee .preload {
+      width: 0;
+      height: 0; }
+    #the-team .employee .image {
+      padding-top: 100%;
+      display: block;
+      background-image: var(--background);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+      transition: all .5s; }
+      #the-team .employee .image:hover, #the-team .employee .image:focus, #the-team .employee .image:focus-within {
+        outline: none;
+        background-image: var(--background-hover);
+        transition: all .6s; }
+    #the-team .employee .info {
+      padding-top: 10px; }
+      #the-team .employee .info .name {
+        color: #222;
+        font-size: 20px;
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 0;
+        padding: 0; }
+      #the-team .employee .info .role {
+        color: #222;
+        font-size: 17px;
+        font-size: 1.7rem;
+        margin: 0;
+        padding: 0;
+        text-transform: uppercase; }
+      #the-team .employee .info .description {
+        color: #222;
+        font-size: 15px;
+        font-size: 1.5rem;
+        margin: 15px 0; }
 
 .article-child {
   position: relative;

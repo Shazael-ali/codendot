@@ -148,6 +148,8 @@ let scrollTo = function(url, el = null){
         window.history.pushState({}, $('title').text(), url);
     }
 };
-scrollTo(document.location.href);
+setTimeout(() => {
+    scrollTo(document.location.href);
+}, 500);
 JS;
 $this->registerJs($ready);

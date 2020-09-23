@@ -33,7 +33,7 @@ if ($this->beginCache('team-' . $cid, ['dependency' => $dependency])) {
     Yii::$app->cache->set('team', $team);
     if (!empty($team) && is_array($team)) {
 ?>
-        <div id="team" class="main-section">
+        <div id="the-team" class="main-section">
             <div class="container">
                 <div class="row">
                     <?php
