@@ -16362,7 +16362,8 @@
       -webkit-align-items: center;
       -moz-align-items: center;
       align-items: center;
-      font-size: 16px/18px;
+      font-size: 18px;
+      font-size: 1.8rem;
       transition: all 0.5s;
       position: relative;
       padding: 0 15px;

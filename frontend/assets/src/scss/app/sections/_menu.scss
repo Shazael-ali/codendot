@@ -16,7 +16,8 @@
       @include flex-direction(column);
       @include justify-content(center);
       @include align-items(center);
-      font-size: 16px/18px;
+      @include font-size(1.8);
+      //font-size: 16px/18px;
       transition: all 0.5s;
       position: relative;
       padding:0 15px;
