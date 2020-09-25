@@ -16150,23 +16150,43 @@
       font-size: 1.9rem;
       margin: 0;
       padding: 3px 0; }
-    .article-view .text p {
+    .article-view .text p,
+    .article-view .text div,
+    .article-view .text > span {
       margin: 0;
-      padding: 15px 0;
+      padding: 15px 0 0;
       line-height: 25px;
-      text-align: justify;
-      font-size: 17px;
-      font-size: 1.7rem; }
-    .article-view .text ul, .article-view .text ol {
+      text-align: justify; }
+      .article-view .text p,
+      .article-view .text p *,
+      .article-view .text div,
+      .article-view .text div *,
+      .article-view .text > span,
+      .article-view .text > span * {
+        font-size: 18px !important; }
+      .article-view .text p strong,
+      .article-view .text div strong,
+      .article-view .text > span strong {
+        color: #17a95b; }
+    .article-view .text ul,
+    .article-view .text ol {
       margin: 0;
       padding: 20px 0; }
-      .article-view .text ul > li, .article-view .text ol > li {
+      .article-view .text ul > li,
+      .article-view .text ol > li {
         list-style: none;
-        padding: 10px 0 10px 50px;
-        position: relative;
-        font-size: 17px;
-        font-size: 1.7rem; }
-        .article-view .text ul > li:before, .article-view .text ol > li:before {
+        padding: 5px 0 5px 50px;
+        position: relative; }
+        .article-view .text ul > li,
+        .article-view .text ul > li *,
+        .article-view .text ol > li,
+        .article-view .text ol > li * {
+          font-size: 18px !important; }
+        .article-view .text ul > li strong,
+        .article-view .text ol > li strong {
+          color: #008ecd; }
+        .article-view .text ul > li:before,
+        .article-view .text ol > li:before {
           content: "";
           display: block;
           position: absolute;
@@ -16177,6 +16197,21 @@
           border: 1px solid #008ecd;
           width: 10px;
           height: 10px; }
+    .article-view .text table {
+      width: 100%;
+      border: 1px solid #e5e5e5;
+      border-collapse: collapse; }
+      .article-view .text table th,
+      .article-view .text table td {
+        padding: 10px; }
+        .article-view .text table th strong,
+        .article-view .text table td strong {
+          color: #ba282e; }
+        .article-view .text table th,
+        .article-view .text table th strong,
+        .article-view .text table td,
+        .article-view .text table td strong {
+          font-size: 18px !important; }
 
 .branch-info {
   position: relative;

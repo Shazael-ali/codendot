@@ -33,7 +33,7 @@ if (isset($content->categories[0]) && $content->categories[0]) {
 }
 
 if ($subCategoryId) {
-    $articles = Yii::$app->cms->getContent()->publishedAndHotest()->category($subCategoryId, true)->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->all();
+    $articles = Yii::$app->cms->getContent()->publishedAndHotest()->category($subCategoryId, true)->sort(['position' => SORT_ASC])->all();
     if (!empty($articles) && is_array($articles)) {
         $exist = false;
         $index = -1;

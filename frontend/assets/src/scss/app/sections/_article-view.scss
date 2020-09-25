@@ -47,23 +47,39 @@
             padding: 3px 0;
         }
 
-        p {
+        p,
+        div,
+        > span {
             margin: 0;
-            padding: 15px 0;
+            padding: 15px 0 0;
             line-height: 25px;
             text-align: justify;
-            @include font-size(1.7);
+            &,
+            * {
+                font-size: 18px !important;
+            }
+            strong {
+                color: $green;
+            }
         }
 
-        ul, ol {
+        ul,
+        ol {
             margin: 0;
             padding: 20px 0;
 
             > li {
                 list-style: none;
-                padding: 10px 0 10px 50px;
+                padding: 5px 0 5px 50px;
                 position: relative;
-                @include font-size(1.7);
+                &,
+                * {
+                    font-size: 18px !important;
+                }
+
+                strong {
+                    color: $blue;
+                }
 
                 &:before {
                     content: "";
@@ -76,6 +92,23 @@
                     border: 1px solid $blue;
                     width: 10px;
                     height: 10px;
+                }
+            }
+        }
+
+        table {
+            width: 100%;
+            border: 1px solid #e5e5e5;
+            border-collapse: collapse;
+            th,
+            td {
+                padding: 10px;
+                strong {
+                    color: $red;
+                }
+                &,
+                strong {
+                    font-size: 18px !important;
                 }
             }
         }
