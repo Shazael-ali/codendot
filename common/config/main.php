@@ -19,6 +19,9 @@ return [
             ],
         ],
     ],
+    'controllerMap' => [
+        'conversation' => 'common\controllers\ConversationController',
+    ],
     'components' => [
         'cache' => [
             'class' => 'yii\caching\FileCache',
