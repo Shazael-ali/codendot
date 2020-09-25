@@ -16197,6 +16197,9 @@
           border: 1px solid #008ecd;
           width: 10px;
           height: 10px; }
+    .article-view .text .responsive {
+      max-width: 100%;
+      overflow-x: auto; }
     .article-view .text table {
       width: 100%;
       border: 1px solid #e5e5e5;

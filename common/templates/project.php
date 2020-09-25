@@ -117,17 +117,23 @@ $backgroundColor = $colors[1];
         <div class="text">
             <?= \yii\helpers\HtmlPurifier::process($content->html) ?>
         </div>
-        <div class="website">
-            <?= Html::a(
-                $content->attr('Link', ''),
-                $content->attr('Link', ''),
-                [
-                    'style' => '--color:' . $textColor,
-                    'target' => '_blank'
-
-                ]
-            ) ?>
-        </div>
+        <?php
+        $link = trim($content->attr('Link', ''));
+        if ($link) {
+        ?>
+            <div class="website">
+                <?php echo Html::a(
+                    $link,
+                    $link,
+                    [
+                        'style' => '--color:' . $textColor,
+                        'target' => '_blank',
+                    ]
+                ); ?>
+            </div>
+        <?php
+        }
+        ?>
         <div class="share">
             <?= Html::a(
                 '',
