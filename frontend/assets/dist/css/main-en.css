@@ -16091,6 +16091,10 @@
 .row:before {
   display: none; }
 
+.hide-email {
+  unicode-bidi: bidi-override;
+  direction: rtl; }
+
 .article-view {
   position: relative; }
   .article-view * {
@@ -17869,6 +17873,8 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
     position: relative;
     padding-top: 25px;
     /* Custom, iPhone Retina */ }
+    .contact-us .form-group * {
+      transition: all .5s; }
     .contact-us .form-group .control-label {
       display: none;
       color: #222; }
@@ -17878,12 +17884,11 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       font-size: 15px;
       font-size: 1.5rem;
       border: none;
-      border-bottom: 1px solid #666;
       background: transparent;
       border-radius: 0;
       box-shadow: none;
-      padding-left: 0;
-      padding-right: 0; }
+      padding: 0 15px;
+      background: #F5F5F5; }
       .contact-us .form-group .form-control::-webkit-input-placeholder {
         color: #666; }
       .contact-us .form-group .form-control:-moz-placeholder {
@@ -17893,8 +17898,7 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       .contact-us .form-group .form-control:-ms-input-placeholder {
         color: #666; }
       .contact-us .form-group .form-control:hover, .contact-us .form-group .form-control:focus, .contact-us .form-group .form-control:focus-within {
-        box-shadow: none;
-        border-bottom: 1px solid #008ecd; }
+        box-shadow: none; }
         .contact-us .form-group .form-control:hover::-webkit-input-placeholder, .contact-us .form-group .form-control:focus::-webkit-input-placeholder, .contact-us .form-group .form-control:focus-within::-webkit-input-placeholder {
           color: #222; }
         .contact-us .form-group .form-control:hover:-moz-placeholder, .contact-us .form-group .form-control:focus:-moz-placeholder, .contact-us .form-group .form-control:focus-within:-moz-placeholder {
@@ -17907,23 +17911,22 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       resize: none;
       height: auto;
       min-height: 150px;
-      line-height: 25px !important; }
+      line-height: 25px !important;
+      padding: 15px !important; }
     .contact-us .form-group .help-block {
-      font-size: 11px;
-      font-size: 1.1rem;
+      font-size: 13px;
+      font-size: 1.3rem;
       font-style: italic; }
       .contact-us .form-group .help-block:empty {
         display: none; }
-    .contact-us .form-group.has-error .form-control {
-      border-bottom: 1px solid #ba282e; }
-      .contact-us .form-group.has-error .form-control::-webkit-input-placeholder {
-        color: #ba282e; }
-      .contact-us .form-group.has-error .form-control:-moz-placeholder {
-        color: #ba282e; }
-      .contact-us .form-group.has-error .form-control::-moz-placeholder {
-        color: #ba282e; }
-      .contact-us .form-group.has-error .form-control:-ms-input-placeholder {
-        color: #ba282e; }
+    .contact-us .form-group.has-error .form-control::-webkit-input-placeholder {
+      color: #ba282e; }
+    .contact-us .form-group.has-error .form-control:-moz-placeholder {
+      color: #ba282e; }
+    .contact-us .form-group.has-error .form-control::-moz-placeholder {
+      color: #ba282e; }
+    .contact-us .form-group.has-error .form-control:-ms-input-placeholder {
+      color: #ba282e; }
     .contact-us .form-group.btn-area {
       padding-top: 35px; }
       .contact-us .form-group.btn-area .btn {
@@ -18199,7 +18202,15 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
 .intro {
   position: relative;
   overflow: hidden;
+  /* Small Devices, Tablets */
+  /* Small Devices, Tablets */
   /* Custom, iPhone Retina */ }
+  @media only screen and (min-width: 992px) {
+    .intro {
+      min-height: 100vh; } }
+  @media only screen and (min-width: 768px) and (max-width: 991px) {
+    .intro {
+      min-height: 100vh; } }
   .intro video {
     position: relative;
     display: block;

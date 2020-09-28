@@ -93,3 +93,8 @@
 .row:before {
     display: none;
 }
+
+.hide-email {
+    unicode-bidi: bidi-override;
+    direction: rtl;
+}

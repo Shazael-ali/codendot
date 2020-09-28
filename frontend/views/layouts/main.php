@@ -252,7 +252,7 @@ $favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist
                                                 if ($email) {
                                                 ?>
                                                     <p class="contact"><span class="type">E:</span>
-                                                        <bdi><?= $email ?></bdi>
+                                                        <span class="hide-email"><?= $email ?></span>
                                                     </p>
                                                 <?php
                                                 }

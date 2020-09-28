@@ -87,12 +87,15 @@ $this->title = 'Codendot';
                 </div>
             </div>
         </div>
+        <?php
+        Yii::$app->mobileDetect->isTablet()
+        ?>
         <div class="container form-container">
             <div class="row">
-                <div class="col-md-2">
+                <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '3' : '2' ?>">
                     <?= Heading::widget(['title' => 'WE Would LOVE TO HEAR FROM YOU', 'before' => 'Share your throughts']) ?>
                 </div>
-                <div class="col-md-10 form">
+                <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '9' : '10' ?> form">
                     <?php
                     try {
                         echo ContactUs::widget([

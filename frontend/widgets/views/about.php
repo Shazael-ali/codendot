@@ -31,7 +31,7 @@ if ($this->beginCache('about-us-' . $id, ['dependency' => $dependency])) {
             <div class="row">
                 <div class="col-md-7">
                     <div class="about" itemprop="hasPart" itemscope itemtype="http://schema.org/AboutPage">
-                        <h3 class="excerpt"><?= $about->excerpt ?></h3>
+                        <h1 class="excerpt"><?= $about->excerpt ?></h1>
                         <div class="text"><?= $about->html ?></div>
                     </div>
                 </div>
