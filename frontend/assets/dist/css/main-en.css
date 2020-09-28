@@ -17067,8 +17067,8 @@ body.page-site-index:not(.header-min):not(.mobile) .menu > li > a {
       -webkit-align-items: center;
       -moz-align-items: center;
       align-items: center;
-      font-size: 18px;
-      font-size: 1.8rem;
+      font-size: 23px;
+      font-size: 2.3rem;
       transition: all .5s; }
       .social-menu > li > a:hover, .social-menu > li > a:focus, .social-menu > li > a:focus-within, .social-menu > li > a:active {
         outline: none;
