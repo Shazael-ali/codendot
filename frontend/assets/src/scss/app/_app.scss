@@ -178,6 +178,9 @@ body {
         .links {
             @include flexbox;
             @include flex-direction(row);
+            @include phone{
+                @include justify-content(center);
+            }
             .link {
                 display: block;
                 text-decoration: none;
