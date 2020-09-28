@@ -15,7 +15,7 @@ return [
     'id' => 'codendot-frontend',
     'name' => 'Codendot',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log', 'frontend\components\SeoBootstrap',],
+    'bootstrap' => ['log', 'frontend\components\SeoBootstrap', 'assetsAutoCompress',],
     'controllerNamespace' => 'frontend\controllers',
     'defaultRoute' => 'site/index',
     'modules' => [
@@ -94,6 +94,14 @@ return [
         ],
         'jsonld' => [
             'class' => 'common\components\JsonLd',
+        ],
+        'assetsAutoCompress' =>
+        [
+            'class' => '\iisns\assets\AssetsCompressComponent',
+            'enabled'           => true,
+            'jsCompress'        => true,
+            'cssFileCompile'    => true,
+            'jsFileCompile'     => true,
         ],
     ],
     'params' => $params,
