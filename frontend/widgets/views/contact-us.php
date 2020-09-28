@@ -60,6 +60,8 @@ $maps = [];
             'imageOptions' => [
                 'style' => 'position:relative;display:block;margin:0 auto;',
                 'alt' => 'Verification Code',
+                'width' => '120',
+                'height' => '50',
             ],
             'captchaAction' => '/site/captcha',
             'options' => [
