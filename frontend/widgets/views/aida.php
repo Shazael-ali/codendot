@@ -82,13 +82,13 @@ aida({
 JS;
     $this->registerJs($ready);
 
-    $this->registerJsFile(Yii::$app->helper->getAssetUrl('@npm/vue/dist/vue' . (YII_ENV_DEV ? '' : '.min') . '.js'), [
-        'depends' => JqueryAsset::className(),
+    $this->registerJsFile(Yii::$app->helper->getAssetUrl('@npm/vue/dist/vue.min.js'), [
+        // 'depends' => JqueryAsset::className(),
     ]);
 
-    $this->registerJsFile(Yii::$app->helper->getAssetUrl('@frontend/assets/dist/js/aida.js'), [
+    /*$this->registerJsFile(Yii::$app->helper->getAssetUrl('@frontend/assets/dist/js/aida.js'), [
         'depends' => JqueryAsset::className(),
-    ]);
+    ]);*/
 
     Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
         $tawkId = Setting::get('tawk.id', '55695697f81778866e5ea74e');

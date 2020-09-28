@@ -18,6 +18,7 @@ return [
                 'en' => ['English', 'ltr'],
             ],
         ],
+        'assetsAutoCompress',
     ],
     'controllerMap' => [
         'conversation' => 'common\controllers\ConversationController',
@@ -209,6 +210,14 @@ return [
         ],
         'mobileDetect' => [
             'class' => 'common\components\MobileDetect',
+        ],
+        'assetsAutoCompress' =>
+        [
+            'class' => '\iisns\assets\AssetsCompressComponent',
+            'enabled'           => true,
+            'jsCompress'        => true,
+            'cssFileCompile'    => true,
+            'jsFileCompile'     => true,
         ],
     ],
 ];
