@@ -136,6 +136,8 @@ $favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist
     <meta name="msapplication-TileColor" content="#2d89ef">
     <meta name="msapplication-TileImage" content="<?= $favPath ?>/mstile-144x144.png">
     <meta name="theme-color" content="#2d89ef">
+    <meta name="author" content="Codendot (https://www.codendot.com)">
+    <meta name="robots" content="follow">
 
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
