@@ -317,7 +317,6 @@ $favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist
                             <?= Html::a('Terms & Conditions', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.terms')], [
                                 'class' => 'link'
                             ]) ?>
-                            &nbsp;&nbsp;&nbsp;
                             <?= Html::a('Privacy Policy', ['/cms/content/index', 'id' => Yii::$app->cms->getId('cms.content.privacy')], [
                                 'class' => 'link'
                             ]) ?>

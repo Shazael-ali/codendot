@@ -166,10 +166,16 @@ body {
         }
 
         .powered {
-            text-align: center;
             font: Regular 12px/17px Maven Pro;
             letter-spacing: 0;
             color: #707070;
+            @include flexbox;
+            @include flex-direction(row);
+            @include justify-content(center);
+            @include align-items(center);
+            height: 100%;
+            width: 100%;
+            min-width: 100%;
             @include phone {
                 padding: 10px 0;
             }
@@ -178,6 +184,7 @@ body {
         .links {
             @include flexbox;
             @include flex-direction(row);
+            @include align-items(center);
             @include phone{
                 @include justify-content(center);
             }
@@ -189,7 +196,6 @@ body {
                 @include font-size(1.6);
                 letter-spacing: 0;
                 color: #707070;
-                margin-top: auto;
 
                 &:hover,
                 &:focus {
