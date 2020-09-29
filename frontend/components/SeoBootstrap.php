@@ -23,6 +23,9 @@ class SeoBootstrap implements BootstrapInterface
     public function bootstrap($app)
     {
         $app->view->on(View::EVENT_BEGIN_PAGE, function ($event) use ($app) {
+            /**
+             * @var $view View
+             */
             $view = $event->sender;
 
             $params = $app->request->get();
@@ -100,24 +103,62 @@ class SeoBootstrap implements BootstrapInterface
 
             // twitter
             $view->registerMetaTag([
-                'twitter:card' => 'summary_large_image',
-                'twitter:description' => $description,
-                'twitter:image' => $logo,
-                'twitter:site' => 'Codendot',
-                'twitter:title' => implode(', ', array_unique(array_map('trim', $titles))),
-                'twitter:type' => 'website',
-                'twitter:url' => Url::canonical(),
+                'name' => 'twitter:card',
+                'content' => 'summary_large_image',
+            ]);
+            $view->registerMetaTag([
+                'name' => 'twitter:description',
+                'content' => $description,
+            ]);
+            $view->registerMetaTag([
+                'name' => 'twitter:image',
+                'content' => $logo,
+            ]);
+            $view->registerMetaTag([
+                'name' => 'twitter:site',
+                'content' => 'Codendot',
+            ]);
+            $view->registerMetaTag([
+                'name' => 'twitter:title',
+                'content' => implode(', ', array_unique(array_map('trim', $titles))),
+            ]);
+            $view->registerMetaTag([
+                'name' => 'twitter:type',
+                'content' => 'website',
+            ]);
+            $view->registerMetaTag([
+                'name' => 'twitter:url',
+                'content' => Url::canonical(),
             ]);
 
             // facebook
             $view->registerMetaTag([
-                'og:description' => $description,
-                'og:image' => $logo,
-                'og:locale' => 'en',
-                'og:site_name' => 'Codendot',
-                'og:title' => implode(', ', array_unique(array_map('trim', $titles))),
-                'og:type' => 'website',
-                'og:updated_time' => date('d M. Y H:i:s'),
+                'property' => 'og:description',
+                'content' => $description,
+            ]);
+            $view->registerMetaTag([
+                'property' => 'og:image',
+                'content' => $logo,
+            ]);
+            $view->registerMetaTag([
+                'property' => 'og:locale',
+                'content' => 'en',
+            ]);
+            $view->registerMetaTag([
+                'property' => 'og:site_name',
+                'content' => 'Codendot',
+            ]);
+            $view->registerMetaTag([
+                'property' => 'og:title',
+                'content' => implode(', ', array_unique(array_map('trim', $titles))),
+            ]);
+            $view->registerMetaTag([
+                'property' => 'og:type',
+                'content' => 'website',
+            ]);
+            $view->registerMetaTag([
+                'property' => 'og:updated_time',
+                'content' => date('d M. Y H:i:s'),
             ]);
         });
     }
