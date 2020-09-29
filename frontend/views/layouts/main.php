@@ -11,6 +11,7 @@ use yii\helpers\Html;
 use yii\bootstrap\Nav;
 use frontend\assets\AppAsset;
 use frontend\assets\FontAwesomeAsset;
+use yii\helpers\Url;
 use yii\web\Response;
 use yii\web\View;
 
@@ -122,6 +123,7 @@ $favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <link rel="canonical" href="<?= Url::canonical() ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= $favPath ?>/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="<?= $favPath ?>/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="194x194" href="<?= $favPath ?>/favicon-194x194.png">
