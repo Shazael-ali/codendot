@@ -15,6 +15,7 @@ use cnd\admin\models\activerecords\Setting;
 use yii\base\BootstrapInterface;
 use common\models\Seo;
 use yii\helpers\Json;
+use yii\helpers\Url;
 use yii\web\View;
 
 class SeoBootstrap implements BootstrapInterface
@@ -94,6 +95,30 @@ class SeoBootstrap implements BootstrapInterface
                     ->add('name', $view->title)
                     ->add('description', $description);
             });
+
+            $logo = $app->helper->getAssetUrl('@frontend/assets/dist/images/logo.png');
+
+            // twitter
+            $view->registerMetaTag([
+                'twitter:card' => 'summary_large_image',
+                'twitter:description' => $description,
+                'twitter:image' => $logo,
+                'twitter:site' => 'Codendot',
+                'twitter:title' => $title,
+                'twitter:type' => 'website',
+                'twitter:url' => Url::canonical(),
+            ]);
+
+            // facebook
+            $view->registerMetaTag([
+                'og:description' => $description,
+                'og:image' => $logo,
+                'og:locale' => 'en',
+                'og:site_name' => 'Codendot',
+                'og:title' => $title,
+                'og:type' => 'website',
+                'og:updated_time' => date('d l. Y H:i:s'),
+            ]);
         });
     }
 }
