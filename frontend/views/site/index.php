@@ -65,6 +65,9 @@ $this->title = 'Codendot';
     }
     ?>
     <div class="contact-section main-section" id="contact">
+        <?php
+        /*
+        ?>
         <div class="more-contacts">
             <div class="container-fluid">
                 <div class="row">
@@ -88,6 +91,7 @@ $this->title = 'Codendot';
             </div>
         </div>
         <?php
+        */
         Yii::$app->mobileDetect->isTablet()
         ?>
         <div class="container form-container">
