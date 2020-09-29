@@ -104,7 +104,7 @@ class SeoBootstrap implements BootstrapInterface
                 'twitter:description' => $description,
                 'twitter:image' => $logo,
                 'twitter:site' => 'Codendot',
-                'twitter:title' => $title,
+                'twitter:title' => implode(', ', array_unique(array_map('trim', $titles))),
                 'twitter:type' => 'website',
                 'twitter:url' => Url::canonical(),
             ]);
@@ -115,7 +115,7 @@ class SeoBootstrap implements BootstrapInterface
                 'og:image' => $logo,
                 'og:locale' => 'en',
                 'og:site_name' => 'Codendot',
-                'og:title' => $title,
+                'og:title' => implode(', ', array_unique(array_map('trim', $titles))),
                 'og:type' => 'website',
                 'og:updated_time' => date('d M. Y H:i:s'),
             ]);
