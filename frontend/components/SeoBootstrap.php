@@ -117,7 +117,7 @@ class SeoBootstrap implements BootstrapInterface
                 'og:site_name' => 'Codendot',
                 'og:title' => $title,
                 'og:type' => 'website',
-                'og:updated_time' => date('d l. Y H:i:s'),
+                'og:updated_time' => date('d M. Y H:i:s'),
             ]);
         });
     }
