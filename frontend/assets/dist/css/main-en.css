@@ -19902,6 +19902,15 @@ body.page-site-index:not(.header-min):not(.mobile) .social-menu:not(.dark) > li 
       flex: auto;
       overflow-y: auto; } }
 
+.site-error {
+  position: relative;
+  padding: 50px 0;
+  font-size: 18px;
+  font-size: 1.8rem;
+  color: #666; }
+  .site-error .main-message {
+    color: #ba282e; }
+
 .solutions-page {
   position: relative;
   display: -webkit-box;

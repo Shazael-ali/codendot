@@ -1,0 +1,9 @@
+.site-error {
+    position: relative;
+    padding: 50px 0;
+    @include font-size(1.8);
+    color: $dark;
+    .main-message {
+        color: $red;
+    }
+}
