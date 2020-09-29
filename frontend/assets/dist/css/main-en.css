@@ -20325,6 +20325,8 @@ body {
           .app-root .footer-wrapper .links .link {
             text-align: center;
             padding: 10px 0; } }
+        .app-root .footer-wrapper .links .link:first-child {
+          margin-right: 15px; }
     @media only screen and (min-width: 320px) and (max-width: 767px) {
       .app-root .footer-wrapper {
         margin-bottom: 50px; } }
