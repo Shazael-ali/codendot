@@ -53,7 +53,7 @@ if (!empty($branches) && is_array($branches)) {
                         $address = $branch->attr('Address');
                         $phone = $branch->attr('Phone');
                         $mobile = $branch->attr('Mobile');
-                        $email = $branch->attr('Email');
+                        $email = strrev($branch->attr('Email'));
                         $jsonld->type('PostalAddress')
                             ->add('telephone', $phone ? $phone : $mobile)
                             ->add('email', $email)
