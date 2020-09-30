@@ -66,7 +66,7 @@ class SeoBootstrap implements BootstrapInterface
                 array_merge($titles, explode(',', Setting::get('seo.title', 'website development Lebanon,mobile apps,applications,ecommerce,chatbot')));
             $view->registerMetaTag([
                 'name' => 'title',
-                'content' => implode(', ', array_unique(array_map('trim', $titles))),
+                'content' => implode(',', array_unique(array_map('trim', $titles))),
             ]);
 
             // description
@@ -80,11 +80,12 @@ class SeoBootstrap implements BootstrapInterface
             $keys = [];
             if ($keywords) {
                 $keys = array_merge($keys, explode(',', $keywords));
+            } else {
+                $keys = array_merge($keys, explode(',', Setting::get('seo.keywords', 'web development,mobile apps,ecommerce,mobile app ecommerce,SEO,customized web solutions,hosting,mobile applications,chatbot,graphic design,Lebanon,beirut,uae,dubai,ksa,riyadh')));
             }
-            $keys = array_merge($keys, explode(',', Setting::get('seo.keywords', 'web development,mobile apps,ecommerce,mobile app ecommerce,SEO,customized web solutions,hosting,mobile applications,chatbot,graphic design,Lebanon,beirut,uae,dubai,ksa,riyadh')));
             $view->registerMetaTag([
                 'name' => 'keywords',
-                'content' => implode(', ', array_unique(array_map('trim', $keys))),
+                'content' => implode(',', array_unique(array_map('trim', $keys))),
             ]);
 
             // json-ld
