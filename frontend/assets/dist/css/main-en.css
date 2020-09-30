@@ -16210,7 +16210,8 @@
       border-collapse: collapse; }
       .article-view .text table th,
       .article-view .text table td {
-        padding: 10px; }
+        padding: 10px;
+        border-color: #e5e5e5; }
         .article-view .text table th strong,
         .article-view .text table td strong {
           color: #ba282e; }

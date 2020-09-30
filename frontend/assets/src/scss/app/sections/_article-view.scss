@@ -102,11 +102,12 @@
 
         table {
             width: 100%;
-            border: 1px solid #e5e5e5;
+            border:1px solid #e5e5e5;
             border-collapse: collapse;
             th,
             td {
                 padding: 10px;
+                border-color:#e5e5e5;
                 strong {
                     color: $red;
                 }
