@@ -13,7 +13,7 @@ use frontend\widgets\TeamPhoto;
 use frontend\widgets\Testimonials;
 use yii\helpers\Html;
 
-$this->title = 'Codendot :::: Solutions Fully Customized';
+$this->title = 'Codendot';
 
 ?>
 <div class="page-home">

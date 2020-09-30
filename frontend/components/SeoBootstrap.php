@@ -56,9 +56,9 @@ class SeoBootstrap implements BootstrapInterface
 
             // title
             $titles = [];
-            if ($view->title) {
+            /* if ($view->title) {
                 $titles = array_merge($titles, explode(',', $view->title));
-            }
+            } */
             if ($title) {
                 $titles = array_merge($titles, explode(',', $title));
             }
