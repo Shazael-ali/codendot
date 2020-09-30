@@ -21,6 +21,7 @@ use yii\web\View;
 assert($this instanceof View);
 assert($content instanceof Content);
 
+$excerpt = '';
 //$subCategoryId = isset($content->categories[0]) && $content->categories[0] ? $content->categories[0] : $content->category_id;
 if (isset($content->categories[0]) && $content->categories[0]) {
     $subCategoryId = $content->categories[0];
@@ -29,7 +30,14 @@ if (isset($content->categories[0]) && $content->categories[0]) {
     $selectedId = $content->id;
     $subCategoryId = $content->category_id;
     $primaryContent = Yii::$app->cms->getContent()->condition('FIND_IN_SET("' . $subCategoryId . '",categories)>0')->one();
-    $excerpt = $primaryContent->excerpt;
+    if ($primaryContent) {
+        $excerpt = $primaryContent->excerpt;
+    }
+}
+
+$pageTitle = $content->attr('page-title');
+if ($pageTitle) {
+    $this->title = $pageTitle;
 }
 
 if ($subCategoryId) {
