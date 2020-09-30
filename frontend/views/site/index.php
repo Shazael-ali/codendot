@@ -13,7 +13,7 @@ use frontend\widgets\TeamPhoto;
 use frontend\widgets\Testimonials;
 use yii\helpers\Html;
 
-$this->title = 'website development Lebanon, mobile apps, applications, ecommerce, chatbot';
+$this->title = 'website development Lebanon,mobile apps,applications,ecommerce,chatbot';
 
 ?>
 <div class="page-home">
