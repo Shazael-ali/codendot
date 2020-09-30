@@ -25,6 +25,11 @@ $this->params['disableFooter'] = true;
 
 $cid = Yii::$app->cms->getId('cms.category.products');
 
+$pageTitle = $content->attr('page-title');
+if ($pageTitle) {
+    $this->title = $pageTitle;
+}
+
 // $products = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->category($cid)->all();
 $cover = null;
 if (isset($content->gallery[1])) {

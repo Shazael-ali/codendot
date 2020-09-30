@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * Project: codendot
@@ -20,6 +21,11 @@ use yii\web\View;
 
 assert($this instanceof View);
 assert($content instanceof Content);
+
+$pageTitle = $content->attr('page-title');
+if ($pageTitle) {
+    $this->title = $pageTitle;
+}
 
 try {
     echo PageHeader::widget([
@@ -47,120 +53,120 @@ $cid5 = Yii::$app->cms->getId('cms.content.ecommerce.magento');
 $magento = Yii::$app->cms->getContent()->publishedAndHotest()->sort(['position' => SORT_ASC, 'updated_at' => SORT_ASC])->one($cid5);
 
 ?>
-    <div class="e-commerce-page">
-        <?php
-        if (!empty($simples) && is_array($simples)) {
-            ?>
-            <div class="steps-area">
-                <h2 class="title">SIMPLE & <span class="underline">EASY</span> TO START</h2>
-                <div class="container">
-                    <div class="row">
-                        <?php
-                        foreach ($simples as $simple) {
-                            ?>
-                            <div class="col-md-3">
-                                <div class="step">
-                                    <div class="icon" style="background-image:url(<?= $simple->cover ?>);"></div>
-                                    <h3 class="title"><?= $simple->title ?></h3>
-                                    <br>
-                                    <p class="text">
-                                        <?= $simple->excerpt ?>
-                                    </p>
-                                </div>
+<div class="e-commerce-page">
+    <?php
+    if (!empty($simples) && is_array($simples)) {
+    ?>
+        <div class="steps-area">
+            <h2 class="title">SIMPLE & <span class="underline">EASY</span> TO START</h2>
+            <div class="container">
+                <div class="row">
+                    <?php
+                    foreach ($simples as $simple) {
+                    ?>
+                        <div class="col-md-3">
+                            <div class="step">
+                                <div class="icon" style="background-image:url(<?= $simple->cover ?>);"></div>
+                                <h3 class="title"><?= $simple->title ?></h3>
+                                <br>
+                                <p class="text">
+                                    <?= $simple->excerpt ?>
+                                </p>
                             </div>
-                            <?php
-                        }
-                        ?>
+                        </div>
+                    <?php
+                    }
+                    ?>
+                </div>
+            </div>
+        </div>
+    <?php
+    }
+    if ($help) {
+    ?>
+        <div class="help-area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-7 col-push-md-5">
+                        <div class="help">
+                            <h1 class="title"><?= $help->title ?></h1>
+                            <p class="text"><?= $help->excerpt ?></p>
+                            <?= Html::a('Get in Touch', Url::current() . '#contact-us', ['class' => 'btn btn-success touch-button']) ?>
+                        </div>
                     </div>
                 </div>
             </div>
-            <?php
-        }
-        if ($help) {
-            ?>
-            <div class="help-area">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-7 col-push-md-5">
-                            <div class="help">
-                                <h1 class="title"><?= $help->title ?></h1>
-                                <p class="text"><?= $help->excerpt ?></p>
-                                <?= Html::a('Get in Touch', Url::current() . '#contact-us', ['class' => 'btn btn-success touch-button']) ?>
+        </div>
+    <?php
+    }
+    if ($development) {
+    ?>
+        <div class="developer-company-area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="dev">
+                            <h3 class="subtitle"><?= $development->excerpt ?></h3>
+                            <h4 class="title"><?= $development->title ?></h4>
+                            <div class="text">
+                                <?= $development->html ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dev icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    <?php
+    }
+    if (!empty($features) && is_array($features)) {
+    ?>
+        <div class="e-commerce-area">
+            <h3 class="title">ECOMMERCE FEATURES</h3>
+            <p class="excerpt">Below are some eCommerce services we are proud of providing in Codendot:</p>
+            <div class="container">
+                <div class="row">
+                    <?php
+                    foreach ($features as $feature) {
+                    ?>
+                        <div class="col-md-4">
+                            <div class="box">
+                                <div class="icon" style="background-image:url(<?= $feature->cover ?>);"></div>
+                                <div class="title"><?= $feature->title ?></div>
+                                <div class="text"><?= $feature->html ?>
+                                </div>
+                            </div>
+                        </div>
+                    <?php
+                    }
+                    ?>
+                </div>
+            </div>
+        </div>
+    <?php
+    }
+    if ($magento) {
+    ?>
+        <div class="magneto-area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 col-push-md-7">
+                        <div class="text-area">
+                            <h1 class="title"><?= $magento->title ?></h1>
+                            <div class="text"><?= $magento->excerpt ?></div>
+                            <div>
+                                <?= Html::a('Get in Touch', Url::current() . '#contact-us', ['class' => 'btn touch-button']) ?>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <?php
-        }
-        if ($development) {
-            ?>
-            <div class="developer-company-area">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-7">
-                            <div class="dev">
-                                <h3 class="subtitle"><?= $development->excerpt ?></h3>
-                                <h4 class="title"><?= $development->title ?></h4>
-                                <div class="text">
-                                    <?= $development->html ?>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="dev icon">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <?php
-        }
-        if (!empty($features) && is_array($features)) {
-            ?>
-            <div class="e-commerce-area">
-                <h3 class="title">ECOMMERCE FEATURES</h3>
-                <p class="excerpt">Below are some eCommerce services we are proud of providing in Codendot:</p>
-                <div class="container">
-                    <div class="row">
-                        <?php
-                        foreach ($features as $feature) {
-                            ?>
-                            <div class="col-md-4">
-                                <div class="box">
-                                    <div class="icon" style="background-image:url(<?= $feature->cover ?>);"></div>
-                                    <div class="title"><?= $feature->title ?></div>
-                                    <div class="text"><?= $feature->html ?>
-                                    </div>
-                                </div>
-                            </div>
-                            <?php
-                        }
-                        ?>
-                    </div>
-                </div>
-            </div>
-            <?php
-        }
-        if ($magento) {
-            ?>
-            <div class="magneto-area">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-5 col-push-md-7">
-                            <div class="text-area">
-                                <h1 class="title"><?= $magento->title ?></h1>
-                                <div class="text"><?= $magento->excerpt ?></div>
-                                <div>
-                                    <?= Html::a('Get in Touch', Url::current() . '#contact-us', ['class' => 'btn touch-button']) ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <?php
-        }
-        ?>
-    </div>
+        </div>
+    <?php
+    }
+    ?>
+</div>
 
 <?php
 try {
