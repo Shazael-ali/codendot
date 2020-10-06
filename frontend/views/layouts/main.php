@@ -111,7 +111,7 @@ $menuItems = [
     ['label' => Yii::t('app', 'Contact'), 'url' => ['/site/contact']],
 ];
 
-$favPath = './favicon/'; //Yii::$app->helper->getAssetUrl('@frontend/assets/dist/favicon');
+$favPath = Url::base(true).'/favicon';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
