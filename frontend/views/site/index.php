@@ -97,7 +97,7 @@ $this->title = 'website development Lebanon,mobile apps,applications,ecommerce,c
         <div class="container form-container">
             <div class="row">
                 <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '3' : '2' ?>">
-                    <?= Heading::widget(['title' => 'WE Would LOVE TO HEAR FROM YOU', 'before' => 'Share your throughts']) ?>
+                    <?= Heading::widget(['title' => 'WE Would LOVE TO HEAR FROM YOU', 'before' => 'Share your thoughts']) ?>
                 </div>
                 <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '9' : '10' ?> form">
                     <?php
