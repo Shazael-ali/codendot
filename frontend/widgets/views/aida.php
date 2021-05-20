@@ -27,11 +27,11 @@ if ($intro) {
         <div class="chat-window" v-if="enabled && maximized">
             <div class="header">
                 <div class="video-container">
-                    <video :src="blinking" class="video-load" controls autoplay muted loop></video>
-                    <video :src="bye" class="video-load" controls autoplay muted loop></video>
-                    <video :src="seriously" class="video-load" controls autoplay muted loop></video>
-                    <video :src="thinking" class="video-load" controls autoplay muted loop></video>
-                    <video autoplay muted loop class="video" poster="<?= $aidaCover ?>" ref="aidaVideo" :src="video"></video>
+                    <video :src="blinking" class="video-load" controls autoplay muted loop playsinline></video>
+                    <video :src="bye" class="video-load" controls autoplay muted loop playsinline></video>
+                    <video :src="seriously" class="video-load" controls autoplay muted loop playsinline></video>
+                    <video :src="thinking" class="video-load" controls autoplay muted loop playsinline></video>
+                    <video autoplay muted loop playsinline class="video" poster="<?= $aidaCover ?>" ref="aidaVideo" :src="video"></video>
                 </div>
                 <div class="name"><span>{{name}}</span><span class="typing" v-if="typing"></span></div>
                 <button class="live-agent" @click="directOpenTawk">
