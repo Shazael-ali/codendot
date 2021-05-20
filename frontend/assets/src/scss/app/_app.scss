@@ -259,9 +259,30 @@ body.page-site-index {
         .packndot-logo {
             @include flexbox;
             @include flex-direction(column);
-            height: 70px;
-            min-height: 70px;
+            height: 60px;
+            min-height: 60px;
             background: url("#{$images}/packndot.svg") no-repeat left center;
+            background-size: 60% auto;
+            margin-top: 25px;
+
+            &:hover,
+            &:focus,
+            &:focus-within,
+            &:active {
+                outline: none;
+            }
+
+            @include phone {
+                background-position: center;
+            }
+        }
+
+        .bitminds-logo {
+            @include flexbox;
+            @include flex-direction(column);
+            height: 60px;
+            min-height: 60px;
+            background: url("#{$images}/bitminds.png") no-repeat left center;
             background-size: 60% auto;
 
             &:hover,
@@ -281,7 +302,7 @@ body.page-site-index {
             font: Regular 12px/17px Maven Pro;
             letter-spacing: 0;
             color: #707070;
-            padding: 25px 0;
+            padding: 0;
             display: block;
             @include phone {
                 text-align: center;
