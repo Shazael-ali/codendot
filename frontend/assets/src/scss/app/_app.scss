@@ -263,7 +263,6 @@ body.page-site-index {
             min-height: 60px;
             background: url("#{$images}/packndot.svg") no-repeat left center;
             background-size: 60% auto;
-            margin-top: 25px;
 
             &:hover,
             &:focus,
@@ -284,6 +283,7 @@ body.page-site-index {
             min-height: 60px;
             background: url("#{$images}/bitminds.png") no-repeat left center;
             background-size: 60% auto;
+            margin-top: 25px;
 
             &:hover,
             &:focus,

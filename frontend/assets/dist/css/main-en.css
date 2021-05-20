@@ -20380,7 +20380,6 @@ body.page-site-index .footer-wrapper .packndot-logo {
   min-height: 60px;
   background: url("../images/packndot.svg") no-repeat left center;
   background-size: 60% auto;
-  margin-top: 25px;
   /* Custom, iPhone Retina */ }
   body.page-site-index .footer-wrapper .packndot-logo:hover, body.page-site-index .footer-wrapper .packndot-logo:focus, body.page-site-index .footer-wrapper .packndot-logo:focus-within, body.page-site-index .footer-wrapper .packndot-logo:active {
     outline: none; }
@@ -20403,6 +20402,7 @@ body.page-site-index .footer-wrapper .bitminds-logo {
   min-height: 60px;
   background: url("../images/bitminds.png") no-repeat left center;
   background-size: 60% auto;
+  margin-top: 25px;
   /* Custom, iPhone Retina */ }
   body.page-site-index .footer-wrapper .bitminds-logo:hover, body.page-site-index .footer-wrapper .bitminds-logo:focus, body.page-site-index .footer-wrapper .bitminds-logo:focus-within, body.page-site-index .footer-wrapper .bitminds-logo:active {
     outline: none; }
