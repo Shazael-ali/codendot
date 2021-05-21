@@ -243,6 +243,7 @@ $favPath = Url::base(true) . '/favicon';
                                         $phone = $branch->attr('Phone');
                                         $mobile = $branch->attr('Mobile');
                                         $email = $branch->attr('Email');
+                                        $url = $branch->attr('Url');
                                     ?>
                                         <div class="col-md-6">
                                             <div class="branch-info">
@@ -271,6 +272,13 @@ $favPath = Url::base(true) . '/favicon';
                                                 ?>
                                                     <p class="contact"><span class="type">M:</span>
                                                         <bdi><?= $mobile ?></bdi>
+                                                    </p>
+                                                <?php
+                                                }
+                                                if ($url) {
+                                                ?>
+                                                    <p class="contact"><span class="type">W:</span>
+                                                        <a href="<?= $url ?>" target="_blank"><bdi><?= $url ?></bdi></a>
                                                     </p>
                                                 <?php
                                                 }

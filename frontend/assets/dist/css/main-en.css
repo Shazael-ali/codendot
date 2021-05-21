@@ -16235,6 +16235,7 @@
   -moz-flex-direction: column;
   -ms-flex-direction: column;
   flex-direction: column;
+  padding-bottom: 25px;
   /* Custom, iPhone Retina */ }
   .branch-info .title {
     margin: 0;
@@ -16251,11 +16252,16 @@
   .branch-info .contact {
     color: #707070;
     font-size: 16px;
-    font-size: 1.6rem;
-    margin-top: auto; }
+    font-size: 1.6rem; }
     .branch-info .contact .type {
       color: #008ecd;
       font-weight: bold; }
+    .branch-info .contact a {
+      color: #008ecd;
+      text-decoration: none;
+      transition: all 0.25s ease-in-out; }
+      .branch-info .contact a:hover {
+        color: red; }
   @media only screen and (min-width: 320px) and (max-width: 767px) {
     .branch-info {
       padding-bottom: 25px; } }
