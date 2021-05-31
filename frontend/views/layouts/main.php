@@ -297,7 +297,7 @@ $favPath = Url::base(true) . '/favicon';
                             <a href="https://packndot.com/" target="_blank"></a>
                             <?= Html::a('', 'https://packndot.com/', ['class' => 'packndot-logo', 'target' => '_blank']) ?>
                             <div class="phrase">Our Graphic Design & Branding Arm.<br>A sister company of Codendot.</div>
-                            <?= Html::a('', 'https://bitminds.ai/', ['class' => 'bitminds-logo', 'target' => '_blank']) ?>
+                            <?= Html::a('', 'https://bitminds.co/', ['class' => 'bitminds-logo', 'target' => '_blank']) ?>
                             <div class="phrase">Our Artificial Intelligence Partner.<br>A sister company of Codendot.</div>
                         </div>
                     </div>
