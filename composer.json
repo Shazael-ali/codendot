@@ -76,7 +76,7 @@
       "php yii migrate --migrationPath=@cnd/cms/migrations --interactive=0",
       "php yii migrate --interactive=0"
     ],
-    "sass": "sass -r sass-globbing --watch ./frontend/assets/src/scss:./frontend/assets/dist/css"
+    "sass": "node scss.js"
   },
   "repositories": [
     {

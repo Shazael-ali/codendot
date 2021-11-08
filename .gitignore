@@ -53,3 +53,6 @@ phpunit.phar
 /static/index.php
 
 /client_secret.json
+
+/node_modules
+/package-lock.json
