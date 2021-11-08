@@ -19,7 +19,7 @@ $id = Inflector::slug($this->context->title);
     <div class="container">
         <?php
         try {
-            echo Heading::widget(['title' => $this->context->title]);
+            echo Heading::widget(['title' => $this->context->title, 'classes' => 'big-title']);
         } catch (\Throwable $t) {
         }
         ?>

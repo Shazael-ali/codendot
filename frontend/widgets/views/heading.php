@@ -10,7 +10,7 @@
  */
 
 ?>
-<div class="heading<?= $this->context->dark ? ' dark' : '' ?><?= $this->context->center ? ' center' : '' ?>">
+<div class="heading<?= $this->context->dark ? ' dark' : '' ?><?= $this->context->center ? ' center' : '' ?> <?= $this->context->classes ?>">
     <?php
     if ($this->context->before) {
     ?>

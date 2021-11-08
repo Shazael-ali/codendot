@@ -21,6 +21,7 @@ class Heading extends Widget
     public $after = false;
     public $dark = false;
     public $center = false;
+    public $classes = null;
 
     public function run()
     {
