@@ -33,8 +33,8 @@ if ($this->beginCache('about-us-' . $id, ['dependency' => $dependency])) {
             <div class="row">
                 <div class="col-md-7">
                     <div class="about" itemprop="hasPart" itemscope itemtype="http://schema.org/AboutPage">
-                        <h1 class="excerpt"><?= $about->excerpt ?></h1>
-                        <p class="text"><?= $about->html ?></p>
+                        <h1 class="excerpt"><?= preg_replace("/\\\\n/", '<br>', $about->excerpt) ?></h1>
+                        <div class="text"><?= str_replace(['<div', 'div>'], ['<p', 'p>'], $about->html) ?></div>
                     </div>
                 </div>
                 <div class="col-md-5 about-bg" id="about-bg">
