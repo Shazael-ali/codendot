@@ -22,10 +22,10 @@ $this->title = 'website development Lebanon,mobile apps,applications,ecommerce,c
         echo Intro::widget();
     } catch (Throwable $t) {
     }
-    try {
-        echo About::widget();
-    } catch (Throwable $t) {
-    }
+    //try {
+    echo About::widget();
+    //} catch (Throwable $t) {
+    //}
     try {
         echo Services::widget();
     } catch (Throwable $t) {

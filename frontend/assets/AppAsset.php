@@ -25,6 +25,7 @@ class AppAsset extends AssetBundle
         // 'js/slick/slick.min.js',
         'js/splide/js/splide.min.js',
         'js/aida.js',
+        'https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js',
     ];
     public $depends = [
         'yii\web\YiiAsset',

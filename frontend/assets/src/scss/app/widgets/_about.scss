@@ -1,38 +1,44 @@
-#about-us{
-  position:relative;
-  padding: 25px 0;
-  .about{
-    position:relative;
-    @include flexbox;
-    @include flex-direction(column);
-    @include justify-content(center);
-    height: 100%;
-    .excerpt{
-      text-align: left;
-      @include font-size(4);
-      letter-spacing: 0;
-      color: $blue;
-      opacity: 1;
-      font-weight: bold;
-      @include phone{
-        @include font-size(3);
-      }
+#about-us {
+    position: relative;
+    padding: 25px 0;
+    .about {
+        position: relative;
+        @include flexbox;
+        @include flex-direction(column);
+        @include justify-content(center);
+        height: 100%;
+        .excerpt {
+            text-align: left;
+            @include font-size(4);
+            letter-spacing: 0;
+            color: $blue;
+            opacity: 1;
+            font-weight: bold;
+            @include phone {
+                @include font-size(3);
+            }
+        }
+        .text {
+            padding: 20px 0;
+            @include font-size(1.8);
+            p {
+                @include font-size(1.8);
+            }
+        }
     }
-    .text{
-      padding: 20px 0;
-      @include font-size(1.8);
-      p {
-        @include font-size(1.8);
-      }
+    lottie-player {
+        position: relative;
+        margin: 0 auto;
+        width: 300px;
+        height: 300px;
     }
-  }
-  .about-bg{
+    /*.about-bg{
       background: url(../images/work-process.gif) no-repeat center;
       background-size: contain;
       min-height: 350px;
-  }
+  }*/
 
-  @include phone{
-    padding: 0 0 25px 0;
-  }
+    @include phone {
+        padding: 0 0 25px 0;
+    }
 }

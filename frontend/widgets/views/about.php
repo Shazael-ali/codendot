@@ -12,6 +12,8 @@
  */
 
 use cnd\cms\models\activerecords\Content;
+use yii\helpers\Json;
+use yii\helpers\Url;
 use yii\web\View;
 
 $tableName = Content::getTableSchema()->name;
@@ -32,13 +34,28 @@ if ($this->beginCache('about-us-' . $id, ['dependency' => $dependency])) {
                 <div class="col-md-7">
                     <div class="about" itemprop="hasPart" itemscope itemtype="http://schema.org/AboutPage">
                         <h1 class="excerpt"><?= $about->excerpt ?></h1>
-                        <div class="text"><?= $about->html ?></div>
+                        <p class="text"><?= $about->html ?></p>
                     </div>
                 </div>
-                <div class="col-md-5 about-bg"></div>
+                <div class="col-md-5 about-bg" id="about-bg">
+                    <lottie-player src="<?= Url::base(true) . '/json/work-process.json' ?>" background="transparent" speed="1" loop autoplay></lottie-player>
+                </div>
             </div>
         </div>
     </div>
 <?php
     $this->endCache();
 }
+/**/
+/*$json = Json::encode(Url::base(true) . '/json/work-process.json');
+$ready = <<< JS
+var animation = bodymovin.loadAnimation({
+  container: document.getElementById('about-bg'), // Required
+  path: {$json}, // Required
+  renderer: 'svg/canvas/html', // Required
+  loop: true, // Optional
+  autoplay: true, // Optional
+  name: "Intro", // Name for future reference. Optional.
+})
+JS;
+$this->registerJs($ready);*/
