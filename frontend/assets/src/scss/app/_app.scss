@@ -302,6 +302,27 @@ body.page-site-index {
             }
         }
 
+        .foxminds-logo {
+            @include flexbox;
+            @include flex-direction(column);
+            height: 60px;
+            min-height: 60px;
+            background: url("#{$images}/foxminds.svg") no-repeat left center;
+            background-size: 60% auto;
+            margin-top: 25px;
+
+            &:hover,
+            &:focus,
+            &:focus-within,
+            &:active {
+                outline: none;
+            }
+
+            @include phone {
+                background-position: center;
+            }
+        }
+
         .phrase {
             text-align: left;
             font: Regular 12px/17px Maven Pro;

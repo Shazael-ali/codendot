@@ -80,8 +80,7 @@ Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function ($event) use ($con
 
 Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
     $googleAnalyticsId = Setting::get('google.analytics.id', 'UA-52583156-1');
-    ob_start();
-?>
+    ob_start(); ?>
     <script defer="defer">
         (function(i, s, o, g, r, a, m) {
             i['GoogleAnalyticsObject'] = r;
@@ -223,7 +222,7 @@ $favPath = Url::base(true) . '/favicon';
         </section>
         <?php
         if (!isset($this->params['disableFooter'])) {
-        ?>
+            ?>
             <footer class="footer-wrapper">
                 <div class="container line-1">
                     <div class="row">
@@ -235,7 +234,7 @@ $favPath = Url::base(true) . '/favicon';
                         <div class="col-md-6">
                             <?php
                             if (!empty($branches) && is_array($branches)) {
-                            ?>
+                                ?>
                                 <div class="row">
                                     <?php
                                     foreach ($branches as $branch) {
@@ -243,55 +242,51 @@ $favPath = Url::base(true) . '/favicon';
                                         $phone = $branch->attr('Phone');
                                         $mobile = $branch->attr('Mobile');
                                         $email = $branch->attr('Email');
-                                        $url = $branch->attr('Url');
-                                    ?>
+                                        $url = $branch->attr('Url'); ?>
                                         <div class="col-md-6">
                                             <div class="branch-info">
                                                 <h3 class="title"><?= $branch->title ?></h3>
                                                 <?php
                                                 if ($address) {
-                                                ?>
+                                                    ?>
                                                     <p class="address"><?= $address ?></p>
                                                 <?php
                                                 }
-                                                if ($email) {
-                                                ?>
+                                        if ($email) {
+                                            ?>
                                                     <p class="contact"><span class="type">E:</span>
                                                         <span class="hide-email"><?= $email ?></span>
                                                     </p>
                                                 <?php
-                                                }
-                                                if ($phone) {
-                                                ?>
+                                        }
+                                        if ($phone) {
+                                            ?>
                                                     <p class="contact"><span class="type">P:</span>
                                                         <bdi><?= $phone ?></bdi>
                                                     </p>
                                                 <?php
-                                                }
-                                                if ($mobile) {
-                                                ?>
+                                        }
+                                        if ($mobile) {
+                                            ?>
                                                     <p class="contact"><span class="type">M:</span>
                                                         <bdi><?= $mobile ?></bdi>
                                                     </p>
                                                 <?php
-                                                }
-                                                if ($url) {
-                                                ?>
+                                        }
+                                        if ($url) {
+                                            ?>
                                                     <p class="contact"><span class="type">W:</span>
                                                         <a href="<?= $url ?>" target="_blank"><bdi><?= $url ?></bdi></a>
                                                     </p>
                                                 <?php
-                                                }
-                                                ?>
+                                        } ?>
                                             </div>
                                         </div>
                                     <?php
-                                    }
-                                    ?>
+                                    } ?>
                                 </div>
                             <?php
-                            }
-                            ?>
+                            } ?>
                         </div>
                         <div class="col-md-3">
                             <a href="https://packndot.com/" target="_blank"></a>
@@ -299,6 +294,8 @@ $favPath = Url::base(true) . '/favicon';
                             <div class="phrase">Our Graphic Design & Branding Arm.<br>A sister company of Codendot.</div>
                             <?= Html::a('', 'https://bitminds.co/', ['class' => 'bitminds-logo', 'target' => '_blank']) ?>
                             <div class="phrase">Our Artificial Intelligence Partner.<br>A sister company of Codendot.</div>
+                            <?= Html::a('', 'https://foxminds.com/', ['class' => 'foxminds-logo', 'target' => '_blank']) ?>
+                            <div class="phrase">Partner</div>
                         </div>
                     </div>
                 </div>
