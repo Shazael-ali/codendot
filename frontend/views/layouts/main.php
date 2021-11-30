@@ -295,7 +295,7 @@ $favPath = Url::base(true) . '/favicon';
                             <?= Html::a('', 'https://bitminds.co/', ['class' => 'bitminds-logo', 'target' => '_blank']) ?>
                             <div class="phrase">Our Artificial Intelligence Partner.<br>A sister company of Codendot.</div>
                             <?= Html::a('', 'https://foxminds.com/', ['class' => 'foxminds-logo', 'target' => '_blank']) ?>
-                            <div class="phrase">Partner</div>
+                            <div class="phrase">Our IT Consultants and Systems Integrator</div>
                         </div>
                     </div>
                 </div>
