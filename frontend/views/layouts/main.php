@@ -19,10 +19,10 @@ AppAsset::register($this);
 FontAwesomeAsset::register($this);
 
 $aida = null;
-try {
+/*try {
     $aida = Aida::widget();
 } catch (Throwable $t) {
-}
+}*/
 
 Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function ($event) use ($content) {
     $response = $event->sender;
