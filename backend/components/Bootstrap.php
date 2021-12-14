@@ -33,5 +33,6 @@ class Bootstrap implements BootstrapInterface
         $tile = $navigator->Section('CMS', 'fa fa-font');
         $tile->item('Friendly Url', ['/rules/index'], 700);
         $tile->item('SEO', ['/seo/index'], 701);
+        $tile->item('Intro Animation', ['/intro/index'], 702);
     }
 }

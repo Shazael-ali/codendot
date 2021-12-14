@@ -1,6 +1,7 @@
 <?php
 
 use yii\web\Request;
+use cnd\core\components\FileDb;
 
 return [
     'aliases' => [
@@ -178,16 +179,16 @@ return [
                 },
             ],
             'template' => function ($content, $notification, $notificationUser) {
-                ob_start();
-?>
-    <div class="notification-box notification-box-<?= strtolower($notificationUser->status_label) ?>">
-        <div class="notification-header">
-            <span class="date"><?= date('l, d F, Y @H:i', strtotime($notificationUser->date)) ?></span>
-        </div>
-        <div class="notification-body">
-            <?= $content ?>
-        </div>
+                ob_start(); ?>
+<div
+    class="notification-box notification-box-<?= strtolower($notificationUser->status_label) ?>">
+    <div class="notification-header">
+        <span class="date"><?= date('l, d F, Y @H:i', strtotime($notificationUser->date)) ?></span>
     </div>
+    <div class="notification-body">
+        <?= $content ?>
+    </div>
+</div>
 <?php
                 return ob_get_clean();
             },
@@ -209,6 +210,11 @@ return [
         ],
         'mobileDetect' => [
             'class' => 'common\components\MobileDetect',
+        ],
+        'intro' => [
+            'class' => FileDb::class,
+            'extension' => 'json',
+            'prefix' => 'intro',
         ],
 
     ],
