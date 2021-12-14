@@ -1,0 +1,45 @@
+.partners {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 50px 0;
+    .partner {
+        display: block;
+        min-width: calc(20% - 19.3px);
+        width: calc(20% - 19.3px);
+        text-decoration: none;
+        padding: 5px 15px;
+        &,
+        * {
+            transition: all 0.25s ease-in-out;
+        }
+        &:before {
+            content: "";
+            display: block;
+            height: 100px;
+            background: var(--image) no-repeat center;
+            background-size: auto 80%;
+            z-index: 0;
+            transition: all 0.25s ease-in-out;
+        }
+        span {
+            display: block;
+            padding: 10px 0;
+            font-size: 18px;
+            text-align: center;
+            color: $blue;
+            z-index: 1;
+            line-height: 22px;
+        }
+        &:hover {
+            &:before {
+                transform: scale(1.2);
+            }
+            span {
+                color: $green;
+            }
+        }
+    }
+}

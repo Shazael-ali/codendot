@@ -179,4 +179,9 @@ SQL;
     {
         return $this->render('team');
     }
+
+    public function actionPartners()
+    {
+        return $this->render('partners');
+    }
 }
