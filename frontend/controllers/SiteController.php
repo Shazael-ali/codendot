@@ -184,4 +184,9 @@ SQL;
     {
         return $this->render('partners');
     }
+
+    public function actionChat()
+    {
+        return $this->render('chat');
+    }
 }
