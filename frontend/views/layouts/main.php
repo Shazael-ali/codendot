@@ -6,7 +6,7 @@
 
 use cnd\admin\models\activerecords\Setting;
 use common\components\JsonLd;
-use frontend\widgets\Aida;
+use frontend\widgets\Tawk;
 use yii\helpers\Html;
 use yii\bootstrap\Nav;
 use frontend\assets\AppAsset;
@@ -18,11 +18,11 @@ use yii\web\View;
 AppAsset::register($this);
 FontAwesomeAsset::register($this);
 
-$aida = null;
-/*try {
-    $aida = Aida::widget();
+$tawk = null;
+try {
+    $tawk = Tawk::widget();
 } catch (Throwable $t) {
-}*/
+}
 
 Yii::$app->response->on(Response::EVENT_BEFORE_SEND, function ($event) use ($content) {
     $response = $event->sender;
@@ -363,7 +363,7 @@ $favPath = Url::base(true) . '/favicon';
             <?php
         }
         ?>
-            <?= $aida ?>
+            <?= $tawk ?>
         </main>
         <?php $this->endBody() ?>
     </body>
