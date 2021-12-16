@@ -105,6 +105,56 @@
                 flex: auto;
                 overflow-y: auto;
                 overflow-x: hidden;
+                .messages {
+                    height: 100%;
+                    padding: 15px 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                    .message {
+                        position: relative;
+                        border: 1px solid $grey;
+                        padding: 7px;
+                        background: $white;
+                        border-radius: 3px;
+                        min-width: 20%;
+                        user-select: none;
+                        .text {
+                            @include font-size(1.6);
+                            color: $dark;
+                            font-weight: bold;
+                            user-select: none;
+                        }
+                        .date {
+                            @include font-size(1);
+                            color: darken($grey, 10%);
+                            user-select: none;
+                        }
+                        &-aida {
+                            align-self: flex-start;
+                            &:before {
+                                content: "Aida:";
+                                display: block;
+                                position: relative;
+                                @include font-size(1.2);
+                                color: darken($grey, 20%);
+                            }
+                            .text {
+                                color: $blue;
+                            }
+                        }
+                        &-client {
+                            align-self: flex-end;
+                            &:before {
+                                content: "Me:";
+                                display: block;
+                                position: relative;
+                                @include font-size(1.2);
+                                color: darken($grey, 20%);
+                            }
+                        }
+                    }
+                }
             }
             .footer {
                 min-height: 60px;

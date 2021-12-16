@@ -14,7 +14,7 @@ class AidaChat {
     this.remoteUrl = remoteUrl
     this.cover = cover
     this.liveAgentBtn = `
-        <button type="button" class="btn btn-primary btn-block" style="margin-top:10px;" onclick="openTawk">
+        <button type="button" class="btn btn-primary btn-block" style="margin-top:10px;" onclick="openTawk()">
             Open Live Agent
         </button>
     `
@@ -75,9 +75,6 @@ class AidaChat {
       },
       {
         set: (obj, prop, value) => {
-          if (prop === "messages") {
-            console.log(obj, prop, value)
-          }
           const oldValue = obj[prop]
           obj[prop] = value
           this.dataChange(prop, value, oldValue)
@@ -107,7 +104,21 @@ class AidaChat {
   }
 
   messagesChange(value, oldValue) {
-    console.log(value)
+    const template = `
+        <div class="messages">
+            ${value
+              .map(
+                ({ text, date, user }) => `
+                <div class="message message-${user}">
+                    <div class="text">${text}</div>
+                    <div class="date">${date.getHours()}:${date.getMinutes()}</div>
+                </div>
+            `,
+              )
+              .join("")}
+        </div>
+    `
+    this.container.querySelector(".body").innerHTML = template
   }
 
   render() {
@@ -139,7 +150,8 @@ class AidaChat {
     const body = this.container.querySelector(".body")
     if (body) {
       const observer = new MutationObserver((mutations, observer) => {
-        body.scrollTop = body.scrollHeight
+        // body.scrollTop = body.scrollHeight
+        window.scrollTo(0, document.body.scrollHeight)
       })
       observer.observe(body, {
         attributes: true,
@@ -204,6 +216,7 @@ class AidaChat {
 
   beforeSend() {
     this.client(this.data.question.trim())
+    this.container.querySelector("#user-input").value = ""
     this.data.question = ""
     this.data.typing = true
     this.data.video = this.thinking
@@ -268,11 +281,11 @@ class AidaChat {
     }
   }
 
-  aida(text, replace = null) {
-    if (replace >= 0 && this.data.messages[replace]) {
-      this.data.messages[replace].text = text
+  aida(text, index = null) {
+    if (index >= 0 && this.data.messages[index]) {
+      this.setMessage({ ...this.data.messages[index], text }, index)
     } else {
-      this.data.messages.push({
+      this.setMessage({
         text: text,
         date: new Date(),
         user: "aida",
@@ -281,11 +294,19 @@ class AidaChat {
   }
   client(text) {
     text = new Option(text).innerHTML
-    this.data.messages.push({
+    this.setMessage({
       text: text,
       date: new Date(),
       user: "client",
     })
+  }
+
+  setMessage(message, index = null) {
+    if (!index) {
+      index = this.data.messages.length
+    }
+    this.data.messages[index] = message
+    this.data.messages = [...this.data.messages]
   }
 
   openTawk() {
