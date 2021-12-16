@@ -83,6 +83,7 @@
                         background: $white;
                         border-radius: 3px;
                         min-width: 20%;
+                        max-width: 80%;
                         user-select: none;
                         .text {
                             @include font-size(1.6);

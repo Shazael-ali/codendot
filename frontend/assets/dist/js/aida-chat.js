@@ -14,17 +14,12 @@ class AidaChat {
     this.remoteUrl = remoteUrl
     this.cover = cover
     this.liveAgentBtn = `
-        <button type="button" class="btn btn-primary btn-block" style="margin-top:10px;" onclick="openTawk()">
+        <button type="button" class="btn btn-primary btn-block" style="margin:10px 0;" onclick="openTawk()">
             Open Live Agent
         </button>
     `
     this.humanAgentMessage = `${humanAgentMessage}${this.liveAgentBtn}`
     this.countFallBack = 0
-    this.notice = localStorage.getItem("aida-chat-notice")
-    if (!this.notice) {
-      this.notice = "yes"
-      localStorage.setItem("aida-chat-notice", "yes")
-    }
     this.container = document.getElementById(id)
     if (this.container) {
       this.createData()
@@ -78,9 +73,7 @@ class AidaChat {
       },
     )
     this.render()
-    if (this.notice === "yes") {
-      this.aida(this.intro.text, 0)
-    }
+    this.aida(this.intro.text, 0)
   }
 
   videoChange(url) {
