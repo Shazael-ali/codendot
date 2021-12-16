@@ -146,6 +146,15 @@ class AidaChat {
         subtree: true,
       })
     }
+    // on scroll body
+    document.body.onscroll = (e) => {
+        console.log(e)
+      const rect = this.container.getBoundingClientRect()
+      const top = rect.top > 0 ? 25 : Math.abs(rect.top)
+      this.container
+        .querySelector(".header")
+        .style.setProperty("--top", `${top}px`)
+    }
   }
 
   get blinking() {
@@ -217,15 +226,20 @@ class AidaChat {
     this.data.typing = false
     this.data.video = this.blinking
     if (response.queryResult && response.queryResult.fulfillmentText) {
-      this.aida(response.queryResult.fulfillmentText, this.data.messages.length - 1)
+      this.aida(
+        response.queryResult.fulfillmentText,
+        this.data.messages.length - 1,
+      )
       if (
         response.queryResult.intent &&
         response.queryResult.intent.displayName
       ) {
         this.resolveIntent(response.queryResult.intent.displayName)
       }
-    } else {
+    } else if (typeof response === "string") {
       this.aida(response, this.data.messages.length - 1)
+    } else {
+      this.aida("sorry, no response!", this.data.messages.length - 1)
     }
   }
 
@@ -282,9 +296,7 @@ class AidaChat {
           date: new Date(),
           user: "aida",
         },
-        index >= 0
-          ? index
-          : this.data.messages.length,
+        index >= 0 ? index : this.data.messages.length,
       )
     }
     this.container.querySelector("#user-input").removeAttribute("readonly")

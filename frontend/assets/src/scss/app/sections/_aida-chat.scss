@@ -18,16 +18,22 @@
             max-width: 100%;
             margin: 0 auto;
             padding: 25px 0;
+            --top: 25px;
             .header {
-                position: relative;
+                position: absolute;
+                top: var(--top);
                 height: 60px;
                 display: flex;
                 flex-direction: row;
+                background: $white;
+                width: 100%;
+                border: 1px solid $grey;
+                z-index: 3;
                 .video-container {
                     position: relative;
-                    width: 60px;
-                    min-width: 60px;
-                    height: 60px;
+                    width: 58px;
+                    min-width: 58px;
+                    height: 58px;
                     overflow: hidden;
                     .video-load {
                         visibility: hidden;
@@ -40,8 +46,8 @@
                         position: absolute;
                         top: 0;
                         #{$left}: 0;
-                        width: 60px;
-                        height: 60px;
+                        width: 58px;
+                        height: 58px;
                         z-index: 1;
                         background: url(#{$images}/aida/cover.jpg) no-repeat bottom center $aidaBg !important;
                         background-size: cover;
@@ -70,6 +76,8 @@
                 flex: auto;
                 overflow-y: auto;
                 overflow-x: hidden;
+                padding-top: 60px;
+                z-index: 1;
                 .messages {
                     height: 100%;
                     padding: 15px 0;
@@ -163,6 +171,7 @@
                 flex-direction: column;
                 overflow: hidden;
                 box-sizing: border-box;
+                z-index: 2;
                 textarea {
                     resize: none;
                     flex: auto;
