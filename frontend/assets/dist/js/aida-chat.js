@@ -20,6 +20,11 @@ class AidaChat {
     `
     this.humanAgentMessage = `${humanAgentMessage}${this.liveAgentBtn}`
     this.countFallBack = 0
+    this.notice = localStorage.getItem("aida-chat-notice")
+    if (!this.notice) {
+      this.notice = "yes"
+      localStorage.setItem("aida-chat-notice", "yes")
+    }
     this.container = document.getElementById(id)
     if (this.container) {
       this.createData()
@@ -32,31 +37,17 @@ class AidaChat {
             <div class="inner">
                 <div class="header">
                     <div class="video-container">
-                        <video src="${
-                          this.blinking
-                        }" class="video-load" controls autoplay muted loop playsinline></video>
-                        <video src="${
-                          this.bye
-                        }" class="video-load" controls autoplay muted loop playsinline></video>
-                        <video src="${
-                          this.seriously
-                        }" class="video-load" controls autoplay muted loop playsinline></video>
-                        <video src="${
-                          this.thinking
-                        }" class="video-load" controls autoplay muted loop playsinline></video>
-                        <video autoplay muted loop playsinline class="video" poster="${
-                          this.cover
-                        }" src="${this.data.video}"></video>
+                        <video src="${this.blinking}" class="video-load" controls autoplay muted loop playsinline></video>
+                        <video src="${this.bye}" class="video-load" controls autoplay muted loop playsinline></video>
+                        <video src="${this.seriously}" class="video-load" controls autoplay muted loop playsinline></video>
+                        <video src="${this.thinking}" class="video-load" controls autoplay muted loop playsinline></video>
+                        <video autoplay muted loop playsinline class="video" poster="${this.cover}" src="${this.data.video}"></video>
                     </div>
-                    <div class="name"><span>AIDA</span>${
-                      this.data.typing ? `<span class="typing"></span>` : ""
-                    }</div>
+                    <div class="name"><span>AIDA</span></div>
                 </div>
                 <div class="body"></div>
                 <div class="footer" style="--h:${this.data.inputHeight}px;">
-                    <textarea id="user-input" placeholder="Type a question">${
-                      this.data.question
-                    }</textarea>
+                    <textarea id="user-input" placeholder="Type a question">${this.data.question}</textarea>
                 </div>
             </div>
         </div>
@@ -87,6 +78,9 @@ class AidaChat {
       },
     )
     this.render()
+    if (this.notice === "yes") {
+      this.aida(this.intro.text, 0)
+    }
   }
 
   videoChange(url) {
@@ -216,7 +210,11 @@ class AidaChat {
 
   beforeSend() {
     this.client(this.data.question.trim())
+    this.aida(`<span class="typing"></span>`)
     this.container.querySelector("#user-input").value = ""
+    this.container
+      .querySelector("#user-input")
+      .setAttribute("readonly", "readonly")
     this.data.question = ""
     this.data.typing = true
     this.data.video = this.thinking
@@ -226,7 +224,7 @@ class AidaChat {
     this.data.typing = false
     this.data.video = this.blinking
     if (response.queryResult && response.queryResult.fulfillmentText) {
-      this.aida(response.queryResult.fulfillmentText)
+      this.aida(response.queryResult.fulfillmentText, this.data.messages.length - 1)
       if (
         response.queryResult.intent &&
         response.queryResult.intent.displayName
@@ -234,7 +232,7 @@ class AidaChat {
         this.resolveIntent(response.queryResult.intent.displayName)
       }
     } else {
-      this.aida(response)
+      this.aida(response, this.data.messages.length - 1)
     }
   }
 
@@ -285,12 +283,18 @@ class AidaChat {
     if (index >= 0 && this.data.messages[index]) {
       this.setMessage({ ...this.data.messages[index], text }, index)
     } else {
-      this.setMessage({
-        text: text,
-        date: new Date(),
-        user: "aida",
-      })
+      this.setMessage(
+        {
+          text: text,
+          date: new Date(),
+          user: "aida",
+        },
+        index >= 0
+          ? index
+          : this.data.messages.length,
+      )
     }
+    this.container.querySelector("#user-input").removeAttribute("readonly")
   }
   client(text) {
     text = new Option(text).innerHTML
@@ -305,6 +309,7 @@ class AidaChat {
     if (!index) {
       index = this.data.messages.length
     }
+    // console.log(message, index)
     this.data.messages[index] = message
     this.data.messages = [...this.data.messages]
   }
