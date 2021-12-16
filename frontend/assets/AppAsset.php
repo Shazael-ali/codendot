@@ -24,7 +24,7 @@ class AppAsset extends AssetBundle
         'js/tilt.jquery.min.js',
         // 'js/slick/slick.min.js',
         'js/splide/js/splide.min.js',
-        'js/aida.js',
+        // 'js/aida.js',
         'https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js',
     ];
     public $depends = [

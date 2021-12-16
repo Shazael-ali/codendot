@@ -206,15 +206,9 @@ $favPath = Url::base(true) . '/favicon';
                                 <li>
                                     <?= Html::a('Partners', ['/site/partners']) ?>
                                 </li>
-                                <?php
-                                /*
-                                ?>
                                 <li>
                                     <?= Html::a('Aida', ['/site/chat']) ?>
                                 </li>
-                                <?php
-                                */
-                                ?>
                                 <li>
                                     <?= Html::a('Contact', ['/site/contact']) ?>
                                 </li>

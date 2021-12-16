@@ -1,11 +1,11 @@
 .page-header {
-  position: relative;
-  overflow: hidden;
-  border-bottom: none !important;
-  padding: 50px 0;
-  margin: 0 !important;
+    position: relative;
+    overflow: hidden;
+    border-bottom: none !important;
+    padding: 50px 0;
+    margin: 0 !important;
 
-  &:before {
+    /*&:before {
     content: "";
     display: block;
     position: absolute;
@@ -22,140 +22,148 @@
       width: 5000px;
       height: 5000px;
     }
-  }
+  }*/
 
-  &.page-header-bg-blue {
-    background-color: $blue;
-  }
-
-  &.page-header-bg-red {
-    background-color: $red;
-  }
-
-  &.page-header-bg-green {
-    background-color: $green;
-  }
-
-  &.page-header-bg-yellow {
-    background-color: $yellow;
-  }
-
-  &.page-header-bg-white {
-    background-color: $white;
-  }
-
-  &.page-header-bg-black {
-    background-color: $black;
-  }
-
-  &.page-header-bg-lightblue {
-    background-color: $lightBlue;
-  }
-
-  &.page-header-border {
-    &:before {
-      bottom: 6px;
+    &.page-header-bg-blue {
+        background-color: $blue;
     }
 
-    &:after {
-      content: "";
-      display: block;
-      position: absolute;
-      width: 15000px;
-      height: 15000px;
-      left: 50%;
-      bottom: 0;
-      border-radius: 50%;
-      transform: translateX(-50%);
-      z-index: 1;
-
-      @include phone {
-        width: 5000px;
-        height: 5000px;
-      }
+    &.page-header-bg-red {
+        background-color: $red;
     }
 
-    &.page-header-border-blue {
-      &:after {
-        background: $blue;
-      }
+    &.page-header-bg-green {
+        background-color: $green;
     }
 
-    &.page-header-border-red {
-      &:after {
-        background: $red;
-      }
+    &.page-header-bg-yellow {
+        background-color: $yellow;
     }
 
-    &.page-header-border-green {
-      &:after {
-        background: $green;
-      }
+    &.page-header-bg-white {
+        background-color: $white;
     }
 
-    &.page-header-border-yellow {
-      &:after {
-        background: $yellow;
-      }
+    &.page-header-bg-black {
+        background-color: $black;
     }
 
-    &.page-header-border-white {
-      &:after {
-        background: $white;
-      }
+    &.page-header-bg-lightblue {
+        background-color: $lightBlue;
     }
 
-    &.page-header-border-black {
-      &:after {
-        background: $black;
-      }
+    &.page-header-border {
+        &:before {
+            bottom: 6px;
+        }
+
+        &:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 15000px;
+            height: 15000px;
+            left: 50%;
+            bottom: 0;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+
+            @include phone {
+                width: 5000px;
+                height: 5000px;
+            }
+        }
+
+        &.page-header-border-blue {
+            &:after {
+                background: $blue;
+            }
+        }
+
+        &.page-header-border-red {
+            &:after {
+                background: $red;
+            }
+        }
+
+        &.page-header-border-green {
+            &:after {
+                background: $green;
+            }
+        }
+
+        &.page-header-border-yellow {
+            &:after {
+                background: $yellow;
+            }
+        }
+
+        &.page-header-border-white {
+            &:after {
+                background: $white;
+            }
+        }
+
+        &.page-header-border-black {
+            &:after {
+                background: $black;
+            }
+        }
+
+        &.page-header-border-lightblue {
+            &:after {
+                background: $lightBlue;
+            }
+        }
     }
 
-    &.page-header-border-lightblue {
-      &:after {
-        background: $lightBlue;
-      }
+    &.page-header-bg-blue,
+    &.page-header-bg-red,
+    &.page-header-bg-yellow,
+    &.page-header-bg-black,
+    &.page-header-bg-green {
+        .title, .text {
+            color: $white !important;
+        }
     }
-  }
 
+    .container {
+        width: 50%;
+        z-index: 10;
+        position: relative;
 
-  .container {
-    width: 50%;
-    z-index: 10;
-    position: relative;
-
-    @include phone {
-      width: 100%;
+        @include phone {
+            width: 100%;
+        }
     }
-  }
 
-  .title {
-    text-align: center;
-    color: $blue;
-    text-transform: uppercase;
-    min-height: 60px;
-    line-height: 60px;
-    @include font-size(3.6);
-    position: relative;
+    .title {
+        text-align: center;
+        color: $blue;
+        text-transform: uppercase;
+        min-height: 60px;
+        line-height: 60px;
+        @include font-size(3.6);
+        position: relative;
 
-    &:before {
-      content: "";
-      display: block;
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 150px;
-      height: 1px;
-      background: $blue;
-      transform: translateX(-50%);
+        &:before {
+            content: "";
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 150px;
+            height: 1px;
+            background: $blue;
+            transform: translateX(-50%);
+        }
     }
-  }
 
-  .text {
-    text-align: center;
-    color: $black;
-    padding: 15px 0;
-    @include font-size(1.8);
-  }
-
+    .text {
+        text-align: center;
+        color: $black;
+        padding: 15px 0;
+        @include font-size(1.8);
+    }
 }
