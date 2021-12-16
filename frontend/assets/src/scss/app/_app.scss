@@ -84,6 +84,7 @@ p {
         z-index: 6;
         min-height: $header-height;
         transition: all 0.5s;
+        padding:0 50px;
 
         .logo {
             @include flexbox;
@@ -91,7 +92,7 @@ p {
             height: $header-height;
             min-height: $header-height;
             background: url("#{$images}/logo.svg") no-repeat left center;
-            background-size: 75% auto;
+            background-size: 65% auto;
             transition: all 0.25s ease-in-out;
 
             &:hover,
