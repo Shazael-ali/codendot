@@ -75,6 +75,9 @@ class AidaChat {
       },
       {
         set: (obj, prop, value) => {
+          if (prop === "messages") {
+            console.log(obj, prop, value)
+          }
           const oldValue = obj[prop]
           obj[prop] = value
           this.dataChange(prop, value, oldValue)
@@ -89,12 +92,22 @@ class AidaChat {
     this.render()
   }
 
-  dataChange(prop, value, oldValue) {}
+  videoChange(url) {
+    this.container.querySelector(".video").src = url
+  }
+
+  dataChange(prop, value, oldValue) {
+    // console.log(prop, value)
+  }
 
   inputHeightChange(value, oldValue) {
     this.container
       .querySelector(".footer")
       ?.style?.setProperty("--h", `${value}px`)
+  }
+
+  messagesChange(value, oldValue) {
+    console.log(value)
   }
 
   render() {
@@ -120,6 +133,18 @@ class AidaChat {
           return false
         }
         return true
+      })
+    }
+    // observe messages changes
+    const body = this.container.querySelector(".body")
+    if (body) {
+      const observer = new MutationObserver((mutations, observer) => {
+        body.scrollTop = body.scrollHeight
+      })
+      observer.observe(body, {
+        attributes: true,
+        childList: true,
+        subtree: true,
       })
     }
   }
@@ -210,11 +235,11 @@ class AidaChat {
         this.countFallBack++
         if (this.countFallBack >= 3) {
           this.countFallBack = 0
-          this.aida(this.humanAgentMessage, this.messages.length - 1)
+          this.aida(this.humanAgentMessage, this.data.messages.length - 1)
           this.openTawk()
         }
       } else {
-        this.aida(this.humanAgentMessage, this.messages.length - 1)
+        this.aida(this.humanAgentMessage, this.data.messages.length - 1)
         this.openTawk()
       }
     } else {
@@ -235,8 +260,9 @@ class AidaChat {
       }, 600)
     } else if (name === "Request_Live_Agent") {
       this.aida(
-        this.messages[this.messages.length - 1].text + this.liveAgentBtn,
-        this.messages.length - 1,
+        this.data.messages[this.data.messages.length - 1].text +
+          this.liveAgentBtn,
+        this.data.messages.length - 1,
       )
       this.openTawk()
     }
