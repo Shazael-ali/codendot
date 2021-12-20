@@ -14,9 +14,11 @@ use yii\helpers\Url;
 
 ?>
 <div class="intro main-section intro-section" id="intro">
-    <lottie-player
-        src="<?= Yii::$app->intro->find('url')->content['url'] ?>"
-        background="transparent" speed="1" loop autoplay></lottie-player>
+    <a href="<?= Url::to(['/site/contact']) ?>">
+        <lottie-player
+            src="<?= Yii::$app->intro->find('url')->content['url'] ?>"
+            background="transparent" speed="1" loop autoplay></lottie-player>
+    </a>
 </div>
 <?php
 $ready = <<< JS

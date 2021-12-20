@@ -79,7 +79,7 @@
   }
 }
 
-body.page-site-index:not(.header-min):not(.mobile) {
+/*body.page-site-index:not(.header-min):not(.mobile) {
   .menu {
     > li {
       > a {
@@ -99,7 +99,7 @@ body.page-site-index:not(.header-min):not(.mobile) {
       }
     }
   }
-}
+}*/
 
 @include keyframes(menuLinkHoverBefore) {
   from {

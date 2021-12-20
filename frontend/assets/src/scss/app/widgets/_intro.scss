@@ -2,10 +2,10 @@
     position: relative;
     overflow: hidden;
     @include desktop {
-        min-height: 100vh;
+        // min-height: 100vh;
     }
     @include tablet {
-        min-height: 100vh;
+        // min-height: 100vh;
     }
     > div {
         transform: none !important;
