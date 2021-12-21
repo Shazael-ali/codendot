@@ -11,13 +11,20 @@
 
 use yii\helpers\Json;
 use yii\helpers\Url;
+use common\components\MobileDetect;
+
+$detector = new MobileDetect();
+
+$url = Yii::$app->intro->find('url-desktop')->content['url'];
+if ($detector->isMobile()) {
+    $url = Yii::$app->intro->find('url-mobile')->content['url'];
+}
 
 ?>
 <div class="intro main-section intro-section" id="intro">
     <a href="<?= Url::to(['/site/contact']) ?>">
-        <lottie-player
-            src="<?= Yii::$app->intro->find('url')->content['url'] ?>"
-            background="transparent" speed="1" loop autoplay></lottie-player>
+        <lottie-player src="<?= $url ?>" background="transparent"
+            speed="1" loop autoplay></lottie-player>
     </a>
 </div>
 <?php
