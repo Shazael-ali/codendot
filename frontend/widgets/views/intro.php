@@ -12,6 +12,7 @@
 use yii\helpers\Json;
 use yii\helpers\Url;
 use common\components\MobileDetect;
+use cnd\admin\models\activerecords\Setting;
 
 $detector = new MobileDetect();
 
@@ -20,9 +21,11 @@ if ($detector->isMobile()) {
     $url = Yii::$app->intro->find('url-mobile')->content['url'];
 }
 
+$link = Setting::get('intro.url', Url::to(['/site/contact'], true));
+
 ?>
 <div class="intro main-section intro-section" id="intro">
-    <a href="<?= Url::to(['/site/contact']) ?>">
+    <a href="<?= $link ?>">
         <lottie-player src="<?= $url ?>" background="transparent"
             speed="1" loop autoplay></lottie-player>
     </a>
