@@ -18,6 +18,7 @@
             line-height: 70px;
             @include phone {
                 @include font-size(3);
+                line-height: 40px;
             }
         }
         .text {
