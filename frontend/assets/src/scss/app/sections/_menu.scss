@@ -117,18 +117,6 @@
                     z-index: 2;
                     border-radius: 50%;
                     transition: all 1s linear;
-                    /*@include inline-animation(1s, infinite, linear, 0, alternate-reverse) {
-                        from {
-                            width: 8px;
-                            height: 8px;
-                            left: 2px;
-                        }
-                        to {
-                            width: 4px;
-                            height: 4px;
-                            left: 4px;
-                        }
-                    }*/
                 }
             }
         }
