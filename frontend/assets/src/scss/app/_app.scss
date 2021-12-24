@@ -75,6 +75,19 @@ p {
 
         @include phone {
             display: block;
+            transform: translateX(0);
+
+            @include body("drawer-opened") {
+                transform: translateX(70vw);
+                @include inline-animation(0.3s, 1) {
+                    from {
+                        transform: translateX(0);
+                    }
+                    to {
+                        transform: translateX(70vw);
+                    }
+                }
+            }
         }
     }
 
@@ -84,7 +97,7 @@ p {
         z-index: 6;
         min-height: $header-height;
         transition: all 0.5s;
-        padding:0 50px;
+        padding: 0 50px;
 
         .logo {
             @include flexbox;
@@ -112,12 +125,13 @@ p {
             top: 0;
             left: 0;
             bottom: 0;
-            width: 0;
+            width: 70vw;
             background: $white;
             z-index: 200;
             box-shadow: 0px 1px 3px #00000029;
             overflow: hidden;
-            opacity: 0;
+            padding: 0;
+            transform: translateX(-70vw);
             > .container {
                 @include flexbox;
                 height: 100%;
@@ -142,6 +156,18 @@ p {
                     .col-md-2 {
                         min-height: 40px;
                         height: 40px;
+                    }
+                }
+            }
+
+            @include body("drawer-opened") {
+                transform: translateX(0);
+                @include inline-animation(0.3s, 1) {
+                    from {
+                        transform: translateX(-70vw);
+                    }
+                    to {
+                        transform: translateX(0);
                     }
                 }
             }

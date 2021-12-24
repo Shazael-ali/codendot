@@ -27,8 +27,13 @@ $(document).ready(function () {
   )
 
   $(".drawer-btn").on("click", function () {
-    let container = $(".header-wrapper")
-    let width = container.outerWidth()
+    let container = document.querySelector(".header-wrapper")
+    if (document.body.classList.contains("drawer-opened")) {
+      closeDrawer(container)
+    } else {
+      openDrawer(container)
+    }
+    /*let width = container.outerWidth()
     if (width === 0) {
       let w70 = Math.floor((70 * $(window).width()) / 100)
       container.animate({ width: w70 + "px" }, 300, () => {
@@ -41,7 +46,7 @@ $(document).ready(function () {
         container.animate({ width: 0 }, 300)
         $(this).removeClass("active")
       })
-    }
+    }*/
   })
   $(document).mouseup(function (e) {
     if ($("body").hasClass("mobile") /* || $(window).width() <= 767*/) {
@@ -164,17 +169,23 @@ function countLines(textarea) {
 
 function uuid() {
   var dt = new Date().getTime()
-  var uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (
-    c,
-  ) {
-    var r = (dt + Math.random() * 16) % 16 | 0
-    dt = Math.floor(dt / 16)
-    return (c == "x" ? r : (r & 0x3) | 0x8).toString(16)
-  })
+  var uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
+    /[xy]/g,
+    function (c) {
+      var r = (dt + Math.random() * 16) % 16 | 0
+      dt = Math.floor(dt / 16)
+      return (c == "x" ? r : (r & 0x3) | 0x8).toString(16)
+    },
+  )
   return uuid
 }
 
-function contentsByCategory(categoryId, subCategory = 0, page = 1, pageSize = 10) {
+function contentsByCategory(
+  categoryId,
+  subCategory = 0,
+  page = 1,
+  pageSize = 10,
+) {
   return new Promise((resolve, reject) => {
     $.ajax({
       url: "site/contents",
@@ -232,4 +243,11 @@ function generateItems(page, perPage, total, display = 5) {
     }
   }
   return out
+}
+
+function openDrawer(container) {
+  document.body.classList.add("drawer-opened")
+}
+function closeDrawer(container) {
+  document.body.classList.remove("drawer-opened")
 }
