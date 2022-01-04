@@ -32,7 +32,7 @@ if ($this->beginCache('clients-testimonials-' . $cid, ['dependency' => $dependen
             <div class="container">
                 <?php
                 try {
-                    echo Heading::widget(['title' => 'What Our Clients Say']);
+                    echo Heading::widget(['title' => 'What Our Clients Say', 'classes' => 'big-title']);
                 } catch (\Throwable $t) {
                 }
                 ?>

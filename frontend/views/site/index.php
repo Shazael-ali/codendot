@@ -97,11 +97,11 @@ $this->title = 'website development Lebanon,mobile apps,applications,ecommerce,c
         <div class="container form-container">
             <div class="row">
                 <div
-                    class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '3' : '2' ?>">
+                    class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '4' : '3' ?>">
                     <?= Heading::widget(['title' => 'WE Would LOVE TO HEAR FROM YOU', 'before' => 'Share your thoughts']) ?>
                 </div>
                 <div
-                    class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '9' : '10' ?> form">
+                    class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '8' : '9' ?> form">
                     <?php
                     try {
                         echo ContactUs::widget([

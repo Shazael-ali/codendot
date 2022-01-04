@@ -252,7 +252,7 @@ $favPath = Url::base(true) . '/favicon';
                                 accomplishments
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-9">
                             <?php
                             if (!empty($branches) && is_array($branches)) {
                                 ?>
@@ -311,17 +311,6 @@ $favPath = Url::base(true) . '/favicon';
                             </div>
                             <?php
                             } ?>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="https://packndot.com/" target="_blank"></a>
-                            <?= Html::a('', 'https://packndot.com/', ['class' => 'packndot-logo', 'target' => '_blank']) ?>
-                            <div class="phrase">Our Graphic Design & Branding Arm.<br>A sister company of Codendot.
-                            </div>
-                            <?= Html::a('', 'https://bitminds.co/', ['class' => 'bitminds-logo', 'target' => '_blank']) ?>
-                            <div class="phrase">Our Artificial Intelligence Partner.<br>A sister company of Codendot.
-                            </div>
-                            <?= Html::a('', 'https://foxminds.com/', ['class' => 'foxminds-logo', 'target' => '_blank']) ?>
-                            <div class="phrase">Our IT Consultants and Systems Integrator</div>
                         </div>
                     </div>
                 </div>

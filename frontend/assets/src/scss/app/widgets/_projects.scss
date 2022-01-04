@@ -14,18 +14,6 @@
     }
 
     .heading {
-        &.big-title {
-            .title {
-                text-align: left;
-                @include font-size(7);
-                letter-spacing: 0;
-                color: $blue;
-                opacity: 0.3;
-                font-weight: bold;
-                text-transform: uppercase;
-                line-height: 70px;
-            }
-        }
         @include phone {
             margin: 25px 0;
         }

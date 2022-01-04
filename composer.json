@@ -17,6 +17,11 @@
       "role": "Developer"
     }
   ],
+  "autoload": {
+    "files": [
+      "common/helpers/functions.php"
+    ]
+  },
   "require": {
     "php": ">=5.4.0",
     "cndprojects/yii2-admin": "*",
