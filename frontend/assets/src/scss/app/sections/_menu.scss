@@ -21,6 +21,9 @@
             transition: all 0.5s;
             position: relative;
             padding: 0 15px;
+            @include body("dark") {
+                color: $white;
+            }
             &:before {
                 content: "";
                 display: block;

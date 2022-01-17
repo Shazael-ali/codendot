@@ -112,6 +112,11 @@ p {
             background-size: 65% auto;
             transition: all 0.25s ease-in-out;
 
+            @include body("dark") {
+                background: url("#{$images}/logo-white.svg") no-repeat left center;
+                background-size: 65% auto;
+            }
+
             &:hover,
             &:focus,
             &:focus-within,
@@ -121,6 +126,16 @@ p {
 
             @include phone {
                 background-position: center;
+            }
+        }
+
+        .social-menu {
+            > li {
+                > a {
+                    @include body("dark") {
+                        color: $white;
+                    }
+                }
             }
         }
 
@@ -378,7 +393,7 @@ body.page-site-index {
     }
 }
 
-body.page-site-index.header-min:not(.mobile) {
+body.header-overlap.header-min:not(.mobile) {
     padding-top: 50px;
 
     .app-root {
@@ -422,7 +437,7 @@ body.page-site-index.header-min:not(.mobile) {
     }
 }
 
-body.mobile:not(.page-site-index) {
+body.mobile:not(.header-overlap) {
     .app-root {
         &:before {
             content: "";

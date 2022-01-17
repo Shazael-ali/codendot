@@ -1,0 +1,37 @@
+<?php
+
+use cnd\cms\models\activerecords\Category;
+use yii\helpers\Html;
+use yii\web\View;
+
+assert($this instanceof View);
+assert($category instanceof Category);
+
+$this->params['bodyClass'] = 'header-overlap dark';
+
+?>
+<div class="careers">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="inner">
+                    <div class="name"><?= $category->name ?></div>
+                    <ul class="items">
+                        <?php
+                        foreach ($models as $model) {
+                        ?>
+                            <li>
+                                <?= $model->url($model->title) ?>
+                            </li>
+                        <?php
+                        }
+                        ?>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="image"></div>
+            </div>
+        </div>
+    </div>
+</div>
