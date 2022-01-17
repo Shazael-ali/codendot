@@ -13,3 +13,5 @@ php -d memory_limit=-1 composer update -vvv --profile --ignore-platform-reqs --p
 php -d memory_limit=-1 /opt/cpanel/composer/bin/composer update -vvv --profile --ignore-platform-reqs --prefer-dist
 
 php yii cache/flush-all
+
+composer update --ignore-platform-reqs

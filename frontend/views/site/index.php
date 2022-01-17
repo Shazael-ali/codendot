@@ -15,6 +15,8 @@ use yii\helpers\Html;
 
 $this->title = 'website development Lebanon,mobile apps,applications,ecommerce,chatbot';
 
+$this->params['bodyClass'] = 'header-overlap';
+
 ?>
 <div class="page-home">
     <?php
@@ -96,12 +98,10 @@ $this->title = 'website development Lebanon,mobile apps,applications,ecommerce,c
         ?>
         <div class="container form-container">
             <div class="row">
-                <div
-                    class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '4' : '3' ?>">
+                <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '4' : '3' ?>">
                     <?= Heading::widget(['title' => 'WE Would LOVE TO HEAR FROM YOU', 'before' => 'Share your thoughts']) ?>
                 </div>
-                <div
-                    class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '8' : '9' ?> form">
+                <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '8' : '9' ?> form">
                     <?php
                     try {
                         echo ContactUs::widget([

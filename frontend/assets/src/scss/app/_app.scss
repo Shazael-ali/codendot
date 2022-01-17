@@ -261,7 +261,7 @@ p {
     }
 }
 
-body.page-site-index:not(.header-min):not(.mobile) {
+body.header-overlap:not(.header-min):not(.mobile) {
     .header-wrapper {
         position: absolute;
         top: 0;

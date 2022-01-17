@@ -61,6 +61,10 @@ return [
                     'title' => 'Project',
                     'path' => '@common/templates/project.php',
                 ],
+                'career' => [
+                    'title' => 'Career',
+                    'path' => '@common/templates/career.php',
+                ],
 
                 'article' => false,
                 'news' => false,
@@ -180,15 +184,14 @@ return [
             ],
             'template' => function ($content, $notification, $notificationUser) {
                 ob_start(); ?>
-<div
-    class="notification-box notification-box-<?= strtolower($notificationUser->status_label) ?>">
-    <div class="notification-header">
-        <span class="date"><?= date('l, d F, Y @H:i', strtotime($notificationUser->date)) ?></span>
+    <div class="notification-box notification-box-<?= strtolower($notificationUser->status_label) ?>">
+        <div class="notification-header">
+            <span class="date"><?= date('l, d F, Y @H:i', strtotime($notificationUser->date)) ?></span>
+        </div>
+        <div class="notification-body">
+            <?= $content ?>
+        </div>
     </div>
-    <div class="notification-body">
-        <?= $content ?>
-    </div>
-</div>
 <?php
                 return ob_get_clean();
             },
