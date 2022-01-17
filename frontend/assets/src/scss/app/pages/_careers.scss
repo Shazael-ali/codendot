@@ -22,24 +22,25 @@
                 display: flex;
                 flex-direction: row;
                 align-items: center;
-                border-bottom: 1px solid lighten($blue, 25%);
-                min-height: 80px;
+                border-bottom: 1px solid lighten($blue, 15%);
+                min-height: 100px;
                 width: 100%;
                 min-width: 100%;
+                user-select: none;
                 &:before {
                     counter-increment: careers;
                     content: counter(careers, decimal-leading-zero);
-                    color: lighten($blue, 25%);
+                    color: lighten($blue, 15%);
                     display: flex;
                     flex-direction: row;
                     justify-content: center;
                     align-items: center;
                     height: 100%;
                     min-height: 100%;
-                    min-width: 50px;
+                    padding-right: 15px;
                     @include font-size(2);
                 }
-                > a {
+                > .title {
                     text-decoration: none;
                     color: $white;
                     @include font-size(3);
@@ -50,7 +51,59 @@
                     justify-content: center;
                     font-weight: 500;
                 }
+                > a {
+                    text-decoration: none;
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                    align-items: center;
+                    margin-left: auto;
+                    color: $white;
+                    @include font-size(1.6);
+                    font-weight: 500;
+                    border: 1px solid $white;
+                    padding: 7px 20px;
+                    border-radius: 20px;
+                    text-transform: uppercase;
+                    transition: all 0.25s ease;
+                    &:hover {
+                        background: $white;
+                        color: $blue;
+                    }
+                }
             }
+        }
+    }
+    .image {
+        height: 100%;
+
+        position: relative;
+        &:before,
+        &:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            top: 5%;
+            left: 5%;
+            border-radius: 50%;
+            background: rgba(lighten($blue, 15%), 0.3);
+            z-index: 0;
+        }
+        &:after {
+            top: 15%;
+            left: 15%;
+        }
+        .seat {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("#{$images}/seat.svg") no-repeat center;
+            background-size: auto 90%;
+            z-index: 1;
         }
     }
 }

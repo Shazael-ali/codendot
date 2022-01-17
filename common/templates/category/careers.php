@@ -21,7 +21,8 @@ $this->params['bodyClass'] = 'header-overlap dark';
                         foreach ($models as $model) {
                         ?>
                             <li>
-                                <?= $model->url($model->title) ?>
+                                <div class="title"><?= $model->title ?></div>
+                                <?= $model->url('Apply') ?>
                             </li>
                         <?php
                         }
@@ -30,7 +31,9 @@ $this->params['bodyClass'] = 'header-overlap dark';
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="image"></div>
+                <div class="image">
+                    <div class="seat"></div>
+                </div>
             </div>
         </div>
     </div>
