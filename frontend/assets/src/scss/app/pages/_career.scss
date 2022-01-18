@@ -1,0 +1,58 @@
+.career {
+    position: relative;
+    background: $white;
+    .blue-heading {
+        overflow: hidden;
+        background: $blue;
+        .title {
+            margin: 0;
+            @include font-size(8);
+            text-transform: uppercase;
+            color: $white;
+            user-select: none;
+            font-weight: 900;
+            font-family: "Poppins", sans-serif;
+            padding: 200px 0 100px;
+        }
+        .image {
+            height: 100%;
+            min-height: 384px;
+            padding: 80px 0 0;
+            position: relative;
+            &:before,
+            &:after {
+                content: "";
+                display: block;
+                position: absolute;
+                width: 600px;
+                height: 600px;
+                top: 80px;
+                left: 0;
+                border-radius: 50%;
+                background: rgba(#1d81ca, 0.5);
+                z-index: 0;
+                mix-blend-mode: screen;
+            }
+            &:after {
+                top: calc(80px + 15%);
+                left: 6%;
+            }
+            .laptop {
+                position: absolute;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: url("#{$images}/laptop.svg") no-repeat center;
+                background-size: 453px 384px;
+                z-index: 1;
+                mix-blend-mode: multiply;
+            }
+        }
+    }
+
+    .content {
+        padding: 50px 0;
+        position: relative;
+    }
+}
