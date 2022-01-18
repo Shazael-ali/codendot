@@ -54,5 +54,28 @@
     .content {
         padding: 50px 0;
         position: relative;
+        .html{
+            padding-right: 80px;
+        }
+        .list {
+            position: relative;
+            margin-top: 25px;
+            .item {
+                position: relative;
+                border-bottom: 1px solid $dark;
+                padding:0 0 15px;
+                .name {
+                    @include font-size(1.5);
+                    font-weight: bold;
+                    color: $black;
+                    padding:0 0 7px;
+                }
+                .value {
+                    @include font-size(1.5);
+                    font-weight: 400;
+                    color: $black;
+                }
+            }
+        }
     }
 }

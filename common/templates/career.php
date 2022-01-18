@@ -30,12 +30,44 @@ $this->params['bodyClass'] = 'header-overlap dark';
     <div class="content">
         <div class="container">
             <div class="row">
-                <div class="col-md-8">
+                <div class="col-md-9">
                     <div class="html">
                         <?= $content->html ?>
                     </div>
                 </div>
-                <div class="col-md-4"></div>
+                <div class="col-md-3">
+                    <div class="list">
+                        <?php
+                        $openTill = $content->attr('OpenTill');
+                        if ($openTill) {
+                        ?>
+                            <dl class="item">
+                                <dt class="name">Open Till</dt>
+                                <dd class="value"><?= date('d.M.Y', strtotime($openTill)) ?></dd>
+                            </dl>
+                        <?php
+                        }
+                        $jobType = $content->attr('JobType');
+                        if ($jobType) {
+                        ?>
+                            <dl class="item">
+                                <dt class="name">Job Type</dt>
+                                <dd class="value"><?= $jobType ?></dd>
+                            </dl>
+                        <?php
+                        }
+                        $location = $content->attr('Location');
+                        if ($location) {
+                        ?>
+                            <dl class="item">
+                                <dt class="name">Location</dt>
+                                <dd class="value"><?= $location ?></dd>
+                            </dl>
+                        <?php
+                        }
+                        ?>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
