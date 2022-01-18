@@ -21,7 +21,7 @@
             transition: all 0.5s;
             position: relative;
             padding: 0 15px;
-            @include body("dark") {
+            @include body("dark:not(.header-min)") {
                 color: $white;
             }
             &:before {

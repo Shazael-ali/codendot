@@ -112,7 +112,7 @@ p {
             background-size: 65% auto;
             transition: all 0.25s ease-in-out;
 
-            @include body("dark") {
+            @include body("dark:not(.header-min)") {
                 background: url("#{$images}/logo-white.svg") no-repeat left center;
                 background-size: 65% auto;
             }
@@ -132,7 +132,7 @@ p {
         .social-menu {
             > li {
                 > a {
-                    @include body("dark") {
+                    @include body("dark:not(.header-min)") {
                         color: $white;
                     }
                 }
