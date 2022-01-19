@@ -26,6 +26,8 @@ $maps = [];
         </div>
     </div>
     <?= $form->field($model, 'body')->textarea(['placeholder' => $model->getAttributeLabel('body') . '*']) ?>
+    <?= $form->field($model, 'cv')->fileInput(['placeholder' => $model->getAttributeLabel('cv') . '*']) ?>
+    <?= $form->field($model, 'linkedin')->textInput(['placeholder' => $model->getAttributeLabel('linkedin') . '*']) ?>
     <?= $form->field($model, 'verifyCode')->widget(Captcha::className(), [
         'template' => '<div class="row"><div class="col-xs-6 col-lg-9">{input}</div><div class="col-xs-6 col-lg-3">{image}</div></div>',
         'imageOptions' => [
@@ -39,8 +41,6 @@ $maps = [];
             'placeholder' => 'Captcha*',
         ],
     ]) ?>
-    <?= $form->field($model, 'cv')->fileInput(['placeholder' => $model->getAttributeLabel('cv') . '*']) ?>
-    <?= $form->field($model, 'linkedin')->textInput(['placeholder' => $model->getAttributeLabel('linkedin') . '*']) ?>
     <div class="form-group btn-area">
         <div class="text-left">
             <?= Html::submitButton('Send', ['class' => 'btn btn-primary', 'name' => 'contact-button']) ?>
