@@ -4,6 +4,7 @@ namespace frontend\models;
 
 use Yii;
 use yii\base\Model;
+use yii\helpers\Inflector;
 
 /**
  * ContactForm is the model behind the contact form.
@@ -17,6 +18,14 @@ class CareerForm extends Model
     public $cv;
     public $linkedin;
     public $verifyCode;
+
+    protected $time = null;
+
+    public function init()
+    {
+        parent::init();
+        $this->time = date('H-i-s');
+    }
 
 
     /**
@@ -51,14 +60,23 @@ class CareerForm extends Model
         ];
     }
 
+    public function getFileName()
+    {
+        return Inflector::slug($this->name) . '-CV.' . $this->time . '.' . $this->cv->extension;
+    }
+
+    public function getPath()
+    {
+        $dir = Yii::getAlias('@webroot/uploads/cv/' . date('Y-m-d'));
+        if (!is_dir($dir)) {
+            mkdir($dir, 0777);
+        }
+        return $dir . DIRECTORY_SEPARATOR . $this->getFileName();
+    }
+
     public function upload()
     {
-        if ($this->validate()) {
-            $this->cv->saveAs('uploads/' . $this->cv->baseName . '.' . time() . '.' . $this->cv->extension);
-            return true;
-        } else {
-            return false;
-        }
+        return $this->cv->saveAs($this->getPath());
     }
 
     /**
@@ -69,11 +87,12 @@ class CareerForm extends Model
      */
     public function sendEmail($email)
     {
-        return Yii::$app->mailer->compose('@common/mail/career.php', ['model' => $this])
+        $message = Yii::$app->mailer->compose('@common/mail/career.php', ['model' => $this])
             ->setTo($email)
             ->setFrom([Yii::$app->params['senderEmail'] => Yii::$app->params['senderName']])
             ->setReplyTo([$this->email => $this->name])
-            ->setSubject('Message from ' . $this->name)
-            ->send();
+            ->setSubject('Message from ' . $this->name);
+        $message->attach($this->getPath(), ['fileName' => $this->getFileName()]);
+        return $message->send();
     }
 }
