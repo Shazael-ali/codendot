@@ -23,6 +23,9 @@
             padding: 0 15px;
             @include body("dark:not(.header-min)") {
                 color: $white;
+                @include phone {
+                    color: $black;
+                }
             }
             &:before {
                 content: "";
