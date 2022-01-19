@@ -4,6 +4,10 @@
     .blue-heading {
         overflow: hidden;
         background: $blue;
+        padding-top: 100px;
+        @include body("header-min") {
+            padding-top: 80px;
+        }
         .title {
             margin: 0;
             @include font-size(8);
@@ -12,12 +16,16 @@
             user-select: none;
             font-weight: 900;
             font-family: "Poppins", sans-serif;
-            padding: 200px 0 100px;
+            min-height: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
         }
         .image {
             height: 100%;
-            min-height: 384px;
-            padding: 80px 0 0;
+            min-height: 330px;
             position: relative;
             &:before,
             &:after {
@@ -26,7 +34,7 @@
                 position: absolute;
                 width: 600px;
                 height: 600px;
-                top: 80px;
+                top: 0;
                 left: 0;
                 border-radius: 50%;
                 background: rgba(#1d81ca, 0.5);
@@ -34,16 +42,16 @@
                 mix-blend-mode: screen;
             }
             &:after {
-                top: calc(80px + 15%);
+                top: 15%;
                 left: 6%;
             }
             .laptop {
                 position: absolute;
-                top: 90px;
+                top: 0;
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: url("#{$images}/laptop.svg") no-repeat center;
+                background: url("#{$images}/laptop.svg") no-repeat top 20px center;
                 background-size: 453px 384px;
                 z-index: 1;
                 mix-blend-mode: multiply;
@@ -54,7 +62,7 @@
     .content {
         padding: 50px 0;
         position: relative;
-        .html{
+        .html {
             padding-right: 80px;
         }
         .list {
@@ -62,18 +70,47 @@
             margin-top: 25px;
             .item {
                 position: relative;
-                border-bottom: 1px solid $dark;
-                padding:0 0 15px;
+                border-bottom: 1px solid #707070;
+                padding: 0 0 15px;
                 .name {
                     @include font-size(1.5);
                     font-weight: bold;
                     color: $black;
-                    padding:0 0 7px;
+                    padding: 0 0 7px;
+                    user-select: none;
                 }
                 .value {
                     @include font-size(1.5);
                     font-weight: 400;
                     color: $black;
+                }
+                &.button {
+                    .name {
+                        @include font-size(2.2);
+                        font-weight: bold;
+                        color: $blue;
+                    }
+                    .value {
+                        a {
+                            display: flex;
+                            flex-direction: row;
+                            justify-content: center;
+                            align-items: center;
+                            text-decoration: none;
+                            height: 66px;
+                            background: $blue;
+                            color: $white;
+                            @include font-size(2.2);
+                            font-weight: bold;
+                            text-transform: uppercase;
+                            position: relative;
+                            margin-bottom: 15px;
+                            transition: all 0.25s ease;
+                            &:hover {
+                                background: #1d81ca;
+                            }
+                        }
+                    }
                 }
             }
         }

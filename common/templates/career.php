@@ -3,6 +3,7 @@
 use cnd\cms\models\activerecords\Content;
 use yii\web\View;
 use frontend\assets\BowerAsset;
+use yii\helpers\Url;
 
 assert($this instanceof View);
 assert($content instanceof Content);
@@ -43,7 +44,7 @@ $this->params['bodyClass'] = 'header-overlap dark';
                         ?>
                             <dl class="item">
                                 <dt class="name">Open Till</dt>
-                                <dd class="value"><?= date('d.M.Y', strtotime($openTill)) ?></dd>
+                                <dd class="value"><?= date('d . M . Y', strtotime($openTill)) ?></dd>
                             </dl>
                         <?php
                         }
@@ -66,6 +67,12 @@ $this->params['bodyClass'] = 'header-overlap dark';
                         <?php
                         }
                         ?>
+                        <dl class="item button">
+                            <dt class="name">Think you’re a good candidate for this position?</dt>
+                            <dd class="value">
+                                <a href="<?= Url::current(['#' => 'form']) ?>">Apply Now</a>
+                            </dd>
+                        </dl>
                     </div>
                 </div>
             </div>
