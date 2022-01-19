@@ -13,6 +13,8 @@ $maps = [];
         'action' => ['/site/career'],
         'options' => ['enctype' => 'multipart/form-data']
     ]);
+    echo $form->field($model, 'careerId')->hiddenInput()->label(false);
+    echo $form->field($model, 'careerTitle')->hiddenInput()->label(false);
     ?>
     <div class="row">
         <div class="col-md-4">

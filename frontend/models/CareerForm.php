@@ -11,6 +11,10 @@ use yii\helpers\Inflector;
  */
 class CareerForm extends Model
 {
+
+    public $careerTitle;
+
+    public $careerId;
     public $name;
     public $email;
     public $phone;
@@ -34,6 +38,7 @@ class CareerForm extends Model
     public function rules()
     {
         return [
+            [['careerTitle', 'careerId'], 'safe'],
             // name, email, subject and body are required
             [['name', 'email', 'phone', 'body', 'cv', 'linkedin'], 'required'],
             // email has to be a valid email address
@@ -91,7 +96,7 @@ class CareerForm extends Model
             ->setTo($email)
             ->setFrom([Yii::$app->params['senderEmail'] => Yii::$app->params['senderName']])
             ->setReplyTo([$this->email => $this->name])
-            ->setSubject('Message from ' . $this->name);
+            ->setSubject('Career / ' . $this->careerTitle . ' / ' . $this->name);
         $message->attach($this->getPath(), ['fileName' => $this->getFileName()]);
         return $message->send();
     }

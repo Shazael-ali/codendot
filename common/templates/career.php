@@ -88,10 +88,12 @@ $this->params['bodyClass'] = 'header-overlap dark';
                 </div>
                 <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '8' : '9' ?> form">
                     <?php
-                    try {
-                        echo CareerForm::widget();
-                    } catch (Throwable $t) {
-                    }
+                    //try {
+                    echo CareerForm::widget([
+                        'model' => $content,
+                    ]);
+                    //} catch (Throwable $t) {
+                    //}
                     ?>
                 </div>
             </div>

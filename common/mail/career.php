@@ -1,5 +1,9 @@
 <table style="width: 100%;">
     <tr>
+        <th style="text-align:left;color:#008ecd;max-width: 150px;">Career [#<?= $model->careerId ?>]</th>
+        <td style="text-align:left;color:#222;"><?= $model->careerTitle ?></td>
+    </tr>
+    <tr>
         <th style="text-align:left;color:#008ecd;max-width: 150px;">Name</th>
         <td style="text-align:left;color:#222;"><?= $model->name ?></td>
     </tr>

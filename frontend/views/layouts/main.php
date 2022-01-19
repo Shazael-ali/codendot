@@ -102,15 +102,6 @@ Yii::$app->view->on(View::EVENT_BEGIN_BODY, function ($event) {
     echo ob_get_clean();
 });
 
-$menuItems = [
-    ['label' => Yii::t('app', 'Home'), 'url' => Yii::$app->homeUrl, 'linkOptions' => ['class' => 'scroll-link']],
-    ['label' => Yii::t('app', 'About'), 'url' => Yii::$app->homeUrl . '#about-us', 'linkOptions' => ['class' => 'scroll-link']],
-    ['label' => Yii::t('app', 'Services'), 'url' => Yii::$app->homeUrl . '#services', 'linkOptions' => ['class' => 'scroll-link']],
-    ['label' => Yii::t('app', 'Portfolio'), 'url' => Yii::$app->homeUrl . '#portfolio', 'linkOptions' => ['class' => 'scroll-link']],
-    ['label' => Yii::t('app', 'Team'), 'url' => Yii::$app->homeUrl . '#team-parallax', 'linkOptions' => ['class' => 'scroll-link']],
-    ['label' => Yii::t('app', 'Contact'), 'url' => ['/site/contact']],
-];
-
 $favPath = Url::base(true) . '/favicon';
 ?>
 <?php $this->beginPage() ?>
@@ -197,6 +188,9 @@ $favPath = Url::base(true) . '/favicon';
                             </li>
                             <li>
                                 <?= Html::a('Partners', ['/site/partners']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('Careers', ['/cms/category/index', 'id' => Setting::get('cms.category.careers')]) ?>
                             </li>
                             <li>
                                 <?= Html::a('Aida', ['/site/chat']) ?>
