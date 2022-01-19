@@ -1,0 +1,29 @@
+.flashes {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 99;
+    user-select: none;
+    .flash {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        min-height: 60px;
+        color: $white;
+        &-success {
+            background: $green;
+        }
+        &-error {
+            background: $red;
+        }
+        &-warning {
+            background: $yellow;
+        }
+        &-info {
+            background: $blue;
+        }
+    }
+}

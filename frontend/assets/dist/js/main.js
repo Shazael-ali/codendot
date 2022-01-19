@@ -101,6 +101,7 @@ $(document).ready(function () {
   $(".projects .categories-filter li:first a").trigger("click")*/
 
   filesInputs()
+  flashes()
 })
 
 function isMobile() {
@@ -273,4 +274,13 @@ function inputFile(wrapper) {
       }
     })
   }
+}
+
+function flashes() {
+  const list = document.querySelectorAll(".flashes .flash")
+  list.forEach((item) => {
+    setTimeout(() => {
+      item.remove()
+    }, 6000)
+  })
 }

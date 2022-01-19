@@ -11,6 +11,7 @@ use yii\helpers\Html;
 use yii\bootstrap\Nav;
 use frontend\assets\AppAsset;
 use frontend\assets\FontAwesomeAsset;
+use frontend\widgets\Flashes;
 use yii\helpers\Url;
 use yii\web\Response;
 use yii\web\View;
@@ -339,6 +340,12 @@ $favPath = Url::base(true) . '/favicon';
         ?>
         <?= $tawk ?>
     </main>
+    <?php
+    try {
+        echo Flashes::widget();
+    } catch (Throwable $t) {
+    }
+    ?>
     <?php $this->endBody() ?>
 </body>
 
