@@ -1,17 +1,20 @@
 <?php
+
 use yii\helpers\Html;
 
 /* @var $this \yii\web\View view component instance */
 /* @var $message \yii\mail\MessageInterface the message being composed */
 /* @var $content string main view render result */
 
-$logo = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/logo.png');
+// $logo = Yii::$app->helper->getAssetUrl('@frontend/assets/dist/images/logo.png');
+$logo = Yii::getAlias('@frontend/web/images/logo.png');
 
 $cid = $message->embed($logo);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
+
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=<?= Yii::$app->charset ?>" />
     <title><?= Html::encode($this->title) ?></title>
@@ -39,7 +42,6 @@ $cid = $message->embed($logo);
 
     <!-- CSS Reset : BEGIN -->
     <style>
-
         /* What it does: Remove spaces around the email design added by some email clients. */
         /* Beware: It can remove the padding / margin and add a background color to the compose a reply window. */
         html,
@@ -50,9 +52,17 @@ $cid = $message->embed($logo);
             width: 100% !important;
         }
 
-        .text-left{text-align:left;}
-        .text-right{text-align:right;}
-        .text-center{text-align:center;}
+        .text-left {
+            text-align: left;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
 
         /* What it does: Stops email clients resizing small text. */
         * {
@@ -72,7 +82,10 @@ $cid = $message->embed($logo);
             mso-table-rspace: 0pt !important;
         }
 
-        td,th{padding:5px;}
+        td,
+        th {
+            padding: 5px;
+        }
 
         /* What it does: Fixes webkit padding issue. Fix for Yahoo mail table alignment bug. Applies table-layout to the first 2 tables then removes for anything nested deeper. */
         table {
@@ -81,6 +94,7 @@ $cid = $message->embed($logo);
             table-layout: fixed !important;
             margin: 0 auto !important;
         }
+
         table table table {
             table-layout: auto;
         }
@@ -92,11 +106,12 @@ $cid = $message->embed($logo);
 
         /* What it does: Uses a better rendering method when resizing images in IE. */
         img {
-            -ms-interpolation-mode:bicubic;
+            -ms-interpolation-mode: bicubic;
         }
 
         /* What it does: A work-around for email clients meddling in triggered links. */
-        *[x-apple-data-detectors],  /* iOS */
+        *[x-apple-data-detectors],
+        /* iOS */
         .unstyle-auto-detected-links *,
         .aBn {
             border-bottom: 0 !important;
@@ -114,8 +129,9 @@ $cid = $message->embed($logo);
             display: none !important;
             opacity: 0.01 !important;
         }
+
         /* If the above doesn't work, add a .g-img class to any image in question. */
-        img.g-img + div {
+        img.g-img+div {
             display: none !important;
         }
 
@@ -128,19 +144,20 @@ $cid = $message->embed($logo);
                 min-width: 320px !important;
             }
         }
+
         /* iPhone 6, 6S, 7, 8, and X */
         @media only screen and (min-device-width: 375px) and (max-device-width: 413px) {
             .email-container {
                 min-width: 375px !important;
             }
         }
+
         /* iPhone 6+, 7+, and 8+ */
         @media only screen and (min-device-width: 414px) {
             .email-container {
                 min-width: 414px !important;
             }
         }
-
     </style>
     <!-- CSS Reset : END -->
     <!-- Reset list spacing because Outlook ignores much of our inline CSS. -->
@@ -164,12 +181,12 @@ $cid = $message->embed($logo);
 
     <!-- Progressive Enhancements : BEGIN -->
     <style>
-
         /* What it does: Hover styles for buttons */
         .button-td,
         .button-a {
             transition: all 100ms ease-in;
         }
+
         .button-td-primary:hover,
         .button-a-primary:hover {
             background: #555555 !important;
@@ -200,6 +217,7 @@ $cid = $message->embed($logo);
                 max-width: 100% !important;
                 direction: ltr !important;
             }
+
             /* And center justify these ones. */
             .stack-column-center {
                 text-align: center !important;
@@ -213,6 +231,7 @@ $cid = $message->embed($logo);
                 margin-right: auto !important;
                 float: none !important;
             }
+
             table.center-on-narrow {
                 display: inline-block !important;
             }
@@ -222,7 +241,6 @@ $cid = $message->embed($logo);
                 font-size: 17px !important;
             }
         }
-
     </style>
     <!-- Progressive Enhancements : END -->
 
@@ -236,26 +254,28 @@ $cid = $message->embed($logo);
     </xml>
     <![endif]-->
 </head>
+
 <body style="background:#fff;">
-<?php $this->beginBody() ?>
-<table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 0 auto;background:#fff;" class="email-container">
-    <tr>
-        <td style="padding: 50px 0; text-align: center;background:#fff;">
-            <img src="<?= $cid ?>" width="524" height="140" alt="alt_text" border="0" style="height: auto; font-family: sans-serif; font-size: 15px; line-height: 15px; color: #555555;">
-        </td>
-    </tr>
-    <tr>
-        <td style="color:#222;">
-            <?= $content ?>
-        </td>
-    </tr>
-    <tr>
-        <td style="padding: 20px 0; text-align: center;background:#fff;color:#222;">
-            &copy; The Consultant <?= date('Y') ?>, All rights reserved.
-        </td>
-    </tr>
-</table>
-<?php $this->endBody() ?>
+    <?php $this->beginBody() ?>
+    <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 0 auto;background:#fff;" class="email-container">
+        <tr>
+            <td style="padding: 50px 0; text-align: center;background:#fff;">
+                <img src="<?= $cid ?>" width="524" height="140" alt="alt_text" border="0" style="height: auto; font-family: sans-serif; font-size: 15px; line-height: 15px; color: #555555;">
+            </td>
+        </tr>
+        <tr>
+            <td style="color:#222;">
+                <?= $content ?>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 20px 0; text-align: center;background:#fff;color:#222;">
+                &copy; Codendot <?= date('Y') ?>, All rights reserved.
+            </td>
+        </tr>
+    </table>
+    <?php $this->endBody() ?>
 </body>
+
 </html>
 <?php $this->endPage() ?>

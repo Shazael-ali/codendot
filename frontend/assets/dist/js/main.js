@@ -99,6 +99,8 @@ $(document).ready(function () {
       })
   })
   $(".projects .categories-filter li:first a").trigger("click")*/
+
+  filesInputs()
 })
 
 function isMobile() {
@@ -250,4 +252,25 @@ function openDrawer(container) {
 }
 function closeDrawer(container) {
   document.body.classList.remove("drawer-opened")
+}
+
+function filesInputs() {
+  const wrappers = document.querySelectorAll(".file-input-wrapper")
+  wrappers.forEach((wrapper) => {
+    inputFile(wrapper)
+  })
+}
+function inputFile(wrapper) {
+  const input = wrapper.querySelector("input[type=file]")
+  if (input) {
+    const placeholder = wrapper.dataset.placeholder
+    input.addEventListener("input", (e) => {
+      const file = e.target.files[0] ?? null
+      if (file) {
+        wrapper.dataset.placeholder = file.name
+      } else {
+        wrapper.dataset.placeholder = placeholder
+      }
+    })
+  }
 }

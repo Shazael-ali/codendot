@@ -26,9 +26,19 @@ $maps = [];
         </div>
     </div>
     <?= $form->field($model, 'body')->textarea(['placeholder' => $model->getAttributeLabel('body') . '*']) ?>
-    <?= $form->field($model, 'cv')->fileInput(['placeholder' => $model->getAttributeLabel('cv') . '*']) ?>
+    <?php
+    $cvLabel = $model->getAttributeLabel('cv');
+    ?>
+    <?= $form->field($model, 'cv', [
+        'template' => <<< HTML
+        <label class="file-input-wrapper" data-placeholder="{$cvLabel}*">
+            {input}<span class="icon mdi mdi-attachment"></span>
+        </label>
+        {error}{hint}
+        HTML,
+    ])->fileInput(['accept' => '.pdf'])->label(false) ?>
     <?= $form->field($model, 'linkedin')->textInput(['placeholder' => $model->getAttributeLabel('linkedin') . '*']) ?>
-    <?= $form->field($model, 'verifyCode')->widget(Captcha::className(), [
+    <?= $form->field($model, 'verifyCode')->widget(Captcha::class, [
         'template' => '<div class="row"><div class="col-xs-6 col-lg-9">{input}</div><div class="col-xs-6 col-lg-3">{image}</div></div>',
         'imageOptions' => [
             'style' => 'position:relative;display:block;margin:0 auto;',
@@ -48,3 +58,4 @@ $maps = [];
     </div>
     <?php ActiveForm::end(); ?>
 </div>
+<?php
