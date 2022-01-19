@@ -80,20 +80,20 @@ $this->params['bodyClass'] = 'header-overlap dark';
             </div>
         </div>
     </div>
-</div>
-<div class="career-section main-section" id="career-form">
-    <div class="container form-container">
-        <div class="row">
-            <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '4' : '3' ?>">
-                <?= Heading::widget(['title' => 'APPLY FOR THE POSITION NOW', 'before' => 'Join Our Team']) ?>
-            </div>
-            <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '8' : '9' ?> form">
-                <?php
-                try {
-                    echo CareerForm::widget();
-                } catch (Throwable $t) {
-                }
-                ?>
+    <div class="career-section main-section" id="career-form">
+        <div class="container form-container">
+            <div class="row">
+                <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '4' : '3' ?>">
+                    <?= Heading::widget(['title' => 'APPLY FOR THE POSITION NOW', 'before' => 'Join Our Team']) ?>
+                </div>
+                <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '8' : '9' ?> form">
+                    <?php
+                    try {
+                        echo CareerForm::widget();
+                    } catch (Throwable $t) {
+                    }
+                    ?>
+                </div>
             </div>
         </div>
     </div>

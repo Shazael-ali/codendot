@@ -115,4 +115,19 @@
             }
         }
     }
+    .career-section {
+        .heading {
+            .before {
+                font-family: "Poppins", sans-serif;
+                @include font-size(2);
+                font-weight: normal;
+            }
+            .title {
+                 @include font-size(4);
+                font-weight: bold;
+                text-transform: uppercase;
+                line-height: 53px;
+            }
+        }
+    }
 }
