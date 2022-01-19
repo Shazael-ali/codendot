@@ -4,6 +4,7 @@ namespace frontend\controllers;
 
 use cnd\cms\models\activerecords\Category;
 use cnd\cms\models\activerecords\Content;
+use frontend\models\CareerForm;
 use Yii;
 use yii\helpers\Json;
 use yii\web\Controller;
@@ -16,6 +17,7 @@ use Google\Cloud\Dialogflow\V2\TextInput;
 use yii\db\Expression;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
+use yii\web\UploadedFile;
 
 /**
  * Site controller
@@ -188,5 +190,21 @@ SQL;
     public function actionChat()
     {
         return $this->render('chat');
+    }
+
+    public function actionCareer()
+    {
+        $model = new CareerForm();
+        if ($model->load(Yii::$app->request->post())) {
+            $model->cv = UploadedFile::getInstance($model, 'cv');
+            if ($model->validate() && $model->upload()) {
+                if ($model->sendEmail(Yii::$app->params['adminEmail'])) {
+                    Yii::$app->session->setFlash('success', 'Thank you. We will respond to you as soon as possible.');
+                } else {
+                    Yii::$app->session->setFlash('error', 'There was an error sending your message.');
+                }
+            }
+        }
+        return $this->redirect(Yii::$app->request->referrer);
     }
 }

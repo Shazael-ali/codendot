@@ -3,6 +3,8 @@
 use cnd\cms\models\activerecords\Content;
 use yii\web\View;
 use frontend\assets\BowerAsset;
+use frontend\widgets\CareerForm;
+use frontend\widgets\Heading;
 use yii\helpers\Url;
 
 assert($this instanceof View);
@@ -70,11 +72,28 @@ $this->params['bodyClass'] = 'header-overlap dark';
                         <dl class="item button">
                             <dt class="name">Think you’re a good candidate for this position?</dt>
                             <dd class="value">
-                                <a href="<?= Url::current(['#' => 'form']) ?>">Apply Now</a>
+                                <a href="<?= Url::current(['#' => 'career-form']) ?>">Apply Now</a>
                             </dd>
                         </dl>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="career-section main-section" id="career-form">
+    <div class="container form-container">
+        <div class="row">
+            <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '4' : '3' ?>">
+                <?= Heading::widget(['title' => 'APPLY FOR THE POSITION NOW', 'before' => 'Join Our Team']) ?>
+            </div>
+            <div class="col-md-<?= Yii::$app->mobileDetect->isTablet() ? '8' : '9' ?> form">
+                <?php
+                try {
+                    echo CareerForm::widget();
+                } catch (Throwable $t) {
+                }
+                ?>
             </div>
         </div>
     </div>
