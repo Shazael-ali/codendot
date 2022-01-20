@@ -15,7 +15,7 @@ BowerAsset::register($this);
 $this->params['bodyClass'] = 'header-overlap dark';
 
 ?>
-<div class="career">
+<article class="career">
     <div class="blue-heading">
         <div class="container">
             <div class="row">
@@ -99,4 +99,4 @@ $this->params['bodyClass'] = 'header-overlap dark';
             </div>
         </div>
     </div>
-</div>
+</article>
