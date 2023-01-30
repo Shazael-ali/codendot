@@ -1,0 +1,9 @@
+{% extends '@resources/views/layouts/base.twig' %}
+{% block body %}
+	{{ 'public-layout' | layoutClass }}
+	{{ parent() }}
+{% endblock %}
+{% block content %}
+	{{ register_asset_bundle("app/components/AppAsset") }}
+	{{ content | raw }}
+{% endblock %}

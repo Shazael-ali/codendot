@@ -1,0 +1,153 @@
+.footer-wrapper {
+    margin-top: auto;
+    z-index: 3;
+
+    .footer-header {
+        padding: 10rem 0;
+
+        .container {
+            .row {
+                .colon-left {
+                    p {
+                        font-size: 3.5rem;
+                        font-weight: 300;
+                        color: $gray-font-3;
+
+                        b {
+                            color: $gray-font-2;
+                            font-weight: 700;
+                        }
+                    }
+                }
+
+                .colon-right {
+                    display: flex;
+
+                    a {
+                        position: relative;
+                        text-transform: uppercase;
+                        width: 5.5ch;
+                        height: fit-content;
+                        margin-left: auto;
+                        color: $blue;
+                        font-size: 9rem;
+                        font-weight: 700;
+                        line-height: 1;
+
+                        &::after {
+                            content: '';
+                            position: absolute;
+                            display: block;
+                            bottom: 0%;
+                            right: 0;
+                            width: 10rem;
+                            height: 10rem;
+                            background-repeat: no-repeat;
+                            background-size: contain;
+                            transform: rotate(0);
+                            background-image: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='25.418' height='25.418' viewBox='0 0 25.418 25.418'%3E%3Cpath id='Icon_awesome-arrow-right' data-name='Icon awesome-arrow-right' d='M7.74,3.836l.9-.9a.971.971,0,0,1,1.377,0l7.9,7.894a.971.971,0,0,1,0,1.377l-7.9,7.9a.971.971,0,0,1-1.377,0l-.9-.9a.976.976,0,0,1,.016-1.394l4.9-4.664H.975A.973.973,0,0,1,0,12.169v-1.3a.973.973,0,0,1,.975-.975H12.652l-4.9-4.664A.969.969,0,0,1,7.74,3.836Z' transform='translate(-1.872 11) rotate(-45)' fill='%23275786'/%3E%3C/svg%3E%0A");
+                        }
+
+                        &:hover {
+                            &::after {
+                                @include inline-animation(0.5s) {
+                                    0% {
+                                        transform: rotate(0deg);
+                                    }
+
+                                    25% {
+                                        transform: rotate(15deg);
+                                    }
+
+                                    50% {
+                                        transofrm: rotate(0deg);
+                                    }
+
+                                    75% {
+                                        transform: rotate(-15deg);
+                                    }
+
+                                    100% {
+                                        transform: rotate(0deg);
+                                    }
+                                }
+                            }
+                        }
+
+                        @include sm() {
+                            margin: 6rem 0 0 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .footer-body {
+        background-color: $blue;
+        padding: 8rem 0;
+        color: $white;
+
+        .container {
+            .row {
+                .strong-link {
+                    display: flex;
+
+                    a {
+                        font-size: 4.5rem;
+                        font-weight: 700;
+                        width: fit-content;
+                        display: flex;
+                        align-items: center;
+
+                        &::after {
+                            content: '';
+                            position: relative;
+                            display: block;
+                            width: 4rem;
+                            height: 4rem;
+                            opacity: .5;
+                            transform: .5s;
+                            margin-left: 3rem;
+                            background-repeat: no-repeat;
+                            background-size: contain;
+                            background-image: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='25.418' height='25.418' viewBox='0 0 25.418 25.418'%3E%3Cpath id='Icon_awesome-arrow-right' data-name='Icon awesome-arrow-right' d='M7.74,3.836l.9-.9a.971.971,0,0,1,1.377,0l7.9,7.894a.971.971,0,0,1,0,1.377l-7.9,7.9a.971.971,0,0,1-1.377,0l-.9-.9a.976.976,0,0,1,.016-1.394l4.9-4.664H.975A.973.973,0,0,1,0,12.169v-1.3a.973.973,0,0,1,.975-.975H12.652l-4.9-4.664A.969.969,0,0,1,7.74,3.836Z' transform='translate(-1.872 11) rotate(-45)' fill='%23275786'/%3E%3C/svg%3E%0A");
+                        }
+                    }
+
+                    &:nth-child(3n+1) {
+                        a {
+                            margin-right: auto;
+                        }
+                    }
+
+                    &:nth-child(3n+2) {
+                        a {
+                            margin: auto;
+                        }
+                    }
+
+                    &:nth-child(3n) {
+                        a {
+                            margin-left: auto;
+                        }
+                    }
+                }
+
+                .cnd-links {
+                    .cont {
+                        .strong {}
+
+                        h2 {}
+
+                        a {
+                            &.tel {}
+
+                            &.social-medias {}
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

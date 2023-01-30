@@ -1,0 +1,32 @@
+<?php
+
+use yii\helpers\Url;
+
+return function (array $tier) {
+    return [
+        'id' => $tier['id'],
+        'name' => app()->name,
+        'tier' => $tier['type'],
+        'env' => envName(),
+        'language' => language(),
+        'languages' => languages(),
+        'user' => app()->has('user') ? identity() : null,
+        'token' => app()->has('user') ? session()->get('token') : null,
+        'isGuest' => isGuest(),
+        'isAuth' => isAuth(),
+        'url' => [
+            'self' =>  Url::base(true) . $tier['path'],
+            'api' =>  Url::base(true) . $tier['api'],
+            'base' => [
+                'absolute' => Url::base(true),
+                'relative' => Url::base(),
+            ],
+        ],
+        'languages' => languages(),
+        'translations' => [],
+        'permissions' => [],
+        'isMobile' => isMobile(),
+        'isDesktop' => isDesktop(),
+        'isTablet' => isTablet(),
+    ];
+};

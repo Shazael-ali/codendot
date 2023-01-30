@@ -1,0 +1,231 @@
+.main-layout {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	height: auto;
+	overflow-x: hidden;
+	overflow-y: auto;
+
+	.header-wrapper {
+		min-height: 60px;
+		background: $gray-2;
+		display: flex;
+		flex-direction: row;
+
+		.logo {
+			width: 300px;
+			min-width: 300px;
+			min-height: 100%;
+			background: url("#{$images}/logo.svg") no-repeat center;
+			background-size: auto 70%;
+		}
+
+		.refresh-crud-icon {
+			position: relative;
+			user-select: none;
+			min-height: 100%;
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			justify-content: center;
+			margin-right: 15px;
+
+			.snipper {
+				color: $yellow;
+
+				&::before {
+					color: $yellow;
+				}
+			}
+
+			.mdi {
+				color: $yellow;
+
+				&::before {
+					color: $yellow;
+				}
+			}
+		}
+
+		.title-wrapper {
+			position: relative;
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			min-height: 100%;
+			flex: auto;
+			user-select: none;
+
+			.title {
+				margin: 0;
+				padding: 0;
+				color: $dark;
+				@include font-size(1.7);
+			}
+		}
+
+		.action-wrapper {
+			position: relative;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
+			gap: 10px;
+			min-height: 100%;
+			padding-right: 50px;
+			user-select: none;
+
+			>a {
+				position: relative;
+				text-decoration: none;
+				@include font-size(1);
+				color: $dark;
+				display: flex;
+				flex-direction: row;
+				justify-content: center;
+				align-items: center;
+				gap: 5px;
+				transition: all 0.25s ease;
+
+				.mdi {
+					color: $yellow;
+					@include font-size(1.5);
+					position: relative;
+				}
+
+				&:hover {
+					color: $yellow;
+				}
+			}
+		}
+	}
+
+	.body-wrapper {
+		flex: auto;
+		display: flex;
+		flex-direction: row;
+
+		.side-wrapper {
+			position: relative;
+			width: 300px;
+			min-width: 300px;
+			min-height: 100%;
+			padding: 20px;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+
+			.menu {
+				position: relative;
+				margin: 0;
+				padding: 0;
+				background: $gray-1;
+				padding: 10px;
+				border-radius: 15px;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				user-select: none;
+
+				%item {
+					color: $gray-7;
+					height: 40px;
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					gap: 10px;
+					padding: 0 10px;
+					@include font-size(1);
+					transition: all 0.25s ease;
+
+					.mdi {
+						color: $blue;
+						@include font-size(1.5);
+					}
+
+					&.link {
+						&:hover {
+							color: $blue;
+						}
+					}
+
+					&.current {
+						color: $blue;
+						background: $white;
+						border-radius: 10px;
+					}
+				}
+
+				.item {
+					text-decoration: none;
+					@extend %item;
+				}
+
+				.items {
+					position: relative;
+					padding: 0 10px 10px 0;
+
+					>.name {
+						position: relative;
+						@extend %item;
+					}
+
+					>.sub-menu {
+						position: relative;
+						display: flex;
+						flex-direction: column;
+						padding-left: 35px;
+					}
+
+					&.current {
+						background: $gray-2;
+						border-radius: 15px;
+
+						.name {
+							color: $primary;
+						}
+					}
+				}
+			}
+
+			.meta-info {
+				margin-top: auto;
+				display: flex;
+				flex-direction: column;
+				gap: 3px;
+				user-select: none;
+
+				* {
+					transition: all 0.25s ease;
+				}
+
+				.item {
+					display: flex;
+					flex-direction: row;
+					gap: 2px;
+					@include font-size(0.8);
+					color: $gray-6;
+
+					strong {
+						color: $blue;
+					}
+
+					a {
+						color: $dark;
+						text-decoration: none;
+
+						&:hover {
+							color: $blue;
+						}
+					}
+				}
+			}
+		}
+
+		.view-wrapper {
+			position: relative;
+			flex: auto;
+			padding: 20px;
+		}
+	}
+}

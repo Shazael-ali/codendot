@@ -1,0 +1,124 @@
+{{ "Codendot" | title }}
+<section class="home-banner">
+	<video muted autoplay loop>
+		<source src='{{"/images/cnd-banner-video.mp4" | url}}' type="video/mp4">
+	</video>
+</section>
+<section class="section-1">
+	<div class="container">
+		<div class="row">
+			<div class="col1 col-12 col-md-6 col-lg-5">
+				<div class="row">
+					<div class="record col-6">
+						<div class="cont">
+							<div class="int">
+								{{"frontend/CountUp#countup1" | vue({endVal:500,suffix:'+'})}}
+
+							</div>
+							<div class="text">
+								<p>Happy Clients</p>
+							</div>
+						</div>
+					</div>
+					<div class="record col-6">
+						<div class="cont">
+							<div class="int">
+								{{"frontend/CountUp#countup2" | vue({endVal:20,suffix:'+'})}}
+
+							</div>
+							<div class="text">
+								<p>Developers & Designers</p>
+							</div>
+						</div>
+					</div>
+					<div class="record col-6">
+						<div class="cont">
+							<div class="int">
+								{{"frontend/CountUp#countup3" | vue({endVal:15,suffix:'+'})}}
+
+							</div>
+							<div class="text">
+								<p>Years in Business</p>
+							</div>
+
+						</div>
+					</div>
+					<div class="record col-6">
+						<div class="cont">
+							<div class="int">
+								{{"frontend/CountUp#countup4" | vue({endVal:1,suffix:'K+'})}}
+
+							</div>
+							<div class="text">
+								<p>Finished Project</p>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+			<div class="col2 col-12 col-md-6 col-lg-7">
+				<div class="cont">
+					<p>We provide digital solutions and marketing that ensures your online presence</p>
+					<a href="">TELL ME MORE</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!--<section class="services-slider">
+	{% set words1,words2 = [
+            'Quality Assurance', 'Strategy',
+            'Creative & Design', 'SEO',
+            'Developement', 'Content Creation'
+        ],[
+            'SEO', 'Creative & Design',
+            'Content Creation', 'Developement',
+            'Strategy',  'Quality Assurance'
+        ] %}
+
+	{{"frontend/MarqueeSection#marquee-1" | vue({words1:words1,words2:words2}) }}
+</section>-->
+<section class="section-3">
+	<div class="container">
+		<div class="title">
+			<p>
+				We offer services with committment toward your success
+			</p>
+		</div>
+		<div class="row">
+			<div class="col col-12 col-md-3">
+				<div class="cont">
+					<p>Web & Mobile Development</p>
+					<p>SEO & SEM</p>
+					<p>UX/UI Services</p>
+				</div>
+			</div>
+			<div class="square-video col-10 col-md-6">
+				<video muted autoplay loop>
+					<source src='{{"/images/SmallVideo-SquareHomepage.mp4" | url}}' type="video/mp4">
+				</video>
+			</div>
+			<div class="col col-12 col-md-3">
+
+				<div class="cont">
+					<p>Customized Solutions</p>
+					<p>eCommerce</p>
+					<p>Digital Marketing</p>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+<!--<section class="section-4">
+	<div class="container">
+		<div class="title">
+			<p>We accomplish things with passion</p>
+		</div>
+	</div>
+	<div class="container-fluid">
+		{{"frontend/Swiper#swiper" | vue({list:projects })}}
+	</div>
+</section>-->

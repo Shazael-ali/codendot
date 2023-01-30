@@ -1,0 +1,123 @@
+.toast-wrapper {
+    position: fixed;
+    z-index: 9999;
+    min-width: 300px;
+    max-width: 50%;
+
+    &[data-gravity="top"] {
+        top: 25px;
+    }
+
+    &[data-gravity="center"] {
+        top: 50%;
+        transform: translateY(-50%);
+
+        &[data-position="center"] {
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    &[data-gravity="bottom"] {
+        bottom: 25px;
+    }
+
+    &[data-position="left"] {
+         left: 25px;
+        /*+en() {
+            left: 25px;
+        }
+
+        +ar() {
+            right: 25px;
+        }*/
+    }
+
+    &[data-position="center"] {
+        left: 50%;
+        transform: translateX(-50%);
+
+        &[data-gravity="center"] {
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    &[data-position="right"] {
+        right: 25px;
+        /*+en() {
+            right: 25px;
+        }
+
+        +ar() {
+            left: 25px;
+        }*/
+    }
+
+    > .toast {
+        border-radius: 0;
+        max-width: none;
+
+        .toast-header {
+            border-radius: 0;
+            background: transparent;
+            color: $white;
+            display: flex;
+            flex-direction: row;
+
+            .fas {
+                font-size: 18px;
+                position: relative;
+                margin-right: 10px;
+
+                /*+en() {
+                    margin-right: 10px;
+                }
+
+                +ar() {
+                    margin-left: 10px;
+                }*/
+            }
+
+            .title {
+                font-size: 15px;
+                text-transform: capitalize;
+                margin-right: auto;
+                /*+en(){
+                    margin-right: auto;
+                }
+                +ar(){
+                    margin-left: auto;
+                }*/
+            }
+
+            .close {
+                color: $white;
+            }
+        }
+
+        .toast-body {
+            border-radius: 0;
+            font-size: 15px;
+            color: $white;
+        }
+
+        &-note {
+            background: rgba($dark, 0.9);
+        }
+
+        &-success {
+            background: rgba($green, 0.9);
+        }
+
+        &-info {
+            background: rgba($blue, 0.9);
+        }
+
+        &-warning {
+            background: rgba($yellow, 0.9);
+        }
+
+        &-danger {
+            background: rgba($red, 0.9);
+        }
+    }
+}

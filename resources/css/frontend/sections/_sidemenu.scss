@@ -1,0 +1,177 @@
+.offcanvas-end {
+    width: 68% !important;
+    background-color: $blue;
+
+
+    .btn-close {
+        position: absolute;
+        right: 10%;
+        width: 2rem;
+        height: 2rem;
+        background-size: contain;
+        top: 5%;
+        transition: .4s;
+    }
+
+    .offcanvas-body {
+        display: flex;
+        flex-direction: column;
+
+        .side-menu {
+            margin: auto 0 auto 15%;
+
+            .container-menu {
+                display: flex;
+                flex-direction: column;
+
+                .parent-menu {
+                    display: flex;
+                    flex-direction: column;
+                    width: fit-content;
+
+                    .menu-item {
+                        display: flex;
+                        align-items: center;
+                        position: relative;
+                        width: 100%;
+
+                        a {
+                            color: $white;
+                            font-size: 3rem;
+                            transition: 0.4s;
+                            text-align: center;
+
+                            @include xs() {
+                                font-size: 4rem;
+                            }
+                        }
+
+                        .active {
+                            font-weight: 600;
+                        }
+
+                        .sub-menu {
+                            position: absolute;
+                            top: 50%;
+                            left: 160%;
+                            transform: translateY(-50%);
+                            display: flex;
+                            flex-direction: column;
+                            border-left: 1px solid $white;
+                            width: 370%;
+                            transition: 1s ease;
+                            -webkit-transition: height 1s;
+                            -moz-transition: height 1s;
+                            transition: height 1s;
+                            overflow: hidden;
+                            line-height: 0;
+                            height: 0;
+
+                            .sub-menu-item {
+
+                                a {
+                                    color: $white;
+                                    font-size: 2.7rem;
+                                }
+
+                                &:not(:first-child) {
+                                    margin-top: 2.5rem;
+                                }
+                            }
+                        }
+
+                        .opened {
+                            line-height: initial;
+                            height: initial;
+                            padding: 0.5rem 4rem;
+
+
+                        }
+
+
+                        @include xs() {
+                            flex-direction: column;
+
+                            .sub-menu {
+                                position: relative;
+                                top: unset;
+                                left: unset;
+                                transform: unset;
+                                border-left: unset;
+                                width: fit-content;
+                            }
+
+                            .opened {
+                                padding: unset;
+                                margin-top: 3rem;
+
+                                // @include inline-animation(1s, 1) {
+                                //     from {
+                                //         line-height: 0;
+                                //         height: 0;
+                                //     }
+
+                                //     to {
+                                //         line-height: initial;
+                                //         height: initial;
+                                //     }
+                                // }
+
+
+
+                            }
+
+
+                        }
+
+                        &:not(:first-child) {
+                            margin-top: 3rem;
+                        }
+
+                    }
+                }
+
+                .social-medias {
+                    display: flex;
+                    margin-top: 12rem;
+
+                    a {
+                        width: fit-content;
+
+                        &:not(:first-child) {
+                            margin-left: 2rem;
+                        }
+
+                        &:not(::first-child) {
+                            margin-left: 3rem;
+                        }
+                    }
+
+                    @include xs() {
+                        margin: 12rem auto 0;
+
+                        a {
+                            &::before {
+                                width: 4rem;
+                                height: 4rem;
+                            }
+                        }
+                    }
+                }
+            }
+
+            @include xs() {
+                margin: auto;
+            }
+        }
+    }
+
+    @include md() {
+        width: 75% !important;
+    }
+
+    @include sm() {
+        width: 100% !important;
+    }
+
+}

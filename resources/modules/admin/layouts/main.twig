@@ -1,0 +1,77 @@
+{% extends '@resources/views/layouts/base.twig' %}
+{% set actionName = action().id %}
+{% block body %}
+	{{ 'main-layout' | layoutClass }}
+	{{ parent() }}
+{% endblock %}
+{% block content %}
+	{{ register_asset_bundle("app/components/AppAsset") }}
+	<header class="header-wrapper">
+		<div class="logo"></div>
+		<div id="refresh-crud-icon" class="refresh-crud-icon"></div>
+		<div class="title-wrapper">
+			<h1 class="title">{{ this.title }}</h1>
+		</div>
+		<div class="action-wrapper">
+			<a href="{{ "/admin/panel/profile" | url }}">
+				<span class="mdi mdi-account"></span>
+				{{ profile().name }}
+			</a>
+			<a href="{{ "/admin/default/logout" | url }}">
+				<span class="mdi mdi-power"></span>
+				{{ "Logout" | t }}
+			</a>
+		</div>
+	</header>
+	<main class="body-wrapper">
+		<nav class="side-wrapper">
+			<div class="menu">
+				<a href="{{ "/admin/panel/index" | url }}" class="item link {{ actionName == 'index'?'current':'' }}">
+					<span class="mdi mdi-home"></span>Dashboard
+				</a>
+				{% set actions = ['contents'] %}
+				<div class="items {{ actionName in actions?'current':'' }}">
+					<div class="name">
+						<span class="mdi mdi-shape-outline"></span>CMS
+					</div>
+					<div class="sub-menu">
+						{% for type in param('cms.type') %}
+							<a href="{{ "/admin/panel/contents" | url({type: type['name']}) }}" class="item link {{ actionName == 'contents' and get('type') == type['name']?'current':'' }}">
+								{{ type['label'] }}
+							</a>
+						{% endfor %}
+					</div>
+				</div>
+
+				{% set actions = ['customers','admins'] %}
+				<div class="items {{ actionName in actions?'current':'' }}">
+					<div class="name">
+						<span class="mdi mdi-account-box-multiple"></span>Users
+					</div>
+					<div class="sub-menu">
+						<a href="{{ "/admin/panel/customers" | url }}" class="item link {{ actionName == 'customers'?'current':'' }}">
+							{{ "Customers" | t }}
+						</a>
+						<a href="{{ "/admin/panel/admins" | url }}" class="item link {{ actionName == 'admins'?'current':'' }}">
+							{{ "Administrators" | t }}
+						</a>
+					</div>
+				</div>
+
+			</div>
+			<div class="meta-info">
+				<div class="item">
+					<span class="mdi mdi-copyright"></span>
+					All rights reserved,
+					<strong>Codendot</strong>
+					{{ "now" | date("Y") }}</div>
+				<div class="item">Powered by
+					<a href="https://codendot.com" target="_blank">Codendot</a>
+				</div>
+			</div>
+		</nav>
+		<section class="view-wrapper">
+			{{ content | raw }}
+		</section>
+	</main>
+{% endblock %}

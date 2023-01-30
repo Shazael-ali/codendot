@@ -1,0 +1,20 @@
+$font-family-base: "Poppins",
+sans-serif;
+
+// $container-max-widths: (sm: 100%,
+// 	md: 100%,
+// 	lg: 100%,
+// 	xl: 100%,
+// 	xxl: 95%,
+// );
+
+$grid-breakpoints: (xs: 0,
+	fold: 330px,
+	sm: 576px,
+	md: 768px,
+	lg: 992px,
+	xl: 1200px,
+	xxl: 1400px,
+	xxxl: 1600px,
+	xxxxl: 1800px,
+);

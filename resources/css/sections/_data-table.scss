@@ -1,0 +1,26 @@
+.data-table {
+  .table {
+    thead {
+      th {
+        color: $blue;
+        font-weight: 400;
+        .btn {
+          border-radius: 10px;
+        }
+      }
+    }
+    tbody {
+      border-top: 1px solid $gray-2;
+      td {
+        border: none;
+        .btn {
+          &.btn-link {
+            text-decoration: none;
+            color: $blue;
+            padding: 0 0.75rem;
+          }
+        }
+      }
+    }
+  }
+}

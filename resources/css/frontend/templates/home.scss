@@ -1,0 +1,377 @@
+.route-frontend-default-index {
+    .main-wrapper {
+        .home-banner {
+            video {
+                width: 100%;
+                object-fit: contain;
+            }
+        }
+
+        .section-1 {
+            padding: 14rem 0;
+
+            .container {
+                .row {
+                    .col1 {
+                        .record {
+                            .cont {
+                                width: 90%;
+
+                                .int {
+                                    font-size: 8rem;
+                                    font-weight: 700;
+                                    line-height: 1.2;
+                                    color: $white;
+                                    -webkit-text-stroke: 2px $blue;
+                                }
+
+                                p {
+                                    font-size: 1.7rem;
+                                    font-weight: 300;
+                                    color: $blue;
+                                    width: 90%;
+                                }
+                            }
+
+                            &:not(:nth-child(-n+2)) {
+                                margin-top: 4rem;
+                            }
+                        }
+
+                    }
+
+                    .col2 {
+                        display: flex;
+
+                        .cont {
+                            display: flex;
+                            flex-direction: column;
+                            width: 95%;
+                            margin-left: auto;
+
+                            p {
+                                font-size: 4.5rem;
+                                color: $gray-font-2;
+                                font-weight: 700;
+                            }
+
+                            a {
+                                font-size: 2rem;
+                                color: $blue;
+                                font-weight: 700;
+                                width: fit-content;
+                                display: flex;
+                                margin-top: 8rem;
+                                border-bottom: 1px solid $blue;
+                                align-items: center;
+                                padding-bottom: 0.4rem;
+
+                                &::after {
+                                    content: '';
+                                    display: block;
+                                    position: relative;
+                                    transition: 0.5s;
+                                    width: 15px;
+                                    height: 15px;
+                                    margin-left: 1rem;
+                                    background: url("#{$images}/icon-arrow.svg") no-repeat center;
+                                }
+
+                                &:hover {
+                                    &::after {
+                                        transform: translate(50%, -50%);
+                                    }
+                                }
+
+                                @include sm() {
+
+                                    a {
+                                        &::after {
+                                            width: 12px;
+                                            height: 12px;
+                                        }
+                                    }
+                                }
+
+                            }
+
+                            @include sm() {
+                                width: 95%;
+                                margin: unset;
+                            }
+                        }
+
+                        @include sm() {
+                            margin-top: 8rem;
+                        }
+                    }
+
+                }
+            }
+
+            @include sm() {
+                padding: 10rem 0;
+            }
+        }
+
+        //odd singular
+        .services-slider {
+            .marquee {
+                .list {
+                    .item {
+                        padding-left: 2rem;
+
+                        .word {
+                            font-size: 10em;
+                            font-weight: 700;
+                            -webkit-text-stroke: 2px $gray-font-slider;
+                            color: white;
+                            line-height: 1.3;
+
+                            &.odd {
+                                color: $gray-font-slider;
+                                -webkit-text-stroke: unset;
+
+                            }
+                        }
+                    }
+                }
+
+                &.reverse {
+                    .list {
+                        .item {
+                            .word {
+                                color: $gray-font-slider;
+
+                                &.odd {
+                                    -webkit-text-stroke: 2px $gray-font-slider;
+                                    color: white;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .section-3 {
+            padding: 14rem 0;
+
+            .container {
+                display: flex;
+                flex-direction: column;
+
+                .title {
+                    width: 75%;
+                    margin: auto;
+                    margin-bottom: 2rem;
+
+                    p {
+                        font-size: 4.5rem;
+                        font-weight: 700;
+                        color: $gray-font-2;
+                        text-align: center;
+                    }
+
+                    @include md() {
+                        width: 85%;
+                    }
+
+                    @include sm() {
+                        width: 100%;
+                        margin-bottom: 6rem;
+                    }
+
+
+
+                }
+
+                .row {
+                    .col {
+                        display: flex;
+
+                        .cont {
+                            width: 75%;
+                            margin: auto;
+                            display: flex;
+                            flex-direction: column;
+
+                            p {
+                                font-size: 3rem;
+                                font-weight: 500;
+                                color: $gray-font-2;
+
+                                &:not(:first-child) {
+                                    margin-top: 1.7rem;
+                                }
+                            }
+
+                            @include sm() {
+                                width: 100%;
+                                justify-content: space-between;
+
+                                p {
+                                    text-align: center;
+                                }
+                            }
+                        }
+                    }
+
+                    .square-video {
+                        video {
+                            width: 100%;
+                            object-fit: contain;
+                        }
+
+                        @include sm() {
+                            margin: auto;
+                        }
+
+                    }
+                }
+            }
+
+            @include sm() {
+                padding: 10rem 0;
+            }
+        }
+
+        .section-4 {
+            padding: 0 0 14rem 0;
+
+            .container {
+                margin-bottom: 6rem;
+
+                .title {
+                    p {
+                        font-size: 4.5rem;
+                        font-weight: 700;
+                        color: $gray-font-2;
+                        width: 40%;
+                    }
+
+                    @include md() {
+                        p {
+                            width: 55%;
+                        }
+                    }
+
+                    @include sm() {
+                        p {
+                            width: 100%;
+                            text-align: center;
+                        }
+                    }
+                }
+            }
+
+            .container-fluid {
+                .projects-swiper {
+                    .swiper-wrapper {
+                        .swiper-slide {
+                            display: flex;
+
+                            .content {
+                                position: relative;
+                                height: 60rem;
+                                background-color: $gray;
+                                width: 95%;
+                                margin-left: auto;
+                                overflow: hidden;
+
+                                .logo {
+                                    background: var(--projectLogo) no-repeat center;
+                                    height: 47%;
+                                    background-size: 50% 55%;
+                                    transform: translateY(-5%);
+                                    filter: grayscale(100%);
+                                    opacity: 40%;
+                                    transition: .5s;
+                                }
+
+                                .technologies {
+                                    background: var(--projectBg) no-repeat;
+                                    background-size: auto 115%;
+                                    background-position-x: -19%;
+                                    height: 53%;
+                                    transform: scale(107%);
+                                    transition: .5s;
+                                }
+
+                                .bottom-popup {
+                                    position: absolute;
+                                    bottom: 0;
+                                    left: 0;
+                                    height: 40%;
+                                    padding: 0 5%;
+                                    display: flex;
+                                    flex-direction: column;
+                                    background: linear-gradient(0deg, #f5f5f5 0%, transparent 100%);
+                                    transition: .5S;
+                                    opacity: 0;
+
+                                    p {
+                                        font-size: 1.7rem;
+                                        font-weight: 300;
+                                        color: $gray-font-2;
+                                        margin: auto 0 1.5rem;
+                                        transition: .5S;
+                                        transform: translateY(15%);
+                                    }
+
+                                    ul {
+                                        display: flex;
+                                        margin-bottom: 2rem;
+                                        transition: .5S;
+                                        transform: translateY(30%);
+
+                                        li {
+                                            font-size: 1.5rem;
+                                            font-weight: 300;
+                                            color: var(--projectColor);
+                                            background-color: #EBEBEB;
+                                            padding: 0.7rem 1.2rem;
+
+                                            &:not(:first-child) {
+                                                margin-left: 1.5rem;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                &:hover {
+                                    .logo {
+                                        transform: translateY(0%);
+                                        filter: unset;
+                                        opacity: 1;
+                                    }
+
+                                    .technologies {
+                                        transform: scale(1);
+
+                                        ul {
+                                            opacity: 0;
+                                        }
+                                    }
+
+                                    .bottom-popup {
+                                        opacity: 1;
+
+                                        p,
+                                        ul {
+                                            transform: translateY(0%);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            @include sm() {
+                padding: 0 0 10rem 0;
+            }
+        }
+    }
+}

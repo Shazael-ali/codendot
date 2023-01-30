@@ -1,0 +1,65 @@
+@mixin fold() {
+	@include media-breakpoint-down(fold) {
+		@content;
+	}
+}
+
+@mixin xs() {
+	@include media-breakpoint-down(sm) {
+		@content;
+	}
+}
+
+@mixin sm() {
+	@include media-breakpoint-down(md) {
+		@content;
+	}
+}
+
+@mixin md() {
+	@include media-breakpoint-down(lg) {
+		@content;
+	}
+}
+
+@mixin lg() {
+	@include media-breakpoint-down(xl) {
+		@content;
+	}
+}
+
+@mixin xl() {
+	@include media-breakpoint-down(xxl) {
+		@content;
+	}
+}
+
+@mixin xxl() {
+	@include media-breakpoint-down(xxxl) {
+		@content;
+	}
+}
+
+@mixin xxxl() {
+	@include media-breakpoint-down(xxxxl) {
+		@content;
+	}
+}
+
+
+@mixin breakpoint($media) {
+	@media ($media) {
+		@content;
+	}
+}
+
+@mixin retina() {
+
+	@media only screen and (-o-min-device-pixel-ratio: 5 / 4),
+	only screen and (-webkit-min-device-pixel-ratio: 1.25),
+	only screen and (min--moz-device-pixel-ratio: 1.25),
+	only screen and (min-device-pixel-ratio: 1.25),
+	only screen and (min-resolution: 1.25dppx) {
+		@content;
+	}
+}

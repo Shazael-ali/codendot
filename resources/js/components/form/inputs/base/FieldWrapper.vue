@@ -1,0 +1,62 @@
+<script lang="ts">
+export default {
+    name: "FieldWrapper",
+    inheritAttrs: false,
+};
+</script>
+<script lang="ts" setup>
+import { getCurrentInstance, onMounted, ref, withDefaults } from "vue";
+import { Field } from "@/lib/form/field";
+import Label from "./Label.vue";
+import Error from "./Error.vue";
+
+interface Props {
+    field: Field | null;
+    noLabel?: boolean;
+}
+
+const instance: any = getCurrentInstance();
+
+const { field, noLabel } = withDefaults(defineProps<Props>(), {
+    noLabel: false,
+    field: null,
+});
+
+field?.events.afterValidate.listen(() => {
+    instance?.proxy?.$forceUpdate()
+})
+
+onMounted(() => {
+    if (field) {
+        field.component = instance.proxy;
+    }
+});
+</script>
+<style lang="scss">
+.field-wrapper {
+    position: relative;
+}
+</style>
+<template>
+    <div
+        v-if="field"
+        class="field-wrapper"
+        :class="{ [`field-wrapper-${field.name}`]: true }"
+    >
+        <slot
+            v-if="field && !noLabel"
+            name="label"
+        >
+            <Label :field="field" />
+        </slot>
+        <div class="input">
+            <slot></slot>
+        </div>
+        <slot name="error">
+            <Error
+                v-if="field && field.hasErrors"
+                :field="field"
+            />
+        </slot>
+    </div>
+</template>
