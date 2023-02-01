@@ -8,6 +8,21 @@ use yii\helpers\StringHelper;
 
 class ActiveRecord extends \yii\db\ActiveRecord
 {
+    private static array $_events = [];
+
+    public function init()
+    {
+        parent::init();
+        foreach (static::$_events[static::class] ?? [] as $name => $handler) {
+            $this->on($name, $handler);
+        }
+    }
+
+    public static function listen(array $events)
+    {
+        static::$_events[static::class] = $events;
+    }
+
     /**
      * {@inheritdoc}
      */

@@ -15,7 +15,8 @@
             "src/lib/init.php",
 			"src/lib/shorthand.php",
 			"src/lib/functions.php",
-			"src/lib/html.php"
+			"src/lib/html.php",
+			"src/lib/blocks.php"
 		]
 	},
 	"authors": [
