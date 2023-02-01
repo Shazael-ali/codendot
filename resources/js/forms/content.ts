@@ -1,55 +1,81 @@
 import { Field } from "@/lib/form/field"
 import { DataList, Model } from "@/lib/form/model"
-import { RequiredRule } from "@/lib/form/rules/required"
-import { StringRule } from "@/lib/form/rules/string"
-import { translate } from "@/lib/init"
 import { ContentLocal } from "./content-local"
-import {CategoryContent} from './category-content'
-import { Category } from "./category"
-
+import { Attrs } from "./attrs"
 
 export class Content extends Model {
+	get id(): Field {
+		return this.field("id", "ID", this.initData?.id ?? null)
+	}
 
-    get id(): Field {
-        return this.field("id", translate("ID"), this.initData?.id ?? "")
-    }
+	get type(): Field {
+		return this.field("type", "Type", this.initData?.type ?? "default")
+	}
 
-    get position(): Field {
-        return this.field("position", translate("Position"), this.initData?.position ?? 0)
-    }
+	get status(): Field {
+		return this.field("status", "Status", this.initData?.status ?? "active")
+	}
 
-    get status(): Field {
-        return this.field("status", translate("Status"), this.initData?.status ?? 'enabled')
-    }
+	get position(): Field {
+		return this.field("position", "Position", this.initData?.position ?? "0")
+	}
 
-    get attrs(): Field {
-        return this.field("attrs", translate("Attrs"), this.initData?.attrs ?? [])
-    }
+	get categories(): Field {
+		return this.field(
+			"categories",
+			"Categories",
+			this.initData?.categories ?? [],
+		)
+	}
 
-    get tags(): Field {
-        return this.field("tags", translate("Tags"), this.initData?.tags ?? '')
-    }
+	get attrs1(): Attrs {
+		return this.hasOne("attrs1", (initData: DataList) => {
+			return Attrs.generate(
+				this.initData?.type ?? "default",
+				"1",
+				this.initData.attrs,
+			)
+		})
+	}
 
-    get template(): Field {
-        return this.field("template", translate("Template"), this.initData?.template ?? '')
-    }
+	get attrs2(): Attrs {
+		return this.hasOne("attrs2", (initData: DataList) => {
+			return Attrs.generate(
+				this.initData?.type ?? "default",
+				"2",
+				this.initData.attrs,
+			)
+		})
+	}
 
-    get en(): ContentLocal {
-        return this.hasOne("en", (initData: DataList) => new ContentLocal({ ...initData, language: 'en' }));
-    }
+	get attrs3(): Attrs {
+		return this.hasOne("attrs3", (initData: DataList) => {
+			return Attrs.generate(
+				this.initData?.type ?? "default",
+				"3",
+				this.initData.attrs,
+			)
+		})
+	}
 
-    get ar(): ContentLocal {
-        return this.hasOne("ar", (initData: DataList) => new ContentLocal({ ...initData, language: 'ar' }));
-    }
-    get categories(): Field {
-        return this.field("categories", translate("Categories"), this.initData?.categories ?? [])
-    }
+	get locals(): ContentLocal[] {
+		return this.hasLocals(
+			(initData: DataList) =>
+				new ContentLocal(initData, (self: any) => {
+					self.type = this.initData.type ?? "default"
+				}),
+		)
+	}
 
+	get rules(): any[] {
+		return []
+	}
 
-    get rules(): any[] {
-        return [
-            // [[this.template], StringRule],
-            // [[this.template], RequiredRule],
-        ]
-    }
+	controlData(list: { [name: string]: any }): { [name: string]: any } {
+		list.attrs = { ...list.attrs1, ...list.attrs2, ...list.attrs3 }
+		delete list.attrs1
+		delete list.attrs2
+		delete list.attrs3
+		return list
+	}
 }

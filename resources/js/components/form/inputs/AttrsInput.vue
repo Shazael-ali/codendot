@@ -2,7 +2,7 @@
 export default {
     name: "AttrsInput",
     inheritAttrs: false,
-    components: { DateInput, ImageInput, RangeInput, SelectInput, ToggleInput, GalleryInput }
+    components: { DateInput, ImageInput, RangeInput, SelectInput, ToggleInput, GalleryInput, FileInput }
 };
 </script>
 <script setup lang="ts">
@@ -18,6 +18,7 @@ import SelectInput from '@/components/form/inputs/SelectInput.vue';
 import ToggleInput from '@/components/form/inputs/ToggleInput.vue';
 import GalleryInput from '@/components/form/inputs/GalleryInput.vue';
 import TagsInput from '@/components/form/inputs/TagsInput.vue';
+import FileInput from './FileInput.vue';
 
 type Props = {
     model: Attrs
@@ -32,76 +33,43 @@ const data = (field) => ({ ...(field.attributes ?? {}), ...(field.props ?? {}) }
 
 </style>
 <template>
-    <template
-        v-for="field in model.attrs"
-        :key="field.name"
-    >
+    <template v-for="field in model.attrs" :key="field.name">
         <div class="mb-3">
             <template v-if="field.type === 'string'">
-                <StringInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <StringInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'text'">
-                <TextInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <TextInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'radio'">
-                <RadioInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <RadioInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'checkbox'">
-                <CheckInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <CheckInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'date'">
-                <DateInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <DateInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'image'">
-                <ImageInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <ImageInput :field="model?.[field.name]" v-bind="data(field)" />
+            </template>
+            <template v-else-if="field.type === 'file'">
+                <FileInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'range'">
-                <RangeInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <RangeInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'select'">
-                <SelectInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <SelectInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'toggle'">
-                <ToggleInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <ToggleInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'gallery'">
-                <GalleryInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <GalleryInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
             <template v-else-if="field.type === 'tags'">
-                <TagsInput
-                    :field="model?.[field.name]"
-                    v-bind="data(field)"
-                />
+                <TagsInput :field="model?.[field.name]" v-bind="data(field)" />
             </template>
         </div>
     </template>

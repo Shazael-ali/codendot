@@ -1,51 +1,55 @@
 import { Field } from "@/lib/form/field"
 import { DataList, Model } from "@/lib/form/model"
-import { RequiredRule } from "@/lib/form/rules/required"
-import { StringRule } from "@/lib/form/rules/string"
-import { translate } from "@/lib/init"
 import { CategoryLocal } from "./category-local"
+import { Attrs } from './attrs';
 
 export class Category extends Model {
-    get id(): Field {
-        return this.field("id", translate("ID"), this.initData?.id ?? "")
-    }
+	get id(): Field {
+		return this.field("id", "ID", this.initData?.id ?? null)
+	}
 
-    get parent_id(): Field {
-        return this.field("parent_id", translate("Parent Id"), this.initData?.parent_id ?? null)
-    }
+	get type(): Field {
+		return this.field("type", "Type", this.initData?.type ?? "default")
+	}
 
-    get position(): Field {
-        return this.field("position", translate("Position"), this.initData?.position ?? 0)
-    }
+	get parentId(): Field {
+		return this.field(
+			"parent_id",
+			"Parent ID",
+			this.initData?.parent_id ?? null,
+		)
+	}
 
-    get status(): Field {
-        return this.field("status", translate("Status"), this.initData?.status ?? 'enabled')
-    }
+	get path(): Field {
+		return this.field("path", "Path", this.initData?.path ?? null)
+	}
 
-    get attrs(): Field {
-        return this.field("attrs", translate("Attrs"), this.initData?.attrs ?? [])
-    }
+	get status(): Field {
+		return this.field("status", "Status", this.initData?.status ?? "active")
+	}
 
-    get template(): Field {
-        return this.field("template", translate("Template"), this.initData?.template ?? '')
-    }
+	get position(): Field {
+		return this.field("position", "Position", this.initData?.position ?? "0")
+	}
 
-    get path(): Field {
-        return this.field("path", translate("Path"), this.initData?.path ?? '')
-    }
+	get locals(): CategoryLocal[] {
+		return this.hasLocals((initData: DataList) => new CategoryLocal(initData, (self: any) => {
+            self.type = this.initData.type ?? "default"
+        }))
+	}
 
-    get en(): CategoryLocal {
-        return this.hasOne("en", (initData: DataList) => new CategoryLocal({ ...initData, language: 'en' }));
-    }
+    get attrs(): Attrs {
+		return this.hasOne("attrs", (initData: DataList) => {
+			return Attrs.generate(
+				this.initData?.type ?? "default",
+				"settings",
+				this.initData.attrs,
+                "category"
+			)
+		})
+	}
 
-    get ar(): CategoryLocal {
-        return this.hasOne("ar", (initData: DataList) => new CategoryLocal({ ...initData, language: 'ar' }));
-    }
-
-    get rules(): any[] {
-        return [
-            // [[this.template], StringRule],
-            // [[this.template], RequiredRule],
-        ]
-    }
+	get rules(): any[] {
+		return []
+	}
 }

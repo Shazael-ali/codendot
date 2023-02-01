@@ -6,8 +6,6 @@ type Props = {
 }
 
 const { type } = defineProps<Props>()
-
-
 </script>
 <style scoped lang="scss">
 

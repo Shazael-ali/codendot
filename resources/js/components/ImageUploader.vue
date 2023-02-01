@@ -174,7 +174,7 @@ const closeCropModal = () => {
 }
 
 const view = () => {
-    if (gallery >= 0) {
+    if (gallery !== undefined && gallery >= 0) {
         emit('view', gallery)
     } else {
         const fancybox = Fancybox.show([
@@ -296,41 +296,17 @@ const gradient = computed(() => {
 <template>
     <template v-if="image">
         <div class="image">
-            <img
-                :src="image?.url ?? image"
-                loading="lazy"
-                class="img-fluid"
-            >
-            <div
-                v-if="uploading"
-                class="uploading"
-            >
-                <div
-                    class="spinner-border text-primary"
-                    role="status"
-                    style="width: 3rem; height: 3rem;"
-                >
+            <img :src="image?.url ?? image" loading="lazy" class="img-fluid">
+            <div v-if="uploading" class="uploading">
+                <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
                     <span class="visually-hidden">Loading...</span>
                 </div>
             </div>
-            <div
-                v-if="!uploading"
-                class="actions"
-            >
-                <button
-                    type="button"
-                    class="btn btn-primary btn-sm"
-                    @click="view"
-                    v-tooltip="'View'"
-                >
+            <div v-if="!uploading" class="actions">
+                <button type="button" class="btn btn-primary btn-sm" @click="view">
                     <span class="mdi mdi-eye"></span>
                 </button>
-                <button
-                    type="button"
-                    class="btn btn-danger btn-sm"
-                    @click="remove"
-                    v-tooltip="'Remove'"
-                >
+                <button type="button" class="btn btn-danger btn-sm" @click="remove">
                     <span class="mdi mdi-delete"></span>
                 </button>
             </div>
@@ -338,12 +314,8 @@ const gradient = computed(() => {
     </template>
     <template v-else>
         <label class="media-input-wrapper">
-            <input
-                type="file"
-                @input="loadFiles"
-                class="file-input"
-                :accept="Array.isArray(accept) ? accept.join(',') : accept"
-            >
+            <input type="file" @input="loadFiles" class="file-input"
+                :accept="Array.isArray(accept) ? accept.join(',') : accept">
             <slot name="add">
                 <div class="add-btn">
                     <span class="mdi mdi-plus-thick"></span>
@@ -351,31 +323,14 @@ const gradient = computed(() => {
             </slot>
         </label>
     </template>
-    <Modal
-        v-if="crop"
-        title="Crop Image"
-        ref="cropperModal"
-        size="modal-xl"
-        @close="closeCropModal"
-    >
-        <div
-            class="image-crop-wrapper"
-            ref="cropperWrapper"
-        ></div>
+    <Modal v-if="crop" title="Crop Image" ref="cropperModal" size="modal-xl" @close="closeCropModal">
+        <div class="image-crop-wrapper" ref="cropperWrapper"></div>
         <template #footer>
             <div class="d-flex flex-row gap-3">
-                <button
-                    type="button"
-                    class="btn btn-secondary"
-                    data-bs-dismiss="modal"
-                >
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <span class="mdi mdi-delete"></span>&nbsp;{{ translate('Close') }}
                 </button>
-                <button
-                    type="button"
-                    class="btn btn-primary"
-                    @click="saveCrop"
-                >
+                <button type="button" class="btn btn-primary" @click="saveCrop">
                     <span class="mdi mdi-crop"></span>&nbsp;{{ translate('Crop') }}
                 </button>
             </div>

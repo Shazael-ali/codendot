@@ -3,6 +3,10 @@
 use yii\helpers\Url;
 
 return function (array $tier) {
+    $admin = [];
+    if ($tier['id'] === "admin") {
+        $admin['cms'] = require __DIR__ . '/cms.php';
+    }
     return [
         'id' => $tier['id'],
         'name' => app()->name,
@@ -28,5 +32,6 @@ return function (array $tier) {
         'isMobile' => isMobile(),
         'isDesktop' => isDesktop(),
         'isTablet' => isTablet(),
+        ...$admin,
     ];
 };

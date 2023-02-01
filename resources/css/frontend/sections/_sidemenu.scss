@@ -142,15 +142,17 @@
                             margin-left: 2rem;
                         }
 
-                        &:not(::first-child) {
-                            margin-left: 3rem;
-                        }
+
                     }
 
                     @include xs() {
                         margin: 12rem auto 0;
 
                         a {
+                            &:not(:first-child) {
+                                margin-left: 3rem;
+                            }
+
                             &::before {
                                 width: 4rem;
                                 height: 4rem;

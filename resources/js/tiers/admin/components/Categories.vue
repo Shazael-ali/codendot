@@ -17,9 +17,12 @@ import Ref from '@/components/Ref.vue';
 
 type Props = {
     type: string
+    id?: number
 }
 
-const { type } = defineProps<Props>()
+const { type, id } = withDefaults(defineProps<Props>(), {
+    id: 0,
+})
 
 const dialogModal = ref<any>(null)
 const tree = ref<any>(null)
@@ -36,7 +39,7 @@ const factory = (args: { parent: any, level: number, index: number }, callback: 
 
 const fetch = (parent: any) => {
     return new Promise((resolve) => {
-        api().get(`/categories?expand=local,locals&filter[type]=${type}&filter[parent_id]=${parent?.id ?? null}&sort=position,local.name`).then(({ data }: any) => {
+        api().get(`/categories?expand=local,locals&filter[type][like]=${id > 0 ? `[${id}]` : ``}${type}&filter[parent_id]=${parent?.id ?? null}&sort=position,local.name`).then(({ data }: any) => {
             resolve(data)
         })
     })
@@ -45,7 +48,7 @@ const fetch = (parent: any) => {
 const add = (refresh, parent: any = null) => {
     refresher.value = refresh
     newModel({
-        type,
+        type: `${id > 0 ? `[${id}]` : ``}${type}`,
         parent_id: parent?.id ?? null,
         path: parent?.id ? `${[parent.id].reduce((list, item) => {
             list.push(item)
@@ -197,7 +200,8 @@ const select = (tab: any) => {
             <template #="{ model, level, index, refresh }">
                 <div class="category-node">
                     <div class="name">
-                        <Ref :value="model.id" :start-with="`cms.category.${type}.`">
+                        <Ref :key="model.id" :value="model.id"
+                            :start-with="`cms.categories.${id > 0 ? `${id}.` : ``}${type}`">
                             {{ model.local.title }}
                         </Ref>
                     </div>

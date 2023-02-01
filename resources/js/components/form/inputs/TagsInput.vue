@@ -157,60 +157,28 @@ const remove = (item: any) => {
 }
 </style>
 <template>
-    <FieldWrapper
-        :field="field"
-        :no-label="noLabel"
-    >
+    <FieldWrapper :field="field" :no-label="noLabel">
         <div class="tags">
             <template v-if="items.length > 0">
-                <template
-                    v-for="tag in items"
-                    :key="tag.id"
-                >
-                    <div
-                        class="tag"
-                        v-css-vars="{ '--color': tag.color }"
-                    >
+                <template v-for="tag in items" :key="tag.id">
+                    <div class="tag" v-css-vars="{ '--color': tag.color }">
                         <span class="name">{{ tag.name }}</span>
-                        <a
-                            href="#"
-                            @click.prevent="remove(tag)"
-                            class="close"
-                        >
+                        <a href="#" @click.prevent="remove(tag)" class="close">
                             <icon class="mdi mdi-close"></icon>
                         </a>
                     </div>
                 </template>
             </template>
             <div class="input-tags">
-                <input
-                    type="text"
-                    v-model="name"
-                    v-debounce:300ms="searchTags"
-                    placeholder="Search Tags..."
-                >
-                <div
-                    v-if="name"
-                    class="results"
-                >
+                <input type="text" v-model="name" v-debounce:300ms="searchTags" placeholder="Search Tags...">
+                <div v-if="name" class="results">
                     <template v-if="results">
-                        <template
-                            v-for="item in results"
-                            :key="item.id"
-                        >
-                            <a
-                                href="#"
-                                v-css-vars="{ '--color': item.color }"
-                                @click.prevent="select(item)"
-                                class="item"
-                            >{{ item.name }}</a>
+                        <template v-for="item in results" :key="item.id">
+                            <a href="#" v-css-vars="{ '--color': item.color }" @click.prevent="select(item)"
+                                class="item">{{ item.name }}</a>
                         </template>
                         <template v-if="canAdd">
-                            <a
-                                href="#"
-                                class="item new"
-                                @click.prevent="add"
-                            >Add <strong>{{ name }}</strong></a>
+                            <a href="#" class="item new" @click.prevent="add">Add <strong>{{ name }}</strong></a>
                         </template>
                     </template>
                     <template v-if="selected">

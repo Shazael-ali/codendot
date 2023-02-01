@@ -3,6 +3,7 @@ import { EventDispatcher } from "../event-dispatcher"
 import { createPrivateField } from "../private"
 import { Field } from "./field"
 import { Rule } from "./rule"
+import { languages } from "../init"
 
 type ErrorType = { [name: string]: Field }
 type RelationErrorType = { [name: string]: ErrorType }
@@ -47,8 +48,10 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
 
 	public parent: Model
 
-	constructor(public initData: DataList) {
+	constructor(public initData: DataList, init: (self: any) => void = () => {}) {
 		super()
+
+		init(this)
 
 		this.beforeCreate()
 
@@ -64,6 +67,19 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
 	public beforeCreate() {}
 
 	public afterCreate() {}
+
+    public [Symbol.iterator]() {
+		let i = -1
+		return {
+			next: function () {
+				i++
+				return {
+					done: this.fields.length === i,
+					value: this.fields.at(i),
+				}
+			}.bind(this),
+		}
+	}
 
 	private assignFieldsFromGetters() {
 		Object.getOwnPropertyNames(Object.getPrototypeOf(this))
@@ -92,17 +108,11 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
 		})
 	}
 
-	public [Symbol.iterator]() {
-		let i = -1
-		return {
-			next: function () {
-				i++
-				return {
-					done: this.fields.length === i,
-					value: this.fields.at(i),
-				}
-			}.bind(this),
-		}
+	createField(name: string, label: string, value: any = "") {
+		Object.defineProperty(this, name, {
+			writable: false,
+			value: this.field(name, label, value),
+		})
 	}
 
 	get fields(): any[] {
@@ -169,7 +179,11 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
 	}
 
 	get data(): { [name: string]: any } {
-		return this.generateData()
+		return this.controlData(this.generateData())
+	}
+
+	controlData(list: { [name: string]: any } ): { [name: string]: any }  {
+		return list
 	}
 
 	protected objectToData(
@@ -258,6 +272,30 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
 		return models(this)[name].model as T
 	}
 
+	protected hasLocals<T extends Array<Model>>(
+		factory: (initData: DataList) => Model,
+	): T {
+		const name: string = "locals"
+		setModels(this, (models) => {
+			if (!models.hasOwnProperty(name)) {
+				models[name] = {
+					factory,
+					model: languages()
+						.map((item: any, i) =>
+							factory(this.initData[name]?.[i] ?? { language: item.value }),
+						)
+						.map((model: Model) => {
+							model.parent = this
+							return model
+						}),
+					unlimited: false,
+				}
+			}
+			return models
+		})
+		return models(this)[name].model as T
+	}
+
 	get errors(): ErrorType | RelationErrorType | RelationsErrorType {
 		const errorsList: any = errors(this)
 		for (let name in this.relations) {
@@ -291,13 +329,25 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
 	validate(): Promise<boolean> {
 		return new Promise(async (resolve) => {
 			this.events.beforeValidate.dispatch({ sender: this })
-			this.fields.forEach((field: Field) => {
-				field.events.beforeValidate.dispatch({ sender: this, field: field })
+			this.fields.forEach((field: Field | Field[]) => {
+				if (Array.isArray(field)) {
+					field.forEach((f: Field) => {
+						f.events?.beforeValidate?.dispatch({ sender: this, field: f })
+					})
+				} else {
+					field.events?.beforeValidate?.dispatch({ sender: this, field: field })
+				}
 			})
 			const valid = await this.validateModel(this)
 			this.events.afterValidate.dispatch({ sender: this })
-			this.fields.forEach((field: Field) => {
-				field.events.afterValidate.dispatch({ sender: this, field: field })
+			this.fields.forEach((field: Field | Field[]) => {
+				if (Array.isArray(field)) {
+					field.forEach((f: Field) => {
+						f.events?.afterValidate?.dispatch({ sender: this, field: f })
+					})
+				} else {
+					field.events?.afterValidate?.dispatch({ sender: this, field: field })
+				}
 			})
 			resolve(valid)
 		})

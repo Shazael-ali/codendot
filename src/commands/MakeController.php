@@ -2,6 +2,7 @@
 
 namespace app\commands;
 
+use app\enums\ContentStatus;
 use app\models\User;
 use yii\console\Controller;
 use yii\helpers\Console;
@@ -9,6 +10,9 @@ use yii\helpers\Inflector;
 use app\enums\UserStatus;
 use app\lib\Jwt;
 use app\models\Admin;
+use app\models\Content;
+use app\models\ContentLocal;
+use app\models\Setting;
 
 class MakeController extends Controller
 {
@@ -66,5 +70,12 @@ class MakeController extends Controller
         echo $secret;
         echo "\nCopy this key to the .env file like this:\n";
         echo "'jwt.key.secret'=>'" . $secret . "',\n";
+    }
+
+    public function actionSyncContents()
+    {
+        cms()->syncContents(callback: function (string $text) {
+            echo $text;
+        });
     }
 }

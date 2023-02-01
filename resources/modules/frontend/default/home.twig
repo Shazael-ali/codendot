@@ -67,7 +67,7 @@
 		</div>
 	</div>
 </section>
-<!--<section class="services-slider">
+<section class="services-slider">
 	{% set words1,words2 = [
             'Quality Assurance', 'Strategy',
             'Creative & Design', 'SEO',
@@ -79,7 +79,7 @@
         ] %}
 
 	{{"frontend/MarqueeSection#marquee-1" | vue({words1:words1,words2:words2}) }}
-</section>-->
+</section>
 <section class="section-3">
 	<div class="container">
 		<div class="title">
@@ -112,7 +112,7 @@
 		</div>
 	</div>
 </section>
-<!--<section class="section-4">
+<section class="section-4">
 	<div class="container">
 		<div class="title">
 			<p>We accomplish things with passion</p>
@@ -121,4 +121,26 @@
 	<div class="container-fluid">
 		{{"frontend/Swiper#swiper" | vue({list:projects })}}
 	</div>
-</section>-->
+</section>
+<section class="section-5">
+	<div class="container">
+		<div class="title">
+			<p>We feel proud of our happy clients</p>
+		</div>
+		{{"frontend/testimonialsSwiper#swiper-2" | vue({list:testimonials })}}
+	</div>
+</section>
+<section class="section-6">
+	<div class="container">
+		<div class="title">
+			<p>And finally, we enjoy what we do!</p>
+		</div>
+		<div class="redirections">
+			<a href="">SHOW ME THE WHOLE TEAM</a>
+			<a href="">LET ME JOIN THE FUN</a>
+		</div>
+	</div>
+	<div class="container-fluid">
+		{{"frontend/ImagesSwiper#swiper-3" | vue({list:images })}}
+	</div>
+</section>

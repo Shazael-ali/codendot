@@ -1,32 +1,52 @@
 import { Field } from "@/lib/form/field"
-import { DataList, Model } from "@/lib/form/model"
+import { Model, DataList } from "@/lib/form/model"
 import { RequiredRule } from "@/lib/form/rules/required"
 import { StringRule } from "@/lib/form/rules/string"
-import { translate } from "@/lib/init"
+import { Attrs } from './attrs';
 
 export class CategoryLocal extends Model {
-    get id(): Field {
-        return this.field("id", translate("ID"), this.initData?.id ?? "")
-    }
-    get categoryId(): Field {
-        return this.field("category_id", translate("Category Id"), this.initData?.category_id ?? null)
-    }
 
-    get language(): Field {
-        return this.field("language", translate("Language"), this.initData?.language ?? 'en')
-    }
+    type: string = "default"
 
-    get name(): Field {
-        return this.field("name", translate("Name"), this.initData?.name ?? '')
-    }
-    get attrs(): Field {
-        return this.field("attrs", translate("Attrs"), this.initData?.attrs ?? [])
-    }
+	get id(): Field {
+		return this.field("id", "ID", this.initData?.id ?? null)
+	}
 
-    get rules(): any[] {
-        return [
-            [[this.name], StringRule],
-            [[this.name], RequiredRule],
-        ]
-    }
+	get categoryId(): Field {
+		return this.field(
+			"category_id",
+			"Category ID",
+			this.initData?.category_id ?? null,
+		)
+	}
+
+	get language(): Field {
+		return this.field("language", "Language", this.initData?.language ?? "en")
+	}
+
+	get title(): Field {
+		return this.field("title", "Title", this.initData?.title ?? "")
+	}
+
+	get excerpt(): Field {
+		return this.field("excerpt", "Excerpt", this.initData?.excerpt ?? "")
+	}
+
+    get attrs(): Attrs {
+		return this.hasOne("attrs", (initData: DataList) => {
+			return Attrs.generate(
+				this.type,
+				"local",
+				initData,
+                "category"
+			)
+		})
+	}
+
+	get rules(): any[] {
+		return [
+			[[this.title], StringRule],
+			[[this.title], RequiredRule],
+		]
+	}
 }

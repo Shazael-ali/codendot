@@ -79,44 +79,15 @@ const view = (index: number) => {
 }
 </style>
 <template>
-    <div
-        class="gallery"
-        :key="version"
-        v-bind="$attrs"
-    >
-        <template
-            v-for="(item, i) in  items"
-            :key="i"
-        >
-            <ImageUploader
-                v-if="item"
-                :accept="accept"
-                :aspect-ratio="aspectRatio"
-                :crop="crop"
-                :height="height"
-                :section="section"
-                :width="width"
-                :url="item"
-                :gallery="i"
-                @add="touch"
-                @image="update"
-                @done="blur"
-                @remove="() => remove(i)"
-                @view="view"
-            ></ImageUploader>
+    <div class="gallery" :key="version" v-bind="$attrs">
+        <template v-for="(item, i) in  items" :key="i">
+            <ImageUploader v-if="item" :accept="accept" :aspect-ratio="aspectRatio" :crop="crop" :height="height"
+                :section="section" :width="width" :url="item" :gallery="i" @add="touch" @image="update" @done="blur"
+                @remove="() => remove(i)" @view="view"></ImageUploader>
         </template>
         <template v-if="!max || (max && items.length < max)">
-            <ImageUploader
-                :accept="accept"
-                :aspect-ratio="aspectRatio"
-                :crop="crop"
-                :height="height"
-                :section="section"
-                :width="width"
-                @add="touch"
-                @image="update"
-                @done="blur"
-            ></ImageUploader>
+            <ImageUploader :accept="accept" :aspect-ratio="aspectRatio" :crop="crop" :height="height" :section="section"
+                :width="width" @add="touch" @image="update" @done="blur"></ImageUploader>
         </template>
     </div>
 </template>

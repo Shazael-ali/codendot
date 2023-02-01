@@ -39,35 +39,14 @@ const blur = (e) => {
 };
 </script>
 <template>
-    <FieldWrapper
-        :field="field"
-        :no-label="noLabel"
-    >
+    <FieldWrapper :field="field" :no-label="noLabel">
         <div class="options">
-            <template
-                v-for="(item, i) in list"
-                :key="i"
-            >
-                <div
-                    class="form-check"
-                    :class="{ 'form-check-inline': inline }"
-                >
-                    <input
-                        class="form-check-input"
-                        type="radio"
-                        :name="field.name"
-                        :id="`${field.name}-${i}`"
-                        :value="item.value"
-                        v-bind="$attrs"
-                        @input="update"
-                        @focus="touch"
-                        @blur="blur"
-                        :checked="field.value === item.value"
-                    />
-                    <label
-                        class="form-check-label"
-                        :for="`${field.name}-${i}`"
-                    >
+            <template v-for="(item, i) in list" :key="i">
+                <div class="form-check" :class="{ 'form-check-inline': inline }">
+                    <input class="form-check-input" type="radio" :name="field.name" :id="`${field.name}-${i}`"
+                        :value="item.value" v-bind="$attrs" @input="update" @focus="touch" @blur="blur"
+                        :checked="field.value === item.value" />
+                    <label class="form-check-label" :for="`${field.name}-${i}`">
                         {{ item.label }}
                     </label>
                 </div>

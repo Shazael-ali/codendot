@@ -21,12 +21,16 @@ import { displayTree } from '@/lib/helper/array';
 import CheckInput from '@/components/form/inputs/CheckInput.vue';
 import EditorInput from '@/components/form/inputs/EditorInput.vue';
 import AttrsInput from '@/components/form/inputs/AttrsInput.vue';
+import { maxContents } from '@/lib/cms';
 
 type Props = {
     type: string
+    id?: number
 }
 
-const { type } = defineProps<Props>()
+const { type, id } = withDefaults(defineProps<Props>(), {
+    id: 0,
+})
 
 const crud = ref<any>(null)
 const categoriesModal = ref<any>(null)
@@ -81,7 +85,7 @@ const title = computed(() => cms()?.type?.find((item: any) => item.name === type
 const [model, newModel, destroyModel] = createModel(Content)
 
 const add = () => {
-    newModel({ type })
+    newModel({ type: `${id > 0 ? `[${id}]` : ``}${type}` })
     nextTick(() => {
         dialogModal.value?.open()
     })
@@ -211,16 +215,16 @@ fetchCategories()
 }
 </style>
 <template>
-    <Crud ref="crud" path="/contents" :params="{ filter: { type } }"
+    <Crud ref="crud" path="/contents" :params="{ filter: { type: { like: `${id > 0 ? `[${id}]` : ``}${type}` } } }"
         :relation="['local', 'locals', 'categories', 'categories.local']" :columns="columns" loader-light
         :sort="[{ field: 'position', sort: Sort.ASC }, { field: 'title', sort: Sort.ASC }]" permission="contents">
         <template #value-id="{ model }">
-            <Ref :value="model.id" :start-with="`cms.content.${type}.`">
+            <Ref :key="model.id" :value="model.id" :start-with="`cms.contents.${id > 0 ? `${id}.` : ``}${type}`">
                 {{ model.id }}
             </Ref>
         </template>
         <template #header-actions>
-            <div class="d-flex gap-3">
+            <div v-if="!maxContents(type)" class="d-flex gap-3">
                 <a class="btn btn-primary d-flex justify-content-center align-items-center gap-2" href="#"
                     @click.prevent="openCategories()">
                     <i class="mdi mdi-file-tree"></i> {{ translate("Categories") }}
@@ -244,10 +248,11 @@ fetchCategories()
         </template>
     </Crud>
     <Modal ref="categoriesModal" :title="`Categories of ${ title } `" size="modal-lg" @close="closeCategories">
-        <Categories :type="type"></Categories>
+        <Categories :type="type" :id="id"></Categories>
     </Modal>
     <DialogForm v-if="model" ref="dialogModal" @save="save" @close="closeDialogForm" :model="model"
-        :title="model.isNewRecord ? `Add New ${ title } ` : `Edit ${ model.data.locals[0].title } ${ title }`" fullscreen>
+        :title="model.isNewRecord ? `Add New ${ title } ` : `Edit ${ model.data.locals[0].title } ${ title }`"
+        fullscreen>
         <template #header>
             <Navs type="pills" :tabs="tabs" alignment="center" @select="select" style="flex: auto;"></Navs>
         </template>

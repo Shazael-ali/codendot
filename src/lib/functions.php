@@ -7,6 +7,7 @@ use yii\db\ActiveQuery;
 use app\forms\LoginForm;
 use app\lib\Jwt;
 use app\models\Session;
+use app\components\Cms;
 use yii\helpers\Console;
 use yii\helpers\Inflector;
 use yii\helpers\Json;
@@ -103,6 +104,12 @@ function appName(): string
 {
     return app()->name;
 }
+
+function cms(): Cms
+{
+    return app()->cms;
+}
+
 
 function fileVersion(string $path)
 {

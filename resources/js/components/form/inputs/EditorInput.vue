@@ -1,78 +1,156 @@
 <script lang="ts">
 export default {
-    name: "EditoInputs",
+    name: "EditorInput",
     inheritAttrs: false,
+    components: { FieldWrapper, Modal, EditorView }
 };
 </script>
-<script lang="ts" setup>
-import { Field } from "@/lib/form/field";
-import { onMounted, withDefaults } from "vue";
-import FieldWrapper from "./base/FieldWrapper.vue";
-import suneditor from "suneditor";
-import katex from 'katex';
-import plugins from 'suneditor/src/plugins'
-import { ref } from 'vue';
+<script setup lang="ts">
+import { Field } from '@/lib/form/field';
+import FieldWrapper from './base/FieldWrapper.vue';
+import { ref, onMounted, computed, nextTick, onUnmounted } from 'vue';
+import EditorJS from '@editorjs/editorjs';
+import Modal from '@/components/Modal.vue';
+import EditorView from '@/components/EditorView.vue';
+import tools from "@/editor/blocks";
+
 interface Props {
     field: Field;
-    noLabel?: boolean;
+    noLabel: boolean;
+    rtl?: boolean;
+    altitude?: number;
 }
-const { field, noLabel } = withDefaults(defineProps<Props>(), {
+
+const { field, noLabel, rtl, altitude } = withDefaults(defineProps<Props>(), {
     noLabel: false,
+    rtl: false,
+    altitude: 400,
 });
 
-const update = (e) => {
-    field.update(e.target.value);
-};
+const container = ref<any>(null)
+const element = ref<any>(null)
+const previewModal = ref<any>(null)
+const editor = ref<EditorJS | null>(null)
+const fullscreen = ref<boolean>(false)
+const content = ref<any>(null)
 
-const touch = (e) => {
-    field.touch(e);
-};
+const height = computed(() => `${altitude}px`)
 
-const blur = (e) => {
-    field.blur(e);
-};
+const preview = () => {
+    content.value = field.value
+    nextTick(() => {
+        previewModal.value?.open()
+    })
+}
 
-const editor = ref<any>();
+const previewClose = () => {
+    content.value = null
+}
+
+const toggleFullscreen = () => {
+    fullscreen.value = !fullscreen.value
+}
 
 onMounted(() => {
-    editor.value = suneditor.create(editor.value, {
-        plugins: { ...plugins/*, ...customPlugins*/ },
-        templates: [],
-        // rtl: this.rtl,
-        tabDisable: false,
-        mode: "classic",
-        katex: "window.katex",
-        addTagsWhitelist: "section|div|p",
-        buttonList: [
-            ["undo", "redo"],
-            ["font", "fontSize", "formatBlock"],
-            ["paragraphStyle", "blockquote"],
-            ["bold", "underline", "italic", "strike", "subscript", "superscript"],
-            ["fontColor", "hiliteColor", "textStyle"],
-            ["removeFormat"],
-            ["outdent", "indent"],
-            ["align", "horizontalRule", "list", "lineHeight"],
-            ["table", "link", "image", "video", "audio" /** ,'math' */],
-            ["fullScreen", "showBlocks", "codeView"],
-            ["preview", "print"/*, "template"*/],
-
-            /*[
-              "content_items",
-            ],*/
-        ],
-    });
-
-    editor.value.onChange = (contents, core) => {
-        field.update(contents);
-    };
+    editor.value = new EditorJS({
+        holder: element.value,
+        tools,
+        data: field.value,
+        i18n: {
+            direction: rtl ? 'rtl' : 'ltr',
+        },
+        tunes: ['textVariant'],
+        onChange: (api, event) => {
+            editor.value?.save()?.then((outputData) => {
+                field.update(outputData)
+            })?.catch((error) => {
+                console.log('Saving failed: ', error)
+            });
+        },
+    })
 })
 
+onUnmounted(() => {
+    editor.value?.destroy()
+})
 </script>
+<style scoped lang="scss">
+@import "@scss/config/colors";
+@import "@scss/mixins/font-size";
 
+.editor-wrapper {
+    position: relative;
+    border: 1px solid $gray-2;
+    border-radius: 5px;
+    height: v-bind(height);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: $white;
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+
+    .editor-js {
+        position: relative;
+        z-index: 0;
+        flex: auto;
+    }
+
+    .actions {
+        position: sticky;
+        top: 0;
+        width: 40px;
+        min-width: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        >a {
+            text-decoration: none;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 40px;
+            @include font-size(1.7);
+            color: $white;
+            background: $black;
+            transition: all 0.25s ease;
+            border-radius: 50%;
+
+            &:hover {
+                color: $green;
+            }
+        }
+    }
+
+    &.fullscreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+    }
+}
+</style>
 <template>
     <FieldWrapper :field="field" :no-label="noLabel">
-        <textarea class="form-control" ref="editor" :class="{ 'is-invalid': field.hasErrors }" v-bind="$attrs"
-            @input="update" @focus="touch" @blur="blur" autocomplete="off" spellcheck="false"
-            style="resize: none;">{{ field.value }}</textarea>
+        <div class="editor-wrapper" :class="{fullscreen}" v-bind="$attrs" ref="container">
+            <div class="editor-js" ref="element"></div>
+            <div class="actions">
+                <a href="#" @click.prevent="preview">
+                    <span class="mdi mdi-eye"></span>
+                </a>
+                <a href="#" @click.prevent="toggleFullscreen">
+                    <span class="mdi mdi-fullscreen"
+                        :class="{'mdi-fullscreen': !fullscreen, 'mdi-fullscreen-exit': fullscreen}"></span>
+                </a>
+            </div>
+        </div>
     </FieldWrapper>
+    <Modal v-if="content && content.blocks?.length > 0" ref="previewModal" title="Preview" @close="previewClose">
+        <EditorView :content="content" :rtl="rtl" />
+    </Modal>
 </template>

@@ -23,29 +23,27 @@ const swiper = ref<any>(null)
 const swiperElt = ref<any>(null);
 
 onMounted(() => {
-    console.log(props.list);
-
 
     if (info().isMobile) {
         swiper.value = new Swiper(swiperElt.value, {
             slidesPerView: 1.2,
             spaceBetween: 0,
             slidesPerGroup: 1,
-            loop: false,
+            loop: true,
         });
     } else if (info().isTablet) {
         swiper.value = new Swiper(swiperElt.value, {
             slidesPerView: 2.2,
             spaceBetween: 0,
             slidesPerGroup: 1,
-            loop: false,
+            loop: true,
         });
     } else {
         swiper.value = new Swiper(swiperElt.value, {
             slidesPerView: 3.2,
             spaceBetween: 0,
             slidesPerGroup: 1,
-            loop: false,
+            loop: true,
         });
     }
 

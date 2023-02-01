@@ -113,28 +113,16 @@ defineExpose({ fetch })
         <ContextMenu ref="contextMenu">
             <template #="{ open }">
                 <span @click.right.prevent="open($event)">
-                    <slot>{{ value }}</slot><sup
-                        v-if="selectedItem && +selectedItem.value === +value"
-                        v-tooltip="selectedItem.label"
-                        class="text-danger"
-                    >*</sup>
+                    <slot>{{ value }}</slot><sup v-if="selectedItem && +selectedItem.value === +value"
+                        v-tooltip="`${selectedItem.label}\n${selectedItem.name}`" class="text-danger">*</sup>
                 </span>
             </template>
             <template #contextmenu>
-                <ContentLoader
-                    ref="loader"
-                    title="References"
-                >
+                <ContentLoader ref="loader" title="References">
                     <template v-if="items && items.length > 0">
                         <ul class="list-group list-group-flush">
-                            <template
-                                v-for="item in items"
-                                :key="item.id"
-                            >
-                                <li
-                                    class="list-group-item p-0"
-                                    @click="save(item)"
-                                >
+                            <template v-for="item in items" :key="item.id">
+                                <li class="list-group-item p-0" @click="save(item)">
                                     <div class="item">
                                         <template v-if="selectedItem && +selectedItem.value === +item.value">
                                             <span class="mdi mdi-checkbox-marked-outline text-success"></span>

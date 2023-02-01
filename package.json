@@ -54,13 +54,15 @@
 		"mitt": "^3.0.0",
 		"outdent": "^0.8.0",
 		"pinia": "^2.0.28",
+		"prismjs": "1.24.1",
 		"swiper": "^8.4.6",
 		"tinycrop": "^1.7.0",
 		"tslib": "^2.4.1",
 		"unique-random": "^3.0.0",
 		"vue": "^3.2.45",
 		"vue-debounce": "^4.0.0",
-		"vue-router": "^4.1.6"
+		"vue-router": "^4.1.6",
+		"xlsx": "^0.18.5"
 	},
 	"devDependencies": {
 		"@iconify/vue": "^4.0.2",

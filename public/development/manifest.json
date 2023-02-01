@@ -9,6 +9,15 @@
       "_functions.js"
     ]
   },
+  "resources/js/tiers/frontend/startup/ImagesSwiper.ts": {
+    "file": "frontend/imagesswiper.js",
+    "src": "resources/js/tiers/frontend/startup/ImagesSwiper.ts",
+    "isEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_vendor.js"
+    ]
+  },
   "resources/js/tiers/frontend/startup/Login.ts": {
     "file": "frontend/login.js",
     "src": "resources/js/tiers/frontend/startup/Login.ts",
@@ -53,6 +62,15 @@
   "resources/js/tiers/frontend/startup/Swiper.ts": {
     "file": "frontend/swiper.js",
     "src": "resources/js/tiers/frontend/startup/Swiper.ts",
+    "isEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_vendor.js"
+    ]
+  },
+  "resources/js/tiers/frontend/startup/testimonialsSwiper.ts": {
+    "file": "frontend/testimonialsswiper.js",
+    "src": "resources/js/tiers/frontend/startup/testimonialsSwiper.ts",
     "isEntry": true,
     "imports": [
       "__plugin-vue_export-helper.js",

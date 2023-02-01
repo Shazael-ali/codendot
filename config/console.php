@@ -1,5 +1,6 @@
 <?php
 
+use app\components\Cms;
 use app\components\TmpTransfer;
 
 $db = require __DIR__ . '/db.php';
@@ -7,7 +8,7 @@ $aliases = require __DIR__ . '/aliases.php';
 $params = require __DIR__ . '/params.php';
 
 $config = [
-    'id' => 'console-'.env('APP_ID'),
+    'id' => 'console-' . env('APP_ID'),
     'name' => env('APP_NAME'),
     'version' => env('APP_VERSION'),
     'timeZone' => 'Asia/Beirut',
@@ -35,6 +36,9 @@ $config = [
             'channel' => 'default',
             'mutex' => \yii\mutex\MysqlMutex::class,
             'as log' => \yii\queue\LogBehavior::class,
+        ],
+        'cms' => [
+            'class' => Cms::class,
         ],
     ],
     'controllerMap' => [
