@@ -127,7 +127,7 @@ const saveCrop = () => {
 
 const imageDataFromBase64 = (base64: string): Promise<ImageData> => {
     return new Promise((resolve) => {
-        const canvas: any = document.getElementById("c");
+        const canvas: any = document.createElement("canvas")
         const ctx: any = canvas.getContext("2d");
         const image = new Image();
         image.onload = function () {

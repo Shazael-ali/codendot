@@ -27,7 +27,8 @@
       "_vendor.js",
       "_Login.js",
       "_StringInput.js",
-      "_functions.js"
+      "_functions.js",
+      "_api.js"
     ]
   },
   "resources/js/tiers/frontend/startup/MarqueeSection.ts": {
@@ -65,7 +66,8 @@
     "isEntry": true,
     "imports": [
       "__plugin-vue_export-helper.js",
-      "_vendor.js"
+      "_vendor.js",
+      "_api.js"
     ]
   },
   "resources/js/tiers/frontend/startup/testimonialsSwiper.ts": {
@@ -92,6 +94,7 @@
       "_RadioInput.js",
       "_StringInput.js",
       "_user.js",
+      "_api.js",
       "_functions.js"
     ]
   },
@@ -112,6 +115,7 @@
       "__plugin-vue_export-helper.js",
       "_vendor.js",
       "_RadioInput.js",
+      "_api.js",
       "_StringInput.js",
       "_functions.js"
     ]
@@ -126,6 +130,7 @@
       "_RadioInput.js",
       "_StringInput.js",
       "_user.js",
+      "_api.js",
       "_functions.js"
     ]
   },
@@ -147,7 +152,8 @@
       "_vendor.js",
       "_Login.js",
       "_StringInput.js",
-      "_functions.js"
+      "_functions.js",
+      "_api.js"
     ]
   },
   "resources/js/tiers/admin/startup/Profile.ts": {
@@ -181,6 +187,7 @@
     "imports": [
       "_vendor.js",
       "_StringInput.js",
+      "_api.js",
       "__plugin-vue_export-helper.js"
     ]
   },
@@ -189,6 +196,13 @@
     "imports": [
       "__plugin-vue_export-helper.js",
       "_functions.js",
+      "_vendor.js"
+    ]
+  },
+  "_api.js": {
+    "file": "chunk/api.js",
+    "imports": [
+      "__plugin-vue_export-helper.js",
       "_vendor.js"
     ]
   },
@@ -203,9 +217,10 @@
     "file": "chunk/RadioInput.js",
     "imports": [
       "_vendor.js",
-      "_StringInput.js",
+      "_api.js",
       "__plugin-vue_export-helper.js",
-      "_functions.js"
+      "_functions.js",
+      "_StringInput.js"
     ]
   },
   "_user.js": {

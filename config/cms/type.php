@@ -2,8 +2,8 @@
 
 return [
     [
-        'name' => 'real-estate',
-        'label' => 'Real Estate',
+        'name' => 'projects',
+        'label' => 'Projects',
     ],
     [
         'name' => 'services',

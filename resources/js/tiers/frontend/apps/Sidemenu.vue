@@ -15,6 +15,7 @@ const { list, location } = withDefaults(defineProps<Props>(), {
     location: '',
 });
 
+
 </script>
 <style scoped lang="scss">
 

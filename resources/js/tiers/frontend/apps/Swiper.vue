@@ -2,27 +2,40 @@
 import { onMounted, ref } from 'vue';
 import Swiper from 'swiper';
 import { info } from "@/lib/init"
+import { api } from '@/lib/api';
 
-interface item {
-    logo?: string;
-    bgImage?: string;
-    description?: string;
-    technologies?: string[];
-    accentColor?: string;
-}
+// interface item {
+//     logo?: string;
+//     backgroundImage?: string;
+//     description?: string;
+//     features?: string[];
+//     accentColor?: string;
+// }
 
-type Props = {
-    list: item[]
-}
+// type Props = {
+//     list: item[]
+// }
 
-const props = withDefaults(defineProps<Props>(), {
+// const props = withDefaults(defineProps<Props>(), {
 
-})
+// })
 
+
+const list = ref<any>([])
 const swiper = ref<any>(null)
 const swiperElt = ref<any>(null);
 
+const fetchProjects = () => {
+    list.value = []
+    api().get('/contents/projects?expand=local').then(({ data }: any) => {
+        list.value = data;
+    })
+}
+
+fetchProjects();
+
 onMounted(() => {
+    console.log(list);
 
     if (info().isMobile) {
         swiper.value = new Swiper(swiperElt.value, {
@@ -53,22 +66,25 @@ onMounted(() => {
 
 </style>
 <template>
-    <div v-if="list.length > 0" ref="swiperElt" class="swiper projects-swiper">
+    <div ref="swiperElt" class="swiper projects-swiper">
         <div class="swiper-wrapper">
-            <div v-for="(item, i) in list" :key="i" class="swiper-slide" v-css-vars="{
-                '--projectColor': `${item.accentColor}`,
-                '--projectLogo': `url(${item.logo})`,
-                '--projectBg': `url(${item.bgImage})`
+            <div v-if="list.length > 0" v-for="(item, i) in list" :key="i" class="swiper-slide" v-css-vars="{
+                '--projectColor': `${item.attrs.accentColor}`,
+                '--projectLogo': `url(${item.attrs.logo.url})`,
+                '--projectBg': `url(${item.attrs.backgroundImage.url})`
             }">
                 <div class="content">
-                    <div class="logo"></div>
+                    <div class="logo">
+                        <div class="bg"></div>
+                    </div>
                     <div class="technologies">
+                        <div class="device" :class="item.attrs.direction"></div>
                     </div>
                     <div class="bottom-popup">
-                        <p>{{ item.description }}</p>
+                        <p>{{ item.attrs.description }}</p>
                         <ul>
-                            <li v-for="(tech, l) in item.technologies" :key="l">
-                                {{ tech }}
+                            <li v-for="(tech, l) in item.attrs.features" :key="l">
+                                {{ tech.name }}
                             </li>
                         </ul>
                     </div>
