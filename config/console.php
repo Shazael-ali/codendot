@@ -1,6 +1,7 @@
 <?php
 
 use app\components\Cms;
+use app\components\System;
 use app\components\TmpTransfer;
 
 $db = require __DIR__ . '/db.php';
@@ -39,6 +40,9 @@ $config = [
         ],
         'cms' => [
             'class' => Cms::class,
+        ],
+        'system' => [
+            'class' => System::class,
         ],
     ],
     'controllerMap' => [

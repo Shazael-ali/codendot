@@ -19,6 +19,7 @@ import ToggleInput from '@/components/form/inputs/ToggleInput.vue';
 import GalleryInput from '@/components/form/inputs/GalleryInput.vue';
 import TagsInput from '@/components/form/inputs/TagsInput.vue';
 import FileInput from './FileInput.vue';
+import { onMounted } from 'vue';
 
 type Props = {
     model: Attrs
@@ -28,6 +29,10 @@ const { model } = defineProps<Props>()
 
 const data = (field) => ({ ...(field.attributes ?? {}), ...(field.props ?? {}) })
 
+onMounted(() => {
+    console.log('batata', model);
+
+});
 </script>
 <style scoped lang="scss">
 

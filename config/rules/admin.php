@@ -10,6 +10,7 @@ return [
     'cnd-admin/Customers' => '/admin/panel/customers',
     'cnd-admin/Administrators' => '/admin/panel/admins',
     'cnd-admin/Contents/<type:.+>' => '/admin/panel/contents',
+    'cnd-admin/Settings/' => '/admin/panel/settings',
 
 
     // default

@@ -78,4 +78,11 @@ class MakeController extends Controller
             echo $text;
         });
     }
+
+    public function actionSyncSettings()
+    {
+        setSettings()->syncSettings(callback: function (string $text) {
+            echo $text;
+        });
+    }
 }

@@ -10,6 +10,10 @@ return [
         'label' => 'Services',
     ],
     [
+        'name' => 'testimonials',
+        'label' => 'Testimonials',
+    ],
+    [
         'name' => 'default',
         'label' => 'Contents',
     ],

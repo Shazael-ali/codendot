@@ -8,6 +8,7 @@ use app\forms\LoginForm;
 use app\lib\Jwt;
 use app\models\Session;
 use app\components\Cms;
+use app\components\System;
 use yii\helpers\Console;
 use yii\helpers\Inflector;
 use yii\helpers\Json;
@@ -110,6 +111,10 @@ function cms(): Cms
     return app()->cms;
 }
 
+function setSettings(): System
+{
+    return app()->system;
+}
 
 function fileVersion(string $path)
 {

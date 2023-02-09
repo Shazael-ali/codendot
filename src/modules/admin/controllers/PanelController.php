@@ -12,6 +12,11 @@ class PanelController extends SController
         return $this->render('dashboard.twig');
     }
 
+    public function actionSettings()
+    {
+        return $this->render('settings.twig');
+    }
+
     public function actionProfile()
     {
         return $this->render('profile.twig');

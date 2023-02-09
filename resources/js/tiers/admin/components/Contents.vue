@@ -7,7 +7,7 @@ import { Content } from '@/forms/content';
 import { CrudField, CrudFieldType, Sort } from '@/lib/crud';
 import { cms, languages, translate } from '@/lib/init';
 import Categories from '@apps/admin/components/Categories.vue';
-import { ref, computed, nextTick } from 'vue';
+import { ref, computed, nextTick, onMounted } from 'vue';
 import { createModel } from '@/hooks/model';
 import DialogForm from '@/components/DialogForm.vue';
 import { api } from '@/lib/api';
@@ -203,6 +203,11 @@ const settingsCols = computed(() => {
 })
 
 fetchCategories()
+
+onMounted(() => {
+    console.log(cms());
+
+})
 </script>
 <style scoped lang="scss">
 @import "@scss/config/colors";

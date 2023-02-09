@@ -6,6 +6,7 @@ return function (array $tier) {
     $admin = [];
     if ($tier['id'] === "admin") {
         $admin['cms'] = require __DIR__ . '/cms.php';
+        $admin['system'] = require __DIR__ . '/system.php';
     }
     return [
         'id' => $tier['id'],

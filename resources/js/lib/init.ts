@@ -17,6 +17,10 @@ interface Cms {
 	content: any
 }
 
+interface System {
+	setting: any
+}
+
 interface Language {
 	value: string
 	label: string
@@ -40,7 +44,8 @@ interface Info {
 	isMobile?:boolean;
 	isTablet?:boolean;
 	isDescktop?:boolean;
-	cms?: Cms
+	cms?: Cms;
+	system?: System;
 }
 
 function initData() {
@@ -127,4 +132,8 @@ export function languages(): Language[] {
 
 export function cms(): Cms | null {
 	return info()?.cms ?? null
+}
+
+export function system(): System | null {
+	return info()?.system ?? null
 }
