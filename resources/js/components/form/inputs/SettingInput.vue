@@ -1,6 +1,6 @@
 <script lang="ts">
 export default {
-    name: "ValueInput",
+    name: "SettingInput",
     inheritAttrs: false,
     components: { DateInput, ImageInput, RangeInput, SelectInput, ToggleInput, GalleryInput, FileInput }
 };

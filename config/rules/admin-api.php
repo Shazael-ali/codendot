@@ -39,7 +39,7 @@ return [
 
     // settings
     'GET cnd-admin/api/settings/references' => '/api-admin/setting/references',
-    'GET cnd-admin/api/settings' => '/api-admin/system/index',
+    'GET cnd-admin/api/settings' => '/api-admin/system/systems',
     'POST cnd-admin/api/settings/references' => '/api-admin/setting/save-reference',
     'PUT cnd-admin/api/settings/<id:\d+>' => '/api-admin/system/update',
 

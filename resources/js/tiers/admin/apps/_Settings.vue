@@ -18,7 +18,7 @@ import TextInput from '@/components/form/inputs/TextInput.vue';
 import RadioInput from '@/components/form/inputs/RadioInput.vue';
 import CheckInput from '@/components/form/inputs/CheckInput.vue';
 import EditorInput from '@/components/form/inputs/EditorInput.vue';
-import ValueInput from '@/components/form/inputs/ValueInput.vue';
+import ValueInput from '@/components/form/inputs/SettingInput.vue';
 
 
 const crud = ref<any>(null)

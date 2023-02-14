@@ -26,11 +26,10 @@
       "__plugin-vue_export-helper.js",
       "_vendor.js",
       "_Login.js",
-      "_model.js",
+      "_StringInput.js",
       "_functions.js",
       "_string.js",
-      "_api.js",
-      "_StringInput.js"
+      "_api.js"
     ]
   },
   "resources/js/tiers/frontend/startup/MarqueeSection.ts": {
@@ -96,7 +95,6 @@
       "_DialogForm.js",
       "_RadioInput.js",
       "_StringInput.js",
-      "_model.js",
       "_string.js",
       "_user.js",
       "_api.js",
@@ -122,11 +120,10 @@
       "_DialogForm.js",
       "_FileInput.js",
       "_api.js",
-      "_model.js",
-      "_string.js",
       "_StringInput.js",
+      "_string.js",
       "_RadioInput.js",
-      "_AttrsInput.js",
+      "_TabContent.js",
       "_functions.js"
     ]
   },
@@ -140,7 +137,6 @@
       "_DialogForm.js",
       "_RadioInput.js",
       "_StringInput.js",
-      "_model.js",
       "_string.js",
       "_user.js",
       "_api.js",
@@ -164,11 +160,10 @@
       "__plugin-vue_export-helper.js",
       "_vendor.js",
       "_Login.js",
-      "_model.js",
+      "_StringInput.js",
       "_functions.js",
       "_string.js",
-      "_api.js",
-      "_StringInput.js"
+      "_api.js"
     ]
   },
   "resources/js/tiers/admin/startup/Profile.ts": {
@@ -187,11 +182,13 @@
     "imports": [
       "__plugin-vue_export-helper.js",
       "_vendor.js",
-      "_AttrsInput.js",
+      "_TabContent.js",
+      "_setting.js",
       "_StringInput.js",
+      "_api.js",
       "_RadioInput.js",
       "_FileInput.js",
-      "_api.js"
+      "_functions.js"
     ]
   },
   "resources/js/tiers/admin/startup/_Settings.ts": {
@@ -202,12 +199,12 @@
       "__plugin-vue_export-helper.js",
       "_vendor.js",
       "_DialogForm.js",
-      "_model.js",
-      "_api.js",
+      "_setting.js",
       "_StringInput.js",
+      "_api.js",
+      "_functions.js",
       "_RadioInput.js",
-      "_FileInput.js",
-      "_functions.js"
+      "_FileInput.js"
     ]
   },
   "resources/js/tiers/admin/admin.ts": {
@@ -231,18 +228,18 @@
     "file": "chunk/Login.js",
     "imports": [
       "_vendor.js",
-      "_model.js",
+      "_StringInput.js",
       "_string.js",
       "_api.js",
-      "__plugin-vue_export-helper.js",
-      "_StringInput.js"
+      "__plugin-vue_export-helper.js"
     ]
   },
-  "_StringInput.js": {
-    "file": "chunk/StringInput.js",
+  "_model.js": {
+    "file": "chunk/model.js",
     "imports": [
-      "_vendor.js",
-      "__plugin-vue_export-helper.js"
+      "__plugin-vue_export-helper.js",
+      "_functions.js",
+      "_vendor.js"
     ]
   },
   "_api.js": {
@@ -252,11 +249,19 @@
       "_vendor.js"
     ]
   },
+  "_StringInput.js": {
+    "file": "chunk/StringInput.js",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_functions.js",
+      "_vendor.js"
+    ]
+  },
   "_string.js": {
     "file": "chunk/string.js",
     "imports": [
       "__plugin-vue_export-helper.js",
-      "_model.js"
+      "_StringInput.js"
     ]
   },
   "_Menu.js": {
@@ -277,7 +282,7 @@
   "_user.js": {
     "file": "chunk/user.js",
     "imports": [
-      "_model.js",
+      "_StringInput.js",
       "__plugin-vue_export-helper.js",
       "_string.js"
     ]
@@ -291,10 +296,6 @@
       "_api.js"
     ]
   },
-  "style.css": {
-    "file": "style.css",
-    "src": "style.css"
-  },
   "_TabContent.js": {
     "file": "chunk/TabContent.js",
     "imports": [
@@ -302,20 +303,19 @@
       "__plugin-vue_export-helper.js"
     ]
   },
-  "_Navs.js": {
-    "file": "chunk/Navs.js",
+  "_setting.js": {
+    "file": "chunk/setting.js",
     "imports": [
       "_vendor.js",
+      "_StringInput.js",
+      "_RadioInput.js",
+      "_FileInput.js",
       "__plugin-vue_export-helper.js"
     ]
   },
-  "_model.js": {
-    "file": "chunk/model.js",
-    "imports": [
-      "__plugin-vue_export-helper.js",
-      "_functions.js",
-      "_vendor.js"
-    ]
+  "style.css": {
+    "file": "style.css",
+    "src": "style.css"
   },
   "_DialogForm.js": {
     "file": "chunk/DialogForm.js",
@@ -324,17 +324,7 @@
       "_api.js",
       "__plugin-vue_export-helper.js",
       "_functions.js",
-      "_model.js"
-    ]
-  },
-  "_AttrsInput.js": {
-    "file": "chunk/AttrsInput.js",
-    "imports": [
-      "_vendor.js",
-      "__plugin-vue_export-helper.js",
-      "_StringInput.js",
-      "_RadioInput.js",
-      "_FileInput.js"
+      "_StringInput.js"
     ]
   }
 }

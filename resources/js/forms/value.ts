@@ -6,18 +6,15 @@ const [fields, setFields] = createPrivateField<Value, any>({})
 
 export class Value extends Model {
 	static generate(
-		settingName:string,
-		column: string | number,
+		settingName: string,
 		initData: DataList = {},
-        section: string = "setting"
-    ) {
-       
-		const fieldsList =
-			system()?.[section][settingName]?.value?.find(
-				(row) => `${row.column}` === `${column}`,
-			)?.fields ?? []
+		section: string = "setting"
+	) {
+
+		const theField =
+			system()?.[section][settingName]?.fields ?? []
 		const model = new Value(initData, (self: Value) => {
-			setFields(self, fieldsList)
+			setFields(self, theField)
 		})
 		return model
 	}
@@ -27,16 +24,15 @@ export class Value extends Model {
 	}
 
 	public beforeCreate() {
-		const fieldsList = fields(this)
-		fieldsList.forEach((data: any) => {
-			this.createField(
-				data.name,
-				data.label,
-				this.initData?.[data.name] ?? data.defaultValue ?? "",
-			)
-			const field = this[data.name]
-			this.setField(field)
-		})
+		const theField = fields(this)
+		this.createField(
+			theField.name,
+			theField.label,
+			this.initData?.[theField.name] ?? theField.defaultValue ?? "",
+		)
+		const field = this[theField.name]
+		this.setField(field)
+
 	}
 
 	get rules(): any[] {

@@ -3,9 +3,11 @@
 namespace app\modules\api\admin\controllers;
 
 use app\components\inherits\rest\ActiveController;
+use app\enums\SettingType;
 use app\models\Setting;
 use yii\base\DynamicModel;
 use yii\data\ActiveDataFilter;
+use yii\db\Expression;
 
 class SystemController extends ActiveController
 {
@@ -26,5 +28,11 @@ class SystemController extends ActiveController
         ];
 
         return $actions;
+    }
+
+    public function actionSystems()
+    {
+        $startWith = get('startWith');
+        return Setting::find()->where(new Expression('name like :startWith', [":startWith" => "$startWith%"]))->andWhere(['type' => SettingType::SYSTEM->value])->all();
     }
 }

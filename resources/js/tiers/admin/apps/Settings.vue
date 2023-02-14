@@ -3,8 +3,12 @@ import TabContent from '@/components/bootstrap/TabContent.vue';
 import Navs from '@/components/bootstrap/Navs.vue';
 import { computed, onMounted, ref } from 'vue';
 import { system } from '@/lib/init';
-import AttrsInput from '@/components/form/inputs/AttrsInput.vue';
+import SettingInput from '@/components/form/inputs/SettingInput.vue';
+import { Setting } from '@/forms/setting';
+import { createModel } from '@/hooks/model';
+import { api } from '@/lib/api';
 
+const [model, newModel, destroyModel] = createModel(Setting)
 
 const tabContent = ref<any>(null)
 
@@ -18,15 +22,48 @@ const tabs = computed(() => {
     })]
 })
 
+const fieldsList = ref<any>([])
+
+// const fieldsList = ref<any>(() => {
+//     return [...Object.entries(system()?.setting).map(([key, config]: any) => {
+//         return {
+//             name: key,
+//             fields: config.fields,
+//             icon: 'mdi-tune-vertical'
+//         }
+//     })]
+// })
+
+const generateModel = (setting: any) => {
+    newModel(setting)
+    return model.value;
+}
+
 const select = (tab: any) => {
     tabContent.value.select(tab)
 }
 
+const fetchSettings = (groups: any[]) => {
+    for (let i = 0; i < groups.length; i++) {
+        let startWith = groups[i];
+        api().get(`/settings?startWith=${startWith}`).then(({ data }: any) => {
+            let settingGroup = {
+                name: startWith,
+                settings: data
+            }
+            fieldsList.value.push(settingGroup)
+        })
+    }
+}
+fetchSettings(Object.keys(system()?.setting));
+
 onMounted(() => {
-    Object.entries(system()?.setting).forEach(([key, config]: any) => {
-        console.log('key', key)
-        console.log('config', config)
-    })
+    console.log('fieldsList', fieldsList);
+
+    // Object.entries(system()?.setting).forEach(([key, config]: any) => {
+    //     console.log('key', key)
+    //     console.log('config', config)
+    // })
 })
 
 </script>
@@ -38,9 +75,11 @@ onMounted(() => {
     <TabContent :tabs="tabs" type="tabs" disable-navs ref="tabContent">
         <template #navs></template>
         <template v-for="(group, i) in tabs" :key="group.name" #[group.name]="{ tab }">
-            <div v-if="model.attrs3.length > 0" :class="{ [settingsCols]: true }">
-                <AttrsInput :model="model.attrs3" />
-            </div>
+            <template v-if="fieldsList.length > 0" v-for="(settingGroup, l) in fieldsList" :key="l">
+                <template v-if="settingGroup.name == group.name" v-for="(setting, i) in settingGroup.settings" :key="i">
+                    <SettingInput :model="generateModel(setting)"></SettingInput>
+                </template>
+            </template>
         </template>
     </TabContent>
 </template>
