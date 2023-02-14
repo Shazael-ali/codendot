@@ -1,5 +1,7 @@
 <?php
 
+use app\enums\SettingType;
+use app\models\Setting;
 use yii\helpers\Url;
 
 return function (array $tier) {
@@ -7,6 +9,7 @@ return function (array $tier) {
     if ($tier['id'] === "admin") {
         $admin['cms'] = require __DIR__ . '/cms.php';
         $admin['system'] = require __DIR__ . '/system.php';
+        $admin['systemSettings'] = Setting::all(SettingType::SYSTEM);
     }
     return [
         'id' => $tier['id'],

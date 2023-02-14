@@ -4,6 +4,7 @@ namespace app\models;
 
 use app\enums\SettingType;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "{{%setting}}".
@@ -114,5 +115,10 @@ class Setting extends \app\components\inherits\db\ActiveRecord
     public static function user($name)
     {
         return static::getSetting($name, SettingType::USER->value);
+    }
+
+    public static function all(SettingType $type)
+    {
+        return ArrayHelper::map(static::find()->where(['type' => $type->value])->all(), 'name', 'value');
     }
 }

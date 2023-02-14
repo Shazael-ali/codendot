@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import TabContent from '@/components/bootstrap/TabContent.vue';
 import Navs from '@/components/bootstrap/Navs.vue';
-import { computed, onMounted, ref } from 'vue';
+import { computed, ref } from 'vue';
 import { system } from '@/lib/init';
 import SettingInput from '@/components/form/inputs/SettingInput.vue';
 import { Setting } from '@/forms/setting';
@@ -11,6 +11,7 @@ import { api } from '@/lib/api';
 const [model, newModel, destroyModel] = createModel(Setting)
 
 const tabContent = ref<any>(null)
+const fieldsList = ref<any>([])
 
 const tabs = computed(() => {
     return [...Object.entries(system()?.setting).map(([key, config]: any) => {
@@ -22,25 +23,13 @@ const tabs = computed(() => {
     })]
 })
 
-const fieldsList = ref<any>([])
-
-// const fieldsList = ref<any>(() => {
-//     return [...Object.entries(system()?.setting).map(([key, config]: any) => {
-//         return {
-//             name: key,
-//             fields: config.fields,
-//             icon: 'mdi-tune-vertical'
-//         }
-//     })]
-// })
+const select = (tab: any) => {
+    tabContent.value.select(tab)
+}
 
 const generateModel = (setting: any) => {
     newModel(setting)
     return model.value;
-}
-
-const select = (tab: any) => {
-    tabContent.value.select(tab)
 }
 
 const fetchSettings = (groups: any[]) => {
@@ -55,16 +44,8 @@ const fetchSettings = (groups: any[]) => {
         })
     }
 }
+
 fetchSettings(Object.keys(system()?.setting));
-
-onMounted(() => {
-    console.log('fieldsList', fieldsList);
-
-    // Object.entries(system()?.setting).forEach(([key, config]: any) => {
-    //     console.log('key', key)
-    //     console.log('config', config)
-    // })
-})
 
 </script>
 <style scoped lang = "scss" >

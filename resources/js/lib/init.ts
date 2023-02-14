@@ -41,11 +41,12 @@ interface Info {
 	translations?: { [msg: string]: string }
 	permissions?: any
 	url?: Url
-	isMobile?:boolean;
-	isTablet?:boolean;
-	isDescktop?:boolean;
+	isMobile?: boolean;
+	isTablet?: boolean;
+	isDescktop?: boolean;
 	cms?: Cms;
 	system?: System;
+	systemSettings?: { [name: string]: any }
 }
 
 function initData() {
