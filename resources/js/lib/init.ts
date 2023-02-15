@@ -138,3 +138,7 @@ export function cms(): Cms | null {
 export function system(): System | null {
 	return info()?.system ?? null
 }
+
+export function systemSettings(): { [name: string]: any } | null {
+	return info()?.systemSettings ?? null
+}

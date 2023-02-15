@@ -7,6 +7,9 @@ return [
             'type' => 'image',
             'name' => 'favicon',
             'label' => 'Favion',
+            'props' => [
+                'accept' => ['image/jpeg', 'image/png'],
+            ],
         ],
         [
             'type' => 'image',

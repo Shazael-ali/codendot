@@ -5,6 +5,7 @@ namespace app\models;
 use app\enums\SettingType;
 use Yii;
 use yii\helpers\ArrayHelper;
+use yii\helpers\Json;
 
 /**
  * This is the model class for table "{{%setting}}".
@@ -119,6 +120,22 @@ class Setting extends \app\components\inherits\db\ActiveRecord
 
     public static function all(SettingType $type)
     {
-        return ArrayHelper::map(static::find()->where(['type' => $type->value])->all(), 'name', 'value');
+        return ArrayHelper::map(static::find()->where(['type' => $type->value])->all(), 'name', function ($row) {
+            return $row->getResolvedValue();
+        });
+    }
+
+    public function   getResolvedValue()
+    {
+        return isJson($this->value) ? Json::decode($this->value) : $this->value;
+    }
+
+    public function fields()
+    {
+        $list = parent::fields();
+        $list['value'] = function () {
+            return isJson($this->value) ? Json::decode($this->value) : $this->value;
+        };
+        return $list;
     }
 }

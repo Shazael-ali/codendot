@@ -8,6 +8,7 @@ use app\models\Setting;
 use yii\base\DynamicModel;
 use yii\data\ActiveDataFilter;
 use yii\db\Expression;
+use yii\helpers\Json;
 
 class SystemController extends ActiveController
 {
@@ -28,6 +29,16 @@ class SystemController extends ActiveController
         ];
 
         return $actions;
+    }
+
+    public function actionSaveSystems()
+    {
+        $model = post('data');
+        $value = $model['value'];
+        if (is_array($value)) {
+            $value = Json::encode($value);
+        }
+        return Setting::setSystem($model['name'], $value);
     }
 
     public function actionSystems()
