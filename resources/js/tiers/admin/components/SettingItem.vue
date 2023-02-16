@@ -20,7 +20,7 @@ import GalleryInput from '@/components/form/inputs/GalleryInput.vue';
 import TagsInput from '@/components/form/inputs/TagsInput.vue';
 import FileInput from '@/components/form/inputs/FileInput.vue';
 import { createModel } from '@/hooks/model';
-import { nextTick, onMounted, ref } from 'vue';
+import { nextTick, ref } from 'vue';
 import { systemSettings } from '@/lib/init';
 import { api } from '@/lib/api';
 import { successToast } from '@/lib/toast';
@@ -32,9 +32,7 @@ type Props = {
 }
 
 const { field, groupName } = defineProps<Props>()
-
 const [model, newModel, destroyModel] = createModel(Setting)
-
 const settingsData = systemSettings() ?? [];
 const buttonElt = ref<any>(null);
 
@@ -54,16 +52,15 @@ const save = () => {
             buttonElt.value.stop()
         });
 }
+
 field.name = groupName + '.' + field.name
 field.value = settingsData[field.name]
-nextTick(() => {
-    newModel(field)
-})
+newModel(field)
+console.log('field', field.type);
+console.log('model', model.value);
 
 </script>
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>
 <template>
     <div class="col-4 mt-3">
         <form @submit.prevent="save">
@@ -103,9 +100,8 @@ nextTick(() => {
             <template v-else-if="field.type === 'tags'">
                 <TagsInput :field="model?.value" v-bind="data()" />
             </template>
-            <Button ref="buttonElt" :text="'Save'" :loading-text="'saving'"
-                class="btn btn-save btn-success mt-2"></Button>
+            <Button ref="buttonElt" :text="'Save'" :loading-text="'saving'" class="btn btn-save btn-success mt-2"></Button>
         </form>
 
-    </div>
+</div>
 </template>

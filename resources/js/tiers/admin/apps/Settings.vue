@@ -30,9 +30,7 @@ const select = (tab: any) => {
 }
 
 </script>
-<style scoped lang = "scss" >
-
-</style>
+<style scoped lang = "scss" ></style>
 <template>
     <Navs type="pills" :tabs="tabs" alignment="center" @select="select" style="flex: auto;"></Navs>
     <TabContent :tabs="tabs" type="tabs" disable-navs ref="tabContent">
@@ -44,5 +42,5 @@ const select = (tab: any) => {
                 </template>
             </div>
         </template>
-    </TabContent>
+</TabContent>
 </template>
