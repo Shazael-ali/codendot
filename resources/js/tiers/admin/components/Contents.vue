@@ -204,10 +204,6 @@ const settingsCols = computed(() => {
 
 fetchCategories()
 
-onMounted(() => {
-    console.log(cms());
-
-})
 </script>
 <style scoped lang="scss">
 @import "@scss/config/colors";
@@ -252,12 +248,11 @@ onMounted(() => {
             </button>
         </template>
     </Crud>
-    <Modal ref="categoriesModal" :title="`Categories of ${ title } `" size="modal-lg" @close="closeCategories">
+    <Modal ref="categoriesModal" :title="`Categories of ${title} `" size="modal-lg" @close="closeCategories">
         <Categories :type="type" :id="id"></Categories>
     </Modal>
     <DialogForm v-if="model" ref="dialogModal" @save="save" @close="closeDialogForm" :model="model"
-        :title="model.isNewRecord ? `Add New ${ title } ` : `Edit ${ model.data.locals[0].title } ${ title }`"
-        fullscreen>
+        :title="model.isNewRecord ? `Add New ${title} ` : `Edit ${model.data.locals[0].title} ${title}`" fullscreen>
         <template #header>
             <Navs type="pills" :tabs="tabs" alignment="center" @select="select" style="flex: auto;"></Navs>
         </template>
@@ -290,13 +285,13 @@ onMounted(() => {
             </template>
             <template #settings="{ tab }">
                 <div class="row h-100">
-                    <div v-if="categories.length > 0" :class="{[settingsCols]: true}">
+                    <div v-if="categories.length > 0" :class="{ [settingsCols]: true }">
                         <div class="categories-checks">
                             <CheckInput v-if="categories.length > 0" :field="model.categories" :list="categories">
                             </CheckInput>
                         </div>
                     </div>
-                    <div :class="{[settingsCols]: true}">
+                    <div :class="{ [settingsCols]: true }">
                         <AttrsInput :model="model.attrs1" />
                         <div class="mb-3">
                             <StringInput :field="model.position"></StringInput>
@@ -306,10 +301,10 @@ onMounted(() => {
                             </RadioInput>
                         </div>
                     </div>
-                    <div v-if="model.attrs2.length > 0" :class="{[settingsCols]: true}">
+                    <div v-if="model.attrs2.length > 0" :class="{ [settingsCols]: true }">
                         <AttrsInput :model="model.attrs2" />
                     </div>
-                    <div v-if="model.attrs3.length > 0" :class="{[settingsCols]: true}">
+                    <div v-if="model.attrs3.length > 0" :class="{ [settingsCols]: true }">
                         <AttrsInput :model="model.attrs3" />
                     </div>
                 </div>

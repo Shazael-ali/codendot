@@ -16,5 +16,10 @@ return [
             'name' => 'logo',
             'label' => 'Logo',
         ],
+        [
+            'type' => 'string',
+            'name' => 'e-mail',
+            'label' => 'E-mail;',
+        ],
     ],
 ];

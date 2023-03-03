@@ -1,4 +1,18 @@
 {
+  "resources/js/tiers/frontend/startup/ContactForm.ts": {
+    "file": "frontend/contactform.js",
+    "src": "resources/js/tiers/frontend/startup/ContactForm.ts",
+    "isEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_vendor.js",
+      "_model.js",
+      "_TextInput.js",
+      "_Button.js",
+      "_api.js",
+      "_functions.js"
+    ]
+  },
   "resources/js/tiers/frontend/startup/CountUp.ts": {
     "file": "frontend/countup.js",
     "src": "resources/js/tiers/frontend/startup/CountUp.ts",
@@ -26,7 +40,7 @@
       "__plugin-vue_export-helper.js",
       "_vendor.js",
       "_Login.js",
-      "_StringInput.js",
+      "_model.js",
       "_functions.js",
       "_string.js",
       "_api.js",
@@ -95,7 +109,7 @@
       "_vendor.js",
       "_DialogForm.js",
       "_RadioInput.js",
-      "_StringInput.js",
+      "_model.js",
       "_string.js",
       "_user.js",
       "_api.js",
@@ -121,8 +135,9 @@
       "_DialogForm.js",
       "_FileInput.js",
       "_api.js",
-      "_StringInput.js",
+      "_model.js",
       "_string.js",
+      "_TextInput.js",
       "_RadioInput.js",
       "_functions.js"
     ]
@@ -136,7 +151,7 @@
       "_vendor.js",
       "_DialogForm.js",
       "_RadioInput.js",
-      "_StringInput.js",
+      "_model.js",
       "_string.js",
       "_user.js",
       "_api.js",
@@ -160,7 +175,7 @@
       "__plugin-vue_export-helper.js",
       "_vendor.js",
       "_Login.js",
-      "_StringInput.js",
+      "_model.js",
       "_functions.js",
       "_string.js",
       "_api.js",
@@ -184,8 +199,9 @@
       "__plugin-vue_export-helper.js",
       "_vendor.js",
       "_FileInput.js",
-      "_StringInput.js",
+      "_model.js",
       "_RadioInput.js",
+      "_TextInput.js",
       "_api.js",
       "_Button.js",
       "_functions.js"
@@ -205,33 +221,20 @@
       "_vendor.js"
     ]
   },
-  "_functions.js": {
-    "file": "chunk/functions.js"
-  },
-  "_Login.js": {
-    "file": "chunk/Login.js",
+  "_model.js": {
+    "file": "chunk/model.js",
     "imports": [
       "_vendor.js",
-      "_StringInput.js",
-      "_string.js",
-      "_api.js",
       "__plugin-vue_export-helper.js",
-      "_Button.js"
+      "_functions.js"
     ]
   },
-  "_StringInput.js": {
-    "file": "chunk/StringInput.js",
+  "_TextInput.js": {
+    "file": "chunk/TextInput.js",
     "imports": [
-      "__plugin-vue_export-helper.js",
-      "_functions.js",
-      "_vendor.js"
-    ]
-  },
-  "_api.js": {
-    "file": "chunk/api.js",
-    "imports": [
-      "__plugin-vue_export-helper.js",
-      "_vendor.js"
+      "_vendor.js",
+      "_model.js",
+      "__plugin-vue_export-helper.js"
     ]
   },
   "_Button.js": {
@@ -241,11 +244,32 @@
       "__plugin-vue_export-helper.js"
     ]
   },
+  "_api.js": {
+    "file": "chunk/api.js",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_vendor.js"
+    ]
+  },
+  "_functions.js": {
+    "file": "chunk/functions.js"
+  },
+  "_Login.js": {
+    "file": "chunk/Login.js",
+    "imports": [
+      "_vendor.js",
+      "_model.js",
+      "_string.js",
+      "_api.js",
+      "__plugin-vue_export-helper.js",
+      "_Button.js"
+    ]
+  },
   "_string.js": {
     "file": "chunk/string.js",
     "imports": [
       "__plugin-vue_export-helper.js",
-      "_StringInput.js"
+      "_model.js"
     ]
   },
   "_Menu.js": {
@@ -262,21 +286,21 @@
       "_api.js",
       "__plugin-vue_export-helper.js",
       "_functions.js",
-      "_StringInput.js"
+      "_model.js"
     ]
   },
   "_RadioInput.js": {
     "file": "chunk/RadioInput.js",
     "imports": [
       "_vendor.js",
-      "_StringInput.js",
+      "_model.js",
       "__plugin-vue_export-helper.js"
     ]
   },
   "_user.js": {
     "file": "chunk/user.js",
     "imports": [
-      "_StringInput.js",
+      "_model.js",
       "__plugin-vue_export-helper.js",
       "_string.js"
     ]
@@ -285,8 +309,8 @@
     "file": "chunk/FileInput.js",
     "imports": [
       "_vendor.js",
-      "_StringInput.js",
       "__plugin-vue_export-helper.js",
+      "_model.js",
       "_api.js"
     ]
   },

@@ -35,8 +35,6 @@ const fetchProjects = () => {
 fetchProjects();
 
 onMounted(() => {
-    console.log(list);
-
     if (info().isMobile) {
         swiper.value = new Swiper(swiperElt.value, {
             slidesPerView: 1.2,
@@ -62,9 +60,7 @@ onMounted(() => {
 
 })
 </script>
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>
 <template>
     <div ref="swiperElt" class="swiper projects-swiper">
         <div class="swiper-wrapper">

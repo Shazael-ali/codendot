@@ -144,8 +144,8 @@ function isJson(string $string): bool
 function sendEmail(string|array $receiver, string $title, string $view, array $params = [], $sender = 'support'): void
 {
     mailer()->compose([
-        'text' => '@root/mail/' . $view . '/text.php',
-        'html' => '@root/mail/' . $view . '/html.php',
+        // 'text' => '@resources/mail/' . $view . '/text.php',
+        'html' => '@resources/mail/' . $view . '/html.php',
     ], $params)
         ->setTo($receiver)
         ->setFrom([param($sender . 'Email') => param($sender . 'Name')])

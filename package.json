@@ -16,6 +16,10 @@
 		{
 			"name": "Jawdat Sobh",
 			"email": "jawdat@codendot.com"
+		},
+		{
+			"name": "Yahya AL Omar",
+			"email": "yahya.a@codendot.com"
 		}
 	],
 	"license": "ISC",
@@ -53,7 +57,7 @@
 		"lodash": "^4.17.21",
 		"mitt": "^3.0.0",
 		"outdent": "^0.8.0",
-		"pinia": "^2.0.28",
+		"pinia": "^2.0.31",
 		"prismjs": "1.24.1",
 		"swiper": "^8.4.6",
 		"tinycrop": "^1.7.0",

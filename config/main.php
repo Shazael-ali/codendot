@@ -90,6 +90,19 @@ $config = [
                 ],
             ],
         ],
+        'mailer' => [
+            'class' => 'yii\swiftmailer\Mailer',
+            'viewPath' => '@resources/mail',
+            'useFileTransport' => envBool('MAILER_USE_FILE_TRANSPORT'),
+            // 'transport' => [
+            //     'class' => 'Swift_SmtpTransport',
+            //     'host' => 'localhost',
+            //     'username' => 'root',
+            //     'password' => '',
+            //     'port' => '587',
+            //     'encryption' => 'tls',
+            // ],
+        ],
         'urlManager' => [
             'class' => UrlManager::class,
             'enablePrettyUrl' => true,

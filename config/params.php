@@ -15,4 +15,6 @@ return [
         //     'label' => 'Arabic',
         // ],
     ],
+    'supportEmail' => 'info@codendot.com',
+    'supportName' => 'Codendot',
 ];

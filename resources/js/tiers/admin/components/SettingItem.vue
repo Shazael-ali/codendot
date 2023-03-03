@@ -20,7 +20,7 @@ import GalleryInput from '@/components/form/inputs/GalleryInput.vue';
 import TagsInput from '@/components/form/inputs/TagsInput.vue';
 import FileInput from '@/components/form/inputs/FileInput.vue';
 import { createModel } from '@/hooks/model';
-import { nextTick, ref } from 'vue';
+import { ref } from 'vue';
 import { systemSettings } from '@/lib/init';
 import { api } from '@/lib/api';
 import { successToast } from '@/lib/toast';
@@ -41,6 +41,9 @@ const data = () => ({ ...(field?.attributes ?? {}), ...(field?.props ?? {}) })
 const save = () => {
     let request: any = null;
     const data: any = model.value?.data
+    console.log('model', model);
+    console.log('modelVal', model.value);
+    console.log('modelValdata', model.value?.data);
     buttonElt.value.start()
     api()
         .track()
@@ -56,8 +59,6 @@ const save = () => {
 field.name = groupName + '.' + field.name
 field.value = settingsData[field.name]
 newModel(field)
-console.log('field', field.type);
-console.log('model', model.value);
 
 </script>
 <style scoped lang="scss"></style>
@@ -103,5 +104,5 @@ console.log('model', model.value);
             <Button ref="buttonElt" :text="'Save'" :loading-text="'saving'" class="btn btn-save btn-success mt-2"></Button>
         </form>
 
-</div>
+    </div>
 </template>

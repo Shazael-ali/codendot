@@ -3,15 +3,8 @@ import { onMounted, ref } from 'vue';
 import Swiper from 'swiper';
 import { info } from "@/lib/init"
 
-interface item {
-    clientName?: string;
-    clientPosition?: string;
-    testimonial?: string;
-    companyLogo?: string;
-}
-
 type Props = {
-    list: item[]
+    list: any[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -23,7 +16,6 @@ const swiperElt = ref<any>(null);
 const paginationElt = ref<any>(null);
 
 onMounted(() => {
-
     if (info().isMobile) {
         swiper.value = new Swiper(swiperElt.value, {
             slidesPerView: 1,
@@ -67,15 +59,15 @@ onMounted(() => {
             <div v-for="(item, i) in list" :key="i" class="swiper-slide">
                 <div class="content">
                     <div class="testimonial">
-                        <p>{{ item.testimonial }}</p>
+                        <p>{{ item.attrs.testimonial }}</p>
                     </div>
                     <div class="source">
                         <div class="company" v-css-vars="{
-                            '--companyLogo': `url(${item.companyLogo})`,
+                            '--companyLogo': `url(${item.attrs.companyLogo.url})`,
                         }"></div>
                         <div class="client">
-                            <p class="name">{{ item.clientName }}</p>
-                            <p class="position">{{ item.clientPosition }}</p>
+                            <p class="name">{{ item.attrs.clientName }}</p>
+                            <p class="position">{{ item.attrs.clientPosition }}</p>
                         </div>
                     </div>
                 </div>

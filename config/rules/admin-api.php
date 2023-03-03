@@ -36,6 +36,7 @@ return [
 
     // media
     'POST cnd-admin/api/media/image' => '/api-admin/media/upload-image',
+    'POST cnd-admin/api/media/file' => '/api-admin/media/upload-file',
 
     // settings
     'GET cnd-admin/api/settings/references' => '/api-admin/setting/references',

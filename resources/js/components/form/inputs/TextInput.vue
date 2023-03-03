@@ -11,7 +11,7 @@ import FieldWrapper from "./base/FieldWrapper.vue";
 
 interface Props {
     field: Field;
-    noLabel: boolean;
+    noLabel?: boolean;
 }
 
 const { field, noLabel } = withDefaults(defineProps<Props>(), {
@@ -45,5 +45,5 @@ const blur = (e) => {
         <textarea class="form-control" :class="{ 'is-invalid': field.hasErrors }" v-bind="$attrs" @input="update"
             @focus="touch" @blur="blur" autocomplete="off" spellcheck="false"
             style="resize: none;">{{ field.value }}</textarea>
-    </FieldWrapper>
+</FieldWrapper>
 </template>

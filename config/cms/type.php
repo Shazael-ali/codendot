@@ -10,6 +10,13 @@ return [
         'label' => 'Services',
     ],
     [
+        'name' => 'branches',
+        'label' => 'Branches',
+    ],
+    [
+        'name' => 'forms',
+        'label' => 'Forms',
+    ],   [
         'name' => 'testimonials',
         'label' => 'Testimonials',
     ],

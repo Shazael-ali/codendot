@@ -19,7 +19,7 @@ import ToggleInput from '@/components/form/inputs/ToggleInput.vue';
 import GalleryInput from '@/components/form/inputs/GalleryInput.vue';
 import TagsInput from '@/components/form/inputs/TagsInput.vue';
 import FileInput from './FileInput.vue';
-import { onMounted } from 'vue';
+import RepeaterInput from './RepeaterInput.vue';
 
 type Props = {
     model: Attrs
@@ -29,14 +29,8 @@ const { model } = defineProps<Props>()
 
 const data = (field) => ({ ...(field.attributes ?? {}), ...(field.props ?? {}) })
 
-onMounted(() => {
-    console.log('batata', model);
-
-});
 </script>
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>
 <template>
     <template v-for="field in model.attrs" :key="field.name">
         <div class="mb-3">
@@ -75,6 +69,9 @@ onMounted(() => {
             </template>
             <template v-else-if="field.type === 'tags'">
                 <TagsInput :field="model?.[field.name]" v-bind="data(field)" />
+            </template>
+            <template v-else-if="field.type === 'repeater'">
+                <RepeaterInput :model="model" :fieldName="field.name" :fields="data(field)" />
             </template>
         </div>
     </template>

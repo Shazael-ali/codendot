@@ -3,8 +3,8 @@
 return [
 
     // templates
-    'Home' => '/frontend/default/index',
-    'Profile' => '/frontend/default/profile',
+    'home' => '/frontend/default/index',
+    'contact' => '/frontend/default/contact',
     'Shop' => '/frontend/default/shop',
     'Orders' => '/frontend/default/orders',
 

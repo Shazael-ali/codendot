@@ -8,7 +8,7 @@ interface item {
 }
 
 type Props = {
-    list: item[]
+    gallery: any
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -17,9 +17,9 @@ const props = withDefaults(defineProps<Props>(), {
 
 const swiper = ref<any>(null)
 const swiperElt = ref<any>(null);
+const list = props.gallery.attrs.images
 
 onMounted(() => {
-
     if (info().isMobile) {
         swiper.value = new Swiper(swiperElt.value, {
             slidesPerView: "auto",
@@ -44,15 +44,13 @@ onMounted(() => {
     }
 })
 </script>
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>
 <template>
     <div v-if="list.length > 0" ref="swiperElt" class="swiper images-swiper">
         <div class="swiper-wrapper">
             <div v-for="(item, i) in list" :key="i" class="swiper-slide">
                 <div class="content">
-                    <img :src="item.image" alt="" class="slide-image">
+                    <img :src="item.url" alt="" class="slide-image">
                 </div>
             </div>
         </div>

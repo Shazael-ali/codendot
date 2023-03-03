@@ -4,13 +4,31 @@ return [
     'max' => 1,
     'attrs' => [
         [
-            'column' => '1',
+            'column' => '2',
             'fields' => [
                 [
-                    'type' => 'tags',
-                    'name' => 'tags',
-                    'label' => 'Tags',
-                    'defaultValue' => [],
+                    'type' => 'repeater',
+                    'name' => 'repeater',
+                    'label' => 'Repeater',
+                    'props' => [
+                        'fields' => [
+                            [
+                                'type' => 'image',
+                                'name' => 'icon',
+                                'label' => 'Icon',
+                                'props' => [
+                                    'crop' => true,
+                                    'aspect-ratio' => '1',
+                                    'accept' => ['image/jpeg', 'image/png'],
+                                ],
+                            ],
+                            [
+                                'type' => 'string',
+                                'name' => 'description',
+                                'label' => 'Description',
+                            ],
+                        ]
+                    ],
                 ],
             ],
         ],

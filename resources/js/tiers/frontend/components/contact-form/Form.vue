@@ -1,0 +1,74 @@
+<script setup lang="ts">
+import { useRoute, useRouter } from 'vue-router';
+import { ucFirst } from '@/lib/helper/string';
+import { createModel } from '@/hooks/model';
+import StringInput from '@/components/form/inputs/StringInput.vue';
+import TextInput from '@/components/form/inputs/TextInput.vue';
+import Button from '@/components/Button.vue';
+import { ContactForm } from '@/forms/contact-form';
+import { api } from '@/lib/api';
+import { ref } from 'vue';
+import { successToast } from '@/lib/toast';
+
+const [model, newModel, destroyModel] = createModel(ContactForm)
+
+const route = useRoute()
+const router = useRouter()
+const param = route.params.title
+const title = ucFirst(param.replace(/-/g, " "));
+const buttonElt = ref<any>(null)
+
+const send = () => {
+    const data: any = model.value?.data
+    buttonElt.value.start()
+    api().track().post("/send-form", { 'data': data, 'subject': title }).then((response: any) => {
+        successToast({
+            title: `Your form has submitted successfuly`,
+            closable: false,
+        });
+        buttonElt.value.stop()
+    });
+}
+
+const direct = (name: string) => {
+    router.push({ name, params: {} })
+}
+
+newModel()
+</script>
+<template>
+    <div class="form-body">
+        <form @submit.prevent="send" v-if="model">
+            <div class="form-head d-flex">
+                <h2>Submit for a <b>{{ title }}</b></h2>
+                <button @click="direct('contact')" class="btn btn-close"></button>
+            </div>
+            <div class="row">
+                <div class="field col-12 col-md-6">
+                    <StringInput noLabel :field="model?.firstName" :placeholder="model.firstName.label"></StringInput>
+                </div>
+                <div class="field col-12 col-md-6">
+                    <StringInput noLabel :field="model?.lastName" :placeholder="model.lastName.label"></StringInput>
+                </div>
+                <div class="field col-12">
+                    <StringInput noLabel :field="model?.phoneNumber" :placeholder="model.phoneNumber.label">
+                    </StringInput>
+                </div>
+                <div class="field col-12">
+                    <StringInput noLabel :field="model?.workEmail" :placeholder="model.workEmail.label"></StringInput>
+                </div>
+                <div class="field col-12">
+                    <StringInput noLabel :field="model?.jobTitle" :placeholder="model.jobTitle.label"></StringInput>
+                </div>
+                <div class="field col-12">
+                    <StringInput noLabel :field="model?.companyName" :placeholder="model.companyName.label">
+                    </StringInput>
+                </div>
+                <div class="field col-12">
+                    <TextInput noLabel :field="model?.description" :placeholder="model.description.label"></TextInput>
+                </div>
+            </div>
+            <Button ref="buttonElt" :text="'SUBMIT'" :loading-text="'Sending'"></Button>
+        </form>
+    </div>
+</template>

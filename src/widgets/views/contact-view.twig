@@ -1,0 +1,37 @@
+<section class="form-wrapper">
+	<div class="container-fluid">
+		<div class="row row-contact">
+			<div class="left-col form-slot col-12 col-md-9">
+				<div class="row forms">
+					{{ 'frontend/ContactForm' | vue({forms:forms})}}
+				</div>
+			</div>
+			<div class="right-col col-12 col-md-3">
+				<div class="row branches">
+					{% for branch in branches %}
+						{% if branch.status == 'active' %}
+							<div class="branch col-6 col-md-12">
+								<div class="cont">
+									<div class="title">
+										<h2>{{branch.local.title}}</h2>
+										<a href="{{branch.attrs['map-link']}}">Map</a>
+									</div>
+									<p>{{branch.attrs['branch-adress']}}</p>
+									<a class='tel' href="tel:{{branch.phone}}">{{branch.phone}}</a>
+								</div>
+							</div>
+						{% endif %}
+					{% endfor %}
+					<div class="email col-6 col-md-12">
+						<div class="cont">
+							<div class="title">
+								<h2>E-Mail</h2>
+							</div>
+							<a class='mail' href="mailto:{{email.value}}">{{email.value}}</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

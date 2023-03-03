@@ -12,8 +12,12 @@ export class Setting extends Model {
 		return this.field("name", "Name", this.initData?.name ?? '')
 	}
 
+	get label(): Field {
+		return this.field("label", this.initData?.label, this.initData?.label ?? '')
+	}
+
 	get value(): Field {
-		return this.field("value", ucFirst(this.initData.name.split('.')[2]), this.initData?.value ?? '')
+		return this.field("value", this.initData?.label, this.initData?.value ?? '')
 	}
 
 	get rules(): any[] {

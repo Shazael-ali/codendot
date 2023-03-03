@@ -22,6 +22,7 @@ interface Props {
     backdrop?: boolean | 'static';
     keyboard?: boolean;
     focus?: boolean;
+    teleport?: string;
 }
 const { label, title, popup, fullscreen, size, defaultSize,
     middle, noFooter, backdrop, keyboard, focus } = withDefaults(defineProps<Props>(), {
@@ -34,6 +35,7 @@ const { label, title, popup, fullscreen, size, defaultSize,
         backdrop: true,
         keyboard: true,
         focus: true,
+        teleport: 'body',
     });
 
 const [target, setTarget] = createSlotRef()
@@ -127,7 +129,7 @@ onUnmounted(() => {
 }
 </style>
 <template>
-    <Teleport to="body">
+    <Teleport :to="teleport">
         <div :ref="setTarget" class="modal fade" tabindex="-1">
             <div class="modal-dialog modal-dialog-scrollable"
                 :class="{ 'modal-fullscreen': fullscreen, [size]: !defaultSize && !fullscreen, 'modal-dialog-centered': middle, 'popup-dialog': popup }">
