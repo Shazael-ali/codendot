@@ -21,82 +21,8 @@
 	<main class='main-wrapper'>
 		{{ content | raw }}
 	</main>
-	<footer class="footer-wrapper">
-		<section class="footer-header">
-			<div class="container">
-				<div class="row">
-					<div class="colon-left col-md-8 col-xl-9">
-						<p>
-							<b>Get in touch, let us create your success story</b>
-						</p><br>
-						<p>Let's create something you feel unique about, something that make you rise in the digital world.</p>
-					</div>
-					<div class="colon-right col-md-4 col-xl-3">
-						<a>LET ME RISE</a>
-					</div>
-				</div>
-			</div>
-		</section>
-		<section class="footer-body">
-			<div class="container">
-				<div class="row">
-					<div class="strong-link col-4">
-						<a href="ABOUT US">ABOUT US</a>
-					</div>
-					<div class="strong-link col-4">
-						<a href="">PORTFOLIO</a>
-					</div>
-					<div class="strong-link col-4">
-						<a href="">SERVICES</a>
-					</div>
-				</div>
-				<div class='row'>
-					<div class="cnd-links col-6 col-md-4 col-xl-2">
-						<div class="cont">
-							<a class='strong' href=''>GET IN TOUCH</a>
-						</div>
-					</div>
-					<div class="cnd-links col-6 col-md-4 col-xl-2">
-						<div class="cont">
-							<h2>Beirut, Lebanon</h2>
-							<a class='mid-link' href="">Dora Square Facing the bridge, MoneyGram Building First Floor</a>
-							<a class='tel' href="tel:+9613525274">+961 3 52 52 74</a>
-						</div>
-					</div>
-					<div class="cnd-links col-6 col-md-4 col-xl-2">
-						<div class="cont">
-							<h2>Tripoli, Lebanon</h2>
-							<a class='mid-link' href="">Rayan Center, El Mina Gardens, Tripoli, Lebanon</a>
-							<a class='tel' href="tel:+9613269965">+961 3 26 99 65</a>
-						</div>
-					</div>
-					<div class="cnd-links col-6 col-md-4 col-xl-2">
-						<div class="cont">
-							<h2>Dubai</h2>
-							<a class='mid-link' href="">Business bay, Marasi Drive, Lake Central tower, office 1609</a>
-							<a class='tel' href="tel:+971545899139">+971 54 589 9139</a>
-						</div>
-					</div>
-					<div class="cnd-links col-6 col-md-4 col-xl-2">
-						<div class="cont">
-							<h2>Australia</h2>
-							<a class='mid-link' href="">Level 40, 140 William Street Melbourne VIC 3000</a>
-							<a class='tel' href="tel:+61404420442">+61 404 420 442</a>
-						</div>
-					</div>
-					<div class="cnd-links col-6 col-md-4 col-xl-2">
-						<div class="cont">
-							<h2>E-Mail</h2>
-							<a class='mid-link' href="mailto:info@codendot.com">info@codendot.com</a>
-							<div class="social-medias">
-								<a href="https://www.instagram.com/codendot.cnd/" class="insta" target="_blank"></a>
-								<a href="https://www.facebook.com/CodenDot" class="facebook" target="_blank"></a>
-								<a href="https://www.linkedin.com/company/codendot" class="linkedin" target="_blank"></a>
-								<a href="https://twitter.com/codendot" class="twitter" target="_blank"></a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-		</footer>
-	{% endblock %}
+
+	{{ use('app/widgets/Footer') }}
+	{{ Footer_widget() }}
+
+{% endblock %}

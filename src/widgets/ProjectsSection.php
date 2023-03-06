@@ -9,26 +9,19 @@ use yii\helpers\ArrayHelper;
 
 class ProjectsSection extends Widget
 {
-    private $branches;
-    private $forms;
-    private $email;
+    private $title;
 
     public function init()
     {
         parent::init();
-        $this->branches = Content::find()->where(['type' => 'branches'])->all();
-        $this->forms = array_values(ArrayHelper::map(Content::find()->where(['type' => 'forms'])->all(), 'id', function ($row) {
-            return $row->toArray([], ['local']);
-        }));
-        $this->email = Setting::find()->where(['name' => 'website.identity.e-mail'])->one();
+        $content = Content::find()->where(['type' => 'default.home'])->one();
+        $this->title = $content->attrs['projects_title'];
     }
 
     public function run()
     {
         return $this->render('projects-section.twig', [
-            'branches' => $this->branches,
-            'forms' => $this->forms,
-            'email' => $this->email,
+            'title' => $this->title,
         ]);
     }
 }

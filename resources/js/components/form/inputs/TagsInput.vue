@@ -14,7 +14,7 @@ import { random } from '@/lib/helper/number';
 
 interface Props {
     field: Field;
-    noLabel: boolean;
+    noLabel?: boolean;
 }
 
 const { field, noLabel } = withDefaults(defineProps<Props>(), {
@@ -28,6 +28,8 @@ const results = ref<any>(null)
 const items = ref<any>(field.value)
 
 const searchTags = (name: string) => {
+    console.log('searchebale', 'sdf');
+
     results.value = null
     api().get(`/tags?filter[name][like]=${name}`).then(({ data }: any) => {
         const ids = items.value.map((item: any) => +item.id)
@@ -174,8 +176,8 @@ const remove = (item: any) => {
                 <div v-if="name" class="results">
                     <template v-if="results">
                         <template v-for="item in results" :key="item.id">
-                            <a href="#" v-css-vars="{ '--color': item.color }" @click.prevent="select(item)"
-                                class="item">{{ item.name }}</a>
+                            <a href="#" v-css-vars="{ '--color': item.color }" @click.prevent="select(item)" class="item">{{
+                                item.name }}</a>
                         </template>
                         <template v-if="canAdd">
                             <a href="#" class="item new" @click.prevent="add">Add <strong>{{ name }}</strong></a>

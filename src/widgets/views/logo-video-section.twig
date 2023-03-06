@@ -1,32 +1,32 @@
+{% set fields = homeFields.attrs %}
+
 <section class="section-3">
 	<div class="container">
 		<div class="title">
 			<p>
-				We offer services with committment toward your success
+				{{ fields['services-title'] }}
 			</p>
 		</div>
 		<div class="row">
 			<div class="col col-12 col-md-3">
 				<div class="cont">
-					<p>Web & Mobile Development</p>
-					<p>SEO & SEM</p>
-					<p>UX/UI Services</p>
+					{% for i in 0..2  %}
+						<p>{{fields.services[i].name}}</p>
+					{% endfor %}
 				</div>
 			</div>
 			<div class="square-video col-10 col-md-6">
 				<video muted autoplay loop>
-					<source src='{{"/images/SmallVideo-SquareHomepage.mp4" | url}}' type="video/mp4">
+					<source src='{{ fields["logo-video"]["url"]}}' type="video/mp4">
 				</video>
 			</div>
 			<div class="col col-12 col-md-3">
-
 				<div class="cont">
-					<p>Customized Solutions</p>
-					<p>eCommerce</p>
-					<p>Digital Marketing</p>
+					{% for i in 3..5  %}
+						<p>{{fields.services[i].name}}</p>
+					{% endfor %}
 				</div>
 			</div>
-
 		</div>
 	</div>
 </section>

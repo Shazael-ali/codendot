@@ -9,26 +9,18 @@ use yii\helpers\ArrayHelper;
 
 class LogoVideoSection extends Widget
 {
-    private $branches;
-    private $forms;
-    private $email;
+    private $homeFields;
 
     public function init()
     {
         parent::init();
-        $this->branches = Content::find()->where(['type' => 'branches'])->all();
-        $this->forms = array_values(ArrayHelper::map(Content::find()->where(['type' => 'forms'])->all(), 'id', function ($row) {
-            return $row->toArray([], ['local']);
-        }));
-        $this->email = Setting::find()->where(['name' => 'website.identity.e-mail'])->one();
+        $this->homeFields = Content::find()->where(['type' => 'default.home'])->one();
     }
 
     public function run()
     {
         return $this->render('logo-video-section.twig', [
-            'branches' => $this->branches,
-            'forms' => $this->forms,
-            'email' => $this->email,
+            'homeFields' => $this->homeFields,
         ]);
     }
 }

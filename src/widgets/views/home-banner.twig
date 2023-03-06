@@ -1,5 +1,7 @@
-<section class="home-banner">
-	<video muted autoplay loop>
-		<source src='{{"/images/cnd-banner-video.mp4" | url}}' type="video/mp4">
-	</video>
-</section>
+{% if fields['banner_video']['url'] !='' %}
+	<section class="home-banner">
+		<video muted autoplay loop>
+			<source src='{{fields['banner_video']['url']}}' type="video/mp4">
+		</video>
+	</section>
+{% endif %}
