@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'attrs' => [
+        [
+            'column' => '1',
+            'fields' => [
+                [
+                    'type' => 'tags',
+                    'name' => 'features',
+                    'label' => 'Features',
+                    'defaultValue' => [],
+                ],
+            ],
+        ],
+        [
+            'column' => '2',
+            'fields' => [
+                [
+                    'type' => 'string',
+                    'name' => 'title',
+                    'label' => 'Title',
+                ],
+                [
+                    'type' => 'text',
+                    'name' => 'description',
+                    'label' => 'Description',
+                ],
+            ],
+        ],
+        [
+            'column' => '3',
+            'fields' => [
+                [
+                    'type' => 'gallery',
+                    'name' => 'technologies',
+                    'label' => 'Technologies',
+                    'props' => [
+                        'accept' => ['image/jpg', 'image/jpeg', 'image/png'],
+                        'direction' => 'row',
+                    ],
+                    'defaultValue' => [],
+                ],
+            ],
+        ],
+    ],
+];

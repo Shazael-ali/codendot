@@ -6,7 +6,7 @@ return [
         'label' => 'Projects',
     ],
     [
-        'name' => 'services',
+        'name' => 'global-services',
         'label' => 'Services',
     ],
     [

@@ -12,6 +12,16 @@ return [
                     'label' => 'Services',
                     'defaultValue' => [],
                 ],
+                [
+                    'type' => 'gallery',
+                    'name' => 'companies',
+                    'label' => 'Companies',
+                    'props' => [
+                        'direction' => 'row',
+                        'accept' => ['image/png'],
+                    ],
+                    'defaultValue' => [],
+                ],
             ],
         ],
         [
@@ -29,8 +39,18 @@ return [
                     'props' => [
                         'accept' => ['video/mp4', 'video/webm'],
                     ],
-                ],
 
+                ],
+                [
+                    'type' => 'string',
+                    'name' => 'finally-link-1',
+                    'label' => 'Finally First link',
+                ],
+                [
+                    'type' => 'string',
+                    'name' => 'label-1',
+                    'label' => 'First Label',
+                ],
             ],
         ],
         [
@@ -48,6 +68,16 @@ return [
                     'props' => [
                         'accept' => ['video/mp4', 'video/webm'],
                     ],
+                ],
+                [
+                    'type' => 'string',
+                    'name' => 'finally-link-2',
+                    'label' => 'Finally Second link',
+                ],
+                [
+                    'type' => 'string',
+                    'name' => 'label-2',
+                    'label' => 'Second Label',
                 ],
             ],
         ],

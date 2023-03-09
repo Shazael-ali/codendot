@@ -676,7 +676,7 @@ function sideMenu()
         ],
         [
             'label' => 'Services',
-            'url' => '#',
+            'url' => Url::to(['/frontend/default/services'], true),
             'sub' => [
                 [
                     'label' => 'Web & Mobile Development',

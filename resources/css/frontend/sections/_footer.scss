@@ -16,6 +16,9 @@
                         b {
                             color: $gray-font-2;
                             font-weight: 700;
+                            &.light {
+                                color: $gray-font-3;
+                            }
                         }
                     }
                 }
@@ -35,7 +38,7 @@
                         line-height: 1;
 
                         &::after {
-                            content: '';
+                            content: "";
                             position: absolute;
                             display: block;
                             bottom: 0%;
@@ -90,7 +93,6 @@
 
         .container {
             .row {
-
                 .strong-link {
                     display: flex;
 
@@ -105,13 +107,13 @@
                         line-height: 1.2;
 
                         &::after {
-                            content: '';
+                            content: "";
                             position: relative;
                             display: block;
                             width: 5rem;
                             height: 5rem;
-                            opacity: .5;
-                            transition: .5s;
+                            opacity: 0.5;
+                            transition: 0.5s;
                             margin-left: 1rem;
                             background-repeat: no-repeat;
                             background-size: 100%;
@@ -144,13 +146,13 @@
                         }
                     }
 
-                    &:nth-child(3n+1) {
+                    &:nth-child(3n + 1) {
                         a {
                             margin-right: auto;
                         }
                     }
 
-                    &:nth-child(3n+2) {
+                    &:nth-child(3n + 2) {
                         a {
                             margin: auto;
                         }
@@ -192,11 +194,10 @@
                                 margin-top: auto;
 
                                 &::before {
-                                    content: 'M: ';
+                                    content: "M: ";
                                     font-size: 1.3rem;
                                     font-weight: 700;
                                 }
-
                             }
 
                             &.mid-link {
@@ -204,7 +205,6 @@
                                     margin-bottom: 1rem;
                                 }
                             }
-
                         }
 
                         .social-medias {
@@ -228,30 +228,27 @@
                                 &::before {
                                     content: "";
                                     display: block;
-                                    background: url('#{$images}/icon-instagram.svg') no-repeat center;
+                                    background: url("#{$images}/icon-instagram.svg") no-repeat center;
                                     background-size: contain;
                                     position: relative;
                                 }
-
                             }
 
                             .facebook {
                                 &::before {
                                     content: "";
                                     display: block;
-                                    background: url('#{$images}/icon-facebook.svg') no-repeat center;
+                                    background: url("#{$images}/icon-facebook.svg") no-repeat center;
                                     background-size: contain;
                                     position: relative;
                                 }
-
-
                             }
 
                             .linkedin {
                                 &::before {
                                     content: "";
                                     display: block;
-                                    background: url('#{$images}/icon-linkedin.svg') no-repeat center;
+                                    background: url("#{$images}/icon-linkedin.svg") no-repeat center;
                                     background-size: contain;
                                     position: relative;
                                 }
@@ -261,7 +258,7 @@
                                 &::before {
                                     content: "";
                                     display: block;
-                                    background: url('#{$images}/icon-twitter.svg') no-repeat center;
+                                    background: url("#{$images}/icon-twitter.svg") no-repeat center;
                                     background-size: contain;
                                     position: relative;
                                 }
@@ -270,17 +267,17 @@
                     }
 
                     @include lg() {
-                        &:not(:nth-child(-n+3)) {
+                        &:not(:nth-child(-n + 3)) {
                             margin-top: 3rem;
                         }
                     }
 
                     @include sm() {
-                        &:not(:nth-child(-n+3)) {
+                        &:not(:nth-child(-n + 3)) {
                             margin-top: unset;
                         }
 
-                        &:not(:nth-child(-n+2)) {
+                        &:not(:nth-child(-n + 2)) {
                             margin-top: 3rem;
                         }
                     }

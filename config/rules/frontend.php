@@ -5,8 +5,8 @@ return [
     // templates
     'home' => '/frontend/default/index',
     'contact' => '/frontend/default/contact',
-    'Shop' => '/frontend/default/shop',
-    'Orders' => '/frontend/default/orders',
+    'services' => '/frontend/default/services',
+    'careers' => '/frontend/default/careers',
 
     // default
     '<controller>/<action>' => '/frontend/<controller>/<action>',

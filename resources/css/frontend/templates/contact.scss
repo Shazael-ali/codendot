@@ -26,12 +26,30 @@
                             margin: 0 auto;
 
                             .title {
+                                @include inline-animation(0.5s, 1) {
+                                    from {
+                                        opacity: 0;
+                                    }
+
+                                    to {
+                                        opacity: 1;
+                                    }
+                                }
                                 font-size: 4.5rem;
                                 color: $gray-font-2;
                                 font-weight: 700;
                             }
 
                             .excerpt {
+                                @include inline-animation(0.5s, 1) {
+                                    from {
+                                        opacity: 0;
+                                    }
+
+                                    to {
+                                        opacity: 1;
+                                    }
+                                }
                                 font-size: 2rem;
                                 color: $gray-font-2;
                                 font-weight: 300;
@@ -41,7 +59,15 @@
 
                             .col {
                                 display: flex;
+                                @include inline-animation(0.5s, 1) {
+                                    from {
+                                        opacity: 0;
+                                    }
 
+                                    to {
+                                        opacity: 1;
+                                    }
+                                }
                                 .cont {
                                     width: 93%;
                                     background-color: $white;
@@ -171,6 +197,15 @@
                             }
 
                             .italic {
+                                @include inline-animation(0.5s, 1) {
+                                    from {
+                                        opacity: 0;
+                                    }
+
+                                    to {
+                                        opacity: 1;
+                                    }
+                                }
                                 font-size: 2rem;
                                 color: $gray-font-2;
                                 font-weight: 300;
@@ -198,7 +233,7 @@
                                     opacity: 1;
                                     color: $gray-font-2;
 
-                                    @include inline-animation(1s, 1) {
+                                    @include inline-animation(0.5s, 1) {
                                         from {
                                             opacity: 0;
                                         }
@@ -360,7 +395,6 @@
 
                     .right-col {
                         padding: 12rem 0;
-                        display: flex;
                         .branches {
                             width: 80%;
                             margin: 0 auto;

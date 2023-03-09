@@ -9,7 +9,7 @@
 	<header class="header-wrapper">
 		<div class="container">
 			<nav class="nav-wrapper">
-				<a class="cnd-logo">
+				<a href={{ '/' | url }} class="cnd-logo">
 					<div class="logo"></div>
 				</a>
 				{{"frontend/menu#nav" | vue({list: navMenu(),location:'header'})}}

@@ -1,0 +1,92 @@
+{{ "Services" | title }}
+
+<section class="services-page-start">
+	<div class="container title">
+		<h1>{{default['attrs']['title']}}</h1>
+	</div>
+	<div class="container-end img">
+		<img src="{{default['attrs']['wideImage']['url']}}" alt="">
+	</div>
+	<div class="container whyUs">
+		<div class="row">
+			<div class="col col-12 col-md-3">
+				<h3>Why us?</h3>
+			</div>
+			<div class="col col-12 col-md-9">
+				<p>{{default['attrs']['whyUs']}}</p>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="services-repeater">
+	<div class="container">
+		{% set counter = 0 %}
+		{% for service in services %}
+
+			{% set title %}
+			<h2>{{ service.attrs.title }}</h2>
+			{% endset %}
+
+			{% set text %}
+			<div class="text">
+				<p>{{ service.attrs.description }}</p>
+				<ul>
+					{% for feature in service.attrs.features %}
+						<li>{{feature.name}}</li>
+					{% endfor %}
+				</ul>
+				<a href="">Tell me more</a>
+			</div>
+			{% endset %}
+
+			{% set images %}
+			<div class="row images">
+				{% for image in service.attrs.technologies %}
+					<div class="col col-6">
+						<div class="cont">
+							<div class="aspect-ratio">
+								<img src="{{image['url']}}" alt="">
+							</div>
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+			{% endset %}
+
+
+			{% if counter % 2 == 0 %}
+				<div class="row even">
+					<div class="colon col-12 col-md-7">
+						<div class="title">
+							{{ title }}
+						</div>
+						{{ text }}
+					</div>
+					<div class="col-0 col-md-1"></div>
+					<div class="colon col-12 col-md-4">
+						{{images}}
+					</div>
+				</div>
+
+			{% else %}
+				<div class="title odd">
+					{{ title }}
+				</div>
+				<div class="row odd">
+					<div class="colon col-12 col-md-6 col-lg-7">
+						{{ images }}
+					</div>
+					<div class="col-0 col-md-1"></div>
+					<div class="colon col-12 col-md-5 col-lg-4">
+						{{text}}
+					</div>
+				</div>
+
+			{% endif %}
+			{% set counter = counter + 1 %}
+		{% endfor %}
+	</div>
+</section>
+
+{{ use('app/widgets/ServicesSliderSection') }}
+{{ ServicesSliderSection_widget() }}

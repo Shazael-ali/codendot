@@ -99,7 +99,9 @@ const edit = (data: any) => {
     })
 }
 
-const remove = (data: any) => { }
+const remove = (data: any) => {
+
+}
 
 const openCategories = () => {
     categoriesModal.value?.open()
@@ -203,6 +205,8 @@ const settingsCols = computed(() => {
 })
 
 fetchCategories()
+console.log('max', maxContents(type));
+
 
 </script>
 <style scoped lang="scss">

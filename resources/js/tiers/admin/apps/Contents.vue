@@ -6,10 +6,9 @@ type Props = {
 }
 
 const { type } = defineProps<Props>()
-</script>
-<style scoped lang="scss">
 
-</style>
+</script>
+<style scoped lang="scss"></style>
 <template>
     <Contents :type="type"></Contents>
 </template>

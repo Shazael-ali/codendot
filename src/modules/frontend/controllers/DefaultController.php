@@ -4,6 +4,7 @@ namespace app\modules\frontend\controllers;
 
 use app\components\inherits\web\Controller;
 use app\lib\Menu;
+use app\models\Content;
 
 class DefaultController extends Controller
 {
@@ -22,9 +23,15 @@ class DefaultController extends Controller
         return $this->render('contact.twig');
     }
 
-    public function actionOrders()
+    public function actionServices()
     {
-        return $this->render('orders.twig');
+        $default = Content::find()->where(['type' => 'default.services'])->one();
+        $services = Content::find()->where(['type' => 'global-services'])->all();
+
+        return $this->render('services.twig', [
+            'default' => $default,
+            'services' => $services
+        ]);
     }
 
     // public function beforeAction($action)

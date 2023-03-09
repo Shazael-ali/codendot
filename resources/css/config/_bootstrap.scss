@@ -1,14 +1,21 @@
-$font-family-base: "Poppins",
-sans-serif;
+$font-family-base: "Poppins", sans-serif;
 
-// $container-max-widths: (sm: 100%,
-// 	md: 100%,
-// 	lg: 100%,
-// 	xl: 100%,
-// 	xxl: 95%,
-// );
+$container-max-widths: (
+	sm: 540px,
+	//more than 576px
+	md: 720px,
+	//more than 768px
+	lg: 960px,
+	//more than 992px
+	xl: 1140px,
+	//more than 1400px
+	xxxl: 1400px,
+	//more than 1600px
+	xxxxl: 1600px //more than 1800px,,,
+);
 
-$grid-breakpoints: (xs: 0,
+$grid-breakpoints: (
+	xs: 0,
 	fold: 330px,
 	sm: 576px,
 	md: 768px,

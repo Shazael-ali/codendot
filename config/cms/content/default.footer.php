@@ -7,16 +7,22 @@ return [
             'column' => '1',
             'fields' => [
                 [
-                    'type' => 'text',
-                    'name' => 'getintouch',
-                    'label' => 'Get in touch',
+                    'type' => 'string',
+                    'name' => 'footer-head-link',
+                    'label' => 'Let Me Mise Link',
                 ],
+            ],
+        ],
+        [
+            'column' => '2',
+            'fields' => [
                 [
                     'type' => 'string',
-                    'name' => 'link',
-                    'label' => 'Link',
+                    'name' => 'footer-head-description',
+                    'label' => 'Footer head description',
                 ],
             ],
         ],
     ],
+
 ];

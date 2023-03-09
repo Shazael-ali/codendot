@@ -1,0 +1,233 @@
+.route-frontend-default-services {
+    .main-wrapper {
+        padding: 12rem 0 0;
+
+        .services-page-start {
+            .title {
+                margin-bottom: 3rem;
+                h1 {
+                    width: 75%;
+                    color: $blue;
+                    font-size: 8rem;
+                    font-weight: 600;
+                }
+                @include sm() {
+                    width: 100%;
+                    h1 {
+                        font-size: 4.5rem;
+                    }
+                }
+            }
+            .img {
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: left;
+                }
+            }
+            .whyUs {
+                margin-top: 6rem;
+
+                .col {
+                    h3 {
+                        color: $blue;
+                        font-size: 4rem;
+                        font-weight: 700;
+                    }
+                    p {
+                        color: $gray-font-2;
+                        font-size: 4rem;
+                        font-weight: 300;
+                        @include sm() {
+                            margin-top: 2rem;
+                            font-size: 3rem;
+                        }
+                    }
+                }
+            }
+        }
+
+        .services-repeater {
+            .title {
+                margin-bottom: 5rem !important;
+                h2 {
+                    font-size: 4rem;
+                    color: $blue;
+                    font-weight: 700;
+                }
+                &.odd {
+                    width: 58%;
+                    margin-top: 16rem;
+                    @include sm() {
+                        margin-top: 8rem;
+                    }
+                }
+                @include sm() {
+                    margin-bottom: 3rem !important;
+
+                    &.odd {
+                        margin-bottom: 4rem !important;
+                        width: 100%;
+                    }
+                }
+            }
+
+            .text {
+                p {
+                    font-size: 2rem;
+                    color: $gray-font-2;
+                    font-weight: 300;
+                }
+                ul {
+                    li {
+                        color: $blue;
+                        font-size: 2rem;
+                        font-weight: 700;
+                        margin-top: 1rem;
+                        display: flex;
+                        align-items: center;
+                        text-transform: capitalize;
+                        &::before {
+                            display: block;
+                            content: "";
+                            margin-right: 2rem;
+                            width: 2rem;
+                            height: 2rem;
+                            background-image: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='25.76' height='17.534' viewBox='0 0 25.76 17.534'%3E%3Cpath id='Path_4922' data-name='Path 4922' d='M-5026-5572.263l7.4,7.4,12.706-12.706' transform='translate(5028.828 5580.399)' fill='none' stroke='%23275786' stroke-linecap='round' stroke-linejoin='round' stroke-width='4'/%3E%3C/svg%3E%0A");
+                            background-size: contain;
+                            background-repeat: no-repeat;
+                        }
+
+                        &:first-child {
+                            margin-top: 1.7rem;
+                        }
+                    }
+                }
+                @include sm() {
+                    p,
+                    ul li {
+                        font-size: 2.5rem;
+                    }
+                }
+            }
+
+            .images {
+                .col {
+                    display: flex;
+                    .cont {
+                        width: 95%;
+                        background-color: #f2f2f2;
+                        display: flex;
+                        .aspect-ratio {
+                            width: 100%;
+                            position: relative;
+                            overflow: hidden;
+                            padding-top: 100%;
+                            img {
+                                position: absolute;
+                                top: 50%;
+                                left: 50%;
+                                transform: translate(-50%, -50%);
+                                max-width: 60%;
+                                max-height: 55%;
+                                object-fit: contain;
+                            }
+                        }
+                    }
+                    &:nth-child(2n) {
+                        transform: translateY(35%);
+                        .cont {
+                            margin-left: auto;
+                        }
+                    }
+                    &:not(:nth-child(-n + 2)) {
+                        margin-top: 2rem;
+                    }
+                    @include sm() {
+                        &:nth-child(2n) {
+                            transform: unset;
+                        }
+                    }
+                }
+            }
+
+            .even {
+                margin-top: 16rem;
+
+                .text {
+                    margin-left: auto;
+                    width: 70%;
+                    @include md() {
+                        width: 100%;
+                    }
+                }
+                @include sm() {
+                    margin-top: 8rem;
+                }
+            }
+            .odd {
+                .images {
+                    margin-left: auto;
+                    width: 57.14%;
+                    @include md() {
+                        width: 66.6%;
+                    }
+                    @include sm() {
+                        width: 100%;
+                    }
+                }
+            }
+
+            .even,
+            .odd {
+                @include sm() {
+                    .colon {
+                        &:not(:first-child) {
+                            margin-top: 5rem;
+                        }
+                    }
+                }
+            }
+
+            a {
+                font-size: 2rem;
+                color: $blue;
+                font-weight: 700;
+                width: fit-content;
+                display: flex;
+                border-bottom: 1px solid $blue;
+                align-items: center;
+                padding-bottom: 0.4rem;
+                margin-top: 4rem;
+                text-transform: uppercase;
+
+                &::after {
+                    content: "";
+                    display: block;
+                    position: relative;
+                    transition: 0.5s;
+                    width: 15px;
+                    height: 15px;
+                    margin-left: 1rem;
+                    background: url("#{$images}/icon-arrow.svg") no-repeat center;
+                }
+
+                &:hover {
+                    &::after {
+                        transform: translate(50%, -50%);
+                    }
+                }
+            }
+        }
+        .services-slider {
+            margin-top: 15rem;
+            @include sm() {
+                margin-top: 8rem;
+            }
+        }
+        @include sm() {
+            padding: 5rem 0 0;
+        }
+    }
+}

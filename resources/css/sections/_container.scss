@@ -1,0 +1,47 @@
+$directions: "start", "end";
+
+@each $direction in $directions {
+    .container-#{$direction} {
+        @include make-container();
+        padding: unset;
+        margin: unset;
+
+        @if $direction == "end" {
+            margin-left: auto;
+        } @else if $direction == "start" {
+            margin-right: auto;
+        }
+
+        @media (min-width: map-get($grid-breakpoints, xxxl)) {
+            max-width: calc(
+                map-get($container-max-widths, xxxl) + ((100vw - map-get($container-max-widths, xxxl)) / 2)
+            );
+        }
+        @media (min-width: map-get($grid-breakpoints, xxxxl)) {
+            max-width: calc(
+                map-get($container-max-widths, xxxxl) + ((100vw - map-get($container-max-widths, xxxxl)) / 2)
+            );
+        }
+
+        @include xxl() {
+            width: calc(map-get($container-max-widths, xl) + ((100vw - map-get($container-max-widths, xl)) / 2));
+        }
+        @include lg() {
+            width: calc(map-get($container-max-widths, lg) + ((100vw - map-get($container-max-widths, lg)) / 2));
+        }
+        @include md() {
+            width: calc(map-get($container-max-widths, md) + ((100vw - map-get($container-max-widths, md)) / 2));
+        }
+        @include sm() {
+            width: calc(map-get($container-max-widths, sm) + ((100vw - map-get($container-max-widths, sm)) / 2));
+        }
+        @include xs() {
+            width: 100%;
+            @if $direction == "end" {
+                padding-left: 5%;
+            } @else if $direction == "start" {
+                padding-right: 5%;
+            }
+        }
+    }
+}
