@@ -6,7 +6,13 @@ return [
     'home' => '/frontend/default/index',
     'contact' => '/frontend/default/contact',
     'services' => '/frontend/default/services',
-    'careers' => '/frontend/default/careers',
+    'services/<slug:.+>' => '/frontend/default/service',
+
+    // [
+    //     'route' => '/frontend/default/service',
+    //     'pattern' => 'Ecommerce-services',
+    //     'defaults' => ['id' => 'cms.services.contents.ecommerce'],
+    // ],
 
     // default
     '<controller>/<action>' => '/frontend/<controller>/<action>',

@@ -4,6 +4,7 @@ namespace app\models;
 
 use app\components\AttrBehavior;
 use Yii;
+use app\models\Seo;
 
 /**
  * This is the model class for table "{{%content}}".
@@ -105,6 +106,23 @@ class Content extends \app\components\inherits\db\ActiveRecord
             $language = language();
         }
         return $this->hasOne(ContentLocal::class, ['content_id' => 'id'])->where(['language' => $language]);
+    }
+
+    public function getSeo()
+    {
+        $target = 'content:' . $this->id;
+        $model = Seo::find()->where(['target' => $target])->one();
+        if (!$model) {
+            $model = new Seo();
+            $model->target = $target;
+            $model->type = 'content';
+            $model->title = $this->local->title;
+            $model->description = $this->local->excerpt;
+            $model->keywords = '';
+            $model->save();
+            $model->afterFind();
+        }
+        return $model;
     }
 
     /**

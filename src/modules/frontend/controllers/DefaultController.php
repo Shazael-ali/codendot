@@ -3,8 +3,8 @@
 namespace app\modules\frontend\controllers;
 
 use app\components\inherits\web\Controller;
-use app\lib\Menu;
 use app\models\Content;
+use app\models\Seo;
 
 class DefaultController extends Controller
 {
@@ -31,6 +31,18 @@ class DefaultController extends Controller
         return $this->render('services.twig', [
             'default' => $default,
             'services' => $services
+        ]);
+    }
+
+    public function actionService($slug)
+    {
+        $seo = Seo::find()->where(['slug' => $slug])->one();
+        $target = $seo->target;
+        $id = explode(':', $target)[1];
+        $service = Content::find()->where(['id' => $id])->one();
+
+        return $this->render('service.twig', [
+            'service' => $service
         ]);
     }
 

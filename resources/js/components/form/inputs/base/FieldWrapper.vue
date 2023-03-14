@@ -51,8 +51,10 @@ onMounted(() => {
         <div class="input">
             <slot></slot>
         </div>
-        <slot name="error">
-            <Error v-if="field && field.hasErrors" :field="field" />
-        </slot>
+        <Error v-if="field && field.hasErrors" :field="field" />
+
+        <!-- <slot name="error">
+                    <Error v-if="field && field.hasErrors" :field="field" />
+                </slot> -->
     </div>
 </template>

@@ -191,6 +191,20 @@
       "_vendor.js"
     ]
   },
+  "resources/js/tiers/admin/startup/seo.ts": {
+    "file": "admin/seo.js",
+    "src": "resources/js/tiers/admin/startup/seo.ts",
+    "isEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_vendor.js",
+      "_DialogForm.js",
+      "_TextInput.js",
+      "_model.js",
+      "_api.js",
+      "_functions.js"
+    ]
+  },
   "resources/js/tiers/admin/startup/Settings.ts": {
     "file": "admin/settings.js",
     "src": "resources/js/tiers/admin/startup/Settings.ts",

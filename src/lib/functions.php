@@ -15,6 +15,8 @@ use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\helpers\VarDumper;
 use yii\queue\Queue;
+use app\models\Seo;
+use yii\web\View;
 
 function appJsFile($name)
 {
@@ -641,6 +643,41 @@ function navMenu()
     ];
     return $menu;
 }
+
+function seo($target, $type, $title, $description, $keywords = [])
+{
+    $model = Seo::find()->where(['target' => $target])->one();
+    if (!$model) {
+        $model = new Seo();
+        $model->target = $target;
+        $model->type = $type;
+        $model->title = $title;
+        $model->description = $description;
+        $model->keywords = $keywords;
+        $model->save();
+        $model->afterFind();
+    }
+
+    view()->on(View::EVENT_BEGIN_PAGE, function ($event) use ($model) {
+        $view = $event->sender;
+
+        $view->registerMetaTag([
+            'name' => 'title',
+            'content' => $model->title,
+        ]);
+
+        $view->registerMetaTag([
+            'name' => 'description',
+            'content' => $model->description,
+        ]);
+
+        $view->registerMetaTag([
+            'name' => 'keywords',
+            'content' => $model->keywords,
+        ]);
+    });
+}
+
 function sideMenu()
 {
     $menu = [

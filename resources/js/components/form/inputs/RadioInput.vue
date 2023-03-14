@@ -9,7 +9,7 @@ import { Field } from "@/lib/form/field";
 import { withDefaults } from "vue";
 import FieldWrapper from "./base/FieldWrapper.vue";
 
-interface Items {
+export interface Items {
     value: any;
     label: string;
 }
@@ -37,6 +37,7 @@ const touch = (e) => {
 const blur = (e) => {
     field.blur(e);
 };
+
 </script>
 <template>
     <FieldWrapper :field="field" :no-label="noLabel">

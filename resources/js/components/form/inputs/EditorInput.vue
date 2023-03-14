@@ -137,7 +137,7 @@ onUnmounted(() => {
 </style>
 <template>
     <FieldWrapper :field="field" :no-label="noLabel">
-        <div class="editor-wrapper" :class="{fullscreen}" v-bind="$attrs" ref="container">
+        <div class="editor-wrapper" :class="{ fullscreen }" v-bind="$attrs" ref="container">
             <div class="editor-js" ref="element"></div>
             <div class="actions">
                 <a href="#" @click.prevent="preview">
@@ -145,7 +145,7 @@ onUnmounted(() => {
                 </a>
                 <a href="#" @click.prevent="toggleFullscreen">
                     <span class="mdi mdi-fullscreen"
-                        :class="{'mdi-fullscreen': !fullscreen, 'mdi-fullscreen-exit': fullscreen}"></span>
+                        :class="{ 'mdi-fullscreen': !fullscreen, 'mdi-fullscreen-exit': fullscreen }"></span>
                 </a>
             </div>
         </div>

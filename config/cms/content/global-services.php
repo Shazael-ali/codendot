@@ -41,6 +41,11 @@ return [
                     ],
                     'defaultValue' => [],
                 ],
+                [
+                    'type' => 'string',
+                    'name' => 'key',
+                    'label' => 'Key'
+                ]
             ],
         ],
     ],

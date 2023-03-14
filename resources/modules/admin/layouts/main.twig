@@ -45,6 +45,10 @@
 				<a href="{{ "/admin/panel/settings" | url }}" class="item link {{ actionName == 'settings'?'current':'' }}">
 					<span class="mdi mdi-cog"></span>Settings
 				</a>
+				<a href="{{ "/admin/panel/seo" | url }}" class="item link {{ actionName == 'seo'?'current':'' }}">
+					<span class="mdi mdi-web"></span>SEO Manager
+				</a>
+
 
 				{% set actions = ['customers','admins'] %}
 				<div class="items {{ actionName in actions?'current':'' }}">

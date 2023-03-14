@@ -1,4 +1,0 @@
-GET http://localhost/codendot/api/contents/default.about?expand=local
-content-type: application/json
-Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1aWQiOjEsImF1dGhfa2V5IjoiWW5tekNnLVZGd3FsM3ROMmstVUR4bVA0UVJObzVwcjUiLCJ0eXBlIjoiZGV2ZWxvcGVyIiwiZXhwIjoxNjc3ODI1NDIyfQ.FnjVLTxbfcMhaIJ8Bt58BQjsGxB76hhvugcUAGROgEA
-

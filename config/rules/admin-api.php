@@ -44,6 +44,11 @@ return [
     'POST cnd-admin/api/settings/references' => '/api-admin/setting/save-reference',
     'POST cnd-admin/api/settings' => '/api-admin/system/save-systems',
 
+    //SEO
+    'GET cnd-admin/api/seo' => '/api-admin/seo/index',
+    'POST cnd-admin/api/seo' => '/api-admin/seo/create',
+    'PUT cnd-admin/api/seo/<id:\d+>' => '/api-admin/seo/update',
+    'DELETE cnd-admin/api/seo/<id:\d+>' => '/api-admin/seo/delete',
 
     // data
     'GET cnd-admin/api/fetchUrl' => '/api-admin/public/fetch-url',

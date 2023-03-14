@@ -27,6 +27,11 @@ class PanelController extends SController
         return $this->render('contents.twig', ['type' => $type]);
     }
 
+    public function actionSeo()
+    {
+        return $this->render('seo.twig');
+    }
+
     public function actionCustomers()
     {
         return $this->render('customers.twig');

@@ -1,3 +1,7 @@
 {{ "Contact us" | title }}
+
+{{ seo('contact','page', this.title, '', '') }}
+
+
 {{ use('app/widgets/ContactWidget') }}
 {{ ContactWidget_widget() }}

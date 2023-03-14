@@ -3,16 +3,15 @@
 namespace app\modules\api\admin\controllers;
 
 use app\components\inherits\rest\ActiveController;
-use app\enums\SettingType;
-use app\models\Setting;
+use app\models\Seo;
 use yii\base\DynamicModel;
 use yii\data\ActiveDataFilter;
 use yii\db\Expression;
 use yii\helpers\Json;
 
-class SystemController extends ActiveController
+class SeoController extends ActiveController
 {
-    public $modelClass = Setting::class;
+    public $modelClass = Seo::class;
 
     public function actions()
     {
@@ -23,27 +22,11 @@ class SystemController extends ActiveController
                 $fields = (new $this->modelClass())->attributes;
                 return (new DynamicModel($fields))
                     ->addRule(['id'], 'safe')
-                    ->addRule(['name', 'type'], 'trim')
-                    ->addRule(['name', 'type'], 'string');
+                    ->addRule(['target', 'slug'], 'trim')
+                    ->addRule(['target', 'slug'], 'string');
             },
         ];
 
         return $actions;
-    }
-
-    public function actionSaveSystems()
-    {
-        $model = post('data');
-        $value = $model['value'];
-        if (is_array($value)) {
-            $value = Json::encode($value);
-        }
-        return Setting::setSystem($model['name'], $value);
-    }
-
-    public function actionSystems()
-    {
-        $startWith = get('startWith');
-        return Setting::find()->where(new Expression('name like :startWith', [":startWith" => "$startWith%"]))->andWhere(['type' => SettingType::SYSTEM->value])->all();
     }
 }

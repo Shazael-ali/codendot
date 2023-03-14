@@ -1,5 +1,7 @@
 {{ "Services" | title }}
 
+{{ seo('services','page', this.title, '', '') }}
+
 <section class="services-page-start">
 	<div class="container title">
 		<h1>{{default['attrs']['title']}}</h1>
@@ -35,7 +37,7 @@
 						<li>{{feature.name}}</li>
 					{% endfor %}
 				</ul>
-				<a href="">Tell me more</a>
+				<a href="{{ '/frontend/default/service' | url({slug: service.seo.slug}) }}">Tell me more</a>
 			</div>
 			{% endset %}
 
@@ -52,7 +54,6 @@
 				{% endfor %}
 			</div>
 			{% endset %}
-
 
 			{% if counter % 2 == 0 %}
 				<div class="row even">

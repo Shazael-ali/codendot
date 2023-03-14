@@ -205,8 +205,6 @@ const settingsCols = computed(() => {
 })
 
 fetchCategories()
-console.log('max', maxContents(type));
-
 
 </script>
 <style scoped lang="scss">
