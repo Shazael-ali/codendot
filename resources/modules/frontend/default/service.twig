@@ -8,6 +8,6 @@
 			<a onclick="window.history.go(-1)">Services</a>
 			<h1>{{service.attrs.title}}</h1>
 		</div>
-		{{"frontend/ServiceRepeater" | vue({blocks:service.local.blocks })}}
+		{{"frontend/ServiceRepeater" | vue({content:service.local.blocks })}}
 	</div>
 </section>

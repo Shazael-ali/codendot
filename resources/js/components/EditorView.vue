@@ -249,6 +249,7 @@ onMounted(() => {
 </style>
 <template>
     <div class="editor-view-wrapper">
-        <div ref="container" v-html="html" class="editor-view"></div>
+        <div ref="container" v-html="html" class="editor-view">
+        </div>
     </div>
 </template>

@@ -2,12 +2,11 @@
 <script setup lang="ts">
 import EditorView from '@/components/EditorView.vue';
 interface Props {
-    blocks: any;
+    content: any;
 }
 const props = defineProps<Props>();
 
 </script>
 <template>
-    {{ blocks.blocks.data }}
-    <!-- <EditorView :content='service.local.blocks'></EditorView> -->
+    <EditorView :content='props.content'></EditorView>
 </template>

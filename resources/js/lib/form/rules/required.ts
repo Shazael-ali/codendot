@@ -8,8 +8,8 @@ export class RequiredRule extends Rule {
 		return new Promise((resolve) => {
 			resolve(
 				this.field.value !== "" &&
-					this.field.value !== null &&
-					this.field.value !== undefined,
+				this.field.value !== null &&
+				this.field.value !== undefined,
 			)
 		})
 	}

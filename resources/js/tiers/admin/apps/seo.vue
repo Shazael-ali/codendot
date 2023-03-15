@@ -105,9 +105,9 @@ const closeForm = () => {
     <Crud ref="crud" path="/seo" :columns="columns" loader-light :params="{ filter: { type: 'page' } }"
         :sort="[{ field: 'id', sort: Sort.ASC }, { field: 'target', sort: Sort.ASC }]">
         <template #actions="{ model }">
-            <button type="button" class="btn btn-primary btn-sm" @click="edit(model)">
-                <i class="mdi mdi-pencil"></i>
-                {{ translate('Edit') }}
+            <button type="button" class="btn btn-success btn-sm" @click="edit(model)">
+                <i class="mdi mdi-web"></i>
+                {{ translate('Update SEO') }}
             </button>
         </template>
     </Crud>

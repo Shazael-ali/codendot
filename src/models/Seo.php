@@ -33,7 +33,7 @@ class Seo extends \app\components\inherits\db\ActiveRecord
     public function rules()
     {
         return [
-            [['target', 'description', 'title', 'keywords'], 'string'],
+            [['target', 'description', 'title', 'keywords', 'slug'], 'string'],
             [['title'], 'string', 'max' => 255],
             [['target'], 'unique'],
         ];

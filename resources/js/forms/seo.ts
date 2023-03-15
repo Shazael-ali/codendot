@@ -1,5 +1,6 @@
 import { Field } from "@/lib/form/field"
 import { Model } from "@/lib/form/model"
+import { SlugRule } from "@/lib/form/rules/slug"
 
 export class Seo extends Model {
 
@@ -28,6 +29,8 @@ export class Seo extends Model {
     }
 
     get rules(): any[] {
-        return []
+        return [
+            [[this.slug], SlugRule],
+        ]
     }
 }
