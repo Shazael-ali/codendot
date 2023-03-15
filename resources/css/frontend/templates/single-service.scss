@@ -1,0 +1,171 @@
+.single-service {
+    .main-wrapper {
+        padding: 12rem 0 0;
+        .single-service {
+            .container {
+                .service-title {
+                    margin-bottom: 12rem;
+                    a {
+                        color: $blue;
+                        font-size: 2rem;
+                        font-weight: 500;
+                        display: flex;
+                        align-items: center;
+                        cursor: pointer;
+                        &::before {
+                            content: "";
+                            display: block;
+                            background-image: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='17.144' height='11.788' viewBox='0 0 17.144 11.788'%3E%3Cg id='Group_812' data-name='Group 812' transform='translate(-138.356 -237.748)'%3E%3Cline id='Line_56' data-name='Line 56' x2='15' transform='translate(140.5 243.5)' fill='none' stroke='%23275786' stroke-width='2'/%3E%3Cpath id='Path_4936' data-name='Path 4936' d='M-2189.043-10530.545l-5.187,5.187,5.187,5.188' transform='translate(2334 10769)' fill='none' stroke='%23275786' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
+                            background-size: contain;
+                            background-repeat: no-repeat;
+                            background-position: center;
+                            width: 2rem;
+                            height: 2rem;
+                            margin-right: 1rem;
+                            transition: 0.4s;
+                        }
+                        &:hover {
+                            &::before {
+                                transform: translateX(-100%);
+                            }
+                        }
+                    }
+                    h1 {
+                        font-size: 7rem;
+                        width: 70%;
+                        color: $blue;
+                        font-weight: 600;
+                        @include md() {
+                            width: 80%;
+                        }
+                        @include sm() {
+                            font-size: 5rem;
+                            width: 100%;
+                        }
+                    }
+                    @include sm() {
+                        margin-bottom: 10rem;
+                    }
+                }
+
+                #ServiceRepeater {
+                    .editor-view {
+                        all: unset;
+                        display: flex;
+                        flex-direction: column;
+                        .block-ItemsRowTwo {
+                            all: unset;
+
+                            .row {
+                                .text {
+                                    display: flex;
+                                    flex-direction: column;
+                                    margin: auto;
+                                    .title {
+                                        width: 90%;
+                                        h2 {
+                                            font-size: 4rem;
+                                            color: $blue;
+                                            font-weight: 700;
+                                        }
+                                        @include sm() {
+                                            width: 100%;
+                                        }
+                                    }
+                                    .cont {
+                                        margin-top: 5rem;
+                                        width: 90%;
+                                        p {
+                                            font-size: 2rem;
+                                            color: $gray-font-2;
+                                            font-weight: 300;
+                                        }
+                                        @include sm() {
+                                            width: 100%;
+                                        }
+                                    }
+                                }
+                                .image {
+                                    display: flex;
+                                    margin: auto;
+
+                                    .img {
+                                        display: flex;
+                                        background-color: $gray-service-round-bg;
+                                        margin-left: auto;
+                                        width: 52rem;
+                                        height: 52rem;
+                                        border-radius: 26rem;
+
+                                        img {
+                                            max-width: 70%;
+                                            max-height: 70%;
+                                            margin: auto;
+                                            object-fit: contain;
+                                        }
+                                        @include lg() {
+                                            width: 40rem;
+                                            height: 40rem;
+                                            border-radius: 20rem;
+                                        }
+                                    }
+                                    @include sm() {
+                                        margin-top: 6rem;
+                                    }
+                                }
+                                &.left {
+                                    .text {
+                                        .title {
+                                            margin-left: auto;
+                                        }
+                                        .cont {
+                                            margin-left: auto;
+                                        }
+                                    }
+                                    .image {
+                                        .img {
+                                            margin-left: unset;
+                                            margin-right: auto;
+                                        }
+                                    }
+                                }
+                                @include sm() {
+                                    .image {
+                                        .img {
+                                            margin: auto;
+                                        }
+                                    }
+                                    &.left {
+                                        flex-direction: column-reverse;
+                                        .image {
+                                            .img {
+                                                margin: auto;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            &:not(:first-child) {
+                                margin-top: 18rem;
+                            }
+                            @include sm() {
+                                &:not(:first-child) {
+                                    margin-top: 12rem;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        @include sm() {
+            padding: 5rem 0 0;
+        }
+        .services-slider {
+            margin-top: 15rem;
+            @include sm() {
+                margin-top: 8rem;
+            }
+        }
+    }
+}
