@@ -22,6 +22,7 @@ import CheckInput from '@/components/form/inputs/CheckInput.vue';
 import EditorInput from '@/components/form/inputs/EditorInput.vue';
 import AttrsInput from '@/components/form/inputs/AttrsInput.vue';
 import { maxContents } from '@/lib/cms';
+import { Seo } from '@/forms/seo';
 
 type Props = {
     type: string
@@ -38,6 +39,7 @@ const dialogModal = ref<any>(null)
 const tabContent = ref<any>(null)
 const categories = ref<any>(null)
 const textCols = ref<any>([])
+const dialogForm = ref<any>(null)
 
 const columns: CrudField[] = [
     {
@@ -83,6 +85,7 @@ const columns: CrudField[] = [
 const title = computed(() => cms()?.type?.find((item: any) => item.name === type)?.label ?? type)
 
 const [model, newModel, destroyModel] = createModel(Content)
+const [seo, newSeo, destroySeo] = createModel(Seo)
 
 const add = () => {
     newModel({ type: `${id > 0 ? `[${id}]` : ``}${type}` })
@@ -102,6 +105,8 @@ const edit = (data: any) => {
 const remove = (data: any) => {
 
 }
+
+
 
 const openCategories = () => {
     categoriesModal.value?.open()
@@ -137,6 +142,41 @@ const closeDialogForm = () => {
     nextTick(() => {
         textCols.value = []
     })
+}
+
+const saveSeo = (onSuccess, onError) => {
+    let request: any = null;
+    const data: any = seo.value?.data
+    console.log('data', data);
+
+    request = api()
+        .track()
+        .put("/seo/" + data.id, data);
+    request
+        .then((response: any) => {
+            onSuccess(() => {
+                successToast({
+                    title: `Seo "${data.target}" saved successfully`,
+                    closable: false,
+                });
+                crud.value.refresh();
+            });
+        })
+        .catch(() => {
+            onError();
+        });
+}
+
+const editSeo = (data) => {
+
+    newSeo(data)
+    nextTick(() => {
+        dialogForm.value?.open()
+    })
+}
+
+const closeSeoForm = () => {
+    destroySeo()
 }
 
 const tabs = computed(() => {
@@ -219,7 +259,7 @@ fetchCategories()
 </style>
 <template>
     <Crud ref="crud" path="/contents" :params="{ filter: { type: { like: `${id > 0 ? `[${id}]` : ``}${type}` } } }"
-        :relation="['local', 'locals', 'categories', 'categories.local']" :columns="columns" loader-light
+        :relation="['local', 'locals', 'categories', 'categories.local', 'seo']" :columns="columns" loader-light
         :sort="[{ field: 'position', sort: Sort.ASC }, { field: 'title', sort: Sort.ASC }]" permission="contents">
         <template #value-id="{ model }">
             <Ref :key="model.id" :value="model.id" :start-with="`cms.contents.${id > 0 ? `${id}.` : ``}${type}`">
@@ -242,6 +282,11 @@ fetchCategories()
             <button type="button" class="btn btn-primary btn-sm" @click="edit(model)">
                 <i class="mdi mdi-pencil"></i>
                 {{ translate('Edit') }}
+            </button>
+            &nbsp;
+            <button type="button" class="btn btn-success btn-sm" @click="editSeo(model.seo)">
+                <i class="mdi mdi-web"></i>
+                {{ translate('SEO') }}
             </button>
             &nbsp;
             <button type="button" class="btn btn-danger btn-sm" @click="remove(model)">
@@ -312,5 +357,21 @@ fetchCategories()
                 </div>
             </template>
         </TabContent>
+    </DialogForm>
+    <DialogForm v-if="seo" title="Manage Content SEO" :model="seo" size="lg" ref="dialogForm" @save="saveSeo"
+        @close="closeSeoForm">
+        <div class="h6 mb-3">SEO details</div>
+        <div class="mb-3">
+            <StringInput :field="seo.title" />
+        </div>
+        <div class="mb-3">
+            <StringInput :field="seo.slug" />
+        </div>
+        <div class="mb-3">
+            <StringInput :field="seo.description" />
+        </div>
+        <div class="mb-3">
+            <TextInput :field="seo.keywords" />
+        </div>
     </DialogForm>
 </template>

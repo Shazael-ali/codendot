@@ -66,7 +66,7 @@ defineExpose({ validate: () => model.value?.validate(), form: () => model.value?
             <template v-else>
                 <div class="row">
                     <div class="col-5">
-                        <ImageInput :field="model.image"></ImageInput>
+                        <ImageInput :accept="['image/png', 'image/jpeg']" :field="model.image"></ImageInput>
                         <RadioInput :field="model.direction" :list="directions" inline></RadioInput>
                     </div>
                     <div class="col-7">

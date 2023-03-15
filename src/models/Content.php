@@ -142,6 +142,6 @@ class Content extends \app\components\inherits\db\ActiveRecord
 
     public function extraFields()
     {
-        return ['local', 'locals', 'categories'];
+        return ['local', 'locals', 'categories', 'seo'];
     }
 }

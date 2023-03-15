@@ -2,5 +2,12 @@
 
 {{ seo('content:' ~  service.id , content.local.title, content.local.excerpt, '') }}
 
-<h1>{{service.attrs.title}}</h1>
-<h1>{{service.id}}</h1>
+<section class="single-service">
+	<div class="container">
+		<div class="title">
+			<a onclick="window.history.go(-1)">Services</a>
+			<h1>{{service.attrs.title}}</h1>
+		</div>
+		{{"frontend/ServiceRepeater" | vue({blocks:service.local.blocks })}}
+	</div>
+</section>

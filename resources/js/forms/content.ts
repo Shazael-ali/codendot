@@ -37,7 +37,7 @@ export class Content extends Model {
 			)
 		})
 	}
- 
+
 	get attrs2(): Attrs {
 		return this.hasOne("attrs2", (initData: DataList) => {
 			return Attrs.generate(
