@@ -3,6 +3,7 @@
 namespace app\modules\frontend\controllers;
 
 use app\components\inherits\web\Controller;
+use app\enums\ContentStatus;
 use app\models\Content;
 use app\models\Seo;
 
@@ -25,8 +26,8 @@ class DefaultController extends Controller
 
     public function actionServices()
     {
-        $default = Content::find()->where(['type' => 'default.services'])->one();
-        $services = Content::find()->where(['type' => 'global-services'])->all();
+        $default = Content::find()->where(['type' => 'default.services', 'status' => ContentStatus::ACTIVE->value])->one();
+        $services = Content::find()->where(['type' => 'global-services', 'status' => ContentStatus::ACTIVE->value])->all();
 
         return $this->render('services.twig', [
             'default' => $default,
@@ -34,17 +35,19 @@ class DefaultController extends Controller
         ]);
     }
 
-    public function actionService($slug)
+    public function actionContent($slug)
     {
         $seo = Seo::find()->where(['slug' => $slug])->one();
         $target = $seo->target;
         $id = explode(':', $target)[1];
-        $service = Content::find()->where(['id' => $id])->one();
+        $content = Content::find()->where(['id' => $id, 'status' => ContentStatus::ACTIVE->value])->one();
 
-        return $this->render('service.twig', [
-            'service' => $service
+        return $this->render('content.twig', [
+            'content' => $content
         ]);
     }
+
+
 
     // public function beforeAction($action)
     // {

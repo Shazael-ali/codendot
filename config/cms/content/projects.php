@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'template' => 'project',
     'attrs' => [
         [
             'column' => '1',

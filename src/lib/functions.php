@@ -813,3 +813,11 @@ function nestedLoop($callback, $items, $key = 'items')
         }
     }
 }
+
+function renderContentTemplate($content)
+{
+    $filename = alias("@config/cms/content/" . $content->type . ".php");
+    $data = require $filename;
+    $template = $data['template'] ?? 'default';
+    return view()->render("@resources/modules/frontend/default/_content/_$template.twig", ['content' => $content]);
+}

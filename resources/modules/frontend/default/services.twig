@@ -37,7 +37,7 @@
 						<li>{{feature.name}}</li>
 					{% endfor %}
 				</ul>
-				<a href="{{ '/frontend/default/service' | url({slug: service.seo.slug}) }}">Tell me more</a>
+				<a href="{{ '/frontend/default/content' | url({slug: service.seo.slug,type:'services'}) }}">Tell me more</a>
 			</div>
 			{% endset %}
 

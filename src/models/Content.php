@@ -5,6 +5,7 @@ namespace app\models;
 use app\components\AttrBehavior;
 use Yii;
 use app\models\Seo;
+use yii\helpers\Url;
 
 /**
  * This is the model class for table "{{%content}}".
@@ -125,6 +126,11 @@ class Content extends \app\components\inherits\db\ActiveRecord
         return $model;
     }
 
+    public function getUrl()
+    {
+        return Url::to(['/frontend/default/content', 'slug' => $this->seo->slug, 'type' => $this->type]);
+    }
+
     /**
      * {@inheritdoc}
      * @return \app\queries\ContentQuery the active query used by this AR class.
@@ -140,8 +146,10 @@ class Content extends \app\components\inherits\db\ActiveRecord
         return $query;
     }
 
+
+
     public function extraFields()
     {
-        return ['local', 'locals', 'categories', 'seo'];
+        return ['local', 'locals', 'categories', 'seo', 'url'];
     }
 }

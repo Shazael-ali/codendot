@@ -24,10 +24,11 @@ import { api } from '@/lib/api';
 const list = ref<any>([])
 const swiper = ref<any>(null)
 const swiperElt = ref<any>(null);
+const baseUrl = info().url?.base
 
 const fetchProjects = () => {
     list.value = []
-    api().get('/contents/projects?expand=local').then(({ data }: any) => {
+    api().get('/contents/projects?expand=local,seo,url').then(({ data }: any) => {
         list.value = data;
     })
 }
@@ -35,6 +36,8 @@ const fetchProjects = () => {
 fetchProjects();
 
 onMounted(() => {
+    console.log(list);
+
     if (info().isMobile) {
         swiper.value = new Swiper(swiperElt.value, {
             slidesPerView: 1.2,
@@ -69,7 +72,7 @@ onMounted(() => {
                 '--projectLogo': `url(${item.attrs.logo.url})`,
                 '--projectBg': `url(${item.attrs.backgroundImage.url})`
             }">
-                <div class="content">
+                <a :href="item.url" class="content">
                     <div class="logo">
                         <div class="bg"></div>
                     </div>
@@ -84,7 +87,7 @@ onMounted(() => {
                             </li>
                         </ul>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
     </div>

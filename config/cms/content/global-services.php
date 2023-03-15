@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'template' => 'service',
     'attrs' => [
         [
             'column' => '1',
