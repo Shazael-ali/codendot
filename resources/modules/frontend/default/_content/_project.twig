@@ -1,3 +1,36 @@
 {% block body %}
-	{{ 'single-project' | bodyClass }}
+	{{ 'single-project-page' | bodyClass }}
 {% endblock %}
+
+<section class="project-banner">
+	<img src="{{content.attrs.bannerImage.url}}" alt="">
+	<div class="container">
+		<h1>{{content.local.title}}</h1>
+	</div>
+</section>
+<section class="top-section" style='background-color:{{content.attrs.accentColor}};'>
+	<div class="container">
+		<div class="row">
+			<div class="col col-12 col-md-5">
+				<div class="title">
+					<h2>{{content.attrs.firstSectionTitle}}</h2>
+				</div>
+			</div>
+			<div class="col col-12 col-md-7">
+				<div class="text">
+					<p>{{content.attrs.firstSectionText}}</p>
+				</div>
+			</div>
+			<div class="col col-10 col-md-8">
+				<div class="img">
+					<img src="{{content.attrs.firstSectionImage.url}}" alt="">
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="single-project">
+	<div class="container">
+		{{"frontend/UseBlocks" | vue({content:content.local.blocks })}}
+	</div>
+</section>

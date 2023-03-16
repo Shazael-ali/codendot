@@ -14,10 +14,14 @@ interface Props {
     field: Field;
     noLabel?: boolean;
     options?: { value: string, label: string }[]
+    min?: number
+    max?: number
 }
 
 const { field, noLabel, options } = withDefaults(defineProps<Props>(), {
     noLabel: false,
+    min: 0,
+    max: 100,
     options: () => [],
 });
 
@@ -57,32 +61,11 @@ input[type="range"] {
 }
 </style>
 <template>
-    <FieldWrapper
-        :field="field"
-        :no-label="noLabel"
-    >
-        <input
-            :class="{ 'is-invalid': field.hasErrors }"
-            :value="field.value"
-            type="range"
-            v-bind="$attrs"
-            @input="update"
-            @focus="touch"
-            @blur="blur"
-            autocomplete="off"
-            spellcheck="false"
-            :list="listId"
-        />
-        <datalist
-            v-if="options.length > 0"
-            :id="listId"
-        >
-            <option
-                v-for="item in options"
-                :key="item.value"
-                :value="item.value"
-                :label="`${item.value}`"
-            ></option>
+    <FieldWrapper :field="field" :no-label="noLabel">
+        <input :class="{ 'is-invalid': field.hasErrors }" :value="field.value" type="range" v-bind="$attrs" @input="update"
+            @focus="touch" @blur="blur" autocomplete="off" spellcheck="false" :list="listId" :min="min" :max="max" />
+        <datalist v-if="options.length > 0" :id="listId">
+            <option v-for="item in options" :key="item.value" :value="item.value" :label="`${item.value}`"></option>
         </datalist>
     </FieldWrapper>
 </template>

@@ -1,6 +1,7 @@
 import { Field } from "@/lib/form/field"
 import { Model } from "@/lib/form/model"
 import { RequiredRule } from "@/lib/form/rules/required"
+import { nl2br } from "@/lib/helper/string"
 
 export class ItemsRowTwo extends Model {
 
@@ -18,6 +19,10 @@ export class ItemsRowTwo extends Model {
 
     get direction(): Field {
         return this.field('direction', 'Image Location', this.initData?.direction ?? 'right')
+    }
+
+    get widthOptions(): Field {
+        return this.field('widthOptions', `Text Column width ( image width= 12 - x )`, this.initData?.widthOptions ?? 6)
     }
 
     get rules(): any[] {

@@ -66,16 +66,6 @@
       "_vendor.js"
     ]
   },
-  "resources/js/tiers/frontend/startup/ServiceRepeater.ts": {
-    "file": "frontend/servicerepeater.js",
-    "src": "resources/js/tiers/frontend/startup/ServiceRepeater.ts",
-    "isEntry": true,
-    "imports": [
-      "__plugin-vue_export-helper.js",
-      "_vendor.js",
-      "_EditorView.js"
-    ]
-  },
   "resources/js/tiers/frontend/startup/Sidemenu.ts": {
     "file": "frontend/sidemenu.js",
     "src": "resources/js/tiers/frontend/startup/Sidemenu.ts",
@@ -103,6 +93,16 @@
     "imports": [
       "__plugin-vue_export-helper.js",
       "_vendor.js"
+    ]
+  },
+  "resources/js/tiers/frontend/startup/UseBlocks.ts": {
+    "file": "frontend/useblocks.js",
+    "src": "resources/js/tiers/frontend/startup/UseBlocks.ts",
+    "isEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_vendor.js",
+      "_EditorView.js"
     ]
   },
   "resources/js/tiers/frontend/frontend.ts": {
@@ -306,6 +306,13 @@
       "__plugin-vue_export-helper.js"
     ]
   },
+  "_EditorView.js": {
+    "file": "chunk/EditorView.js",
+    "imports": [
+      "_vendor.js",
+      "__plugin-vue_export-helper.js"
+    ]
+  },
   "_DialogForm.js": {
     "file": "chunk/DialogForm.js",
     "imports": [
@@ -350,12 +357,5 @@
   "style.css": {
     "file": "style.css",
     "src": "style.css"
-  },
-  "_EditorView.js": {
-    "file": "chunk/EditorView.js",
-    "imports": [
-      "_vendor.js",
-      "__plugin-vue_export-helper.js"
-    ]
   }
 }

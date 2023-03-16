@@ -7,6 +7,15 @@ return [
             'column' => '1',
             'fields' => [
                 [
+                    'type' => 'image',
+                    'name' => 'logo',
+                    'label' => 'Logo',
+                    'props' => [
+                        // 'crop' => true,
+                        'accept' => ['image/jpeg', 'image/png'],
+                    ],
+                ],
+                [
                     'type' => 'tags',
                     'name' => 'tags',
                     'label' => 'Tags',
@@ -18,6 +27,7 @@ return [
                     'label' => 'Features',
                     'defaultValue' => [],
                 ],
+
             ],
         ],
         [
@@ -54,14 +64,16 @@ return [
                     'name' => 'accentColor',
                     'label' => 'Accent Color',
                 ],
+
                 [
-                    'type' => 'image',
-                    'name' => 'logo',
-                    'label' => 'Logo',
-                    'props' => [
-                        // 'crop' => true,
-                        'accept' => ['image/jpeg', 'image/png'],
-                    ],
+                    'type' => 'string',
+                    'name' => 'firstSectionTitle',
+                    'label' => 'First Section Title',
+                ],
+                [
+                    'type' => 'text',
+                    'name' => 'firstSectionText',
+                    'label' => 'First Section Text',
                 ],
             ],
         ],
@@ -77,16 +89,21 @@ return [
                     ],
                 ],
                 [
-                    'type' => 'gallery',
-                    'name' => 'gallery',
-                    'label' => 'Gallery',
+                    'type' => 'image',
+                    'name' => 'bannerImage',
+                    'label' => 'Banner Image',
                     'props' => [
-                        'direction' => 'row',
-                        'crop' => true,
-                        'aspect-ratio' => 4 / 3,
+                        'accept' => ['image/jpeg', 'image/png'],
                     ],
                 ],
-
+                [
+                    'type' => 'image',
+                    'name' => 'firstSectionImage',
+                    'label' => 'First Section Image',
+                    'props' => [
+                        'accept' => ['image/jpeg', 'image/png'],
+                    ],
+                ],
             ],
         ],
         [

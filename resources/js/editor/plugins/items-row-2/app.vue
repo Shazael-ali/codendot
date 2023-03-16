@@ -7,6 +7,7 @@ import TextInput from '@/components/form/inputs/TextInput.vue';
 import StringInput from '@/components/form/inputs/StringInput.vue';
 import ImageInput from '@/components/form/inputs/ImageInput.vue';
 import RadioInput from '@/components/form/inputs/RadioInput.vue';
+import RangeInput from '@/components/form/inputs/RangeInput.vue';
 import { Items } from '@/components/form/inputs/RadioInput.vue';
 
 type Props = {
@@ -22,6 +23,19 @@ const name = ref<any>(props.data?.name ?? "")
 const directions: Items[] = [
     { label: 'Right', value: 'right' },
     { label: 'Left', value: 'left' },
+]
+
+const widthOptions: Items[] = [
+    { label: '2', value: '2' },
+    { label: '3', value: '3' },
+    { label: '4', value: '4' },
+    { label: '5', value: '5' },
+    { label: '6', value: '6' },
+    { label: '7', value: '7' },
+    { label: '8', value: '8' },
+    { label: '9', value: '9' },
+    { label: '10', value: '10' },
+
 ]
 
 newModel(props.data)
@@ -60,6 +74,8 @@ defineExpose({ validate: () => model.value?.validate(), form: () => model.value?
                     <div class="col-5">
                         <ImageInput :field="model.image"></ImageInput>
                         <RadioInput :field="model.direction" :list="directions" inline></RadioInput>
+                        <RangeInput :field="model.widthOptions" :options="widthOptions" inline :min="2" :max="10">
+                        </RangeInput>
                     </div>
                 </div>
             </template>
@@ -68,6 +84,8 @@ defineExpose({ validate: () => model.value?.validate(), form: () => model.value?
                     <div class="col-5">
                         <ImageInput :accept="['image/png', 'image/jpeg']" :field="model.image"></ImageInput>
                         <RadioInput :field="model.direction" :list="directions" inline></RadioInput>
+                        <RangeInput :field="model.widthOptions" :options="widthOptions" inline :min="2" :max="10">
+                        </RangeInput>
                     </div>
                     <div class="col-7">
                         <StringInput :field="model.title" />

@@ -1,7 +1,6 @@
 {% block body %}
-	{{ 'single-service' | bodyClass }}
+	{{ 'single-service-page' | bodyClass }}
 {% endblock %}
-
 
 <section class="single-service">
 	<div class="container">
@@ -9,7 +8,7 @@
 			<a onclick="window.history.go(-1)">Services</a>
 			<h1>{{content.attrs.title}}</h1>
 		</div>
-		{{"frontend/ServiceRepeater" | vue({content:content.local.blocks })}}
+		{{"frontend/UseBlocks" | vue({content:content.local.blocks })}}
 	</div>
 </section>
 
