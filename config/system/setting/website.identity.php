@@ -19,7 +19,7 @@ return [
         [
             'type' => 'string',
             'name' => 'e-mail',
-            'label' => 'E-mail;',
+            'label' => 'E-mail',
         ],
     ],
 ];
