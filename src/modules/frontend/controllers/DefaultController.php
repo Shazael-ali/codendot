@@ -4,8 +4,12 @@ namespace app\modules\frontend\controllers;
 
 use app\components\inherits\web\Controller;
 use app\enums\ContentStatus;
+use app\enums\SettingType;
 use app\models\Content;
 use app\models\Seo;
+use app\models\Setting;
+use yii\db\Expression;
+use yii\helpers\ArrayHelper;
 
 class DefaultController extends Controller
 {
@@ -17,6 +21,16 @@ class DefaultController extends Controller
     public function actionProfile()
     {
         return $this->render('profile.twig');
+    }
+
+    public function actionAbout()
+    {
+        $default = Content::find()->where(['type' => 'default.about', 'status' => ContentStatus::ACTIVE->value])->one();
+        $settings = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.counters%"]))->andWhere(['type' => SettingType::SYSTEM->value])->all(), 'name', 'value');
+        return $this->render('about.twig', [
+            'default' => $default,
+            'settings' => $settings
+        ]);
     }
 
     public function actionContact()
@@ -46,8 +60,6 @@ class DefaultController extends Controller
             'content' => $content
         ]);
     }
-
-
 
     // public function beforeAction($action)
     // {

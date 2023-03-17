@@ -12,3 +12,5 @@ export * as alert from "./alert"
 export * as warning from "./warning"
 export * as linkTool from "./link-tool"
 export * as ItemsRowTwo from "./items-row-2"
+export * as ListRepeater from "./list-repeater"
+

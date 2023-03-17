@@ -4,6 +4,7 @@ return [
 
     // templates
     'home' => '/frontend/default/index',
+    'about' => '/frontend/default/about',
     'contact' => '/frontend/default/contact',
     'services' => '/frontend/default/services',
     '<type:.+>/<slug:.+>' => '/frontend/default/content',

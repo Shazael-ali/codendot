@@ -2,33 +2,26 @@
 
 namespace app\widgets;
 
+use app\enums\SettingType;
 use yii\base\Widget;
-use app\models\Content;
 use app\models\Setting;
+use yii\db\Expression;
 use yii\helpers\ArrayHelper;
 
 class CountUpSection extends Widget
 {
-    private $branches;
-    private $forms;
-    private $email;
+    private $settings;
 
     public function init()
     {
         parent::init();
-        $this->branches = Content::find()->where(['type' => 'branches'])->all();
-        $this->forms = array_values(ArrayHelper::map(Content::find()->where(['type' => 'forms'])->all(), 'id', function ($row) {
-            return $row->toArray([], ['local']);
-        }));
-        $this->email = Setting::find()->where(['name' => 'website.identity.e-mail'])->one();
+        $this->settings = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.counters%"]))->andWhere(['type' => SettingType::SYSTEM->value])->all(), 'name', 'value');
     }
 
     public function run()
     {
         return $this->render('count-up-section.twig', [
-            'branches' => $this->branches,
-            'forms' => $this->forms,
-            'email' => $this->email,
+            'settings' => $this->settings
         ]);
     }
 }

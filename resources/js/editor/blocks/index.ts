@@ -16,6 +16,7 @@ import Warning from "@editorjs/warning";
 import Alert from 'editorjs-alert';
 import { info } from "@/lib/init";
 import ItemsRowTwo from "@/editor/plugins/items-row-2"
+import ListRepeater from "../plugins/list-repeater";
 
 const colors = [
     '#F44336',
@@ -350,6 +351,7 @@ export default {
     warning: Warning,
     // custom
     ItemsRowTwo: ItemsRowTwo,
+    ListRepeater: ListRepeater,
     alert: Alert,
     linkTool: {
         class: LinkTool,
