@@ -26,10 +26,14 @@ class DefaultController extends Controller
     public function actionAbout()
     {
         $default = Content::find()->where(['type' => 'default.about', 'status' => ContentStatus::ACTIVE->value])->one();
+        $procedure = Content::find()->where(['type' => 'default.procedure', 'status' => ContentStatus::ACTIVE->value])->one();
         $settings = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.counters%"]))->andWhere(['type' => SettingType::SYSTEM->value])->all(), 'name', 'value');
+        // var_dump($procedure);
+        // exit;
         return $this->render('about.twig', [
             'default' => $default,
-            'settings' => $settings
+            'settings' => $settings,
+            'procedure' => $procedure
         ]);
     }
 

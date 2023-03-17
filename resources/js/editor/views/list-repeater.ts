@@ -3,7 +3,7 @@ import { nl2br } from "@/lib/helper/string"
 
 export default class extends View {
 	render(): string {
-		const { title, image, text, direction, widthOptions } = this.block.data
+		const { title, icon, text, direction, widthOptions } = this.block.data
 		const textWidth = widthOptions;
 		const imageWidth = 12 - widthOptions;
 
@@ -12,7 +12,7 @@ export default class extends View {
 			return `<div class="row right">
 	<div class="col-12 col-md-${textWidth} li">
 		<div class="icon">
-			<img src="${image.url}" alt="">
+			<img src="${icon.url}" alt="">
 		</div>
 		<div class="title">
 			<h2>${nl2br(title)}</h2>
@@ -37,7 +37,7 @@ export default class extends View {
 
 	<div class="col-12 col-md-${textWidth} li">
 	<div class="icon">
-			<img src="${image.url}" alt="">
+			<img src="${icon.url}" alt="">
 		</div>
 		<div class="title">
 			<h2>${nl2br(title)}</h2>
