@@ -10,6 +10,7 @@
                     color: $blue;
                     font-size: 8rem;
                     font-weight: 600;
+                    line-height: 1;
                 }
                 @include sm() {
                     width: 100%;
