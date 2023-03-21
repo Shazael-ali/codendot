@@ -6,7 +6,6 @@ html {
 		font-size: 8.5px;
 	}
 
-
 	@include lg() {
 		font-size: 8px;
 	}
@@ -28,12 +27,11 @@ html {
 		width: 100%;
 	}
 
-	.row>*,
+	.row > *,
 	.container,
 	.container-fluid {
 		padding: 0%;
 	}
-
 
 	a {
 		text-decoration: none !important;
@@ -41,7 +39,6 @@ html {
 
 		&:hover {
 			color: black;
-
 		}
 	}
 
@@ -63,15 +60,13 @@ html {
 	}
 
 	.container {
-
-		@media (min-width:1600px) {
+		@media (min-width: 1600px) {
 			max-width: 1400px;
 		}
 
-		@media (min-width:1800px) {
+		@media (min-width: 1800px) {
 			max-width: 1600px;
 		}
-
 
 		@include xs() {
 			padding: 0px 5%;
@@ -95,7 +90,6 @@ html {
 		}
 
 		.btn-close {
-
 			box-shadow: none;
 
 			&:focus {
@@ -105,6 +99,7 @@ html {
 
 		.main-wrapper {
 			z-index: 2;
+			overflow: hidden;
 		}
 	}
 }

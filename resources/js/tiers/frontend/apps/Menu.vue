@@ -10,18 +10,21 @@ import Menu from '@/tiers/frontend/apps/Menu.vue';
 import { ref } from 'vue';
 import Collapse from '@/components/Collapse.vue';
 import Accordion from '@/components/Accordion.vue';
+
 interface Item {
     label: string;
     url: string;
     sub: Item[];
     active?: boolean;
 }
+
 interface Props {
     list: Item[];
     location?: string;
     sub?: boolean;
     socials?: boolean;
 }
+
 const { list, location, sub, socials } = withDefaults(defineProps<Props>(), {
     location: '',
     sub: false,
@@ -43,7 +46,7 @@ const toggle = (index: number, item: Item) => {
         data.value[index].active = !data.value[index].active
 
     } else {
-        document.location.href = item.url
+        // document.location.href = item.url
     }
 
 }
@@ -95,19 +98,17 @@ const toggle = (index: number, item: Item) => {
 
 
     }
-
 }
 </style>
 <template>
-
     <ul v-if="sub" class="sub-menu" v-bind="$attrs">
         <li v-for="(item, i) in  data" :key="i" class="menu-item sub-menu-item">
-            <a @click.prevent="toggle(i, item)" :class="{ 'active': item.active }" :href="item.url">{{ item.label }}
+            <a @mouseover="toggle(i, item)" @mouseleave="toggle(i, item)" :class="{ 'active': item.active }"
+                :href="item.url">{{ item.label }}
             </a>
             <!-- <Menu v-show="data[i].active && data[i].sub?.length > 0" :list="item.sub" sub></Menu> -->
             <Menu v-if="data[i].sub?.length > 0" :class="{ 'opened': data[i].active && data[i].sub?.length > 0 }"
                 :list="item.sub" sub></Menu>
-
         </li>
     </ul>
     <div v-else class="menu" :class="[location != '' ? location + '-menu' : 'main-menu']">
@@ -115,11 +116,11 @@ const toggle = (index: number, item: Item) => {
             <ul class="parent-menu">
                 <template v-for="(item, i) in  data" :key="i">
                     <li class="menu-item">
-                        <a @click.prevent="toggle(i, item)" :class="{ 'active': item.active }" :href="item.url">{{
-                            item.label
-                        }}
+                        <a @mouseover="toggle(i, item)" @mouseleave="toggle(i, item)" :class="{ 'active': item.active }"
+                            :href="item.url">{{
+                                item.label
+                            }}
                         </a>
-
 
                         <!-- <Menu v-show="data[i].active && data[i].sub?.length > 0" :list="item.sub" sub></Menu> -->
                         <Menu v-if="data[i].sub?.length > 0"
@@ -137,5 +138,4 @@ const toggle = (index: number, item: Item) => {
             </template>
         </div>
     </div>
-
 </template>

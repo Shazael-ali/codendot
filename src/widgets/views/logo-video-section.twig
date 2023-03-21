@@ -3,13 +3,13 @@
 <section class="section-3">
 	<div class="container">
 		<div class="title">
-			<p>
+			<p data-aos="fade">
 				{{ fields['services-title'] }}
 			</p>
 		</div>
 		<div class="row">
 			<div class="col col-12 col-md-3">
-				<div class="cont">
+				<div class="cont" data-aos="fade-right">
 					{% for i in 0..2  %}
 						<p>{{fields.services[i].name}}</p>
 					{% endfor %}
@@ -21,7 +21,7 @@
 				</video>
 			</div>
 			<div class="col col-12 col-md-3">
-				<div class="cont">
+				<div class="cont"  data-aos="fade-left">
 					{% for i in 3..5  %}
 						<p>{{fields.services[i].name}}</p>
 					{% endfor %}

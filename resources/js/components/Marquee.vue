@@ -83,7 +83,7 @@ defineExpose({ play, pause, state: () => state.value })
 }
 </style>
 <template>
-    <div :class="{marquee: true, reverse}" ref="marquee">
+    <div :class="{ marquee: true, reverse }" ref="marquee">
         <div v-if="marqueeWidth !== 0" class="list">
             <template v-for="(text, i) in words" :key="i">
                 <div class="item" :ref="(el: any) => elementRef(el, i)">

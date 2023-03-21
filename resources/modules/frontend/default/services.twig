@@ -3,18 +3,18 @@
 {{ seo('services','page', this.title, '', '') }}
 
 <section class="services-page-start">
-	<div class="container title">
+	<div class="container title" data-aos="fade">
 		<h1>{{default['attrs']['title']}}</h1>
 	</div>
-	<div class="container-end img">
+	<div class="container-end img" data-aos="fade-left">
 		<img src="{{default['attrs']['wideImage']['url']}}" alt="">
 	</div>
 	<div class="container whyUs">
 		<div class="row">
-			<div class="col col-12 col-md-3">
+			<div class="col col-12 col-md-3" data-aos="fade-right">
 				<h3>Why us?</h3>
 			</div>
-			<div class="col col-12 col-md-9">
+			<div class="col col-12 col-md-9" data-aos="fade">
 				<p>{{default['attrs']['whyUs']}}</p>
 			</div>
 		</div>
@@ -57,24 +57,24 @@
 
 			{% if counter % 2 == 0 %}
 				<div class="row even">
-					<div class="colon col-12 col-md-7">
+					<div class="colon col-12 col-md-7" data-aos="fade-up">
 						<div class="title">
 							{{ title }}
 						</div>
 						{{ text }}
 					</div>
 					<div class="col-0 col-md-1"></div>
-					<div class="colon col-12 col-md-4">
+					<div class="colon col-12 col-md-4" data-aos="fade">
 						{{images}}
 					</div>
 				</div>
 
 			{% else %}
-				<div class="title odd">
+				<div class="title odd" data-aos="fade-up">
 					{{ title }}
 				</div>
 				<div class="row odd">
-					<div class="colon col-12 col-md-6 col-lg-7">
+					<div class="colon col-12 col-md-6 col-lg-7" data-aos="fade">
 						{{ images }}
 					</div>
 					<div class="col-0 col-md-1"></div>

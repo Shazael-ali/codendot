@@ -55,7 +55,7 @@ onMounted(() => {
 </style>
 <template>
     <div v-if="list.length > 0" ref="swiperElt" class="swiper testimonials-swiper">
-        <div class="swiper-wrapper">
+        <div class="swiper-wrapper" data-aos="fade">
             <div v-for="(item, i) in list" :key="i" class="swiper-slide">
                 <div class="content">
                     <div class="testimonial">

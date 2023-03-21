@@ -6,6 +6,18 @@
 {% endblock %}
 {% block content %}
 	{{ register_asset_bundle("app/components/AppAsset") }}
+
+	<div id="loader-wrapper">
+		<div id="loader">
+			<div class="loader-blue"></div>
+			<div class="loader-green"></div>
+			<div class="loader-yellow"></div>
+			<div class="loader-red"></div>
+		</div>
+		<div class="loader-section section-left"></div>
+		<div class="loader-section section-right"></div>
+	</div>
+
 	<header class="header-wrapper">
 		<div class="container">
 			<nav class="nav-wrapper">

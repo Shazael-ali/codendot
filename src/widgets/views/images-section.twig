@@ -1,14 +1,14 @@
 <section class="section-6">
 	<div class="container">
-		<div class="title">
+		<div class="title" data-aos="fade">
 			<p>And finally, we enjoy what we do!</p>
 		</div>
-		<div class="redirections">
+		<div class="redirections" data-aos="fade-right">
 			<a href="{{home['attrs']['finally-link-1']}}">{{home['attrs']['label-1']}}</a>
 			<a href="{{home['attrs']['finally-link-1']}}">{{home['attrs']['label-2']}}</a>
 		</div>
 	</div>
 	<div class="container-fluid">
-		{{"frontend/ImagesSwiper#swiper-3" | vue({gallery:gallery })}}
+		{{"frontend/ImagesMarqueeSection#imagesMarquee-2" | vue({images:gallery.attrs.images}) }}
 	</div>
 </section>

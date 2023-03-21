@@ -16,13 +16,15 @@
 		<link rel="apple-touch-icon" sizes="144x144" href="{{ baseUrl() }}/favicon/apple-icon-144x144.png">
 		<link rel="apple-touch-icon" sizes="152x152" href="{{ baseUrl() }}/favicon/apple-icon-152x152.png">
 		<link rel="apple-touch-icon" sizes="180x180" href="{{ baseUrl() }}/favicon/apple-icon-180x180.png">
-		<link rel="icon" type="image/png" sizes="192x192" href="{{ baseUrl() }}/favicon/android-icon-192x192.png">
-		<link rel="icon" type="image/png" sizes="32x32" href="{{ baseUrl() }}/favicon/favicon-32x32.png">
-		<link rel="icon" type="image/png" sizes="96x96" href="{{ baseUrl() }}/favicon/favicon-96x96.png">
-		<link rel="icon" type="image/png" sizes="16x16" href="{{ baseUrl() }}/favicon/favicon-16x16.png">
-		<link rel="icon" type="image/png" href="{{ baseUrl() }}/images/favicon.png">
+		<link
+		rel="icon" type="image/png" sizes="192x192" href="{{ baseUrl() }}/favicon/android-icon-192x192.png">
+		{# <link rel="icon" type="image/png" sizes="32x32" href="{{ baseUrl() }}/favicon/favicon-32x32.png">
+								<link rel="icon" type="image/png" sizes="96x96" href="{{ baseUrl() }}/favicon/favicon-96x96.png">
+								<link rel="icon" type="image/png" sizes="16x16" href="{{ baseUrl() }}/favicon/favicon-16x16.png"> #}
+		<link
+		rel="icon" type="image/png" href="{{ baseUrl() }}/images/favicon.png">
 
-		<link rel="manifest" href="{{ baseUrl() }}/manifest.json">
+		{# <link rel="manifest" href="{{ baseUrl() }}/manifest.json"> #}
 		<meta name="msapplication-TileColor" content="#013F7F">
 		<meta name="msapplication-TileImage" content="{{ baseUrl() }}/favicon/ms-icon-144x144.png">
 		<meta name="theme-color" content="#013F7F">
@@ -33,16 +35,15 @@
 		<script>{{ initJavascriptData(tier()) }}</script>
 	</head>
 	{% block body %}
-		<body class="{{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}">
-			{{ void(this.beginBody()) }}
-			{{ this.blocks['begin'] is defined ? this.blocks['begin'] | raw: '' }}
-			{% block content %}
-				{{ content | raw }}
-			{% endblock %}
-			{{ void(this.endBody()) }}
-			{{ this.blocks['end'] is defined ? this.blocks['end'] | raw: '' }}
-			<div id="install-app"></div>
-		</body>
-	{% endblock %}
-</html>
-{{ void(this.endPage()) }}
+		<body class="loader-init {{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}"></body>
+
+		{{ void(this.beginBody()) }}
+		{{ this.blocks['begin'] is defined ? this.blocks['begin'] | raw: '' }}
+		{% block content %}
+			{{ content | raw }}
+		{% endblock %}
+		{{ void(this.endBody()) }}
+		{{ this.blocks['end'] is defined ? this.blocks['end'] | raw: '' }}
+		<div id="install-app"></div>
+	</html>
+</body>{% endblock %}</html>{{ void(this.endPage()) }}

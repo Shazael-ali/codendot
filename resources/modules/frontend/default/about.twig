@@ -4,22 +4,22 @@
 
 <section class="about-banner">
 	<div class="container">
-		<div class="title">
+		<div class="title" data-aos="fade">
 			<h1>{{default.attrs.pageTitle}}</h1>
 			<p>{{default.attrs.subTitle}}</p>
 		</div>
 	</div>
-	<div class="container-end">
+	<div class="container-end" data-aos="fade-left">
 		<img src="{{default.attrs.sideImageOne.url}}" alt="">
 	</div>
 </section>
 <section class="section-1">
 	<div class="container">
 		<div class="row parent-row">
-			<div class="col col-12 col-md-3">
+			<div class="col col-12 col-md-3" data-aos="fade-right">
 				<h2>{{default.attrs.sectionOneTitle}}</h2>
 			</div>
-			<div class="col col-12 col-md-9">
+			<div class="col col-12 col-md-9" data-aos="fade">
 				<div class="cont">
 					<p>{{default.attrs.sectionOneText}}</p>
 				</div>
@@ -77,27 +77,27 @@
 <section class="section-2">
 	<div class="container">
 		<div class="row parent-row">
-			<div class="col col-12 col-md-3">
+			<div class="col col-12 col-md-3" data-aos="fade-right">
 				<h2>{{default.attrs.sectionTwoTitle}}</h2>
 			</div>
-			<div class="col col-12 col-md-9">
+			<div class="col col-12 col-md-9" data-aos="fade">
 				<div class="cont">
 					<p>{{default.attrs.sectionTwoText}}</p>
 				</div>
 			</div>
 		</div>
 	</div>
-	<div class="container-end">
+	<div class="container-end" data-aos="fade-left">
 		<img src="{{default.attrs.sideImageTwo.url}}" alt="">
 	</div>
 </section>
 <section class="section-3">
 	<div class="container">
 		<div class="row parent-row">
-			<div class="col col-12 col-md-3">
+			<div class="col col-12 col-md-3" data-aos="fade-right">
 				<h2>{{default.attrs.sectionThreeTitle}}</h2>
 			</div>
-			<div class="col col-12 col-md-9">
+			<div class="col col-12 col-md-9" data-aos="fade">
 				<div class="cont">
 					<p>{{default.attrs.sectionThreeText}}</p>
 				</div>
@@ -112,7 +112,7 @@
 </section>
 <section class="section-5">
 	<div class="container">
-		<div class="procedure-title">
+		<div class="procedure-title" data-aos="fade">
 			<h3>{{default.attrs.lastSectionTitle}}</h3>
 		</div>
 		{{"frontend/UseBlocks#blocks2" | vue({content:procedure.local.blocks })}}

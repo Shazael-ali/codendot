@@ -23,9 +23,9 @@
       "_functions.js"
     ]
   },
-  "resources/js/tiers/frontend/startup/ImagesSwiper.ts": {
-    "file": "frontend/imagesswiper.js",
-    "src": "resources/js/tiers/frontend/startup/ImagesSwiper.ts",
+  "resources/js/tiers/frontend/startup/ImagesMarqueeSection.ts": {
+    "file": "frontend/imagesmarqueesection.js",
+    "src": "resources/js/tiers/frontend/startup/ImagesMarqueeSection.ts",
     "isEntry": true,
     "imports": [
       "__plugin-vue_export-helper.js",
@@ -108,7 +108,10 @@
   "resources/js/tiers/frontend/frontend.ts": {
     "file": "frontend.js",
     "src": "resources/js/tiers/frontend/frontend.ts",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "_vendor.js"
+    ]
   },
   "resources/js/tiers/admin/startup/Admins.ts": {
     "file": "admin/admins.js",

@@ -36,25 +36,24 @@ const fetchProjects = () => {
 fetchProjects();
 
 onMounted(() => {
-    console.log(list);
 
     if (info().isMobile) {
         swiper.value = new Swiper(swiperElt.value, {
-            slidesPerView: 1.2,
+            slidesPerView: 1,
             spaceBetween: 0,
             slidesPerGroup: 1,
             loop: true,
         });
     } else if (info().isTablet) {
         swiper.value = new Swiper(swiperElt.value, {
-            slidesPerView: 2.2,
+            slidesPerView: 2,
             spaceBetween: 0,
             slidesPerGroup: 1,
             loop: true,
         });
     } else {
         swiper.value = new Swiper(swiperElt.value, {
-            slidesPerView: 3.2,
+            slidesPerView: 3,
             spaceBetween: 0,
             slidesPerGroup: 1,
             loop: true,

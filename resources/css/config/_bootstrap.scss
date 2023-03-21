@@ -1,5 +1,7 @@
 $font-family-base: "Poppins", sans-serif;
 
+$offcanvas-transition-duration: 0.5s;
+
 $container-max-widths: (
 	sm: 540px,
 	//more than 576px
@@ -11,7 +13,7 @@ $container-max-widths: (
 	//more than 1400px
 	xxxl: 1400px,
 	//more than 1600px
-	xxxxl: 1600px //more than 1800px,,,
+	xxxxl: 1600px //more than 1800px,,,,,,
 );
 
 $grid-breakpoints: (

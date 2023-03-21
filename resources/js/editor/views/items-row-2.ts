@@ -10,7 +10,7 @@ export default class extends View {
 
 		if (direction == 'right') {
 			return `<div class="row right">
-	<div class="col-12 col-md-${textWidth} text">
+	<div class="col-12 col-md-${textWidth} text"  data-aos="fade-up">
 		<div class="title">
 			<h2>${title}</h2>
 		</div>
@@ -19,21 +19,21 @@ export default class extends View {
 		</div>
 	</div>
 	<div class="col-12 col-md-${imageWidth} image">
-		<div class="img">
+		<div class="img"  data-aos="fade">
 			<img src="${image.url}" alt="">
 		</div>
 	</div>
 </div>
         `
 		} else {
-			return `<div class="row left">
+			return `<div class="row left" >
 	<div class="col-12 col-md-${imageWidth} image">
-		<div class="img">
+		<div class="img"  data-aos="fade">
 			<img src="${image.url}" alt="">
 		</div>
 	</div>
 
-	<div class="col-12 col-md-${textWidth} text">
+	<div class="col-12 col-md-${textWidth} text"  data-aos="fade-up">
 		<div class="title">
 			<h2>${title}</h2>
 		</div>

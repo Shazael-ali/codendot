@@ -112,7 +112,6 @@
 
         .section-3 {
             padding: 14rem 0;
-
             .container {
                 display: flex;
                 flex-direction: column;
@@ -145,7 +144,7 @@
 
                         .cont {
                             width: 75%;
-                            margin: auto;
+                            margin: auto auto auto 0;
                             display: flex;
                             flex-direction: column;
 
@@ -166,6 +165,11 @@
                                 p {
                                     text-align: center;
                                 }
+                            }
+                        }
+                        &:last-child {
+                            .cont {
+                                margin: auto 0 auto auto;
                             }
                         }
                     }
@@ -352,91 +356,94 @@
                         color: $gray-font-2;
                     }
                 }
+                #swiper-2 {
+                    margin-bottom: 14rem;
 
-                .testimonials-swiper {
-                    .swiper-wrapper {
-                        .swiper-slide {
-                            display: flex;
-
-                            .content {
-                                margin-left: 5rem;
-
-                                .testimonial {
-                                    margin-bottom: 4rem;
-                                    width: 90%;
-
-                                    p {
-                                        font-size: 4rem;
-                                        font-weight: 700;
-                                        color: $blue;
-                                    }
-
-                                    @include md() {
-                                        width: 100%;
-                                    }
-
-                                    @include sm() {
-                                        p {
-                                            font-size: 3.5rem;
-                                            text-align: justify;
-                                        }
-                                    }
-                                }
-
-                                .source {
-                                    display: flex;
-                                    align-items: center;
-
-                                    .company {
-                                        width: 10rem;
-                                        height: 10rem;
-                                        background: var(--companyLogo) no-repeat center;
-                                        background-size: contain;
-                                    }
-
-                                    .client {
-                                        margin-left: 1.5rem;
-
-                                        .name {
-                                            font-size: 2.2rem;
-                                            font-weight: 700;
-                                            color: $gray-font-2;
-                                        }
-
-                                        .position {
-                                            font-size: 1.7rem;
-                                            font-weight: 300;
-                                            color: $gray-font-2;
-                                        }
-                                    }
-                                }
-                            }
-
-                            &::before {
-                                content: "";
-                                display: block;
-                                width: 25rem;
-                                background: url("#{$images}/quotation-icon.svg") no-repeat;
-                                background-size: contain;
-                            }
-
-                            @include sm() {
+                    .testimonials-swiper {
+                        .swiper-wrapper {
+                            .swiper-slide {
+                                display: flex;
+                                cursor: pointer;
                                 .content {
-                                    margin-left: 3rem;
+                                    margin-left: 5rem;
+
+                                    .testimonial {
+                                        margin-bottom: 4rem;
+                                        width: 90%;
+
+                                        p {
+                                            font-size: 4rem;
+                                            font-weight: 700;
+                                            color: $blue;
+                                        }
+
+                                        @include md() {
+                                            width: 100%;
+                                        }
+
+                                        @include sm() {
+                                            p {
+                                                font-size: 3.5rem;
+                                                text-align: justify;
+                                            }
+                                        }
+                                    }
+
+                                    .source {
+                                        display: flex;
+                                        align-items: center;
+
+                                        .company {
+                                            width: 10rem;
+                                            height: 10rem;
+                                            background: var(--companyLogo) no-repeat center;
+                                            background-size: contain;
+                                        }
+
+                                        .client {
+                                            margin-left: 1.5rem;
+
+                                            .name {
+                                                font-size: 2.2rem;
+                                                font-weight: 700;
+                                                color: $gray-font-2;
+                                            }
+
+                                            .position {
+                                                font-size: 1.7rem;
+                                                font-weight: 300;
+                                                color: $gray-font-2;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                &::before {
+                                    content: "";
+                                    display: block;
+                                    width: 25rem;
+                                    background: url("#{$images}/quotation-icon.svg") no-repeat;
+                                    background-size: contain;
+                                }
+
+                                @include sm() {
+                                    .content {
+                                        margin-left: 3rem;
+                                    }
                                 }
                             }
                         }
-                    }
 
-                    .swiper-pagination {
+                        .swiper-pagination {
+                        }
                     }
-                }
-                .row-10 {
-                    margin-top: 14rem;
 
                     @include sm() {
-                        margin-top: 10rem;
+                        margin-bottom: 10rem;
                     }
+                }
+
+                .row-10 {
                     .col {
                         display: flex;
                         .logo {
@@ -598,36 +605,51 @@
             }
 
             .container-fluid {
-                .images-swiper {
-                    .swiper-wrapper {
-                        .swiper-slide {
-                            height: 350px;
-                            width: auto;
-                            cursor: pointer;
+                .list {
+                    height: 33rem;
+                    .item {
+                        height: 100%;
+                        padding-left: 3rem;
 
-                            .content {
-                                height: 100%;
-
-                                .slide-image {
-                                    height: 100%;
-                                    object-fit: contain;
-                                }
-                            }
-
-                            &.swiper-slide-active {
-                                margin-left: 3rem;
-                            }
-
-                            @include md() {
-                                height: 300px;
-                            }
-
-                            @include sm() {
-                                height: 250px;
-                            }
+                        img {
+                            height: 100%;
+                            object-fit: contain;
                         }
                     }
+                    @include sm() {
+                        height: 30rem;
+                    }
                 }
+                // .images-swiper {
+                //     .swiper-wrapper {
+                //         .swiper-slide {
+                //             height: 350px;
+                //             width: auto;
+                //             cursor: pointer;
+
+                //             .content {
+                //                 height: 100%;
+
+                //                 .slide-image {
+                //                     height: 100%;
+                //                     object-fit: contain;
+                //                 }
+                //             }
+
+                //             &.swiper-slide-active {
+                //                 margin-left: 3rem;
+                //             }
+
+                //             @include md() {
+                //                 height: 300px;
+                //             }
+
+                //             @include sm() {
+                //                 height: 250px;
+                //             }
+                //         }
+                //     }
+                // }
             }
         }
     }
