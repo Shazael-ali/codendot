@@ -21,6 +21,10 @@ return [
         'label' => 'Testimonials',
     ],
     [
+        'name' => 'xxx',
+        'label' => 'Terms',
+    ],
+    [
         'name' => 'default',
         'label' => 'Contents',
     ],

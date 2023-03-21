@@ -72,7 +72,9 @@ export default defineConfig(async ({
 					chunkFileNames: "chunk/[name].js",
 					manualChunks: (id) => {
 						if (id.includes("node_modules")) {
-							return "vendor"
+							// return "vendor"
+							const name = id.split('/node_modules/.pnpm/')[1].split('/')[0]
+							return name
 						}
 					},
 					compact: isProd,

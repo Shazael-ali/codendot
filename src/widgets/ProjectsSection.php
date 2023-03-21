@@ -13,6 +13,7 @@ class ProjectsSection extends Widget
 
     public function init()
     {
+
         parent::init();
         $content = Content::find()->where(['type' => 'default.home'])->one();
         $this->title = $content->attrs['projects_title'];
