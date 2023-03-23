@@ -16,13 +16,10 @@ return [
     [
         'name' => 'forms',
         'label' => 'Forms',
-    ],   [
-        'name' => 'testimonials',
-        'label' => 'Testimonials',
     ],
     [
-        'name' => 'xxx',
-        'label' => 'Terms',
+        'name' => 'testimonials',
+        'label' => 'Testimonials',
     ],
     [
         'name' => 'default',

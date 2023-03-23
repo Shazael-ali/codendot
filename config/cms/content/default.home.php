@@ -51,6 +51,11 @@ return [
                     'name' => 'label-1',
                     'label' => 'First Label',
                 ],
+                [
+                    'type' => 'text',
+                    'name' => 'countUpSectionText',
+                    'label' => 'Count Up Section Text',
+                ],
             ],
         ],
         [
@@ -78,6 +83,11 @@ return [
                     'type' => 'string',
                     'name' => 'label-2',
                     'label' => 'Second Label',
+                ],
+                [
+                    'type' => 'string',
+                    'name' => 'countUpSectionLink',
+                    'label' => 'Count Up Section Link',
                 ],
             ],
         ],

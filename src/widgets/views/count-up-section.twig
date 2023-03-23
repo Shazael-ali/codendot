@@ -6,56 +6,50 @@
 					<div class="record col-6">
 						<div class="cont">
 							<div class="int">
-								{{"frontend/CountUp#countup1" | vue({endVal:500,suffix:'+'})}}
+								{{"frontend/CountUp#countup1" | vue({endVal:settings['website.counters.countOne'],suffix:settings['website.counters.countOneSuffix']})}}
 
 							</div>
 							<div class="text">
-								<p>Happy Clients</p>
+								<p>{{settings['website.counters.countOneLabel']}}</p>
 							</div>
 						</div>
 					</div>
 					<div class="record col-6">
 						<div class="cont">
 							<div class="int">
-								{{"frontend/CountUp#countup2" | vue({endVal:20,suffix:'+'})}}
-
+								{{"frontend/CountUp#countup2" | vue({endVal:settings['website.counters.countTwo'],suffix:settings['website.counters.countTwoSuffix']})}}
 							</div>
 							<div class="text">
-								<p>Developers & Designers</p>
+								<p>{{settings['website.counters.countTwoLabel']}}</p>
 							</div>
 						</div>
 					</div>
 					<div class="record col-6">
 						<div class="cont">
 							<div class="int">
-								{{"frontend/CountUp#countup3" | vue({endVal:15,suffix:'+'})}}
-
+								{{"frontend/CountUp#countup3" | vue({endVal:settings['website.counters.countThree'],suffix:settings['website.counters.countThreeSuffix']})}}
 							</div>
 							<div class="text">
-								<p>Years in Business</p>
+								<p>{{settings['website.counters.countThreeLabel']}}</p>
 							</div>
-
 						</div>
 					</div>
 					<div class="record col-6">
 						<div class="cont">
 							<div class="int">
-								{{"frontend/CountUp#countup4" | vue({endVal:1,suffix:'K+'})}}
-
+								{{"frontend/CountUp#countup4" | vue({endVal:settings['website.counters.countFoor'],suffix:settings['website.counters.countFoorSuffix']})}}
 							</div>
 							<div class="text">
-								<p>Finished Project</p>
+								<p>{{settings['website.counters.countFoorLabel']}}</p>
 							</div>
-
 						</div>
 					</div>
-
 				</div>
 			</div>
 			<div class="col2 col-12 col-md-6 col-lg-7">
 				<div class="cont">
-					<p  data-aos="fade-up">We provide digital solutions and marketing that ensures your online presence</p>
-					<a href=""   data-aos="fade">TELL ME MORE</a>
+					<p data-aos="fade-up">{{default.attrs.countUpSectionText}}</p>
+					<a href="" data-aos="fade">TELL ME MORE</a>
 				</div>
 			</div>
 		</div>

@@ -15,6 +15,11 @@ return [
         ],
         [
             'type' => 'string',
+            'name' => 'countOneLabel',
+            'label' => 'Count one Label',
+        ],
+        [
+            'type' => 'string',
             'name' => 'countTwo',
             'label' => 'Count Two',
         ],
@@ -22,6 +27,11 @@ return [
             'type' => 'string',
             'name' => 'countTwoSuffix',
             'label' => 'Count Two Suffix',
+        ],
+        [
+            'type' => 'string',
+            'name' => 'countTwoLabel',
+            'label' => 'Count Two Label',
         ],
         [
             'type' => 'string',
@@ -35,6 +45,11 @@ return [
         ],
         [
             'type' => 'string',
+            'name' => 'countThreeLabel',
+            'label' => 'Count Three Label',
+        ],
+        [
+            'type' => 'string',
             'name' => 'countFoor',
             'label' => 'Count Foor',
         ],
@@ -42,6 +57,11 @@ return [
             'type' => 'string',
             'name' => 'countFoorSuffix',
             'label' => 'Count Foor Suffix',
+        ],
+        [
+            'type' => 'string',
+            'name' => 'countFoorLabel',
+            'label' => 'Count Foor Label',
         ],
     ],
 ];
