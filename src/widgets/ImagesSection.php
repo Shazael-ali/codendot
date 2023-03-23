@@ -2,6 +2,7 @@
 
 namespace app\widgets;
 
+use app\enums\ContentStatus;
 use yii\base\Widget;
 use app\models\Content;
 use app\models\Setting;
@@ -15,15 +16,25 @@ class ImagesSection extends Widget
     public function init()
     {
         parent::init();
-        $this->gallery = Content::find()->where(['type' => 'default.gallery'])->one();
-        $this->home = Content::find()->where(['type' => 'default.home'])->one();
+
+        $dependency1 = [
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.home"',
+        ];
+
+        $dependency2 = [
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.gallery"',
+        ];
+        $this->home = Content::find()->where(['type' => 'default.home', 'status' => ContentStatus::ACTIVE->value])->cache(false, $dependency1)->one();
+        $this->gallery = Content::find()->where(['type' => 'default.gallery', 'status' => ContentStatus::ACTIVE->value])->cache(false, $dependency2)->one();
     }
 
     public function run()
     {
         return $this->render('images-section.twig', [
-            'gallery' => $this->gallery,
             'home' => $this->home,
+            'gallery' => $this->gallery,
         ]);
     }
 }

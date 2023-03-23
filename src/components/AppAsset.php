@@ -23,6 +23,7 @@ class AppAsset extends AssetBundle
             'dev' => 'development',
             'prod' => 'production',
         };
+
         $this->jsOptions = ['async' => true, 'defer' => true, 'type' => 'module',];
         $this->css[] = 'css/' . $mainSuffix . '/main.css?v=' . fileVersion('@webroot/css/' . $mainSuffix . '/main.css');
         $this->js[] = $mode . '/' . $mainSuffix . '.js?v=' . fileVersion('@webroot/' . $mode . '/' . $mainSuffix . '.js');

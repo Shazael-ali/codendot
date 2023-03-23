@@ -12,13 +12,13 @@ import { api } from '@/lib/api';
 //     accentColor?: string;
 // }
 
-// type Props = {
-//     list: item[]
-// }
+type Props = {
+    list: any[]
+}
 
-// const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
 
-// })
+})
 
 
 const list = ref<any>([])
@@ -26,14 +26,14 @@ const swiper = ref<any>(null)
 const swiperElt = ref<any>(null);
 const baseUrl = info().url?.base
 
-const fetchProjects = () => {
-    list.value = []
-    api().get('/contents/projects?expand=local,seo,url').then(({ data }: any) => {
-        list.value = data;
-    })
-}
+// const fetchProjects = () => {
+//     list.value = []
+//     api().get('/contents/projects?expand=local,seo,url').then(({ data }: any) => {
+//         list.value = data;
+//     })
+// }
 
-fetchProjects();
+// fetchProjects();
 
 onMounted(() => {
 
@@ -61,12 +61,13 @@ onMounted(() => {
     }
 
 })
+
 </script>
 <style scoped lang="scss"></style>
 <template>
     <div ref="swiperElt" class="swiper projects-swiper">
         <div class="swiper-wrapper">
-            <div v-if="list.length > 0" v-for="(item, i) in list" :key="i" class="swiper-slide" v-css-vars="{
+            <div v-if="props.list.length > 0" v-for="(item, i) in props.list" :key="i" class="swiper-slide" v-css-vars="{
                 '--projectColor': `${item.attrs.accentColor}`,
                 '--projectLogo': `url(${item.attrs.logo.url})`,
                 '--projectBg': `url(${item.attrs.backgroundImage.url})`

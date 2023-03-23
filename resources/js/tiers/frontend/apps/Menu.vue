@@ -68,7 +68,6 @@ const toggle = (index: number, item: Item) => {
             background-size: contain;
             position: relative;
         }
-
     }
 
     .facebook {
@@ -81,8 +80,6 @@ const toggle = (index: number, item: Item) => {
             background-size: contain;
             position: relative;
         }
-
-
     }
 
     .linkedin {
@@ -95,8 +92,6 @@ const toggle = (index: number, item: Item) => {
             background-size: contain;
             position: relative;
         }
-
-
     }
 }
 </style>

@@ -2,7 +2,6 @@
     width: 68% !important;
     background-color: $blue;
 
-
     .btn-close {
         position: absolute;
         right: 10%;
@@ -10,7 +9,7 @@
         height: 2rem;
         background-size: contain;
         top: 5%;
-        transition: .4s;
+        transition: 0.4s;
     }
 
     .offcanvas-body {
@@ -68,7 +67,6 @@
                             height: 0;
 
                             .sub-menu-item {
-
                                 a {
                                     color: $white;
                                     font-size: 2.7rem;
@@ -84,10 +82,7 @@
                             line-height: initial;
                             height: initial;
                             padding: 0.5rem 4rem;
-
-
                         }
-
 
                         @include xs() {
                             flex-direction: column;
@@ -116,18 +111,12 @@
                                 //         height: initial;
                                 //     }
                                 // }
-
-
-
                             }
-
-
                         }
 
                         &:not(:first-child) {
                             margin-top: 3rem;
                         }
-
                     }
                 }
 
@@ -141,8 +130,6 @@
                         &:not(:first-child) {
                             margin-left: 2rem;
                         }
-
-
                     }
 
                     @include xs() {
@@ -175,5 +162,4 @@
     @include sm() {
         width: 100% !important;
     }
-
 }

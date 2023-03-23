@@ -58,6 +58,12 @@ class DefaultController extends Controller
         $seo = Seo::find()->where(['slug' => $slug])->one();
         $target = $seo->target;
         $id = explode(':', $target)[1];
+
+        $dependency = [
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `id` =' . $id,
+        ];
+
         $content = Content::find()->where(['id' => $id, 'status' => ContentStatus::ACTIVE->value])->one();
 
         return $this->render('content.twig', [

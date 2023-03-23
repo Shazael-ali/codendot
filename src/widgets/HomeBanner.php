@@ -2,6 +2,7 @@
 
 namespace app\widgets;
 
+use app\enums\ContentStatus;
 use yii\base\Widget;
 use app\models\Content;
 use app\models\Setting;
@@ -10,18 +11,24 @@ use yii\helpers\Json;
 
 class HomeBanner extends Widget
 {
-    private $fields;
+    private $default;
     public function init()
     {
         parent::init();
-        $content = Content::find()->where(['type' => 'default.home'])->one();
-        $this->fields = $content->attrs;
+
+        $dependency = [
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.home"',
+        ];
+
+        $content = Content::find()->where(['type' => 'default.home', 'status' => ContentStatus::ACTIVE->value])->cache(false, $dependency)->one();
+        $this->default = $content;
     }
 
     public function run()
     {
         return $this->render('home-banner.twig', [
-            'fields' => $this->fields,
+            'default' => $this->default,
         ]);
     }
 }

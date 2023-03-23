@@ -102,6 +102,5 @@ export default defineConfig(async ({
 		define: {
 			__APP_VERSION__: "1.0.0",
 		},
-
 	}
 })

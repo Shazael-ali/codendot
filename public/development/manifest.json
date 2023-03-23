@@ -11,10 +11,9 @@
       "_@vue_runtime-core@3.2.47.js",
       "_vue-router@4.1.6_vue@3.2.47.js",
       "_@vue_shared@3.2.47.js",
-      "_model.js",
+      "_api.js",
       "_TextInput.js",
       "_Button.js",
-      "_api.js",
       "_@vue_runtime-dom@3.2.47.js",
       "_bootstrap@5.2.3_@popperjs_core@2.11.6.js",
       "_@popperjs_core@2.11.6.js",
@@ -79,11 +78,10 @@
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js",
       "_@vue_runtime-dom@3.2.47.js",
-      "_model.js",
-      "_functions.js",
-      "_string.js",
       "_api.js",
+      "_functions.js",
       "_jquery@3.6.4.js",
+      "_string.js",
       "_Button.js"
     ]
   },
@@ -148,7 +146,6 @@
       "__plugin-vue_export-helper.js",
       "_vue@3.2.47.js",
       "_swiper@9.1.1.js",
-      "_api.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js",
@@ -157,8 +154,7 @@
       "_vue-debounce@4.0.0_vue@3.2.47.js",
       "_@editorjs_checklist@1.4.0.js",
       "_@vue_runtime-dom@3.2.47.js",
-      "_ssr-window@4.0.2.js",
-      "_jquery@3.6.4.js"
+      "_ssr-window@4.0.2.js"
     ]
   },
   "resources/js/tiers/frontend/startup/testimonialsSwiper.ts": {
@@ -216,10 +212,9 @@
       "_vue@3.2.47.js",
       "_DialogForm.js",
       "_RadioInput.js",
-      "_model.js",
+      "_api.js",
       "_string.js",
       "_user.js",
-      "_api.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_runtime-dom@3.2.47.js",
@@ -263,7 +258,6 @@
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js",
       "_@vue_runtime-dom@3.2.47.js",
-      "_model.js",
       "_string.js",
       "_TextInput.js",
       "_RadioInput.js",
@@ -305,10 +299,9 @@
       "_vue@3.2.47.js",
       "_DialogForm.js",
       "_RadioInput.js",
-      "_model.js",
+      "_api.js",
       "_string.js",
       "_user.js",
-      "_api.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_runtime-dom@3.2.47.js",
@@ -354,11 +347,10 @@
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js",
       "_@vue_runtime-dom@3.2.47.js",
-      "_model.js",
-      "_functions.js",
-      "_string.js",
       "_api.js",
+      "_functions.js",
       "_jquery@3.6.4.js",
+      "_string.js",
       "_Button.js"
     ]
   },
@@ -388,9 +380,8 @@
       "_vue@3.2.47.js",
       "_DialogForm.js",
       "_TextInput.js",
-      "_model.js",
-      "_seo.js",
       "_api.js",
+      "_seo.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js",
@@ -411,10 +402,9 @@
       "__plugin-vue_export-helper.js",
       "_vue@3.2.47.js",
       "_FileInput.js",
-      "_model.js",
+      "_api.js",
       "_RadioInput.js",
       "_TextInput.js",
-      "_api.js",
       "_Button.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
@@ -672,7 +662,7 @@
     "file": "chunk/TextInput.js",
     "imports": [
       "_vue@3.2.47.js",
-      "_model.js",
+      "_api.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_shared@3.2.47.js",
       "__plugin-vue_export-helper.js"
@@ -691,7 +681,12 @@
   "_api.js": {
     "file": "chunk/api.js",
     "imports": [
+      "_vue@3.2.47.js",
+      "_@vue_reactivity@3.2.47.js",
+      "_@vue_runtime-core@3.2.47.js",
       "__plugin-vue_export-helper.js",
+      "_@vue_shared@3.2.47.js",
+      "_functions.js",
       "_jquery@3.6.4.js",
       "_bootstrap@5.2.3_@popperjs_core@2.11.6.js"
     ]
@@ -703,9 +698,8 @@
     "file": "chunk/Login.js",
     "imports": [
       "_vue@3.2.47.js",
-      "_model.js",
-      "_string.js",
       "_api.js",
+      "_string.js",
       "__plugin-vue_export-helper.js",
       "_Button.js",
       "_@vue_runtime-core@3.2.47.js",
@@ -718,7 +712,7 @@
     "file": "chunk/string.js",
     "imports": [
       "__plugin-vue_export-helper.js",
-      "_model.js"
+      "_api.js"
     ]
   },
   "_Menu.js": {
@@ -752,15 +746,14 @@
       "_@vue_reactivity@3.2.47.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_shared@3.2.47.js",
-      "_@vue_runtime-dom@3.2.47.js",
-      "_model.js"
+      "_@vue_runtime-dom@3.2.47.js"
     ]
   },
   "_RadioInput.js": {
     "file": "chunk/RadioInput.js",
     "imports": [
       "_vue@3.2.47.js",
-      "_model.js",
+      "_api.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_shared@3.2.47.js",
       "__plugin-vue_export-helper.js"
@@ -769,7 +762,7 @@
   "_user.js": {
     "file": "chunk/user.js",
     "imports": [
-      "_model.js",
+      "_api.js",
       "__plugin-vue_export-helper.js",
       "_string.js"
     ]
@@ -783,17 +776,16 @@
       "_@vue_shared@3.2.47.js",
       "_@vue_runtime-dom@3.2.47.js",
       "__plugin-vue_export-helper.js",
-      "_model.js",
+      "_api.js",
       "_tinycrop@1.7.0.js",
       "_bootstrap@5.2.3_@popperjs_core@2.11.6.js",
-      "_api.js",
       "_@fancyapps_ui@4.0.31.js"
     ]
   },
   "_seo.js": {
     "file": "chunk/seo.js",
     "imports": [
-      "_model.js"
+      "_api.js"
     ]
   },
   "style.css": {
