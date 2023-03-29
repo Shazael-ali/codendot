@@ -10,6 +10,7 @@
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
+
 (() => {
 
     function main() {
@@ -29,6 +30,10 @@ import 'aos/dist/aos.css';
             body?.classList.remove('loaded');
             body?.classList.add('reload');
         });
+
+
+
+
     }
 
     document.addEventListener("readystatechange", async (event: any) => {
@@ -36,5 +41,8 @@ import 'aos/dist/aos.css';
             main()
         }
     })
+
+
+
 
 })()

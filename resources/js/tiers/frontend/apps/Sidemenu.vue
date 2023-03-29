@@ -17,9 +17,7 @@ const { list, location } = withDefaults(defineProps<Props>(), {
 
 
 </script>
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>
 <template>
     <Offcanvas empty>
         <template #button>
@@ -28,5 +26,4 @@ const { list, location } = withDefaults(defineProps<Props>(), {
         </template>
         <Menu :list="list" :location="location" socials></Menu>
     </Offcanvas>
-
 </template>

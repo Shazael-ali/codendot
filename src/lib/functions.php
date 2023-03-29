@@ -656,22 +656,22 @@ function sideMenu()
         [
             'label' => 'Projects',
             'url' => '#',
-            'sub' => [
-                [
-                    'label' => 'Websites',
-                    'url' => Url::to(['/frontend/projects/websites'], true),
-                    'sub' => []
-                ], [
-                    'label' => 'Mobile Apps',
-                    'url' => Url::to(['/frontend/projects/mobile-apps'], true),
-                    'sub' => []
-                ],
-                [
-                    'label' => 'Branding',
-                    'url' => Url::to(['/frontend/projects/branding'], true),
-                    'sub' => []
-                ],
-            ]
+            // 'sub' => [
+            //     [
+            //         'label' => 'Websites',
+            //         'url' => Url::to(['/frontend/projects/websites'], true),
+            //         'sub' => []
+            //     ], [
+            //         'label' => 'Mobile Apps',
+            //         'url' => Url::to(['/frontend/projects/mobile-apps'], true),
+            //         'sub' => []
+            //     ],
+            //     [
+            //         'label' => 'Branding',
+            //         'url' => Url::to(['/frontend/projects/branding'], true),
+            //         'sub' => []
+            //     ],
+            // ]
         ],
         [
             'label' => 'About',
@@ -681,43 +681,43 @@ function sideMenu()
         [
             'label' => 'Services',
             'url' => Url::to(['/frontend/default/services'], true),
-            'sub' => [
-                [
-                    'label' => 'Web & Mobile Development',
-                    'url' => Url::to(['/frontend/services/index'], true),
-                    'sub' => []
-                ], [
-                    'label' => 'SEO & SEM',
-                    'url' => '#',
-                    'sub' => [
-                        [
-                            'label' => 'batata',
-                            'url' => Url::to(['/frontend/services/index'], true),
-                            'sub' => []
-                        ],
-                    ]
-                ],
-                [
-                    'label' => 'UX/UI Services',
-                    'url' => Url::to(['/frontend/services/index'], true),
-                    'sub' => []
-                ],
-                [
-                    'label' => 'Customized Solutions',
-                    'url' => Url::to(['/frontend/services/index'], true),
-                    'sub' => []
-                ],
-                [
-                    'label' => 'eCommerce',
-                    'url' => Url::to(['/frontend/services/index'], true),
-                    'sub' => []
-                ],
-                [
-                    'label' => 'Digital Marketing',
-                    'url' => Url::to(['/frontend/services/index'], true),
-                    'sub' => []
-                ],
-            ]
+            // 'sub' => [
+            //     [
+            //         'label' => 'Web & Mobile Development',
+            //         'url' => Url::to(['/frontend/services/index'], true),
+            //         'sub' => []
+            //     ], [
+            //         'label' => 'SEO & SEM',
+            //         'url' => '#',
+            //         'sub' => [
+            //             [
+            //                 'label' => 'batata',
+            //                 'url' => Url::to(['/frontend/services/index'], true),
+            //                 'sub' => []
+            //             ],
+            //         ]
+            //     ],
+            //     [
+            //         'label' => 'UX/UI Services',
+            //         'url' => Url::to(['/frontend/services/index'], true),
+            //         'sub' => []
+            //     ],
+            //     [
+            //         'label' => 'Customized Solutions',
+            //         'url' => Url::to(['/frontend/services/index'], true),
+            //         'sub' => []
+            //     ],
+            //     [
+            //         'label' => 'eCommerce',
+            //         'url' => Url::to(['/frontend/services/index'], true),
+            //         'sub' => []
+            //     ],
+            //     [
+            //         'label' => 'Digital Marketing',
+            //         'url' => Url::to(['/frontend/services/index'], true),
+            //         'sub' => []
+            //     ],
+            // ]
         ],
         [
             'label' => 'Contact',

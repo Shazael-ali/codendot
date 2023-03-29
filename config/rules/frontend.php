@@ -6,6 +6,7 @@ return [
     'home' => '/frontend/default/index',
     'about' => '/frontend/default/about',
     'contact' => '/frontend/default/contact',
+    'chat' => '/frontend/default/chat',
     'services' => '/frontend/default/services',
     '<type:.+>/<slug:.+>' => '/frontend/default/content',
 

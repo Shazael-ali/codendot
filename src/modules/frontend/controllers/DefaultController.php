@@ -13,15 +13,34 @@ use yii\helpers\ArrayHelper;
 
 class DefaultController extends Controller
 {
+
+    // public function behaviors()
+    // {
+    //     return [
+    //         [
+    //             'class' => 'yii\filters\PageCache',
+    //             'duration' => 0,
+    //             'variations' => [
+    //                 language(),
+    //                 get('slug'),
+    //             ],
+    //             'dependency' => [
+    //                 'class' => 'yii\caching\DbDependency',
+    //                 'sql' => 'SELECT updated_at FROM `content` WHERE `slug` =' . db()->quoteValue(get('slug')),
+    //             ],
+    //         ],
+    //     ];
+    // }
+
     public function actionIndex()
     {
         return $this->render('home.twig', []);
     }
 
-    public function actionProfile()
-    {
-        return $this->render('profile.twig');
-    }
+    // public function actionChat()
+    // {
+    //     return $this->render('chat.twig');
+    // }
 
     public function actionAbout()
     {
@@ -61,10 +80,10 @@ class DefaultController extends Controller
 
         $dependency = [
             'class' => 'yii\caching\DbDependency',
-            'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `id` =' . $id,
+            'sql' => 'SELECT updated_at FROM `content` WHERE `id` =' . $id,
         ];
 
-        $content = Content::find()->where(['id' => $id, 'status' => ContentStatus::ACTIVE->value])->one();
+        $content = Content::find()->where(['id' => $id, 'status' => ContentStatus::ACTIVE->value])->cache(false, $dependency)->one();
 
         return $this->render('content.twig', [
             'content' => $content

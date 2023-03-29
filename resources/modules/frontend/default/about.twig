@@ -27,48 +27,51 @@
 					<div class="record col-6 col-md-3">
 						<div class="content">
 							<div class="int">
-								{{"frontend/CountUp#countup1" | vue({endVal:settings['website.counters.countOne'],suffix:settings['website.counters.countOneSuffix']})}}
+								{% set myString = settings['website.counters.countOne'] %}
+								{% set myNumber = myString | number %}
+								{{"frontend/CountUp#countup1" | vue({endVal:myNumber,suffix:settings['website.counters.countOneSuffix']})}}
 							</div>
 							<div class="text">
-								<p>Happy Clients</p>
+								<p>{{settings['website.counters.countOneLabel']}}</p>
 							</div>
 						</div>
 					</div>
 					<div class="record col-6 col-md-3">
 						<div class="content">
 							<div class="int">
-								{{"frontend/CountUp#countup2" | vue({endVal:settings['website.counters.countTwo'],suffix:settings['website.counters.countTwoSuffix']})}}
+								{% set myString = settings['website.counters.countTwo'] %}
+								{% set myNumber = myString | number %}
+								{{"frontend/CountUp#countup2" | vue({endVal:myNumber,suffix:settings['website.counters.countTwoSuffix']})}}
 							</div>
 							<div class="text">
-								<p>Developers & Designers</p>
+								<p>{{settings['website.counters.countTwoLabel']}}</p>
 							</div>
 						</div>
 					</div>
 					<div class="record col-6 col-md-3">
 						<div class="content">
 							<div class="int">
-								{{"frontend/CountUp#countup3" | vue({endVal:settings['website.counters.countThree'],suffix:settings['website.counters.countThreeSuffix']})}}
-
+								{% set myString = settings['website.counters.countThree'] %}
+								{% set myNumber = myString | number %}
+								{{"frontend/CountUp#countup3" | vue({endVal:myNumber,suffix:settings['website.counters.countThreeSuffix']})}}
 							</div>
 							<div class="text">
-								<p>Years in Business</p>
+								<p>{{settings['website.counters.countThreeLabel']}}</p>
 							</div>
-
 						</div>
 					</div>
 					<div class="record col-6 col-md-3">
 						<div class="content">
 							<div class="int">
-								{{"frontend/CountUp#countup4" | vue({endVal:settings['website.counters.countFoor'],suffix:settings['website.counters.countFoorSuffix']})}}
-
+								{% set myString = settings['website.counters.countFoor'] %}
+								{% set myNumber = myString | number %}
+								{{"frontend/CountUp#countup4" | vue({endVal:myNumber,suffix:settings['website.counters.countFoorSuffix']})}}
 							</div>
 							<div class="text">
-								<p>Finished Project</p>
+								<p>{{settings['website.counters.countFoorLabel']}}</p>
 							</div>
-
 						</div>
 					</div>
-
 				</div>
 			</div>
 		</div>
@@ -116,6 +119,5 @@
 			<h3>{{default.attrs.lastSectionTitle}}</h3>
 		</div>
 		{{"frontend/UseBlocks#blocks2" | vue({content:procedure.local.blocks })}}
-
 	</div>
 </section>
