@@ -822,3 +822,18 @@ function renderContentTemplate($content)
     $template = $data['template'] ?? 'default';
     return view()->render("@resources/modules/frontend/default/_content/_$template.twig", ['content' => $content]);
 }
+
+function coverage()
+{
+    $route = str_replace('/', '-', route());
+    $dir = alias("@runtime/coverage");
+    if (!is_dir($dir)) {
+        mkdir($dir, 0777);
+    }
+    $file = "$dir/$route.css";
+    if (!is_file($file)) {
+        fopen($file, "w");
+    }
+    $css = file_get_contents($file);
+    view()->registerCss($css);
+}

@@ -175,6 +175,8 @@
                     }
 
                     .square-video {
+                        outline: 3px solid white;
+                        outline-offset: -3px;
                         video {
                             width: 100%;
                             object-fit: contain;

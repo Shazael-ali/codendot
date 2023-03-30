@@ -12,6 +12,7 @@ class Frontend extends Module
     {
         parent::init();
         $this->on('beforeAction', function ($event) {
+            coverage();
             controller()->layout = '@resources/modules/frontend/layouts/main.twig';
             // if (isAuth()) {
             //     controller()->layout = '@resources/modules/frontend/layouts/main.twig';
