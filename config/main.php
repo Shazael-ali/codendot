@@ -2,7 +2,6 @@
 
 use app\components\Bootstrap;
 use app\components\inherits\web\Request;
-use app\components\TmpTransfer;
 use app\modules\admin\Admin;
 use app\modules\api\Api;
 use app\modules\frontend\Frontend;
