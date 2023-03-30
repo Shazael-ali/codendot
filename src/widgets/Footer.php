@@ -20,12 +20,30 @@ class Footer extends Widget
     {
         parent::init();
 
-        $this->branches = Content::find()->where(['type' => 'branches'])->all();
-        $this->footer = Content::find()->where(['type' => 'default.footer'])->one();
+        $dependency1 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `type` = "branches"',
+        ]);
+        $dependency2 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.footer"',
+        ]);
+        $dependency3 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `setting` WHERE `name` LIKE "website.social-medias%"',
+        ]);
+        $dependency4 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `setting` WHERE `name` LIKE "website.identity%"',
+        ]);
 
-        $this->socialMedias = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.social-medias%"]))->andWhere(['type' => SettingType::SYSTEM->value])->all(), 'name', 'value');
 
-        $this->identity = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.identity%"]))->andWhere(['type' => SettingType::SYSTEM->value])->all(), 'name', 'value');
+        $this->branches = Content::find()->where(['type' => 'branches'])->cache(true, $dependency1)->all();
+        $this->footer = Content::find()->where(['type' => 'default.footer'])->cache(true, $dependency2)->one();
+
+        $this->socialMedias = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.social-medias%"]))->andWhere(['type' => SettingType::SYSTEM->value])->cache(true, $dependency3)->all(), 'name', 'value');
+
+        $this->identity = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.identity%"]))->andWhere(['type' => SettingType::SYSTEM->value])->cache(true, $dependency4)->all(), 'name', 'value');
     }
 
     public function run()

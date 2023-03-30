@@ -17,17 +17,17 @@ class ImagesSection extends Widget
     {
         parent::init();
 
-        $dependency1 = [
+        $dependency1 = createObject([
             'class' => 'yii\caching\DbDependency',
             'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.home"',
-        ];
+        ]);
 
-        $dependency2 = [
+        $dependency2 = createObject([
             'class' => 'yii\caching\DbDependency',
             'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.gallery"',
-        ];
-        $this->home = Content::find()->where(['type' => 'default.home', 'status' => ContentStatus::ACTIVE->value])->cache(false, $dependency1)->one();
-        $this->gallery = Content::find()->where(['type' => 'default.gallery', 'status' => ContentStatus::ACTIVE->value])->cache(false, $dependency2)->one();
+        ]);
+        $this->home = Content::find()->where(['type' => 'default.home', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency1)->one();
+        $this->gallery = Content::find()->where(['type' => 'default.gallery', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency2)->one();
     }
 
     public function run()

@@ -1,26 +1,4 @@
 {
-  "resources/js/tiers/frontend/startup/Chat.ts": {
-    "file": "frontend/chat.js",
-    "src": "resources/js/tiers/frontend/startup/Chat.ts",
-    "isEntry": true,
-    "imports": [
-      "__plugin-vue_export-helper.js",
-      "_vue@3.2.47.js",
-      "_socket.io-client@4.6.1.js",
-      "_@vue_runtime-core@3.2.47.js",
-      "_@vue_runtime-dom@3.2.47.js",
-      "_@vue_shared@3.2.47.js",
-      "_@vue_reactivity@3.2.47.js",
-      "_bootstrap@5.2.3_@popperjs_core@2.11.6.js",
-      "_@popperjs_core@2.11.6.js",
-      "_vue-debounce@4.0.0_vue@3.2.47.js",
-      "_@editorjs_checklist@1.4.0.js",
-      "_engine.io-client@6.4.0.js",
-      "_engine.io-parser@5.0.6.js",
-      "_@socket.io_component-emitter@3.1.0.js",
-      "_socket.io-parser@4.2.2.js"
-    ]
-  },
   "resources/js/tiers/frontend/startup/ContactForm.ts": {
     "file": "frontend/contactform.js",
     "src": "resources/js/tiers/frontend/startup/ContactForm.ts",
@@ -524,9 +502,6 @@
   "_@popperjs_core@2.11.6.js": {
     "file": "chunk/@popperjs_core@2.11.6.js"
   },
-  "_@socket.io_component-emitter@3.1.0.js": {
-    "file": "chunk/@socket.io_component-emitter@3.1.0.js"
-  },
   "_@vue_devtools-api@6.4.5.js": {
     "file": "chunk/@vue_devtools-api@6.4.5.js"
   },
@@ -595,16 +570,6 @@
       "_@editorjs_checklist@1.4.0.js"
     ]
   },
-  "_engine.io-client@6.4.0.js": {
-    "file": "chunk/engine.io-client@6.4.0.js",
-    "imports": [
-      "_engine.io-parser@5.0.6.js",
-      "_@socket.io_component-emitter@3.1.0.js"
-    ]
-  },
-  "_engine.io-parser@5.0.6.js": {
-    "file": "chunk/engine.io-parser@5.0.6.js"
-  },
   "_jquery@3.6.4.js": {
     "file": "chunk/jquery@3.6.4.js",
     "imports": [
@@ -618,21 +583,6 @@
       "_@vue_devtools-api@6.5.0.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_runtime-core@3.2.47.js"
-    ]
-  },
-  "_socket.io-client@4.6.1.js": {
-    "file": "chunk/socket.io-client@4.6.1.js",
-    "imports": [
-      "_engine.io-client@6.4.0.js",
-      "_engine.io-parser@5.0.6.js",
-      "_@socket.io_component-emitter@3.1.0.js",
-      "_socket.io-parser@4.2.2.js"
-    ]
-  },
-  "_socket.io-parser@4.2.2.js": {
-    "file": "chunk/socket.io-parser@4.2.2.js",
-    "imports": [
-      "_@socket.io_component-emitter@3.1.0.js"
     ]
   },
   "_ssr-window@4.0.2.js": {

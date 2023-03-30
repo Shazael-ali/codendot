@@ -16,11 +16,25 @@ class ServicesSliderSection extends Widget
     public function init()
     {
         parent::init();
-        $this->branches = Content::find()->where(['type' => 'branches'])->all();
-        $this->forms = array_values(ArrayHelper::map(Content::find()->where(['type' => 'forms'])->all(), 'id', function ($row) {
+
+        $dependency1 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `type` = "branches"',
+        ]);
+        $dependency2 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `type` = "forms"',
+        ]);
+        $dependency3 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `setting` WHERE `name` = "website.identity.e-mail"',
+        ]);
+
+        $this->branches = Content::find()->where(['type' => 'branches'])->cache(true, $dependency1)->all();
+        $this->forms = array_values(ArrayHelper::map(Content::find()->where(['type' => 'forms'])->cache(true, $dependency2)->all(), 'id', function ($row) {
             return $row->toArray([], ['local']);
         }));
-        $this->email = Setting::find()->where(['name' => 'website.identity.e-mail'])->one();
+        $this->email = Setting::find()->where(['name' => 'website.identity.e-mail'])->cache(true, $dependency3)->one();
     }
 
     public function run()

@@ -16,12 +16,12 @@ class HomeBanner extends Widget
     {
         parent::init();
 
-        $dependency = [
+        $dependency = createObject([
             'class' => 'yii\caching\DbDependency',
             'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.home"',
-        ];
+        ]);
 
-        $content = Content::find()->where(['type' => 'default.home', 'status' => ContentStatus::ACTIVE->value])->cache(false, $dependency)->one();
+        $content = Content::find()->where(['type' => 'default.home', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
         $this->default = $content;
     }
 

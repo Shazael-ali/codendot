@@ -16,12 +16,12 @@ class ProjectsSection extends Widget
 
     public function getProjects()
     {
-        $dependency = [
+        $dependency = createObject([
             'class' => 'yii\caching\DbDependency',
             'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `type` = "projects"',
-        ];
+        ]);
 
-        $content = Content::find()->where(['type' => 'projects', 'status' => ContentStatus::ACTIVE->value])->cache(false, $dependency)->all();
+        $content = Content::find()->where(['type' => 'projects', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->all();
         return $content;
     }
 

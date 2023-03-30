@@ -14,7 +14,12 @@ class LogoVideoSection extends Widget
     public function init()
     {
         parent::init();
-        $this->homeFields = Content::find()->where(['type' => 'default.home'])->one();
+        $dependency = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.home"',
+        ]);
+
+        $this->homeFields = Content::find()->where(['type' => 'default.home'])->cache(true, $dependency)->one();
     }
 
     public function run()

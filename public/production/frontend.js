@@ -1,0 +1,2 @@
+import{A as a}from"./chunk/aos@2.3.4.js";import"./chunk/@editorjs_checklist@1.4.0.js";(()=>{function t(){a.init();const e=document.querySelector("body");e==null||e.classList.remove("loader-init"),e==null||e.classList.add("loaded"),window.addEventListener("beforeunload",function(){e==null||e.classList.remove("loaded"),e==null||e.classList.add("reload")})}document.addEventListener("readystatechange",async e=>{e.target.readyState==="complete"&&t()})})();
+//# sourceMappingURL=frontend.js.map

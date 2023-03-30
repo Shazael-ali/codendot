@@ -15,8 +15,16 @@ class TestimonialsSection extends Widget
     public function init()
     {
         parent::init();
-        $this->testimonials = Content::find()->where(['type' => 'testimonials'])->all();
-        $this->home = Content::find()->where(['type' => 'default.home'])->one();
+        $dependency1 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.home"',
+        ]);
+        $dependency2 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `type` = "testimonials"',
+        ]);
+        $this->testimonials = Content::find()->where(['type' => 'testimonials'])->cache(true, $dependency2)->all();
+        $this->home = Content::find()->where(['type' => 'default.home'])->cache(true, $dependency1)->one();
     }
 
     public function run()

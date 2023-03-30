@@ -14,41 +14,30 @@ use yii\helpers\ArrayHelper;
 class DefaultController extends Controller
 {
 
-    // public function behaviors()
-    // {
-    //     return [
-    //         [
-    //             'class' => 'yii\filters\PageCache',
-    //             'duration' => 0,
-    //             'variations' => [
-    //                 language(),
-    //                 get('slug'),
-    //             ],
-    //             'dependency' => [
-    //                 'class' => 'yii\caching\DbDependency',
-    //                 'sql' => 'SELECT updated_at FROM `content` WHERE `slug` =' . db()->quoteValue(get('slug')),
-    //             ],
-    //         ],
-    //     ];
-    // }
-
     public function actionIndex()
     {
         return $this->render('home.twig', []);
     }
 
-    // public function actionChat()
-    // {
-    //     return $this->render('chat.twig');
-    // }
-
     public function actionAbout()
     {
-        $default = Content::find()->where(['type' => 'default.about', 'status' => ContentStatus::ACTIVE->value])->one();
-        $procedure = Content::find()->where(['type' => 'default.procedure', 'status' => ContentStatus::ACTIVE->value])->one();
-        $settings = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.counters%"]))->andWhere(['type' => SettingType::SYSTEM->value])->all(), 'name', 'value');
-        // var_dump($procedure);
-        // exit;
+        $dependency1 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.about"',
+        ]);
+        $dependency2 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.procedure"',
+        ]);
+        $dependency3 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `setting` WHERE `name` LIKE "website.counters%"',
+        ]);
+
+        $default = Content::find()->where(['type' => 'default.about', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency1)->one();
+        $procedure = Content::find()->where(['type' => 'default.procedure', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency2)->one();
+        $settings = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.counters%"]))->andWhere(['type' => SettingType::SYSTEM->value])->cache(true, $dependency3)->all(), 'name', 'value');
+
         return $this->render('about.twig', [
             'default' => $default,
             'settings' => $settings,
@@ -63,8 +52,17 @@ class DefaultController extends Controller
 
     public function actionServices()
     {
-        $default = Content::find()->where(['type' => 'default.services', 'status' => ContentStatus::ACTIVE->value])->one();
-        $services = Content::find()->where(['type' => 'global-services', 'status' => ContentStatus::ACTIVE->value])->all();
+        $dependency1 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.services"',
+        ]);
+        $dependency2 = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `type` = "global-services"',
+        ]);
+
+        $default = Content::find()->where(['type' => 'default.services', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency1)->one();
+        $services = Content::find()->where(['type' => 'global-services', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency2)->all();
 
         return $this->render('services.twig', [
             'default' => $default,
@@ -78,12 +76,12 @@ class DefaultController extends Controller
         $target = $seo->target;
         $id = explode(':', $target)[1];
 
-        $dependency = [
+        $dependency = createObject([
             'class' => 'yii\caching\DbDependency',
             'sql' => 'SELECT updated_at FROM `content` WHERE `id` =' . $id,
-        ];
+        ]);
 
-        $content = Content::find()->where(['id' => $id, 'status' => ContentStatus::ACTIVE->value])->cache(false, $dependency)->one();
+        $content = Content::find()->where(['id' => $id, 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
 
         return $this->render('content.twig', [
             'content' => $content
