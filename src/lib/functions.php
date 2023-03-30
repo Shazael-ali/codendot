@@ -835,5 +835,5 @@ function coverage()
         fopen($file, "w");
     }
     $css = file_get_contents($file);
-    view()->registerCss($css);
+    view()->registerCss($css, ['id' => 'coverage']);
 }

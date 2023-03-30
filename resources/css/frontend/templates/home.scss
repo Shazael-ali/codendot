@@ -175,12 +175,24 @@
                     }
 
                     .square-video {
+                        position: relative;
                         outline: 3px solid white;
                         outline-offset: -3px;
                         video {
                             width: 100%;
                             object-fit: contain;
                         }
+
+                        // &::after {
+                        //     position: absolute;
+                        //     content: "";
+                        //     top: 100%;
+                        //     left: 0;
+                        //     width: 100%;
+                        //     height: 3px;
+                        //     background-color: $white;
+                        //     display: block;
+                        // }
 
                         @include sm() {
                             margin: auto;
