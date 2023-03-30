@@ -25,6 +25,7 @@ node_modules/
 *-lock.yaml
 .php_cs.cache
 .php-cs-fixer.cache
+public/robots.txt
 
 /firebase-adminsdk.json
 /.editorconfig
