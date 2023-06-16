@@ -39,7 +39,6 @@ return [
                     'props' => [
                         'accept' => ['video/mp4', 'video/webm'],
                     ],
-
                 ],
                 [
                     'type' => 'string',

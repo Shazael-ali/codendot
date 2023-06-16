@@ -81,7 +81,6 @@
 		"chalk": "^4.1.2",
 		"chokidar": "^3.5.3",
 		"dotenv": "^16.0.3",
-		"fibers": "^5.0.3",
 		"penthouse": "^2.3.3",
 		"puppeteer": "^19.8.2",
 		"sass": "^1.59.3",

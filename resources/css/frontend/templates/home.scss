@@ -1,9 +1,1254 @@
 .route-frontend-default-index {
     .main-wrapper {
         .home-banner {
-            video {
+
+            .intro {
+                #scroll-down {
+                    position: absolute;
+                    left: 50%;
+                    bottom: 5%;
+                    z-index: 4;
+                    transform: translateX(-50%);
+                    opacity: .7;
+
+                    .arrow {
+                        border-bottom: 2px solid $white;
+                        border-right: 2px solid $white;
+                        width: 2rem;
+                        height: 2rem;
+                        transform: rotate(45deg);
+                    }
+
+                    @include inline-animation(1.5s, infinite, linear) {
+                        0% {
+                            bottom: 5%;
+                            opacity: .7;
+                        }
+
+                        50% {
+                            bottom: 3%;
+                            opacity: 1;
+                        }
+
+                        100% {
+                            bottom: 5%;
+                            opacity: .7;
+
+                        }
+                    }
+                }
+            }
+
+            .intro {
+                position: relative;
+                width: 100vw;
+                height: 100vh;
+                background: linear-gradient(to top, #000000 20%, #1a1342 60%, #275786);
+                cursor: crosshair;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+                user-select: none;
+            }
+
+            .intro:before {
+                content: "";
+                z-index: 0;
+                position: absolute;
+                display: block;
                 width: 100%;
+                height: 100%;
+                background: linear-gradient(0deg, #000000 20%, #1a1342 60%, #275786);
+                left: 0;
+                top: 0;
+                transition: all 0.25s linear;
+                animation: bg-torch 5s linear infinite;
+            }
+
+            .point-light {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 25rem;
+                height: 25rem;
+                overflow: hidden;
+                border-radius: 50%;
+                background: black;
+                z-index: 3;
+                transition: opacity 0.2s linear;
+            }
+
+            .point-light:after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                box-shadow: 0 0 30px rgba(255, 255, 255, 0.6) inset;
+                background-size: cover;
+                z-index: 2;
+                overflow: hidden;
+            }
+
+            .point-light .wrapper {
+                position: relative;
+                width: 100vw;
+                height: 100vh;
+                z-index: 3;
+            }
+
+            .services {
+                position: relative;
+                z-index: 4;
+                width: 650px;
+                height: 650px;
+                border-radius: 50%;
+            }
+
+            .svg-circle {
+                position: absolute;
+                z-index: 3;
+                fill: #fff;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                transform-origin: 0 0;
+                width: var(--size);
+                height: var(--size);
+                animation: circle-animate 100s linear infinite var(--direction);
+            }
+
+            .svg-circle svg {
+                width: 100%;
+                height: 100%;
+                opacity: var(--opacity);
+                font-family: "Poppins", sans-serif;
+            }
+
+            .svg-circle:before {
+                content: "";
+                position: absolute;
+                width: 94.5%;
+                height: 94.5%;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                border-radius: 50%;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .logo {
+                position: absolute;
+                display: block;
+                width: 300px;
+                height: 300px;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: url("#{$images}/logo-intro.svg") no-repeat center;
+                background-size: 90% auto;
+            }
+
+            .matrix {
+                position: absolute;
+                top: 0;
+                left: 0;
+                display: block;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+                opacity: 0.3;
+            }
+
+            .products {
+                position: relative;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                width: 100%;
+                min-height: 100%;
+                padding: 100px 0;
+            }
+
+            .products .product {
+                position: relative;
+                display: flex;
+                width: calc(100% / 7);
+                min-width: calc(100% / 7);
+                height: 150px;
+                scale: 0.6;
+                transition: all 0.25s ease;
+            }
+
+            .products .product img {
+                width: 100%;
+                max-height: 90%;
                 object-fit: contain;
+                margin: auto;
+            }
+
+            @keyframes circle-animate {
+                from {
+                    rotate: 0deg;
+                }
+
+                to {
+                    rotate: 360deg;
+                }
+            }
+
+            @keyframes bg-torch {
+                0% {
+                    background: linear-gradient(0deg, #000000 20%, #1a1342 60%, #275786);
+                }
+
+                0.67% {
+                    background: linear-gradient(2.4deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                1.33% {
+                    background: linear-gradient(4.8deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                2.00% {
+                    background: linear-gradient(7.199999999999999deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                2.67% {
+                    background: linear-gradient(9.6deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                3.33% {
+                    background: linear-gradient(12deg, #000000 20%, #1a1342 60%, #275786);
+                }
+
+                4.00% {
+                    background: linear-gradient(14.4deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                4.67% {
+                    background: linear-gradient(16.8deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                5.33% {
+                    background: linear-gradient(19.2deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                6.00% {
+                    background: linear-gradient(21.599999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                6.67% {
+                    background: linear-gradient(23.999999999999996deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                7.33% {
+                    background: linear-gradient(26.399999999999995deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                8.00% {
+                    background: linear-gradient(28.799999999999994deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                8.67% {
+                    background: linear-gradient(31.199999999999992deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                9.33% {
+                    background: linear-gradient(33.599999999999994deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                10.00% {
+                    background: linear-gradient(35.99999999999999deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                10.67% {
+                    background: linear-gradient(38.39999999999999deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                11.33% {
+                    background: linear-gradient(40.79999999999999deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                12.00% {
+                    background: linear-gradient(43.19999999999999deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                12.67% {
+                    background: linear-gradient(45.59999999999999deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                13.33% {
+                    background: linear-gradient(47.999999999999986deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                14.00% {
+                    background: linear-gradient(50.399999999999984deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                14.67% {
+                    background: linear-gradient(52.79999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                15.33% {
+                    background: linear-gradient(55.19999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                16.00% {
+                    background: linear-gradient(57.59999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                16.67% {
+                    background: linear-gradient(59.99999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                17.33% {
+                    background: linear-gradient(62.39999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                18.00% {
+                    background: linear-gradient(64.79999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                18.67% {
+                    background: linear-gradient(67.19999999999999deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                19.33% {
+                    background: linear-gradient(69.6deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                20.00% {
+                    background: linear-gradient(72deg, #000000 20%, #1a1342 60%, #275786);
+                }
+
+                20.67% {
+                    background: linear-gradient(74.4deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                21.33% {
+                    background: linear-gradient(76.80000000000001deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                22.00% {
+                    background: linear-gradient(79.20000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                22.67% {
+                    background: linear-gradient(81.60000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                23.33% {
+                    background: linear-gradient(84.00000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                24.00% {
+                    background: linear-gradient(86.40000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                24.67% {
+                    background: linear-gradient(88.80000000000004deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                25.33% {
+                    background: linear-gradient(91.20000000000005deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                26.00% {
+                    background: linear-gradient(93.60000000000005deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                26.67% {
+                    background: linear-gradient(96.00000000000006deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                27.33% {
+                    background: linear-gradient(98.40000000000006deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                28.00% {
+                    background: linear-gradient(100.80000000000007deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                28.67% {
+                    background: linear-gradient(103.20000000000007deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                29.33% {
+                    background: linear-gradient(105.60000000000008deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                30.00% {
+                    background: linear-gradient(108.00000000000009deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                30.67% {
+                    background: linear-gradient(110.40000000000009deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                31.33% {
+                    background: linear-gradient(112.8000000000001deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                32.00% {
+                    background: linear-gradient(115.2000000000001deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                32.67% {
+                    background: linear-gradient(117.60000000000011deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                33.33% {
+                    background: linear-gradient(120.00000000000011deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                34.00% {
+                    background: linear-gradient(122.40000000000012deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                34.67% {
+                    background: linear-gradient(124.80000000000013deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                35.33% {
+                    background: linear-gradient(127.20000000000013deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                36.00% {
+                    background: linear-gradient(129.60000000000014deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                36.67% {
+                    background: linear-gradient(132.00000000000014deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                37.33% {
+                    background: linear-gradient(134.40000000000015deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                38.00% {
+                    background: linear-gradient(136.80000000000015deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                38.67% {
+                    background: linear-gradient(139.20000000000016deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                39.33% {
+                    background: linear-gradient(141.60000000000016deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                40.00% {
+                    background: linear-gradient(144.00000000000017deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                40.67% {
+                    background: linear-gradient(146.40000000000018deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                41.33% {
+                    background: linear-gradient(148.80000000000018deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                42.00% {
+                    background: linear-gradient(151.2000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                42.67% {
+                    background: linear-gradient(153.6000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                43.33% {
+                    background: linear-gradient(156.0000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                44.00% {
+                    background: linear-gradient(158.4000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                44.67% {
+                    background: linear-gradient(160.8000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                45.33% {
+                    background: linear-gradient(163.20000000000022deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                46.00% {
+                    background: linear-gradient(165.60000000000022deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                46.67% {
+                    background: linear-gradient(168.00000000000023deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                47.33% {
+                    background: linear-gradient(170.40000000000023deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                48.00% {
+                    background: linear-gradient(172.80000000000024deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                48.67% {
+                    background: linear-gradient(175.20000000000024deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                49.33% {
+                    background: linear-gradient(177.60000000000025deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                50.00% {
+                    background: linear-gradient(180.00000000000026deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                50.67% {
+                    background: linear-gradient(182.40000000000026deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                51.33% {
+                    background: linear-gradient(184.80000000000027deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                52.00% {
+                    background: linear-gradient(187.20000000000027deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                52.67% {
+                    background: linear-gradient(189.60000000000028deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                53.33% {
+                    background: linear-gradient(192.00000000000028deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                54.00% {
+                    background: linear-gradient(194.4000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                54.67% {
+                    background: linear-gradient(196.8000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                55.33% {
+                    background: linear-gradient(199.2000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                56.00% {
+                    background: linear-gradient(201.6000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                56.67% {
+                    background: linear-gradient(204.0000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                57.33% {
+                    background: linear-gradient(206.40000000000032deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                58.00% {
+                    background: linear-gradient(208.80000000000032deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                58.67% {
+                    background: linear-gradient(211.20000000000033deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                59.33% {
+                    background: linear-gradient(213.60000000000034deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                60.00% {
+                    background: linear-gradient(216.00000000000034deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                60.67% {
+                    background: linear-gradient(218.40000000000035deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                61.33% {
+                    background: linear-gradient(220.80000000000035deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                62.00% {
+                    background: linear-gradient(223.20000000000036deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                62.67% {
+                    background: linear-gradient(225.60000000000036deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                63.33% {
+                    background: linear-gradient(228.00000000000037deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                64.00% {
+                    background: linear-gradient(230.40000000000038deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                64.67% {
+                    background: linear-gradient(232.80000000000038deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                65.33% {
+                    background: linear-gradient(235.2000000000004deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                66.00% {
+                    background: linear-gradient(237.6000000000004deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                66.67% {
+                    background: linear-gradient(240.0000000000004deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                67.33% {
+                    background: linear-gradient(242.4000000000004deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                68.00% {
+                    background: linear-gradient(244.8000000000004deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                68.67% {
+                    background: linear-gradient(247.20000000000041deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                69.33% {
+                    background: linear-gradient(249.60000000000042deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                70.00% {
+                    background: linear-gradient(252.00000000000043deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                70.67% {
+                    background: linear-gradient(254.40000000000043deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                71.33% {
+                    background: linear-gradient(256.8000000000004deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                72.00% {
+                    background: linear-gradient(259.2000000000004deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                72.67% {
+                    background: linear-gradient(261.60000000000036deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                73.33% {
+                    background: linear-gradient(264.00000000000034deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                74.00% {
+                    background: linear-gradient(266.4000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                74.67% {
+                    background: linear-gradient(268.8000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                75.33% {
+                    background: linear-gradient(271.2000000000003deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                76.00% {
+                    background: linear-gradient(273.60000000000025deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                76.67% {
+                    background: linear-gradient(276.0000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                77.33% {
+                    background: linear-gradient(278.4000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                78.00% {
+                    background: linear-gradient(280.8000000000002deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                78.67% {
+                    background: linear-gradient(283.20000000000016deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                79.33% {
+                    background: linear-gradient(285.60000000000014deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                80.00% {
+                    background: linear-gradient(288.0000000000001deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                80.67% {
+                    background: linear-gradient(290.4000000000001deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                81.33% {
+                    background: linear-gradient(292.80000000000007deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                82.00% {
+                    background: linear-gradient(295.20000000000005deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                82.67% {
+                    background: linear-gradient(297.6deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                83.33% {
+                    background: linear-gradient(300deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                84.00% {
+                    background: linear-gradient(302.4deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                84.67% {
+                    background: linear-gradient(304.79999999999995deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                85.33% {
+                    background: linear-gradient(307.19999999999993deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                86.00% {
+                    background: linear-gradient(309.5999999999999deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                86.67% {
+                    background: linear-gradient(311.9999999999999deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                87.33% {
+                    background: linear-gradient(314.39999999999986deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                88.00% {
+                    background: linear-gradient(316.79999999999984deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                88.67% {
+                    background: linear-gradient(319.1999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                89.33% {
+                    background: linear-gradient(321.5999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                90.00% {
+                    background: linear-gradient(323.9999999999998deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                90.67% {
+                    background: linear-gradient(326.39999999999975deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                91.33% {
+                    background: linear-gradient(328.7999999999997deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                92.00% {
+                    background: linear-gradient(331.1999999999997deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                92.67% {
+                    background: linear-gradient(333.5999999999997deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                93.33% {
+                    background: linear-gradient(335.99999999999966deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                94.00% {
+                    background: linear-gradient(338.39999999999964deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                94.67% {
+                    background: linear-gradient(340.7999999999996deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                95.33% {
+                    background: linear-gradient(343.1999999999996deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                96.00% {
+                    background: linear-gradient(345.59999999999957deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                96.67% {
+                    background: linear-gradient(347.99999999999955deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                97.33% {
+                    background: linear-gradient(350.3999999999995deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                98.00% {
+                    background: linear-gradient(352.7999999999995deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                98.67% {
+                    background: linear-gradient(355.1999999999995deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                99.33% {
+                    background: linear-gradient(357.59999999999945deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
+
+                100% {
+                    background: linear-gradient(359.99999999999943deg,
+                            #000000 20%,
+                            #1a1342 60%,
+                            #275786);
+                }
             }
         }
 
@@ -112,6 +1357,7 @@
 
         .section-3 {
             padding: 14rem 0;
+
             .container {
                 display: flex;
                 flex-direction: column;
@@ -167,6 +1413,7 @@
                                 }
                             }
                         }
+
                         &:last-child {
                             .cont {
                                 margin: auto 0 auto auto;
@@ -178,6 +1425,7 @@
                         position: relative;
                         outline: 3px solid white;
                         outline-offset: -3px;
+
                         video {
                             width: 100%;
                             object-fit: contain;
@@ -370,6 +1618,7 @@
                         color: $gray-font-2;
                     }
                 }
+
                 #swiper-2 {
                     margin-bottom: 14rem;
 
@@ -378,6 +1627,7 @@
                             .swiper-slide {
                                 display: flex;
                                 cursor: pointer;
+
                                 .content {
                                     margin-left: 5rem;
 
@@ -448,8 +1698,7 @@
                             }
                         }
 
-                        .swiper-pagination {
-                        }
+                        .swiper-pagination {}
                     }
 
                     @include sm() {
@@ -460,6 +1709,7 @@
                 .row-10 {
                     .col {
                         display: flex;
+
                         .logo {
                             width: 90%;
                             height: 13rem;
@@ -522,9 +1772,11 @@
                                     margin: auto 0 auto auto;
                                 }
                             }
+
                             &:not(:nth-child(-n + 5)) {
                                 margin-top: unset;
                             }
+
                             &:not(:nth-child(-n + 2)) {
                                 margin-top: 7rem;
                             }
@@ -621,6 +1873,7 @@
             .container-fluid {
                 .list {
                     height: 33rem;
+
                     .item {
                         height: 100%;
                         padding-left: 3rem;
@@ -630,10 +1883,12 @@
                             object-fit: contain;
                         }
                     }
+
                     @include sm() {
                         height: 30rem;
                     }
                 }
+
                 // .images-swiper {
                 //     .swiper-wrapper {
                 //         .swiper-slide {

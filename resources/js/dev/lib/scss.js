@@ -2,7 +2,7 @@ require("dotenv").config()
 const fs = require("fs")
 const sass = require("sass")
 const sassGlobbing = require("sass-globber")
-var Fiber = require("fibers")
+// var Fiber = require("fibers")
 const chokidar = require("chokidar")
 const chalk = require("chalk")
 const {
