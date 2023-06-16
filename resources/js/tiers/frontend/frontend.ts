@@ -115,10 +115,7 @@ import 'aos/dist/aos.css';
         }
 
         const createSvg = (words: string[], size: number, direction: string, opacity: number): void => {
-            const use = `<use href="#icon-logo" x="0" y="-12"/>`;
             const text = words.join(`&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;`);
-            const length = text.length;
-            const space = 360 / length;
             const svg = /* html */ `
             <div class="svg-circle" style="--size:${size}px;--direction: ${direction}; --opacity: ${opacity}">
               <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500">
@@ -148,9 +145,9 @@ import 'aos/dist/aos.css';
             services.insertAdjacentHTML("beforeend", svg);
         };
 
-        createSvg(["Customized solution", "Ecommerce Services", "SEO"], 350, "alternate", 1);
+        createSvg(["Customized solution", "Ecommerce Services", "SEO"], 350, "alternate-reverse", 1);
 
-        createSvg(["Web Development (CMS)", "Mobile Apps", "Chatbot Services"], 480, "alternate-reverse", 0.7);
+        createSvg(["Web Development (CMS)", "Mobile Apps", "Chatbot Services"], 480, "alternate", 0.7);
 
         const matrix = (interval = 200): void => {
             // Initialize the canvas

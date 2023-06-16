@@ -56,6 +56,9 @@ const toggle = (index: number, item: Item) => {
 @import "@scss/bootstrap";
 @import "@scss/mixins/responsive";
 
+ul {
+    margin: 0;
+}
 
 .social-medias {
     .insta {

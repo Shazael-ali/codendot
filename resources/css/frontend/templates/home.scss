@@ -78,6 +78,10 @@
                 background: black;
                 z-index: 3;
                 transition: opacity 0.2s linear;
+
+                @include md() {
+                    display: none !important;
+                }
             }
 
             .point-light:after {
@@ -120,6 +124,26 @@
                 width: var(--size);
                 height: var(--size);
                 animation: circle-animate 100s linear infinite var(--direction);
+
+                @include lg() {
+                    width: calc(var(--size) - (var(--size) / 5));
+                    height: calc(var(--size) - (var(--size) / 5));
+                }
+
+                @include md() {
+                    width: calc(var(--size) - (var(--size) / 4));
+                    height: calc(var(--size) - (var(--size) / 4));
+                }
+
+                @include sm() {
+                    width: calc(var(--size) - (var(--size) / 3));
+                    height: calc(var(--size) - (var(--size) / 3));
+                }
+
+                @include xs() {
+                    width: calc(var(--size) - (var(--size) /2.5));
+                    height: calc(var(--size) - (var(--size) / 2.5));
+                }
             }
 
             .svg-circle svg {
@@ -141,7 +165,7 @@
                 border: 1px solid rgba(255, 255, 255, 0.2);
             }
 
-            .logo {
+            .intro-logo {
                 position: absolute;
                 display: block;
                 width: 30rem;
@@ -151,6 +175,11 @@
                 transform: translate(-50%, -50%);
                 background: url("#{$images}/logo-intro.svg") no-repeat center;
                 background-size: 90% auto;
+
+                @include sm() {
+                    width: 24rem;
+                    height: 24rem;
+                }
             }
 
             .matrix {
