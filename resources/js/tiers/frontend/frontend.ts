@@ -15,7 +15,9 @@ import 'aos/dist/aos.css';
 
     function main() {
         // initialize aos animation lib
-        AOS.init();
+        AOS.init({
+            once: true,
+        });
 
         // Get the body element
         const body = document.querySelector('body');
@@ -146,9 +148,9 @@ import 'aos/dist/aos.css';
             services.insertAdjacentHTML("beforeend", svg);
         };
 
-        createSvg(["Customized solution", "Ecommerce Services", "SEO"], 400, "alternate", 1);
+        createSvg(["Customized solution", "Ecommerce Services", "SEO"], 350, "alternate", 1);
 
-        createSvg(["Web Development (CMS)", "Mobile Apps", "Chatbot Services"], 550, "alternate-reverse", 0.7);
+        createSvg(["Web Development (CMS)", "Mobile Apps", "Chatbot Services"], 480, "alternate-reverse", 0.7);
 
         const matrix = (interval = 200): void => {
             // Initialize the canvas
@@ -219,10 +221,17 @@ import 'aos/dist/aos.css';
 
         const scrollDownButton = document.getElementById('scroll-down');
         const section1 = document.getElementById('section-1');
+        const header = document.getElementById('header');
 
-        if (scrollDownButton && section1) {
+        if (scrollDownButton && section1 && header) {
             scrollDownButton.addEventListener('click', () => {
-                section1.scrollIntoView({ behavior: 'smooth' });
+                const headerHeight = header.offsetHeight; // Get the height of the header
+                const scrollOffset = section1.offsetTop - headerHeight; // Subtract the header height from the offset
+
+                window.scrollTo({
+                    top: scrollOffset,
+                    behavior: 'smooth'
+                });
             });
         }
 
