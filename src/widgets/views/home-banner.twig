@@ -1,9 +1,9 @@
 {# {% if default.attrs.banner_video.url !='' %}
-	<section class="home-banner">
-		<video muted autoplay loop>
-			<source src='{{default.attrs.banner_video.url}}' type="video/mp4">
-		</video>
-	</section>
+<section class="home-banner">
+	<video muted autoplay loop>
+		<source src='{{default.attrs.banner_video.url}}' type="video/mp4">
+	</video>
+</section>
 {% endif %} #}
 <section class="home-banner">
 	<div class="intro">
@@ -11,19 +11,19 @@
 			<div class="wrapper">
 				<div class="products">
 					{% for company in default.companies %}
-						<div class="product">
-							<img src="{{company.url}}" alt="">
-						</div>
+					<div class="product">
+						<img src="{{company.url}}" alt="">
+					</div>
 					{% endfor %}
 					{% for company in default.companies %}
-						<div class="product">
-							<img src="{{company.url}}" alt="">
-						</div>
+					<div class="product">
+						<img src="{{company.url}}" alt="">
+					</div>
 					{% endfor %}
 					{% for company in default.companies %}
-						<div class="product">
-							<img src="{{company.url}}" alt="">
-						</div>
+					<div class="product">
+						<img src="{{company.url}}" alt="">
+					</div>
 					{% endfor %}
 				</div>
 			</div>

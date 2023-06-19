@@ -2,23 +2,25 @@
 
 {{ seo('home','page', this.title, '', '') }}
 
+{% set defaultHome = default %}
+
 {{ use('app/widgets/HomeBanner') }}
-{{ HomeBanner_widget() }}
+{{ HomeBanner_widget({'default': defaultHome }) }}
 
 {{ use('app/widgets/CountUpSection') }}
-{{ CountUpSection_widget() }}
+{{ CountUpSection_widget({'default': defaultHome }) }}
 
 {{ use('app/widgets/ServicesSliderSection') }}
 {{ ServicesSliderSection_widget() }}
 
-{{ use('app/widgets/LogoVideoSection') }}
-{{ LogoVideoSection_widget() }}
+{{ use('app/widgets/ServicesSection') }}
+{{ ServicesSection_widget({'default': defaultHome }) }}
 
 {{ use('app/widgets/ProjectsSection') }}
 {{ ProjectsSection_widget() }}
 
 {{ use('app/widgets/TestimonialsSection') }}
-{{ TestimonialsSection_widget() }}
+{{ TestimonialsSection_widget({'default': defaultHome }) }}
 
 {{ use('app/widgets/ImagesSection') }}
-{{ ImagesSection_widget() }}
+{{ ImagesSection_widget({'default': defaultHome }) }}

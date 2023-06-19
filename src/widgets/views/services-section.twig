@@ -1,0 +1,29 @@
+<section class="services-section">
+    <div class="container">
+        <div class="row">
+            <div class="colon-1 col-12 col-md-6">
+                <div class="content">
+                    <h1>{{default.attrs['services-title']}}</h1>
+                    <div class="text">
+                        <h3>{{default.attrs['services-subtitle']}}</h3>
+                        <p>{{default.attrs['services-description']}}</p>
+                        <a href="{{'/frontend/default/services' | url}}">OUR SERVICES</a>
+                    </div>
+                </div>
+            </div>
+            <div class="colon-2 col-12 col-md-6">
+                <div class="row">
+                    {% for service in services %}
+                    <div class="col-6">
+                        <a href="{{service.url}}" class="cont">
+                            <img src="{{service.attrs.icon.url}}" alt="icon">
+                            <h2>{{service.local.title}}</h2>
+                        </a>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

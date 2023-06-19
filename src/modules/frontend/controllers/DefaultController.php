@@ -16,7 +16,16 @@ class DefaultController extends Controller
 
     public function actionIndex()
     {
-        return $this->render('home.twig', []);
+        $dependency = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.home"',
+        ]);
+
+        $default = Content::find()->where(['type' => 'default.home', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
+
+        return $this->render('home.twig', [
+            'default' => $default
+        ]);
     }
 
     public function actionAbout()

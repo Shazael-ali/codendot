@@ -33,6 +33,16 @@ return [
                     'label' => 'Services Title',
                 ],
                 [
+                    'type' => 'string',
+                    'name' => 'services-subtitle',
+                    'label' => 'Services subtitle',
+                ],
+                [
+                    'type' => 'string',
+                    'name' => 'services-description',
+                    'label' => 'Services description',
+                ],
+                [
                     'type' => 'file',
                     'name' => 'logo-video',
                     'label' => 'Logo Video',

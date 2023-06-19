@@ -34,7 +34,7 @@ const elementRef = (el: any, index: number) => {
         nextTick(() => {
             setTimeout(() => {
                 width.value += el.clientWidth
-            }, 100);
+            }, 500);
         })
     }
 }

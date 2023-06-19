@@ -11,18 +11,10 @@ use yii\helpers\Json;
 
 class HomeBanner extends Widget
 {
-    private $default;
+    public $default;
     public function init()
     {
         parent::init();
-
-        $dependency = createObject([
-            'class' => 'yii\caching\DbDependency',
-            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.home"',
-        ]);
-
-        $content = Content::find()->where(['type' => 'default.home', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
-        $this->default = $content;
     }
 
     public function run()

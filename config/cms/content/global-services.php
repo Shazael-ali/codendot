@@ -26,6 +26,13 @@ return [
                     'type' => 'text',
                     'name' => 'description',
                     'label' => 'Description',
+                ],  [
+                    'type' => 'image',
+                    'name' => 'icon',
+                    'label' => 'Icon',
+                    'props' => [
+                        'accept' => ['image/jpg', 'image/jpeg', 'image/png'],
+                    ]
                 ],
             ],
         ],

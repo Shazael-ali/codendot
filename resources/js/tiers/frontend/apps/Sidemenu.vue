@@ -21,7 +21,6 @@ const { list, location } = withDefaults(defineProps<Props>(), {
 <template>
     <Offcanvas empty>
         <template #button>
-            <span>Menu</span>
             <div class="burger"></div>
         </template>
         <Menu :list="list" :location="location" socials></Menu>
