@@ -141,7 +141,7 @@
     "isEntry": true,
     "imports": [
       "_app.js",
-      "_swiper@9.1.1.js",
+      "_swiper@9.4.1.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js",
@@ -159,11 +159,10 @@
     "isEntry": true,
     "imports": [
       "_app.js",
-      "_swiper@9.1.1.js",
+      "_swiper@9.4.1.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js",
-      "__plugin-vue_export-helper.js",
       "_bootstrap@5.2.3_@popperjs_core@2.11.6.js",
       "_@popperjs_core@2.11.6.js",
       "_@vue_runtime-dom@3.2.47.js",
@@ -581,8 +580,8 @@
   "_ssr-window@4.0.2.js": {
     "file": "chunk/ssr-window@4.0.2.js"
   },
-  "_swiper@9.1.1.js": {
-    "file": "chunk/swiper@9.1.1.js",
+  "_swiper@9.4.1.js": {
+    "file": "chunk/swiper@9.4.1.js",
     "imports": [
       "_ssr-window@4.0.2.js"
     ]

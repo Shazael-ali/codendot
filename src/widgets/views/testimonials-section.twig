@@ -1,9 +1,34 @@
 <section class="section-5">
-	<div class="container">
-		<div class="title">
-			<p data-aos="fade">We feel proud of our happy clients</p>
+	<div class="testimonials-title">
+		<div class="container">
+			<div class="row">
+				<div class="col-7 col-md-8">
+					<h1>OUR CLIENTS</h1>
+				</div>
+				<div class="column-2 col-5 col-md-4">
+					<div class="row small-row" data-aos="fade-up">
+						<div class="col col-12 col-md-6">
+							<div class="cont">
+								<a href="{{'/frontend/default/contact' | url}}">BECOME A CLIENT</a>
+							</div>
+						</div>
+						<div class="col col-12 col-md-6">
+							<div class="cont">
+								<p>ALL AROUNDTHE GLOBE</p>
+								<h4>We feel proud our happy clients</h4>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 		</div>
-		{{"frontend/testimonialsSwiper#swiper-2" | vue({list:testimonials })}}
+	</div>
+	<div class="testimonials-section">
+		<div class="container">
+			{{"frontend/testimonialsSwiper#swiper-2" | vue({list:testimonials })}}
+		</div>
+	</div>
+	<div class="container">
 		<div class="row-10">
 			{% for logo in home['attrs']['companies'] %}
 				<div class="col col-5 col-md-2">
@@ -13,5 +38,5 @@
 				</div>
 			{% endfor %}
 		</div>
-	</div>+
+	</div>
 </section>

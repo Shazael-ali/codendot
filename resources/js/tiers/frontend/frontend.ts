@@ -17,6 +17,7 @@ import 'aos/dist/aos.css';
         // initialize aos animation lib
         AOS.init({
             once: true,
+            duration: 650, // values from 0 to 3000, with step 50ms
         });
 
         // Get the body element

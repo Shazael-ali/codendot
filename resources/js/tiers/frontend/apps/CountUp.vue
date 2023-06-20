@@ -46,7 +46,7 @@ interface Props {
     suffix: () => '',
     enableScrollSpy: () => true,
     scrollSpyDelay: () => 0,
-    scrollSpyOnce: () => false,
+    scrollSpyOnce: () => true,
     easingFn: () => (t: number, b: number, c: number, d: number): number =>
         c * (-Math.pow(2, -10 * t / d) + 1) * 1024 / 1023 + b,
     formattingFn: () => (num: number): string => `${num}`

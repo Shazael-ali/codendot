@@ -145,7 +145,7 @@
     "imports": [
       "__plugin-vue_export-helper.js",
       "_vue@3.2.47.js",
-      "_swiper@9.1.1.js",
+      "_swiper@9.4.1.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js",
@@ -164,7 +164,7 @@
     "imports": [
       "__plugin-vue_export-helper.js",
       "_vue@3.2.47.js",
-      "_swiper@9.1.1.js",
+      "_swiper@9.4.1.js",
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js",
@@ -588,8 +588,8 @@
   "_ssr-window@4.0.2.js": {
     "file": "chunk/ssr-window@4.0.2.js"
   },
-  "_swiper@9.1.1.js": {
-    "file": "chunk/swiper@9.1.1.js",
+  "_swiper@9.4.1.js": {
+    "file": "chunk/swiper@9.4.1.js",
     "imports": [
       "_ssr-window@4.0.2.js"
     ]

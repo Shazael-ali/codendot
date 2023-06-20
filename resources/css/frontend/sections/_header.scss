@@ -1,11 +1,10 @@
 .header-wrapper {
     z-index: 3;
     padding: 1rem 0;
-    position: fixed;
-    top: 0;
-    left: 0;
+    position: relative;
     width: 100%;
     transition: .5s;
+    background-color: $white;
 
     .container {
         .nav-wrapper {
@@ -14,12 +13,6 @@
             flex-direction: row;
             justify-content: space-between;
             transition: .5s;
-
-            .cnd-logo,
-            #nav {
-                opacity: 0;
-                transition: .5s;
-            }
 
             .cnd-logo {
 
@@ -240,19 +233,41 @@
         }
     }
 
-    &.active {
-        background-color: $white;
+
+}
+
+.route-frontend-default-index {
+    .header-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        background-color: transparent;
 
         .container {
             .nav-wrapper {
 
                 .cnd-logo,
                 #nav {
-                    opacity: 1;
+                    opacity: 0;
+                    transition: .5s;
                 }
             }
         }
 
+        &.active {
+            background-color: $white;
 
+            .container {
+                .nav-wrapper {
+
+                    .cnd-logo,
+                    #nav {
+                        opacity: 1;
+                    }
+                }
+            }
+
+
+        }
     }
 }
