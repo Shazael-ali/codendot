@@ -1,6 +1,8 @@
 .route-frontend-default-index {
     .main-wrapper {
         .home-banner {
+            position: relative;
+            z-index: 2;
 
             .intro {
                 #scroll-down {
@@ -10,6 +12,8 @@
                     z-index: 4;
                     transform: translateX(-50%);
                     opacity: .7;
+                    transition: .5s;
+                    cursor: pointer;
 
                     .arrow {
                         border-bottom: 2px solid $white;
@@ -17,6 +21,10 @@
                         width: 2rem;
                         height: 2rem;
                         transform: rotate(45deg);
+                    }
+
+                    &:hover {
+                        scale: 1.1;
                     }
 
                     @include inline-animation(1.5s, infinite, linear) {
@@ -1312,6 +1320,7 @@
         .section-1 {
             padding: 14rem 0;
             position: relative;
+            z-index: 1;
 
             .container {
                 .row {
