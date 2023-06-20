@@ -27,7 +27,7 @@ html {
 		width: 100%;
 	}
 
-	.row > *,
+	.row>*,
 	.container,
 	.container-fluid {
 		padding: 0%;
@@ -98,7 +98,7 @@ html {
 		}
 
 		.main-wrapper {
-			z-index: 2;
+			z-index: 1;
 			overflow: hidden;
 		}
 	}
