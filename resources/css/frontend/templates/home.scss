@@ -1973,6 +1973,31 @@
                                         }
                                     }
                                 }
+
+                                @include sm() {
+                                    .logo {
+                                        transform: translateY(0%);
+                                        filter: unset;
+                                        opacity: 1;
+                                    }
+
+                                    .technologies {
+                                        transform: scale(1);
+
+                                        ul {
+                                            opacity: 0;
+                                        }
+                                    }
+
+                                    .bottom-popup {
+                                        opacity: 1;
+
+                                        p,
+                                        ul {
+                                            transform: translateY(0%);
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
