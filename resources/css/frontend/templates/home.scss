@@ -1590,6 +1590,7 @@
                                 color: $blue-title;
                                 font-size: 8rem;
                                 line-height: 1;
+                                font-weight: 700;
 
                                 @include sm() {
                                     font-size: 8rem;
@@ -2017,6 +2018,8 @@
                             // font-family: 'Bebas Neue', sans-serif;
                             font-size: 8rem;
                             line-height: .9;
+                            font-weight: 700;
+
                             margin-bottom: 8rem;
                         }
 
