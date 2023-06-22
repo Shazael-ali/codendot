@@ -26,7 +26,7 @@ onMounted(() => {
             crossFade: true
         },
         autoplay: {
-            delay: 3200,
+            delay: 3000,
             pauseOnMouseEnter: false,
         },
         breakpoints: {
