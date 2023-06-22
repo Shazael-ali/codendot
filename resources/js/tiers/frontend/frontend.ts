@@ -120,7 +120,6 @@ import 'aos/dist/aos.css';
             const svg = /* html */ `
             <div class="svg-circle" style="--size:${size}px;--direction: ${direction}; --opacity: ${opacity}">
               <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500">
-                <title>Red Hot Chilli Peppers Logo</title>
                 <defs>
                   <path d="M 250, 250 m -250, 0 a 250,250 0 1,0 500,0 a 250,250 0 1,0 -500,0" id="textcircle${size}" />
                   <style>

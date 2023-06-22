@@ -184,8 +184,8 @@
 
                     .burger {
                         position: relative;
-                        width: 24px;
-                        height: 14px;
+                        width: 40px;
+                        height: 16px;
                         margin: auto;
 
                         &::before {
@@ -251,6 +251,20 @@
                     opacity: 0;
                     transition: .5s;
                 }
+
+                #sidemenu {
+                    .btn {
+                        .burger {
+                            &::before {
+                                background-color: $white;
+                            }
+
+                            &::after {
+                                background-color: $white;
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -263,6 +277,21 @@
                     .cnd-logo,
                     #nav {
                         opacity: 1;
+                    }
+
+
+                    #sidemenu {
+                        .btn {
+                            .burger {
+                                &::before {
+                                    background-color: $blue;
+                                }
+
+                                &::after {
+                                    background-color: $blue;
+                                }
+                            }
+                        }
                     }
                 }
             }

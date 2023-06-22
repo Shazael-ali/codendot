@@ -106,7 +106,7 @@
                 overflow: hidden;
                 display: none;
                 border-radius: 50%;
-                background: $black;
+                background: $blue-title;
                 z-index: 3;
                 transition: opacity 0.2s linear;
 
@@ -123,7 +123,7 @@
                 width: 100%;
                 height: 100%;
                 border-radius: 50%;
-                box-shadow: 0 0 30px rgba(255, 255, 255, 0.6) inset;
+                box-shadow: 0 0 30px rgba(26, 19, 66, 0.6) inset;
                 background-size: cover;
                 z-index: 2;
                 overflow: hidden;
@@ -156,14 +156,19 @@
                 height: var(--size);
                 animation: circle-animate 100s linear infinite var(--direction);
 
-                @include lg() {
-                    width: calc(var(--size) - (var(--size) / 5));
-                    height: calc(var(--size) - (var(--size) / 5));
+                @media (min-width:1600px) {
+                    width: calc(var(--size) + (var(--size) / 5));
+                    height: calc(var(--size) + (var(--size) / 5));
                 }
 
+                // @include lg() {
+                //     width: calc(var(--size) - (var(--size) / 6));
+                //     height: calc(var(--size) - (var(--size) / 6));
+                // }
+
                 @include md() {
-                    width: calc(var(--size) - (var(--size) / 4));
-                    height: calc(var(--size) - (var(--size) / 4));
+                    width: calc(var(--size) - (var(--size) / 5));
+                    height: calc(var(--size) - (var(--size) / 5));
                 }
 
                 @include sm() {
@@ -1572,7 +1577,7 @@
 
 
         .services-section {
-            padding: 14rem 0;
+            padding: 14rem 0 12rem;
 
 
             .container {
@@ -1588,12 +1593,12 @@
                             h1 {
                                 // font-family: 'Bebas Neue', sans-serif;
                                 color: $blue-title;
-                                font-size: 8rem;
+                                font-size: 7rem;
                                 line-height: 1;
                                 font-weight: 700;
 
-                                @include sm() {
-                                    font-size: 8rem;
+                                @include fold() {
+                                    font-size: 6rem;
                                 }
                             }
 
@@ -1831,28 +1836,20 @@
         }
 
         .section-4 {
-            .container {
-                margin-bottom: 6rem;
+            .title {
+                margin-bottom: 8rem;
 
-                .title {
-                    p {
-                        font-size: 4.5rem;
-                        font-weight: 700;
-                        color: $gray-font-2;
-                        width: 40%;
-                    }
+                h1 {
+                    font-size: 7rem;
+                    font-weight: 700;
+                    color: $blue-title;
+                    width: 11ch;
+                    line-height: .9;
+                }
 
-                    @include md() {
-                        p {
-                            width: 55%;
-                        }
-                    }
-
-                    @include sm() {
-                        p {
-                            width: 100%;
-                            text-align: center;
-                        }
+                @include fold() {
+                    h1 {
+                        font-size: 6rem;
                     }
                 }
             }
@@ -2016,11 +2013,14 @@
                             width: 9ch;
                             color: $blue-title;
                             // font-family: 'Bebas Neue', sans-serif;
-                            font-size: 8rem;
+                            font-size: 7rem;
                             line-height: .9;
                             font-weight: 700;
-
                             margin-bottom: 8rem;
+
+                            @include fold() {
+                                font-size: 6rem;
+                            }
                         }
 
                         .column-2 {
@@ -2120,7 +2120,7 @@
             .testimonials-section {
                 background-color: $blue;
                 padding: 8rem 0;
-                margin-bottom: 10rem;
+                // margin-bottom: 10rem;
 
                 .container {
 

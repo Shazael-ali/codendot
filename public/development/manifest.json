@@ -1,4 +1,23 @@
 {
+  "resources/js/tiers/frontend/startup/CompaniesSwiper.ts": {
+    "file": "frontend/companiesswiper.js",
+    "src": "resources/js/tiers/frontend/startup/CompaniesSwiper.ts",
+    "isEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_vue@3.2.47.js",
+      "_swiper@9.4.1.js",
+      "_@vue_runtime-core@3.2.47.js",
+      "_@vue_reactivity@3.2.47.js",
+      "_bootstrap@5.2.3_@popperjs_core@2.11.6.js",
+      "_@popperjs_core@2.11.6.js",
+      "_vue-debounce@4.0.0_vue@3.2.47.js",
+      "_@editorjs_checklist@1.4.0.js",
+      "_@vue_runtime-dom@3.2.47.js",
+      "_@vue_shared@3.2.47.js",
+      "_ssr-window@4.0.2.js"
+    ]
+  },
   "resources/js/tiers/frontend/startup/ContactForm.ts": {
     "file": "frontend/contactform.js",
     "src": "resources/js/tiers/frontend/startup/ContactForm.ts",

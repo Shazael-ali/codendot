@@ -21,6 +21,7 @@ onMounted(() => {
         slidesPerView: 1,
         slidesPerGroup: 1,
         loop: true,
+        speed: 500,
         pagination: {
             el: paginationElt.value,
             type: 'bullets',
