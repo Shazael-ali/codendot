@@ -1,5 +1,5 @@
 {% block body %}
-	{{ 'single-project-page' | bodyClass }}
+{{ 'single-project-page' | bodyClass }}
 {% endblock %}
 
 <section class="project-banner">
@@ -29,7 +29,7 @@
 		</div>
 	</div>
 </section>
-<section class="single-project">
+<section class="single-project" style="--accentColor:{{content.attrs.accentColor}}">
 	<div class="container">
 		{{"frontend/UseBlocks" | vue({content:content.local.blocks })}}
 	</div>
