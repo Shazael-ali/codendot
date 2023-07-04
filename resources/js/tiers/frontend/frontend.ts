@@ -145,7 +145,7 @@ import 'aos/dist/aos.css';
             services.insertAdjacentHTML("beforeend", svg);
         };
 
-        createSvg(["Digital Information", "e-commerce", "web solution"], 350, "alternate-reverse", 1);
+        createSvg(["Digital Transformation", "e-commerce", "web solution"], 350, "alternate-reverse", 1);
 
         createSvg(["API", "ChatGPT", "WordPress", 'APP', 'Hosting', 'CMS', 'SEO', 'SEM', 'SM'], 480, "alternate", 0.7);
 
