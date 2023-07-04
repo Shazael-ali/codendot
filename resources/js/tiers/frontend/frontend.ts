@@ -145,9 +145,9 @@ import 'aos/dist/aos.css';
             services.insertAdjacentHTML("beforeend", svg);
         };
 
-        createSvg(["Customized solution", "Ecommerce Services", "SEO"], 350, "alternate-reverse", 1);
+        createSvg(["Digital Information", "e-commerce and web solution"], 350, "alternate-reverse", 1);
 
-        createSvg(["Web Development (CMS)", "Mobile Apps", "Chatbot Services"], 480, "alternate", 0.7);
+        createSvg(["API", "ChatGPT", "WP", 'APP', 'Hosting', 'CMS', 'SEO', 'SEM and SM'], 480, "alternate", 0.7);
 
         const matrix = (interval = 200): void => {
             // Initialize the canvas
