@@ -45,7 +45,8 @@ export interface RequestOptions {
 
 export function resolveUrl(path: string) {
   const baseUrl = info()?.url?.api;
-  return `${baseUrl}${path}`;
+  const url = `${baseUrl}${path}`;
+  return `${url}${url.includes('?') ? '&' : '?'}_v=${(new Date()).getTime()}`
 }
 
 function request(path: string, options: RequestOptions) {
