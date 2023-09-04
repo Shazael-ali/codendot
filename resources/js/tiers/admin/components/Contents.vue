@@ -11,7 +11,7 @@ import { ref, computed, nextTick, onMounted } from 'vue';
 import { createModel } from '@/hooks/model';
 import DialogForm from '@/components/DialogForm.vue';
 import { api } from '@/lib/api';
-import { successToast } from '@/lib/toast';
+import { dangerToast, successToast } from '@/lib/toast';
 import TabContent from '@/components/bootstrap/TabContent.vue';
 import Navs from '@/components/bootstrap/Navs.vue';
 import StringInput from '@/components/form/inputs/StringInput.vue';
@@ -104,6 +104,13 @@ const edit = (data: any) => {
 
 const remove = (data: any) => {
 
+    api().delete(`/contents/${data.id}`).then(({ data }: any) => {
+        dangerToast({
+            title: `Content deleted successfully`,
+            closable: false,
+        });
+        crud.value?.refresh()
+    });
 }
 
 

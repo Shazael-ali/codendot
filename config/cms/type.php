@@ -22,6 +22,10 @@ return [
         'label' => 'Testimonials',
     ],
     [
+        'name' => 'slide',
+        'label' => 'Slider',
+    ],
+    [
         'name' => 'default',
         'label' => 'Contents',
     ],
