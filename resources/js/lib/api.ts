@@ -60,6 +60,7 @@ function request(path: string, options: RequestOptions) {
     settings.dataType = options.dataType ?? RequestDataType.JSON;
     settings.headers = {
       accept: options.contentType ?? RequestContentType.JSON,
+      cache: false,
     };
     if (options.skipAuthorization) {
       settings.headers["skip-authorization"] = "on";
@@ -117,7 +118,7 @@ function request(path: string, options: RequestOptions) {
                   .join(", ");
               }
             }
-          } catch (e) {}
+          } catch (e) { }
         } else if (exception === "parsererror") {
           msg = "Requested JSON parse failed.";
         } else if (exception === "timeout") {
