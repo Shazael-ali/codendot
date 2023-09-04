@@ -22,9 +22,17 @@
 				</div>
 			</div>
 			<div class="col col-10 col-md-8">
-				<div class="img">
-					<img src="{{content.attrs.firstSectionImage.url}}" alt="">
+				{% if content.attrs.firstSectionImage.height > 750 %}
+				<div class="img" style="height: 450px;">
+					<img style="height: 100%;" src="{{content.attrs.firstSectionImage.url}}" alt="">
 				</div>
+				{% else %}
+				<div class="img">
+					<img style="height: 100%;" src="{{content.attrs.firstSectionImage.url}}" alt="">
+				</div>
+				{% endif %}
+
+
 			</div>
 		</div>
 	</div>

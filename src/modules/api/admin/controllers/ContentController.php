@@ -63,7 +63,7 @@ class ContentController extends ActiveController
             'class' => ActiveDataFilter::class,
             'searchModel' => function () {
                 $fields = (new $this->modelClass())->attributes;
-                return (new DynamicModel($fields))
+                return (new DynamicModel(['id' => null, 'title' => null, 'excerpt' => null, '']))
                     ->addRule(['id'], 'safe')
                     ->addRule(['title', 'excerpt', 'type', 'blocks', 'status'], 'trim')
                     ->addRule(['title', 'excerpt', 'type', 'blocks', 'status'], 'string');
