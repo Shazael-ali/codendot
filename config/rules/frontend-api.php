@@ -9,6 +9,7 @@ return [
     'GET api/contents/<type:.+>' => '/api-frontend/cms/contents',
 
     //form 
+
     'POST api/send-form/' => '/api-frontend/form/form',
 
     // default

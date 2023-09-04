@@ -29,6 +29,7 @@ class CmsController extends Controller
         ]);
     }
 
+
     public function actionSearch($keyword, $type = null)
     {
         $query = Content::find()->where(['content_local.language' => language()])->andWhere(new Expression('content_local.plain_text like :keyword OR content_local.title like :keyword OR content_local.excerpt like :keyword', [':keyword' => "%$keyword%"]))->joinWith(['local'], false, 'INNER JOIN')->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_ASC]);
