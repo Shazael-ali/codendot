@@ -14,6 +14,7 @@
 
                 .cnd-slide-background {
                     width: 100%;
+                    height: 100%;
                     opacity: 0;
                     transition: 2s;
                     position: absolute;
@@ -29,9 +30,20 @@
 
                     img {
                         width: 100%;
-                        object-fit: contain;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: left;
                     }
                 }
+
+                @include lg() {
+                    height: 600px;
+                }
+
+                @include sm() {
+                    height: 640px;
+                }
+
             }
 
             .container-end {
@@ -40,6 +52,11 @@
                 right: 0%;
                 transform: translateY(-50%);
                 z-index: 2;
+
+
+                @include sm() {
+                    top: 35%;
+                }
 
                 .row-14 {
 
@@ -183,6 +200,14 @@
                                         }
                                     }
                                 }
+
+                                @include xl() {
+                                    flex-direction: row;
+                                    padding: 2rem 0rem;
+                                    border-left: unset;
+                                    width: fit-content;
+                                    border-top: 1.5px solid $white;
+                                }
                             }
 
                         }
@@ -222,6 +247,15 @@
                 &.image-above-bg {
                     z-index: 3;
                 }
+
+                @include sm() {
+                    width: 80%;
+                    left: 190%;
+
+                    &.active {
+                        left: 10%;
+                    }
+                }
             }
 
 
@@ -235,8 +269,8 @@
                 bottom: 0;
                 z-index: 2;
                 background: url("#{$images}/shape-batata.svg") no-repeat;
-                background-size: contain;
-                background-position: bottom;
+                background-size: cover;
+                background-position: left bottom;
             }
         }
 
