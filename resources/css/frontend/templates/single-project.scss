@@ -33,7 +33,7 @@
 
                 @include sm() {
                     bottom: unset;
-                    top: 120%;
+                    top: 130%;
 
                     h1 {
                         font-size: 4.5rem;
@@ -42,8 +42,8 @@
                 }
             }
 
-            @include fold() {
-                height: 120px;
+            @include xs() {
+                height: 200px;
             }
         }
 
@@ -77,6 +77,10 @@
                             img {
                                 width: 100%;
                                 object-fit: contain;
+                            }
+
+                            @include xs() {
+                                height: unset !important;
                             }
                         }
 
@@ -181,6 +185,8 @@
                                             max-height: 80rem;
                                             object-fit: contain;
                                         }
+
+
                                     }
 
                                     @include sm() {
@@ -190,6 +196,8 @@
                                             margin: auto;
                                         }
                                     }
+
+
                                 }
 
                                 &.right {
