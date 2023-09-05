@@ -109,33 +109,52 @@
 
                                     &.fb {
                                         &::before {
-                                            background: url("#{$images}/fb-icon.svg") no-repeat;
-                                            background-size: contain;
-                                            background-position: center;
+
+                                            @include mask("#{$images}/fb-icon.svg", $white, $size : contain);
+                                        }
+
+                                        &:hover {
+                                            &::before {
+                                                @include mask("#{$images}/fb-icon.svg", #4267B2, $size : contain);
+                                            }
                                         }
                                     }
 
                                     &.li {
                                         &::before {
-                                            background: url("#{$images}/li-icon.svg") no-repeat;
-                                            background-size: contain;
-                                            background-position: center;
+                                            @include mask("#{$images}/li-icon.svg", $white, $size : contain);
+
+                                        }
+
+                                        &:hover {
+                                            &::before {
+                                                @include mask("#{$images}/li-icon.svg", #0077b5, $size : contain);
+                                            }
                                         }
                                     }
 
                                     &.twitter {
                                         &::before {
-                                            background: url("#{$images}/twitter-icon.svg") no-repeat;
-                                            background-size: contain;
-                                            background-position: center;
+                                            @include mask("#{$images}/x-icon.svg", $white, $size : contain);
+                                        }
+
+                                        &:hover {
+                                            &::before {
+                                                @include mask("#{$images}/x-icon.svg", $black, $size : contain);
+                                            }
                                         }
                                     }
 
                                     &.insta {
                                         &::before {
-                                            background: url("#{$images}/insta-icon.svg") no-repeat;
-                                            background-size: contain;
-                                            background-position: center;
+                                            @include mask("#{$images}/insta-icon.svg", $white, $size : contain);
+
+                                        }
+
+                                        &:hover {
+                                            &::before {
+                                                @include mask("#{$images}/insta-icon.svg", #dd2f6e, $size : contain);
+                                            }
                                         }
                                     }
 
