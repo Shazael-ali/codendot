@@ -28,6 +28,26 @@ return [
                         'accept' => ['image/png'],
                     ],
                 ],
+                [
+                    'type' => 'radio',
+                    'name' => 'depth',
+                    'label' => 'Depth',
+                    'defaultValue' => 'image-under-bg',
+                    'props' => [
+                        'list' => [
+                            [
+                                'label' => 'Image Under Background',
+                                'value' => 'image-under-bg',
+                            ],
+                            [
+                                'label' => 'Image Above Background',
+                                'value' => 'image-above-bg',
+                            ],
+                        ],
+                        'inline' => true,
+                    ]
+
+                ],
             ],
         ],
 

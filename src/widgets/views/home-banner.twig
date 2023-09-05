@@ -5,7 +5,7 @@
 	</video>
 </section>
 {% endif %} #}
-<section class="home-banner">
+{# <section class="home-banner">
 	<div class="intro">
 		<div class="point-light">
 			<div class="wrapper">
@@ -40,6 +40,39 @@
 		<div id="scroll-down">
 			<div class="arrow"></div>
 			<div class="arrow"></div>
+		</div>
+	</div>
+</section> #}
+<section class="cnd-banner">
+	<div class="backgrounds">
+		{% for item in slides %}
+		<div class="cnd-slide-background{% if loop.first %} active{% endif %}">
+			<img src="{{item.attrs.background_image.url}}" alt="codendot-projects">
+		</div>
+		{% endfor %}
+	</div>
+
+
+	{% for item in slides %}
+	<div class="cnd-slide-project{% if loop.first %} active{% endif %}  {{item.attrs.depth}}">
+		<img src="{{ item.attrs.project_image.url }}" alt="codendot-projects">
+	</div>
+	{% endfor %}
+	<div class="container-end cnd-banner-container">
+		<div class="row-14">
+			<div class="col col-14 col-md-4">
+				<div class="cont">
+					<h1>{{default.attrs['banner-title'] | nl2br}}</h1>
+					<p>{{default.attrs['banner-subtitle'] | nl2br}}</p>
+					<a href="">Tell Me More</a>
+					<div class="socials">
+						<div class="fb"></div>
+						<div class="li"></div>
+						<div class="twitter"></div>
+						<div class="insta"></div>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>

@@ -1,5 +1,205 @@
 .route-frontend-default-index {
     .main-wrapper {
+
+
+        .cnd-banner {
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+
+            .backgrounds {
+                width: 100%;
+                position: relative;
+                z-index: 0;
+
+                .cnd-slide-background {
+                    width: 100%;
+                    opacity: 0;
+                    transition: 2s;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+
+                    &.active {
+                        position: relative;
+                        left: unset;
+                        top: unset;
+                        opacity: 1;
+                    }
+
+                    img {
+                        width: 100%;
+                        object-fit: contain;
+                    }
+                }
+            }
+
+            .container-end {
+                position: absolute;
+                top: 50%;
+                right: 0%;
+                transform: translateY(-50%);
+                z-index: 1;
+
+                .row-14 {
+
+                    .col {
+                        display: flex;
+                        flex-direction: column;
+                        position: relative;
+
+                        .cont {
+
+                            h1 {
+                                font-size: 4rem;
+                                font-weight: 700;
+                                color: $white;
+                                line-height: 1.2;
+                                white-space: nowrap;
+                            }
+
+                            p {
+                                margin-top: 1.2rem;
+                                color: $white;
+                                font-size: 2.4rem;
+                                text-align: justify;
+                            }
+
+                            a {
+                                display: block;
+                                padding: 2.4rem 5rem;
+                                color: $white;
+                                font-size: 2.4rem;
+                                font-weight: 700;
+                                border: 1.5px solid $white;
+                                background-color: transparent;
+                                transition: .6s;
+                                text-align: center;
+                                margin-top: 4rem;
+                                width: fit-content;
+
+                                &:hover {
+                                    background-color: $white;
+                                    color: $blue;
+                                }
+
+                            }
+
+                            .socials {
+                                display: flex;
+                                flex-direction: column;
+                                padding: 2.5rem 1rem;
+                                border-left: 1.5px solid $white;
+                                margin-top: 4rem;
+
+                                div {
+                                    width: 22px;
+                                    height: 22px;
+
+                                    &::before {
+                                        content: '';
+                                        position: relative;
+                                        display: block;
+                                        width: 100%;
+                                        height: 100%;
+
+                                    }
+
+                                    &.fb {
+                                        &::before {
+                                            background: url("#{$images}/fb-icon.svg") no-repeat;
+                                            background-size: contain;
+                                            background-position: center;
+                                        }
+                                    }
+
+                                    &.li {
+                                        &::before {
+                                            background: url("#{$images}/li-icon.svg") no-repeat;
+                                            background-size: contain;
+                                            background-position: center;
+                                        }
+                                    }
+
+                                    &.twitter {
+                                        &::before {
+                                            background: url("#{$images}/twitter-icon.svg") no-repeat;
+                                            background-size: contain;
+                                            background-position: center;
+                                        }
+                                    }
+
+                                    &.insta {
+                                        &::before {
+                                            background: url("#{$images}/insta-icon.svg") no-repeat;
+                                            background-size: contain;
+                                            background-position: center;
+                                        }
+                                    }
+
+                                    &:not(:first-child) {
+                                        margin-top: 2rem;
+
+                                    }
+                                }
+                            }
+
+                        }
+
+
+                    }
+
+
+                }
+            }
+
+
+            .cnd-slide-project {
+                display: flex;
+                position: absolute;
+                left: 180%;
+                bottom: 0%;
+                transition: 2s;
+                opacity: 0;
+                width: 55%;
+                height: 80%;
+                transition: 2s;
+                z-index: 1;
+
+                &.active {
+                    left: 40%;
+                    opacity: 1;
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                    object-position: bottom;
+                }
+
+                &.image-above-bg {
+                    z-index: 3;
+                }
+            }
+
+
+            &::before {
+                content: '';
+                background-color: $white;
+                width: 100%;
+                height: 20%;
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                z-index: 2;
+                background: url("#{$images}/shape-batata.svg") no-repeat;
+                background-size: contain;
+                background-position: bottom;
+            }
+        }
+
+
         .home-banner {
             position: relative;
             z-index: 2;

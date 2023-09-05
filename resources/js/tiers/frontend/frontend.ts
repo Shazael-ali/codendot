@@ -36,6 +36,34 @@ import 'aos/dist/aos.css';
 
 
 
+        const slideElements = document.querySelectorAll('.cnd-slide-background');
+        const slideElementsImg = document.querySelectorAll('.cnd-slide-project');
+        // const bannerContainer = document.querySelector('.cnd-banner-container') as HTMLElement;
+        // const bannerSection = document.querySelector('.cnd-banner') as HTMLElement;
+
+
+        let currentIndex = 0;
+
+        function toggleActiveClass() {
+            // Remove the "active" class from the current element
+            slideElements[currentIndex].classList.remove('active');
+            slideElementsImg[currentIndex].classList.remove('active');
+
+            // Increment the index or loop back to the first element
+            currentIndex = (currentIndex + 1) % slideElements.length;
+
+
+            slideElements[currentIndex].classList.add('active');
+            slideElementsImg[currentIndex].classList.add('active');
+
+        }
+
+        // Set an interval to toggle the class every 5 seconds
+        setInterval(toggleActiveClass, 5000);
+
+
+
+
         window.addEventListener('scroll', function () {
             var header = document.querySelector('.header-wrapper') as HTMLElement;
             var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;

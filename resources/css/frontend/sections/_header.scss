@@ -248,7 +248,8 @@
 
                 .cnd-logo,
                 #nav {
-                    opacity: 0;
+                    opacity: 1;
+                    filter: brightness(10);
                     transition: .5s;
                 }
 
@@ -277,6 +278,8 @@
                     .cnd-logo,
                     #nav {
                         opacity: 1;
+                        filter: unset;
+
                     }
 
 

@@ -22,6 +22,16 @@ return [
                     ],
                     'defaultValue' => [],
                 ],
+                [
+                    'type' => 'text',
+                    'name' => 'banner-title',
+                    'label' => 'Banner Title',
+                ],
+                [
+                    'type' => 'text',
+                    'name' => 'banner-subtitle',
+                    'label' => 'Banner Subtitle',
+                ],
             ],
         ],
         [
