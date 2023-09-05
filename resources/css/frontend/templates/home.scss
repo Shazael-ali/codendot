@@ -39,7 +39,7 @@
                 top: 50%;
                 right: 0%;
                 transform: translateY(-50%);
-                z-index: 1;
+                z-index: 2;
 
                 .row-14 {
 
@@ -65,7 +65,7 @@
                                 text-align: justify;
                             }
 
-                            a {
+                            .link {
                                 display: block;
                                 padding: 2.4rem 5rem;
                                 color: $white;
@@ -88,13 +88,15 @@
                             .socials {
                                 display: flex;
                                 flex-direction: column;
-                                padding: 2.5rem 1rem;
+                                gap: 35px;
+                                padding: 0 2rem;
                                 border-left: 1.5px solid $white;
                                 margin-top: 4rem;
 
-                                div {
+                                a {
                                     width: 22px;
                                     height: 22px;
+                                    display: block;
 
                                     &::before {
                                         content: '';
@@ -102,7 +104,7 @@
                                         display: block;
                                         width: 100%;
                                         height: 100%;
-
+                                        transition: .5s;
                                     }
 
                                     &.fb {
@@ -137,9 +139,10 @@
                                         }
                                     }
 
-                                    &:not(:first-child) {
-                                        margin-top: 2rem;
-
+                                    &:hover {
+                                        &::before {
+                                            transform: rotate(35deg) translateX(50%) scale(1.1);
+                                        }
                                     }
                                 }
                             }
