@@ -45,7 +45,7 @@
                 }
 
                 @include xs() {
-                    height: 660px;
+                    height: 670px;
                 }
 
                 @include fold() {
@@ -109,6 +109,7 @@
                                 text-align: center;
                                 margin-top: 4rem;
                                 width: fit-content;
+                                white-space: nowrap;
 
                                 &:hover {
                                     background-color: $white;
