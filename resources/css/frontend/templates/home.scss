@@ -160,7 +160,23 @@
 
                                     &:hover {
                                         &::before {
-                                            transform: rotate(35deg) translateX(50%) scale(1.1);
+                                            scale: 1.15;
+
+                                            @include inline-animation(.5s, alternate) {
+                                                0% {
+                                                    scale: 1;
+                                                }
+
+                                                50% {
+                                                    scale: 1.3;
+
+                                                }
+
+                                                100% {
+                                                    scale: 1.15;
+
+                                                }
+                                            }
                                         }
                                     }
                                 }
