@@ -115,6 +115,7 @@
 
                                         &:hover {
                                             &::before {
+                                                filter: drop-shadow(0 0 0.75rem $white);
                                                 @include mask("#{$images}/fb-icon.svg", #4267B2, $size : contain);
                                             }
                                         }
@@ -159,6 +160,8 @@
                                     }
 
                                     &:hover {
+                                        filter: drop-shadow(1px 1px 1px #fff) drop-shadow(-1px -1px 1px #fff);
+
                                         &::before {
                                             scale: 1.15;
 
