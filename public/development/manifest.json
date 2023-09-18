@@ -147,14 +147,15 @@
       "__plugin-vue_export-helper.js",
       "_vue@3.2.47.js",
       "_Menu.js",
-      "_bootstrap@5.2.3_@popperjs_core@2.11.6.js",
+      "_Offcanvas.js",
       "_@vue_runtime-core@3.2.47.js",
-      "_@vue_reactivity@3.2.47.js",
-      "_@vue_shared@3.2.47.js",
+      "_bootstrap@5.2.3_@popperjs_core@2.11.6.js",
+      "_@popperjs_core@2.11.6.js",
       "_vue-debounce@4.0.0_vue@3.2.47.js",
       "_@editorjs_checklist@1.4.0.js",
-      "_@vue_runtime-dom@3.2.47.js",
-      "_@popperjs_core@2.11.6.js"
+      "_@vue_reactivity@3.2.47.js",
+      "_@vue_shared@3.2.47.js",
+      "_@vue_runtime-dom@3.2.47.js"
     ]
   },
   "resources/js/tiers/frontend/startup/Swiper.ts": {
@@ -193,6 +194,24 @@
       "_@editorjs_checklist@1.4.0.js",
       "_@vue_runtime-dom@3.2.47.js",
       "_ssr-window@4.0.2.js"
+    ]
+  },
+  "resources/js/tiers/frontend/startup/Topmenu.ts": {
+    "file": "frontend/topmenu.js",
+    "src": "resources/js/tiers/frontend/startup/Topmenu.ts",
+    "isEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_vue@3.2.47.js",
+      "_Offcanvas.js",
+      "_@vue_runtime-core@3.2.47.js",
+      "_@vue_reactivity@3.2.47.js",
+      "_@vue_shared@3.2.47.js",
+      "_bootstrap@5.2.3_@popperjs_core@2.11.6.js",
+      "_@popperjs_core@2.11.6.js",
+      "_vue-debounce@4.0.0_vue@3.2.47.js",
+      "_@editorjs_checklist@1.4.0.js",
+      "_@vue_runtime-dom@3.2.47.js"
     ]
   },
   "resources/js/tiers/frontend/startup/UseBlocks.ts": {
@@ -731,6 +750,17 @@
       "_@vue_runtime-core@3.2.47.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_shared@3.2.47.js"
+    ]
+  },
+  "_Offcanvas.js": {
+    "file": "chunk/Offcanvas.js",
+    "imports": [
+      "_vue@3.2.47.js",
+      "_bootstrap@5.2.3_@popperjs_core@2.11.6.js",
+      "_@vue_runtime-core@3.2.47.js",
+      "_@vue_reactivity@3.2.47.js",
+      "_@vue_shared@3.2.47.js",
+      "__plugin-vue_export-helper.js"
     ]
   },
   "_EditorView.js": {

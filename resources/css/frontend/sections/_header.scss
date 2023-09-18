@@ -159,6 +159,7 @@
                 }
             }
 
+            #topmenu,
             #sidemenu {
                 height: fit-content;
                 margin: auto 0 auto auto;
@@ -253,7 +254,8 @@
                     transition: .5s;
                 }
 
-                #sidemenu {
+                #sidemenu,
+                #topmenu {
                     .btn {
                         .burger {
                             &::before {
@@ -283,7 +285,8 @@
                     }
 
 
-                    #sidemenu {
+                    #sidemenu,
+                    #topmenu {
                         .btn {
                             .burger {
                                 &::before {

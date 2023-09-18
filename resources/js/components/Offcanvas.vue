@@ -19,10 +19,11 @@ interface Props {
     backdrop?: boolean;
     keyborad?: boolean;
     scroll?: boolean;
+    container?: boolean;
 
 }
-const { title, label, type, fullScreen, empty, buttonAttrs, backdrop, keyborad, scroll } = withDefaults(defineProps<Props>(), {
-    title: '',
+const { title, label, type, fullScreen, empty, buttonAttrs, backdrop, keyborad, scroll, container } = withDefaults(defineProps<Props>(), {
+    title: false,
     type: 'end',
     fullScreen: false,
     empty: false,
@@ -31,6 +32,7 @@ const { title, label, type, fullScreen, empty, buttonAttrs, backdrop, keyborad, 
     backdrop: true,
     keyborad: true,
     scroll: true,
+    container: false,
 });
 
 const offElement = ref<any>(null)
@@ -99,8 +101,9 @@ onUnmounted(() => {
     <Teleport to="body">
         <div tabindex="-1" :class="[{ 'fullScreen': fullScreen }, 'offcanvas offcanvas-' + type]" ref="offElement"
             v-bind="$attrs">
-            <div v-if="!empty" class="offcanvas-header">
+            <div v-if="!empty" class="offcanvas-header" :class="{ container: 'container' }">
                 <h5 v-if="title">{{ title }}</h5>
+                <slot name="logo"></slot>
                 <button @click="close" type="button" class="btn-close btn-close-white text-reset"></button>
             </div>
             <button v-else @click="close" type="button" class="btn-close  btn-close-white text-reset"></button>

@@ -656,68 +656,16 @@ function sideMenu()
         [
             'label' => 'Projects',
             'url' => '#',
-            // 'sub' => [
-            //     [
-            //         'label' => 'Websites',
-            //         'url' => Url::to(['/frontend/projects/websites'], true),
-            //         'sub' => []
-            //     ], [
-            //         'label' => 'Mobile Apps',
-            //         'url' => Url::to(['/frontend/projects/mobile-apps'], true),
-            //         'sub' => []
-            //     ],
-            //     [
-            //         'label' => 'Branding',
-            //         'url' => Url::to(['/frontend/projects/branding'], true),
-            //         'sub' => []
-            //     ],
-            // ]
+
         ],
         [
-            'label' => 'About',
+            'label' => 'About Us',
             'url' => Url::to(['/frontend/default/about'], true),
             'sub' => []
         ],
         [
             'label' => 'Services',
             'url' => Url::to(['/frontend/default/services'], true),
-            // 'sub' => [
-            //     [
-            //         'label' => 'Web & Mobile Development',
-            //         'url' => Url::to(['/frontend/services/index'], true),
-            //         'sub' => []
-            //     ], [
-            //         'label' => 'SEO & SEM',
-            //         'url' => '#',
-            //         'sub' => [
-            //             [
-            //                 'label' => 'batata',
-            //                 'url' => Url::to(['/frontend/services/index'], true),
-            //                 'sub' => []
-            //             ],
-            //         ]
-            //     ],
-            //     [
-            //         'label' => 'UX/UI Services',
-            //         'url' => Url::to(['/frontend/services/index'], true),
-            //         'sub' => []
-            //     ],
-            //     [
-            //         'label' => 'Customized Solutions',
-            //         'url' => Url::to(['/frontend/services/index'], true),
-            //         'sub' => []
-            //     ],
-            //     [
-            //         'label' => 'eCommerce',
-            //         'url' => Url::to(['/frontend/services/index'], true),
-            //         'sub' => []
-            //     ],
-            //     [
-            //         'label' => 'Digital Marketing',
-            //         'url' => Url::to(['/frontend/services/index'], true),
-            //         'sub' => []
-            //     ],
-            // ]
         ],
         [
             'label' => 'Contact',
@@ -733,6 +681,55 @@ function sideMenu()
     ];
     return $menu;
 }
+
+
+
+function topMenu()
+{
+    $menu = [
+        [
+            'label' => 'About Us',
+            'url' => Url::to(['/frontend/default/about'], true),
+            'sub' => [],
+            'sublabel' => 'Empowering Brands'
+        ],
+        [
+            'label' => 'Projects',
+            'url' => '#',
+            'id' => 'projectsScroll',
+            'sublabel' => 'Case Studies'
+        ],
+        [
+            'label' => 'Careers',
+            'url' => Url::to(['/frontend/default/careers'], true),
+            'sub' => [],
+            'sublabel' => 'Strategic'
+        ],
+        [
+            'label' => 'Blogs',
+            'url' => Url::to(['/frontend/default/blogs'], true),
+            'sub' => [],
+            'sublabel' => 'Strategic'
+        ],
+        [
+            'label' => 'Services',
+            'url' => Url::to(['/frontend/default/services'], true),
+            'sublabel' => 'Areas Of Expertise'
+        ],
+        [
+            'label' => 'Contact',
+            'url' => Url::to(['/frontend/default/contact'], true),
+            'sub' => [],
+            'sublabel' => 'Let’s Talk Now !'
+
+        ],
+
+
+    ];
+    return $menu;
+}
+
+
 
 function seo($target, $type, $title, $description, $keywords = [])
 {

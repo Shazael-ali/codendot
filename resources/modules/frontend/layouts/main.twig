@@ -1,40 +1,45 @@
 {% extends '@resources/views/layouts/base.twig' %}
 {% set actionName = action().id %}
 {% block body %}
-	{{ 'main-layout' | layoutClass }}
-	{{ parent() }}
+{{ 'main-layout' | layoutClass }}
+{{ parent() }}
 {% endblock %}
 {% block content %}
-	{{ register_asset_bundle("app/components/AppAsset") }}
+{{ register_asset_bundle("app/components/AppAsset") }}
 
-	<div id="loader-wrapper">
-		<div id="loader">
-			<div class="loader-blue"></div>
-			<div class="loader-green"></div>
-			<div class="loader-yellow"></div>
-			<div class="loader-red"></div>
-		</div>
-		<div class="loader-section section-left"></div>
-		<div class="loader-section section-right"></div>
+<div id="loader-wrapper">
+	<div id="loader">
+		<div class="loader-blue"></div>
+		<div class="loader-green"></div>
+		<div class="loader-yellow"></div>
+		<div class="loader-red"></div>
+	</div>
+	<div class="loader-section section-left"></div>
+	<div class="loader-section section-right"></div>
+</div>
+
+<header id="header" class="header-wrapper">
+	<div class="container">
+		<nav class="nav-wrapper">
+			<a href={{ '/' | url }} class="cnd-logo">
+				<div class="logo"></div>
+			</a>
+			{# {{"frontend/menu#nav" | vue({list: navMenu(),location:'header'})}} #}
+			{% if isMobile() %}
+			{{"frontend/sidemenu#sidemenu" | vue({list: sideMenu(),location:'side'})}}
+			{% else %}
+			{{"frontend/topmenu#topmenu" | vue({list: topMenu(),location:'top'})}}
+			{% endif %}
+
+		</nav>
 	</div>
 
-	<header id="header" class="header-wrapper">
-		<div class="container">
-			<nav class="nav-wrapper">
-				<a href={{ '/' | url }} class="cnd-logo">
-					<div class="logo"></div>
-				</a>
-				{# {{"frontend/menu#nav" | vue({list: navMenu(),location:'header'})}} #}
-				{{"frontend/sidemenu#sidemenu" | vue({list: sideMenu(),location:'side'})}}
-			</nav>
-		</div>
+</header>
+<main class='main-wrapper'>
+	{{ content | raw }}
+</main>
 
-	</header>
-	<main class='main-wrapper'>
-		{{ content | raw }}
-	</main>
-
-	{{ use('app/widgets/Footer') }}
-	{{ Footer_widget() }}
+{{ use('app/widgets/Footer') }}
+{{ Footer_widget() }}
 
 {% endblock %}
