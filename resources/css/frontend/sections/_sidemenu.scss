@@ -1,6 +1,9 @@
 .offcanvas-end {
     width: 68% !important;
-    background-color: $dark-blue;
+    background-color: transparent;
+    background: url("#{$images}/menu-bg-min.jpg") no-repeat;
+    background-size: cover;
+    background-position: center;
 
     .btn-close {
         position: absolute;
