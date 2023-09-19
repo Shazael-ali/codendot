@@ -16,7 +16,9 @@
 					{% for service in services %}
 						<div class="col-6">
 							<a href="{{service.url}}" class="cont" data-aos="fade-up">
-								<img src="{{service.attrs.icon.url}}" alt="icon">
+								{% if service.attrs.icon.url %}
+									<img src="{{service.attrs.icon.url}}" alt="icon">
+								{% endif %}
 								<h2>{{service.local.title}}</h2>
 							</a>
 						</div>

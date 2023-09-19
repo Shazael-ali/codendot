@@ -317,11 +317,14 @@
                             background-color: $white;
                             border-radius: 10px;
                             height: 100%;
-                            padding: 4rem 3rem;
+                            padding: 4rem 0rem;
                             transform: rotate(180deg);
+                            width: 29%;
+                            display: flex;
 
                             a {
                                 writing-mode: vertical-rl;
+                                margin: 0 auto;
 
                                 p {
                                     color: $black;
@@ -362,8 +365,14 @@
                                 }
                             }
 
+                            @include lg() {
+                                width: 31%;
+                            }
+
                             @include md() {
                                 padding: 3rem 2rem;
+                                width: 35%;
+
                             }
 
                         }
