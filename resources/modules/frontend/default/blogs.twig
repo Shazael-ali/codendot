@@ -14,25 +14,27 @@
 		</div>
 	</div>
 </section>
-<section class="featured-blog">
-	<div class="container">
-		<img src="{{featured.attrs.blog_image.url}}" alt="CND">
-		<a href="{{featured.url}}" class="cont" data-aos="fade-up">
-			<div class="tags">
-				{% for tag in featured.attrs.tags %}
-					<span>{{tag.name}}</span>
-				{% endfor %}
-			</div>
-			<h2>{{featured.local.title}}</h2>
-			<div class="feet">
-				<p>by
-					<b>Codendot</b>
-				</p>
-				<p>{{featured.attrs.date}}</p>
-			</div>
-		</a>
-	</div>
-</section>
+{% if featured.id > 0 %}
+	<section class="featured-blog">
+		<div class="container">
+			<img src="{{featured.attrs.blog_image.url}}" alt="CND">
+			<a href="{{featured.url}}" class="cont" data-aos="fade-up">
+				<div class="tags">
+					{% for tag in featured.attrs.tags %}
+						<span>{{tag.name}}</span>
+					{% endfor %}
+				</div>
+				<h2>{{featured.local.title}}</h2>
+				<div class="feet">
+					<p>by
+						<b>Codendot</b>
+					</p>
+					<p>{{featured.attrs.date}}</p>
+				</div>
+			</a>
+		</div>
+	</section>
+{% endif %}
 <section class="posts-section">
 	<div class="container">
 		<h1 data-aos="fade-right">{{default.attrs.posts_title}}</h1>
