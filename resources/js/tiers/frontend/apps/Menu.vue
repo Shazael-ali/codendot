@@ -7,7 +7,7 @@ export default {
 <script setup lang="ts">
 import { info } from '@/lib/init';
 import Menu from '@/tiers/frontend/apps/Menu.vue';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import Collapse from '@/components/Collapse.vue';
 import Accordion from '@/components/Accordion.vue';
 
@@ -16,6 +16,7 @@ interface Item {
     url: string;
     sub: Item[];
     active?: boolean;
+    id?: string;
 }
 
 interface Props {
@@ -50,6 +51,11 @@ const toggle = (index: number, item: Item) => {
     }
 
 }
+
+onMounted(() => {
+    console.log('test', list);
+
+})
 </script>
 <style scoped lang="scss">
 @import "@scss/config/config";
@@ -111,7 +117,7 @@ ul {
     </ul>
     <div v-else class="menu" :class="[location != '' ? location + '-menu' : 'main-menu']">
         <div class="container-menu">
-            <ul class="parent-menu">
+            <ul class="parent-menu">-
                 <template v-for="(item, i) in  data" :key="i">
                     <li class="menu-item">
                         <a @mouseover="toggle(i, item)" @mouseleave="toggle(i, item)" :class="{ 'active': item.active }"
@@ -119,7 +125,6 @@ ul {
                                 item.label
                             }}
                         </a>
-
                         <!-- <Menu v-show="data[i].active && data[i].sub?.length > 0" :list="item.sub" sub></Menu> -->
                         <Menu v-if="data[i].sub?.length > 0"
                             :class="{ 'opened': data[i].active && data[i].sub?.length > 0 }" :list="item.sub" sub>

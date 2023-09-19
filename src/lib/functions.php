@@ -656,7 +656,7 @@ function sideMenu()
         [
             'label' => 'Projects',
             'url' => '#',
-
+            'id' => 'projectsScroll',
         ],
         [
             'label' => 'About Us',
@@ -681,8 +681,6 @@ function sideMenu()
     ];
     return $menu;
 }
-
-
 
 function topMenu()
 {

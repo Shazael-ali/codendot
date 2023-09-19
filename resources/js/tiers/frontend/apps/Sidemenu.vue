@@ -6,6 +6,7 @@ interface Item {
     'label': string;
     'url': string;
     'sub': Item[];
+    id?: string;
 }
 interface Props {
     list: Item[];
