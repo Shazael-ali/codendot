@@ -151,6 +151,7 @@ class Content extends \app\components\inherits\db\ActiveRecord
     {
         $fields = parent::fields(); // Get all default fields
         $fields[] = 'url'; // Add custom field
+        $fields[] = 'local'; // Add custom field
 
         return $fields;
     }

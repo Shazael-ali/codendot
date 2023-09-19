@@ -1,0 +1,352 @@
+.route-frontend-default-blogs {
+    background-color: #F7F7F7;
+
+    .header-wrapper {
+        background-color: #F7F7F7;
+
+    }
+
+    .head-section {
+        padding: 8rem 0 0;
+
+        .container {
+            .row {
+                .col {
+                    h1 {
+                        font-size: 7rem;
+                        font-weight: 700;
+                        color: #2C313F;
+                        width: 6ch;
+                        text-transform: uppercase;
+                        line-height: 1;
+                    }
+
+                    p {
+                        font-size: 2.4rem;
+                        font-weight: 400;
+                        color: #2C313F;
+                    }
+
+
+                    @include sm() {
+                        h1 {
+                            font-size: 6rem;
+                        }
+
+                        &:last-child {
+                            margin-top: 4rem;
+                        }
+
+                    }
+                }
+            }
+        }
+
+        @include sm() {
+            padding: 6rem 0 0;
+
+        }
+    }
+
+    .featured-blog {
+        padding: 6rem 0;
+
+        .container {
+            position: relative;
+
+            img {
+                width: 100%;
+                object-fit: contain;
+                border-radius: 10px;
+            }
+
+            .cont {
+                position: absolute;
+                z-index: 1;
+                left: 5%;
+                bottom: 0;
+                transform: translateY(25%);
+                padding: 4rem;
+                border-radius: 10px;
+                background-color: $white;
+                width: 50%;
+                box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+                display: flex;
+                flex-direction: column;
+                transition: .7s;
+
+                .tags {
+                    display: flex;
+
+                    span {
+                        color: $white;
+                        background-color: $blue;
+                        width: fit-content;
+                        border-radius: 3px;
+                        text-transform: capitalize;
+                        font-size: 1.5rem;
+                        padding: .4rem 1rem;
+
+                        &:not(:first-child) {
+                            margin-left: 1.6rem;
+                        }
+                    }
+                }
+
+                h2 {
+                    color: $black;
+                    font-size: 3.5rem;
+                    font-weight: 600;
+                    text-transform: capitalize;
+                    margin-top: 1.6rem;
+                }
+
+                .feet {
+                    display: flex;
+                    align-items: center;
+                    margin-top: 1.6rem;
+
+                    p {
+                        color: #97989F;
+                        font-size: 1.6rem;
+                        font-weight: 400;
+
+                        b {
+                            font-weight: 500;
+                        }
+
+                        &:first-child {
+                            margin-right: 2rem;
+                            display: flex;
+                            align-items: center;
+
+                            &::before {
+                                content: '';
+                                display: block;
+                                width: 3.8rem;
+                                height: 3.8rem;
+                                margin-right: 1.2rem;
+                                background: url("#{$images}/cnd-icon.svg") no-repeat;
+                                background-size: contain;
+                                background-position: center;
+                            }
+
+                        }
+                    }
+
+                }
+
+                &:hover {
+                    scale: 1.05;
+                }
+
+                @include md () {
+                    width: 60%;
+                }
+
+                @include sm() {
+                    width: 100%;
+                    position: relative;
+                    bottom: unset;
+                    left: unset;
+                    transform: unset;
+                    margin-top: 3rem;
+                }
+            }
+        }
+
+        @include sm() {
+            padding: 6rem 0 0;
+        }
+    }
+
+    .posts-section {
+        padding: 12rem 0;
+
+
+        .container {
+            h1 {
+                font-size: 6rem;
+                font-weight: 700;
+                color: #2C313F;
+            }
+
+            #Blogs {
+                margin-top: 5rem;
+                display: flex;
+                flex-direction: column;
+
+                .row {
+                    .col {
+                        display: flex;
+
+                        .cont {
+                            padding: 1.8rem;
+                            border-radius: 15px;
+                            background-color: $white;
+                            width: 90%;
+                            border: 1px solid #E8E8EA;
+                            display: flex;
+                            flex-direction: column;
+                            transition: .7s;
+                            margin: auto;
+
+                            .img {
+                                width: 100%;
+                                height: 250px;
+                                border-radius: 10px;
+                                overflow: hidden;
+
+                                img {
+                                    width: 100%;
+                                    height: 100%;
+                                    object-fit: cover;
+                                }
+
+                                @include xxl() {
+                                    height: 200px;
+
+                                }
+                            }
+
+                            .tags {
+                                display: flex;
+                                margin-top: 2.2rem;
+
+                                span {
+                                    color: $blue;
+                                    background-color: #F4F7F9;
+                                    width: fit-content;
+                                    border-radius: 3px;
+                                    text-transform: capitalize;
+                                    font-size: 1.5rem;
+                                    padding: .4rem 1rem;
+
+                                    &:not(:first-child) {
+                                        margin-left: 1.6rem;
+                                    }
+                                }
+                            }
+
+                            h2 {
+                                color: $black;
+                                font-size: 2.4rem;
+                                font-weight: 600;
+                                text-transform: capitalize;
+                                margin-top: 1.6rem;
+                            }
+
+                            .feet {
+                                display: flex;
+                                align-items: center;
+                                margin-top: 1.6rem;
+
+                                p {
+                                    color: #97989F;
+                                    font-size: 1.6rem;
+                                    font-weight: 400;
+
+                                    b {
+                                        font-weight: 500;
+                                    }
+
+                                    &:first-child {
+                                        margin-right: 2rem;
+                                        display: flex;
+                                        align-items: center;
+
+                                        &::before {
+                                            content: '';
+                                            display: block;
+                                            width: 3.8rem;
+                                            height: 3.8rem;
+                                            margin-right: 1.2rem;
+                                            background: url("#{$images}/cnd-icon.svg") no-repeat;
+                                            background-size: contain;
+                                            background-position: center;
+                                        }
+
+                                    }
+                                }
+
+                            }
+
+                            &:hover {
+                                scale: 1.05;
+                            }
+
+
+                            @include sm() {
+                                width: 100%;
+
+                            }
+                        }
+
+                        &:not(:nth-child(-n+3)) {
+                            margin-top: 4rem;
+                        }
+
+
+
+                        @include md() {
+                            &:not(:nth-child(-n+3)) {
+                                margin-top: unset;
+                            }
+
+                            &:not(:nth-child(-n+2)) {
+                                margin-top: 4rem;
+                            }
+                        }
+
+                        @include sm() {
+                            &:not(:nth-child(-n+2)) {
+                                margin-top: unset;
+                            }
+
+                            &:not(:first-child) {
+                                margin-top: 4rem;
+                            }
+                        }
+                    }
+                }
+
+                button {
+                    font-size: 2rem;
+                    color: $blue;
+                    font-weight: 700;
+                    width: fit-content;
+                    display: flex;
+                    background: none;
+                    border: none;
+                    border-bottom: 1px solid $blue;
+                    align-items: center;
+                    padding-bottom: 0.4rem;
+                    margin: auto;
+                    text-transform: uppercase;
+                    margin-top: 4.5rem;
+
+                    &::after {
+                        content: "";
+                        display: block;
+                        position: relative;
+                        transition: 0.5s;
+                        width: 15px;
+                        height: 15px;
+                        margin-left: 1rem;
+                        background: url("#{$images}/icon-arrow.svg") no-repeat center;
+                    }
+
+                    &:hover {
+                        &::after {
+                            transform: translate(50%, -50%);
+                        }
+                    }
+                }
+            }
+        }
+
+        @include sm() {
+            padding: 8rem 0;
+        }
+    }
+}

@@ -14,6 +14,10 @@ return [
         'label' => 'Branches',
     ],
     [
+        'name' => 'blogs',
+        'label' => 'Blogs',
+    ],
+    [
         'name' => 'forms',
         'label' => 'Forms',
     ],

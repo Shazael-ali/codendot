@@ -62,7 +62,16 @@ import 'aos/dist/aos.css';
         setInterval(toggleActiveClass, 5000);
 
 
+        // const projectsScrollElement = document.getElementById('projectsScroll') as HTMLElement
+        // const offElt = document.querySelector('.offcanvas-top')
 
+        // if (projectsScrollElement) {
+        //     console.log('1')
+        //     projectsScrollElement.addEventListener('click', () => {
+        //         offElt?.close()
+        //         console.log(offElt)
+        //     });
+        // }
 
         window.addEventListener('scroll', function () {
             var header = document.querySelector('.header-wrapper') as HTMLElement;
@@ -141,7 +150,9 @@ import 'aos/dist/aos.css';
             intro.addEventListener("mouseout", () => {
                 pointLight.style.display = "none";
             });
+
         }
+
 
         const createSvg = (words: string[], size: number, direction: string, opacity: number): void => {
             const text = words.join(`&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;`);

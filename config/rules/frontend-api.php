@@ -9,8 +9,10 @@ return [
     'GET api/contents/<type:.+>' => '/api-frontend/cms/contents',
 
     //form 
-
     'POST api/send-form/' => '/api-frontend/form/form',
+
+    //custom
+    'GET api/blogs/<page:\d+>' => '/api-frontend/cms/blogs',
 
     // default
     'api/<controller>/<action>' => '/api-frontend/<controller>/<action>',

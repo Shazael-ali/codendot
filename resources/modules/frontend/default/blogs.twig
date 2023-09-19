@@ -1,0 +1,41 @@
+{{ "Blogs" | title }}
+
+{{ seo('blogs','page', this.title, '', '') }}
+
+<section class="head-section">
+	<div class="container">
+		<div class="row">
+			<div class="col col-12 col-md-6">
+				<h1 data-aos="fade">{{default.attrs.title}}</h1>
+			</div>
+			<div class="col col-12 col-md-6">
+				<p data-aos="fade">{{default.attrs.subtitle}}</p>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="featured-blog">
+	<div class="container">
+		<img src="{{featured.attrs.blog_image.url}}" alt="CND">
+		<a href="{{featured.url}}" class="cont" data-aos="fade-up">
+			<div class="tags">
+				{% for tag in featured.attrs.tags %}
+					<span>{{tag.name}}</span>
+				{% endfor %}
+			</div>
+			<h2>{{featured.local.title}}</h2>
+			<div class="feet">
+				<p>by
+					<b>Codendot</b>
+				</p>
+				<p>{{featured.attrs.date}}</p>
+			</div>
+		</a>
+	</div>
+</section>
+<section class="posts-section">
+	<div class="container">
+		<h1 data-aos="fade-right">{{default.attrs.posts_title}}</h1>
+		{{ 'frontend/Blogs' | vue }}
+	</div>
+</section>

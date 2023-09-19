@@ -1,0 +1,28 @@
+{% block body %}
+	{{ 'single-blog-page' | bodyClass }}
+{% endblock %}
+<section class="blog-content">
+	<div class="container">
+		<div class="cont" data-aos="fade-up">
+			<div class="tags">
+				{% for tag in content.attrs.tags %}
+					<span>{{tag.name}}</span>
+				{% endfor %}
+			</div>
+			<h2>{{content.local.title}}</h2>
+			<div class="feet">
+				<p>by
+					<b>Codendot</b>
+				</p>
+				<p>{{content.attrs.date}}</p>
+			</div>
+		</div>
+		<div class="img">
+			<img src="{{content.attrs.blog_image.url}}" alt="CND">
+		</div>
+		<div class="col-12 col-md-8 col-lg-7">
+			{{ 'frontend/UseBlocks' | vue({content:content.local.blocks}) }}
+
+		</div>
+	</div>
+</section>

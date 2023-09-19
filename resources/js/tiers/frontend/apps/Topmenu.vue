@@ -1,8 +1,8 @@
 
 <script setup lang="ts">
-import Menu from '@/tiers/frontend/apps/Menu.vue';
 import Offcanvas from '@/components/Offcanvas.vue';
 import { info } from '@/lib/init';
+import { onMounted, ref } from 'vue';
 
 interface Item {
     'label': string;
@@ -29,10 +29,27 @@ const columnTwo = () => {
 const columnThree = () => {
     return list.slice(4, 6)
 }
+
+const offElt = ref<any>(null)
+
+onMounted(() => {
+    const projectsScrollElement = document.getElementById('projectsScroll') as HTMLElement
+
+    if (projectsScrollElement) {
+        projectsScrollElement.addEventListener('click', () => {
+
+            offElt?.value.close()
+        });
+    }
+})
+
+
+
+
 </script>
 <style scoped lang="scss"></style>
 <template>
-    <Offcanvas container type="top">
+    <Offcanvas container type="top" ref="offElt">
         <template #button>
             <div class="burger"></div>
         </template>

@@ -655,8 +655,8 @@ function sideMenu()
         ],
         [
             'label' => 'Projects',
-            'url' => '#',
-            'id' => 'projectsScroll',
+            'url' => Url::to(['/'], true) . '#projectsSection',
+            'id' => 'projectsScroll-mobile',
         ],
         [
             'label' => 'About Us',
@@ -693,7 +693,7 @@ function topMenu()
         ],
         [
             'label' => 'Projects',
-            'url' => '#',
+            'url' => Url::to(['/'], true) . '#projectsSection',
             'id' => 'projectsScroll',
             'sublabel' => 'Case Studies'
         ],

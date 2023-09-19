@@ -119,7 +119,7 @@ ul {
         <div class="container-menu">
             <ul class="parent-menu">-
                 <template v-for="(item, i) in  data" :key="i">
-                    <li class="menu-item">
+                    <li class="menu-item" :id="item.id">
                         <a @mouseover="toggle(i, item)" @mouseleave="toggle(i, item)" :class="{ 'active': item.active }"
                             :href="item.url">{{
                                 item.label

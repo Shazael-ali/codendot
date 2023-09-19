@@ -5,6 +5,7 @@ return [
     // templates
     'home' => '/frontend/default/index',
     'about' => '/frontend/default/about',
+    'blogs' => '/frontend/default/blogs',
     'contact' => '/frontend/default/contact',
     'chat' => '/frontend/default/chat',
     'services' => '/frontend/default/services',

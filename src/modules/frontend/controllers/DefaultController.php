@@ -28,6 +28,23 @@ class DefaultController extends Controller
         ]);
     }
 
+    public function actionBlogs()
+    {
+        $dependency = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT updated_at FROM `content` WHERE `type` = "default.blog"',
+        ]);
+
+        $default = Content::find()->where(['type' => 'default.blog', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->one();
+        $featured = Content::find()->where(['type' => 'blogs', 'status' => ContentStatus::ACTIVE->value, 'JSON_EXTRACT(content.attrs, \'$.featured\')' => "1"])->one();
+
+        return $this->render('blogs.twig', [
+            'default' => $default,
+            'featured' => $featured
+        ]);
+    }
+
+
     public function actionAbout()
     {
         $dependency1 = createObject([

@@ -3,6 +3,7 @@
 namespace app\modules\api\frontend\controllers;
 
 use app\components\inherits\rest\Controller;
+use app\enums\ContentStatus;
 use app\models\Content;
 use app\models\Setting;
 use yii\data\ActiveDataProvider;
@@ -41,5 +42,32 @@ class CmsController extends Controller
             'class' => ActiveDataProvider::class,
             'query' => $query,
         ]);
+    }
+
+    public function actionBlogs($page = 1, $pageSize = 6)
+    {
+        $limit = $pageSize;
+        $offset = ($page - 1) * $pageSize;
+
+        $query = Content::find()
+            ->innerJoin('content_local', 'content.id = content_local.content_id')
+            ->where([
+                'content.type' => 'blogs',
+                'content_local.language' => language(),
+                'content.status' => ContentStatus::ACTIVE->value
+            ]);
+
+        $query->orderBy(['content.position' => SORT_ASC, 'content.updated_at' => SORT_DESC]);
+        $query->groupBy('content.id');
+        $blogsCount = $query->count();
+        $query->offset($offset)->limit($limit);
+
+        $blogs =  $query->all();
+        $isThereMore = ($blogsCount - ($pageSize * $page)) > 0  ? true : false;
+
+        return [
+            'blogs' => $blogs,
+            'isThereMore' => $isThereMore,
+        ];
     }
 }
