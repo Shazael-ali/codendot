@@ -4,7 +4,8 @@
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 1000;
+  z-index: 1500;
+
   #demo-canvas {
     position: fixed;
     top: 0;
@@ -25,6 +26,7 @@
     border-radius: 50%;
     z-index: 1001;
     opacity: 0;
+
     .loader-blue {
       content: "";
       position: absolute;
@@ -38,9 +40,12 @@
       border: 3px solid transparent;
       border-top-color: $blue;
 
-      -webkit-animation: loader-spin 1.3s linear infinite; /* Chrome, Opera 15+, Safari 5+ */
-      animation: loader-spin 1.3s linear infinite; /* Chrome, Firefox 16+, IE 10+, Opera */
+      -webkit-animation: loader-spin 1.3s linear infinite;
+      /* Chrome, Opera 15+, Safari 5+ */
+      animation: loader-spin 1.3s linear infinite;
+      /* Chrome, Firefox 16+, IE 10+, Opera */
     }
+
     .loader-green {
       content: "";
       position: absolute;
@@ -52,8 +57,10 @@
       border: 3px solid transparent;
       border-top-color: $green;
 
-      -webkit-animation: loader-spin 1.5s linear infinite; /* Chrome, Opera 15+, Safari 5+ */
-      animation: loader-spin 1.5s linear infinite; /* Chrome, Firefox 16+, IE 10+, Opera */
+      -webkit-animation: loader-spin 1.5s linear infinite;
+      /* Chrome, Opera 15+, Safari 5+ */
+      animation: loader-spin 1.5s linear infinite;
+      /* Chrome, Firefox 16+, IE 10+, Opera */
     }
 
     .loader-yellow {
@@ -67,8 +74,10 @@
       border: 3px solid transparent;
       border-top-color: $yellow;
 
-      -webkit-animation: loader-spin 1s linear infinite; /* Chrome, Opera 15+, Safari 5+ */
-      animation: loader-spin 1s linear infinite; /* Chrome, Firefox 16+, IE 10+, Opera */
+      -webkit-animation: loader-spin 1s linear infinite;
+      /* Chrome, Opera 15+, Safari 5+ */
+      animation: loader-spin 1s linear infinite;
+      /* Chrome, Firefox 16+, IE 10+, Opera */
     }
 
     .loader-red {
@@ -82,8 +91,10 @@
       border: 3px solid transparent;
       border-top-color: $red;
 
-      -webkit-animation: loader-spin 0.5s linear infinite; /* Chrome, Opera 15+, Safari 5+ */
-      animation: loader-spin 0.5s linear infinite; /* Chrome, Firefox 16+, IE 10+, Opera */
+      -webkit-animation: loader-spin 0.5s linear infinite;
+      /* Chrome, Opera 15+, Safari 5+ */
+      animation: loader-spin 0.5s linear infinite;
+      /* Chrome, Firefox 16+, IE 10+, Opera */
     }
 
     &:before {
@@ -107,12 +118,17 @@
     height: 100%;
     background: $gray;
     z-index: 1000;
-    -webkit-transform: translateX(0); /* Chrome, Opera 15+, Safari 3.1+ */
-    -ms-transform: translateX(0); /* IE 9 */
-    transform: translateX(0); /* Firefox 16+, IE 10+, Opera */
+    -webkit-transform: translateX(0);
+    /* Chrome, Opera 15+, Safari 3.1+ */
+    -ms-transform: translateX(0);
+    /* IE 9 */
+    transform: translateX(0);
+
+    /* Firefox 16+, IE 10+, Opera */
     &.section-left {
       left: 0;
     }
+
     &.section-right {
       right: 0;
     }
@@ -125,18 +141,24 @@
 
 /* Loaded */
 .loaded #loader-wrapper .loader-section.section-left {
-  -webkit-transform: translateX(-100%); /* Chrome, Opera 15+, Safari 3.1+ */
-  -ms-transform: translateX(-100%); /* IE 9 */
-  transform: translateX(-100%); /* Firefox 16+, IE 10+, Opera */
+  -webkit-transform: translateX(-100%);
+  /* Chrome, Opera 15+, Safari 3.1+ */
+  -ms-transform: translateX(-100%);
+  /* IE 9 */
+  transform: translateX(-100%);
+  /* Firefox 16+, IE 10+, Opera */
 
   -webkit-transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 .loaded #loader-wrapper .loader-section.section-right {
-  -webkit-transform: translateX(100%); /* Chrome, Opera 15+, Safari 3.1+ */
-  -ms-transform: translateX(100%); /* IE 9 */
-  transform: translateX(100%); /* Firefox 16+, IE 10+, Opera */
+  -webkit-transform: translateX(100%);
+  /* Chrome, Opera 15+, Safari 3.1+ */
+  -ms-transform: translateX(100%);
+  /* IE 9 */
+  transform: translateX(100%);
+  /* Firefox 16+, IE 10+, Opera */
 
   -webkit-transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -147,12 +169,16 @@
   -webkit-transition: all 0.3s ease-out;
   transition: all 0.3s ease-out;
 }
+
 .loaded #loader-wrapper {
   visibility: hidden;
 
-  -webkit-transform: translateY(-100%); /* Chrome, Opera 15+, Safari 3.1+ */
-  -ms-transform: translateY(-100%); /* IE 9 */
-  transform: translateY(-100%); /* Firefox 16+, IE 10+, Opera */
+  -webkit-transform: translateY(-100%);
+  /* Chrome, Opera 15+, Safari 3.1+ */
+  -ms-transform: translateY(-100%);
+  /* IE 9 */
+  transform: translateY(-100%);
+  /* Firefox 16+, IE 10+, Opera */
 
   -webkit-transition: all 0.3s 1s ease-out;
   transition: all 0.3s 1s ease-out;
@@ -160,22 +186,29 @@
 
 /* Reload */
 .reload #loader-wrapper .loader-section.section-left {
-  -webkit-transform: translateX(0); /* Chrome, Opera 15+, Safari 3.1+ */
-  -ms-transform: translateX(0); /* IE 9 */
-  transform: translateX(0); /* Firefox 16+, IE 10+, Opera */
+  -webkit-transform: translateX(0);
+  /* Chrome, Opera 15+, Safari 3.1+ */
+  -ms-transform: translateX(0);
+  /* IE 9 */
+  transform: translateX(0);
+  /* Firefox 16+, IE 10+, Opera */
 
   -webkit-transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 .reload #loader-wrapper .loader-section.section-right {
-  -webkit-transform: translateX(0); /* Chrome, Opera 15+, Safari 3.1+ */
-  -ms-transform: translateX(0); /* IE 9 */
-  transform: translateX(0); /* Firefox 16+, IE 10+, Opera */
+  -webkit-transform: translateX(0);
+  /* Chrome, Opera 15+, Safari 3.1+ */
+  -ms-transform: translateX(0);
+  /* IE 9 */
+  transform: translateX(0);
+  /* Firefox 16+, IE 10+, Opera */
 
   -webkit-transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
+
 .reload #loader {
   opacity: 1 !important;
   -webkit-transition: all 1.5s ease-in;
@@ -189,25 +222,40 @@
 
 @-webkit-keyframes loader-spin {
   0% {
-    -webkit-transform: rotate(0deg); /* Chrome, Opera 15+, Safari 3.1+ */
-    -ms-transform: rotate(0deg); /* IE 9 */
-    transform: rotate(0deg); /* Firefox 16+, IE 10+, Opera */
+    -webkit-transform: rotate(0deg);
+    /* Chrome, Opera 15+, Safari 3.1+ */
+    -ms-transform: rotate(0deg);
+    /* IE 9 */
+    transform: rotate(0deg);
+    /* Firefox 16+, IE 10+, Opera */
   }
+
   100% {
-    -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
-    -ms-transform: rotate(360deg); /* IE 9 */
-    transform: rotate(360deg); /* Firefox 16+, IE 10+, Opera */
+    -webkit-transform: rotate(360deg);
+    /* Chrome, Opera 15+, Safari 3.1+ */
+    -ms-transform: rotate(360deg);
+    /* IE 9 */
+    transform: rotate(360deg);
+    /* Firefox 16+, IE 10+, Opera */
   }
 }
+
 @keyframes loader-spin {
   0% {
-    -webkit-transform: rotate(0deg); /* Chrome, Opera 15+, Safari 3.1+ */
-    -ms-transform: rotate(0deg); /* IE 9 */
-    transform: rotate(0deg); /* Firefox 16+, IE 10+, Opera */
+    -webkit-transform: rotate(0deg);
+    /* Chrome, Opera 15+, Safari 3.1+ */
+    -ms-transform: rotate(0deg);
+    /* IE 9 */
+    transform: rotate(0deg);
+    /* Firefox 16+, IE 10+, Opera */
   }
+
   100% {
-    -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
-    -ms-transform: rotate(360deg); /* IE 9 */
-    transform: rotate(360deg); /* Firefox 16+, IE 10+, Opera */
+    -webkit-transform: rotate(360deg);
+    /* Chrome, Opera 15+, Safari 3.1+ */
+    -ms-transform: rotate(360deg);
+    /* IE 9 */
+    transform: rotate(360deg);
+    /* Firefox 16+, IE 10+, Opera */
   }
 }

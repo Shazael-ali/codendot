@@ -377,6 +377,34 @@
 
                         }
                     }
+
+                    @media (min-width:2100px) {
+                        &:nth-child(2) {
+                            transform: translateY(180%);
+                        }
+
+                        &:last-child {
+                            transform: translateX(200%);
+                        }
+
+                        &:first-child {
+                            transform: translateX(-200%);
+                        }
+                    }
+
+                    @media (min-width:3000px) {
+                        &:nth-child(2) {
+                            transform: translateY(240%);
+                        }
+
+                        &:last-child {
+                            transform: translateX(320%);
+                        }
+
+                        &:first-child {
+                            transform: translateX(-320%);
+                        }
+                    }
                 }
             }
         }
