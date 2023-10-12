@@ -1,7 +1,6 @@
-{{ "Careers " | title }}
-
-{{ seo('careers','page', this.title, '', '') }}
-
+{{ seo('careers','page', "Careers", '', '') }}
+{% set seo = getSeo('careers') %}
+{{ seo.title | title }}
 <section class="careers-banner">
 	<div class="container">
 		<div class="row">
