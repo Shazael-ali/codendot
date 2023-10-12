@@ -1,7 +1,7 @@
-{{ "Our Team" | title }}
+{{ seo('team','page', 'Our Team', '', '') }}
+{% set seo = getSeo('team') %}
 
-{{ seo('team','page', this.title, '', '') }}
-
+{{ seo.title | title }}
 
 <section class="team-section">
 	<div class="team-page-header">

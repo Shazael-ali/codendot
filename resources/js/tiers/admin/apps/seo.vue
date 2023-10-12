@@ -76,6 +76,7 @@ const save = (onSuccess, onError) => {
     let request: any = null;
     const data: any = model.value?.data
     console.log('data', data);
+    delete data.slug;
 
     request = api()
         .track()

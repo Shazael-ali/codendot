@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'template' => 'career',
     'attrs' => [
         [
             'column' => 'local',

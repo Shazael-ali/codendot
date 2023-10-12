@@ -1,6 +1,8 @@
-{{ "Codendot" | title }}
 
-{{ seo('home','page', this.title, '', '') }}
+{{ seo('home','page', 'Codendot', '', '') }}
+{% set seo = getSeo('home') %}
+
+{{ seo.title | title }}
 
 {% set defaultHome = default %}
 

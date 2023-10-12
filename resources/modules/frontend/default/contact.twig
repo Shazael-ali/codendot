@@ -1,7 +1,7 @@
-{{ "Contact us" | title }}
+{{ seo('contact','page',"Contact us", '', '') }}
+{% set seo = getSeo('contact') %}
 
-{{ seo('contact','page', this.title, '', '') }}
-
+{{ seo.title | title }}
 
 {{ use('app/widgets/ContactWidget') }}
 {{ ContactWidget_widget() }}

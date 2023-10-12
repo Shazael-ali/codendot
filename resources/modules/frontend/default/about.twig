@@ -1,7 +1,7 @@
-{{ "About" | title }}
+{{ seo('about','page', 'About', default.local.excerpt, '') }}
+{% set seo = getSeo('about') %}
 
-{{ seo('about','page', this.title, default.local.excerpt, '') }}
-
+{{ seo.title | title }}
 <section class="about-banner">
 	<div class="container">
 		<div class="title" data-aos="fade">

@@ -1,7 +1,8 @@
-{{ "Blogs" | title }}
 
-{{ seo('blogs','page', this.title, '', '') }}
+{{ seo('blogs','page', 'Blogs', '', '') }}
+{% set seo = getSeo('blogs') %}
 
+{{ seo.title | title }}
 <section class="head-section">
 	<div class="container">
 		<div class="row">

@@ -1,7 +1,8 @@
-{{ "Services" | title }}
+{{ seo('services','page', 'Services', '', '') }}
 
-{{ seo('services','page', this.title, '', '') }}
+{% set seo = getSeo('services') %}
 
+{{ seo.title | title }}
 <section class="services-page-start">
 	<div class="container title" data-aos="fade">
 		<h1>{{default['attrs']['title']}}</h1>

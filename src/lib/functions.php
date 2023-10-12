@@ -763,6 +763,14 @@ function seo($target, $type, $title, $description, $keywords = [])
     });
 }
 
+function getSeo($target)
+{
+    $model = Seo::find()->where(['target' => $target])->one();
+    if ($model) {
+      return $model;
+    }
+}
+
 
 function ensureDirExist($dir)
 {
