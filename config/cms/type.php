@@ -22,6 +22,10 @@ return [
         'label' => 'Forms',
     ],
     [
+        'name' => 'team',
+        'label' => 'Team',
+    ],
+    [
         'name' => 'testimonials',
         'label' => 'Testimonials',
     ],

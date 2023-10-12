@@ -71,6 +71,19 @@ class DefaultController extends Controller
         ]);
     }
 
+    public function actionTeam()
+    {
+        $teamDep = createObject([
+            'class' => 'yii\caching\DbDependency',
+            'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `type`="team"',
+        ]);
+
+        $team = Content::find()->where(['type' => 'team', 'status' => ContentStatus::ACTIVE->value])->orderBy(['position'=>SORT_ASC,'id'=>SORT_DESC])->cache(true, $teamDep)->all();
+
+        return $this->render('team.twig', [
+            'team' => $team
+        ]);    }
+
     public function actionContact()
     {
         return $this->render('contact.twig');

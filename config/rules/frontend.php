@@ -8,6 +8,7 @@ return [
     'blogs' => '/frontend/default/blogs',
     'contact' => '/frontend/default/contact',
     'chat' => '/frontend/default/chat',
+    'team' => '/frontend/default/team',
     'services' => '/frontend/default/services',
     '<type:.+>/<slug:.+>' => '/frontend/default/content',
 
