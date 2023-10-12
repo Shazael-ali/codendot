@@ -1,0 +1,7 @@
+{{ "Careers " | title }}
+
+{{ seo('careers','page', this.title, '', '') }}
+
+{% for career in careers %}
+    <h1>{{career.local.title}}</h1>
+{% endfor %}

@@ -26,6 +26,10 @@ return [
         'label' => 'Team',
     ],
     [
+        'name' => 'careers',
+        'label' => 'Careers',
+    ],
+    [
         'name' => 'testimonials',
         'label' => 'Testimonials',
     ],
