@@ -1,4 +1,5 @@
-{{ content.local.title | title }}
 {{ seo('content:' ~  content.id , content.local.title, content.local.excerpt, '') }}
+{% set seo = getSeo('content:' ~  content.id) %}
 
+{{ seo.title | title }}
 {{ renderContentTemplate(content) | raw }}
