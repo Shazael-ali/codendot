@@ -1,0 +1,110 @@
+.route-frontend-default-careers {
+    .main-wrapper {
+        .careers-banner {
+            background-color: $blue;
+            padding: 8rem 0;
+
+            .container {
+                .row {
+                    .col {
+                        display: flex;
+                        flex-direction: column;
+
+                        h1 {
+                            font-size: 7rem;
+                            font-weight: 900;
+                            color: $white;
+                            line-height: 1;
+                        }
+
+                        .cont {
+                            width: 95%;
+                            margin-top: 3rem;
+
+                            .career {
+                                display: flex;
+                                align-items: center;
+                                padding: 4rem 0;
+                                h2 {
+                                    font-size: 3.5rem;
+                                    color: $white;
+                                }
+
+                                a {
+                                    font-size: 2rem;
+                                    color: $white;
+                                    padding: .5rem 1rem;
+                                    border: 1px solid #24A0D9;
+                                    border-radius: 20px;
+                                    margin-left: auto;
+                                }
+
+                                &:not(:last-child) {
+                                    border-bottom: 1px solid #24A0D9;
+                                }
+                            }
+                            @include sm(){
+                                width: 100%;
+                            }
+                        }
+
+                        .seat {
+                            width: 50%;
+                            margin: auto;
+                            position: relative;
+                            img {
+                                width: 100%;
+                                object-fit: contain;
+                                position: relative;
+                                z-index: 3;
+                            }
+                            &::before{
+                                content: '';
+                                position: absolute;
+                                width: 50rem;
+                                height: 50rem;
+                                opacity: .5;
+                                background-color: #24A0D9;
+                                border-radius:25rem ;
+                                position: absolute;
+                                z-index: 1;
+                                left: 50%;
+                                top: 50%;
+                                transform: translate(-50%,-50%);
+                            }
+                            &::after{
+                                content: '';
+                                position: absolute;
+                                width: 50rem;
+                                height: 50rem;
+                                opacity: .5;
+                                background-color: #24A0D9;
+                                border-radius:25rem ;
+                                position: absolute;
+                                z-index: 2;
+                                left: 50%;
+                                top: 50%;
+                                transform: translate(-25%,-25%);
+                                
+                            }   
+                            @include sm(){
+                                &::after{
+                                   display: none;
+                                }   
+                            }
+                        }
+                        @include sm(){
+                            &:not(:first-child){
+                                margin-top: 6rem;
+                            }
+                        }
+                    }
+                }
+            }
+            @include sm(){
+              padding: 10rem 0;
+            }
+        }
+
+    }
+}
