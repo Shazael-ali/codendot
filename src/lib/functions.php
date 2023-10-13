@@ -716,6 +716,12 @@ function topMenu()
             'sublabel' => 'Strategic'
         ],
         [
+            'label' => 'Team',
+            'url' => Url::to(['/frontend/default/team'], true),
+            'sub' => [],
+            'sublabel' => 'Meet Our Team'
+        ],
+        [
             'label' => 'Services',
             'url' => Url::to(['/frontend/default/services'], true),
             'sublabel' => 'Areas Of Expertise'

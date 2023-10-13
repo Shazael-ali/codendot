@@ -321,7 +321,7 @@
                             transform: rotate(180deg);
                             width: 29%;
                             display: flex;
-
+                            flex-direction: column;
                             a {
                                 writing-mode: vertical-rl;
                                 margin: 0 auto;
@@ -362,6 +362,9 @@
                                     @include md() {
                                         font-size: 4rem;
                                     }
+                                }
+                                &:first-child{
+                                    margin-bottom: auto;
                                 }
                             }
 

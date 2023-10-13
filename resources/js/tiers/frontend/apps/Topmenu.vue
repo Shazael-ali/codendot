@@ -27,9 +27,9 @@ const columnTwo = () => {
     return list.slice(2, 4)
 }
 const columnThree = () => {
-    return list.slice(4, 6)
+    return list.slice(5, 7)
 }
-
+const teamItem = list[4];
 const offElt = ref<any>(null)
 
 onMounted(() => {
@@ -81,6 +81,14 @@ onMounted(() => {
                                     {{ item.label }}
                                 </h3>
                             </a>
+                            <template v-if="index == 1">
+                                <a :href="teamItem.url">
+                                    <p>{{ teamItem.sublabel }}</p>
+                                    <h3>
+                                        {{ teamItem.label }}
+                                    </h3>
+                                </a>
+                            </template>
                         </div>
                     </div>
                     <div class="column col-4">
