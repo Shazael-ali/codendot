@@ -90,24 +90,17 @@ $config = [
             ],
         ],
         'mailer' => [
-            'class' => \yii\symfonymailer\Mailer::class,
+            'class' => 'yii\symfonymailer\Mailer',
             'viewPath' => '@resources/mail',
             'useFileTransport' => envBool('MAILER_USE_FILE_TRANSPORT'),
-            'fileTransportPath' => '@runtime/mail',
             // 'transport' => [
-            //     'scheme' => env('SMTP_SCHEMA'),
-            //     'host' => env('SMTP_HOST'),
-            //     'username' => env('SMTP_USERNAME'),
-            //     'password' => env('SMTP_PASSWORD'),
-            //     'port' => env('SMTP_PORT'),
-            //     #                'options' => ['ssl' => true],
-            //     'dsn' => env('SMTP_DNS'),
-            //     'encryption' => env('SMTP_ENCRYPTION'),
+            //     'class' => 'Swift_SmtpTransport',
+            //     'host' => 'localhost',
+            //     'username' => 'root',
+            //     'password' => '',
+            //     'port' => '587',
+            //     'encryption' => 'tls',
             // ],
-            'messageConfig' => [
-                'charset' => 'UTF-8',
-                'from' => ['info@hmd.group' => 'Purchaser'],
-            ]
         ],
         'urlManager' => [
             'class' => UrlManager::class,
