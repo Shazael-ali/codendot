@@ -61,8 +61,9 @@ import { forEach } from 'lodash';
         }
 
         // Set an interval to toggle the class every 5 seconds
-        setInterval(toggleActiveClass, 5000);
-
+        if(slideElements.length>0){
+            setInterval(toggleActiveClass, 5000);
+        }
 
         // const projectsScrollElement = document.getElementById('projectsScroll') as HTMLElement
         // const offElt = document.querySelector('.offcanvas-top')
