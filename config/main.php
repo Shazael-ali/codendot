@@ -93,14 +93,9 @@ $config = [
             'class' => 'yii\symfonymailer\Mailer',
             'viewPath' => '@resources/mail',
             'useFileTransport' => envBool('MAILER_USE_FILE_TRANSPORT'),
-            // 'transport' => [
-            //     'class' => 'Swift_SmtpTransport',
-            //     'host' => 'localhost',
-            //     'username' => 'root',
-            //     'password' => '',
-            //     'port' => '587',
-            //     'encryption' => 'tls',
-            // ],
+            'transport' => [
+                'dsn' => env('MAILER_USE_TRANSPORT'),
+            ],
         ],
         'urlManager' => [
             'class' => UrlManager::class,
