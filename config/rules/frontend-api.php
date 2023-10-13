@@ -11,6 +11,10 @@ return [
     //form 
     'POST api/send-form/' => '/api-frontend/form/form',
 
+    // media
+    'POST api/media/image' => '/api-frontend/media/upload-image',
+    'POST api/media/file' => '/api-frontend/media/upload-file',
+
     //custom
     'GET api/blogs/<page:\d+>' => '/api-frontend/cms/blogs',
 

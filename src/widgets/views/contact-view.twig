@@ -14,10 +14,10 @@
 								<div class="cont">
 									<div class="title">
 										<h2>{{branch.local.title}}</h2>
-										<a href="{{branch.attrs['map-link']}}">Map</a>
+										<a href="{{branch.attrs['map-link']}}"  target="_blank">Map</a>
 									</div>
 									<p>{{branch.attrs['branch-adress']}}</p>
-									<a class='tel' href="tel:{{branch.phone}}">{{branch.phone}}</a>
+									<a class='tel' href="tel:{{branch.phone}}" target="_blank">{{branch.phone}}</a>
 								</div>
 							</div>
 						{% endif %}
@@ -27,7 +27,7 @@
 							<div class="title">
 								<h2>E-Mail</h2>
 							</div>
-							<a class='mail' href="mailto:{{email.value}}">{{email.value}}</a>
+							<a class='mail' href="mailto:{{email.value}}" target="_blank">{{email.value}}</a>
 						</div>
 					</div>
 				</div>

@@ -19,7 +19,10 @@
     <div class="container">
         <div class="row">
 			<div class="col col-12 col-md-9">
-				<p>{{content.local.description | nl2br}}</p>
+				{% if content.local.description != '' %}
+				<p><b>Job Description: </b>{{content.local.description | nl2br}}</p>
+				
+				{% endif %}
 			</div>
 			<div class="col col-12 col-md-3">
 				<div class="cont">
