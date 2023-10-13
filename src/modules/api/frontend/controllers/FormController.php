@@ -10,7 +10,7 @@ class FormController extends Controller
     {
         $data = post('data');
         $subject = post('subject');
-        sendEmail(['yahya.a@codendot.com' => 'Yahya Al Omar'], $subject, 'contact-form', ['data' => $data]);
+        sendEmail(['info@codendot.com' => 'Codendot','yahya.a@codendot.com' => 'Yahya Al Omar'], $subject, 'contact-form', ['data' => $data]);
         return 'Done';
         // return $data;
         // $data = post('data');

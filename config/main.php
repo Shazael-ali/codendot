@@ -90,7 +90,7 @@ $config = [
             ],
         ],
         'mailer' => [
-            'class' => 'yii\swiftmailer\Mailer',
+            'class' => 'yii\symfonymailer\Mailer',
             'viewPath' => '@resources/mail',
             'useFileTransport' => envBool('MAILER_USE_FILE_TRANSPORT'),
             // 'transport' => [
