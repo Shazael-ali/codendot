@@ -11,46 +11,32 @@
                 object-fit: cover;
             }
 
-            .container {
-                position: absolute;
-                left: 50%;
-                top: 100%;
-                transform: translate(-50%, -50%);
-
-                h1 {
-                    font-size: 7rem;
-                    width: 50%;
-                    color: $white;
-                    font-weight: 700;
-                    line-height: 1;
-                }
-
-                @include md() {
-                    h1 {
-                        width: 60%;
-                    }
-                }
-
-                @include sm() {
-                    bottom: unset;
-                    top: 130%;
-
-                    h1 {
-                        font-size: 4.5rem;
-                        width: 90%;
-                    }
-                }
-            }
-
             @include xs() {
                 height: 200px;
             }
         }
 
         .top-section {
-            padding-top: 25rem;
-
             .container {
+                h1 {
+                    font-size: 7rem;
+                    width: 50%;
+                    color: $white;
+                    font-weight: 700;
+                    line-height: 1;
+                    padding: 8rem 0;
+                    @include md() {
+                        width: 60%;
+                    }
+
+                    @include sm() {
+                        font-size: 4.5rem;
+                        width: 90%;
+
+                    }
+                }
+
+
                 .row {
                     .col {
                         position: relative;
@@ -123,10 +109,6 @@
                         }
                     }
                 }
-            }
-
-            @include sm() {
-                padding-top: 22rem;
             }
         }
 

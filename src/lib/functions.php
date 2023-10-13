@@ -671,7 +671,13 @@ function sideMenu()
             'label' => 'Contact',
             'url' => Url::to(['/frontend/default/contact'], true),
             'sub' => []
-        ], [
+        ], 
+        [
+            'label' => 'Our Team',
+            'url' => Url::to(['/frontend/default/team'], true),
+            'sub' => []
+        ], 
+        [
             'label' => 'Careers',
             'url' => Url::to(['/frontend/default/careers'], true),
             'sub' => []

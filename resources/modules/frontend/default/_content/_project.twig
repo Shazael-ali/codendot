@@ -1,15 +1,13 @@
 {% block body %}
-{{ 'single-project-page' | bodyClass }}
+	{{ 'single-project-page' | bodyClass }}
 {% endblock %}
 
 <section class="project-banner">
 	<img src="{{content.attrs.bannerImage.url}}" alt="">
-	<div class="container">
-		<h1>{{content.local.title}}</h1>
-	</div>
 </section>
 <section class="top-section" style='background-color:{{content.attrs.accentColor}};'>
 	<div class="container">
+		<h1>{{content.local.title}}</h1>
 		<div class="row">
 			<div class="col col-12 col-md-5">
 				<div class="title">
@@ -23,13 +21,13 @@
 			</div>
 			<div class="col col-10 col-md-8">
 				{% if content.attrs.firstSectionImage.height > 750 %}
-				<div class="img" style="height: 450px;">
-					<img style="height: 100%;" src="{{content.attrs.firstSectionImage.url}}" alt="">
-				</div>
+					<div class="img" style="height: 450px;">
+						<img style="height: 100%;" src="{{content.attrs.firstSectionImage.url}}" alt="">
+					</div>
 				{% else %}
-				<div class="img">
-					<img style="height: 100%;" src="{{content.attrs.firstSectionImage.url}}" alt="">
-				</div>
+					<div class="img">
+						<img style="height: 100%;" src="{{content.attrs.firstSectionImage.url}}" alt="">
+					</div>
 				{% endif %}
 
 
