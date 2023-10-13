@@ -12,6 +12,7 @@ TwigFilter::assign(\app\twig\filters\BodyStyle::class);
 TwigFilter::assign(\app\twig\filters\Title::class);
 TwigFilter::assign(\app\twig\filters\Alias::class);
 TwigFilter::assign(\app\twig\filters\Url::class);
+TwigFilter::assign(\app\twig\filters\Nl2Br::class);
 TwigFilter::assign(\app\twig\filters\Link::class);
 TwigFilter::assign(\app\twig\filters\Json::class);
 TwigFilter::assign(\app\twig\filters\FormErrors::class);
