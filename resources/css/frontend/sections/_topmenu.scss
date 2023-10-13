@@ -366,6 +366,16 @@
                                 &:first-child{
                                     margin-bottom: auto;
                                 }
+                                &:last-child{
+                                    direction: rtl;
+                                    p{
+                                        &::before {
+                                            margin-bottom: unset;
+                                            margin-top: 1.2rem;
+                                            transform: unset;
+                                        }
+                                    }
+                                }
                             }
 
                             @include lg() {
