@@ -38,7 +38,7 @@ class Footer extends Widget
         ]);
 
 
-        $this->branches = Content::find()->where(['type' => 'branches'])->cache(true, $dependency1)->all();
+        $this->branches = Content::find()->where(['type' => 'branches'])->orderBy(['position' => SORT_ASC])->cache(true, $dependency1)->all();
         $this->footer = Content::find()->where(['type' => 'default.footer'])->cache(true, $dependency2)->one();
 
         $this->socialMedias = ArrayHelper::map(Setting::find()->where(new Expression('name like :startWith', [":startWith" => "website.social-medias%"]))->andWhere(['type' => SettingType::SYSTEM->value])->cache(true, $dependency3)->all(), 'name', 'value');

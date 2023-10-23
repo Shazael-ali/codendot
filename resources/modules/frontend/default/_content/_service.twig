@@ -1,11 +1,11 @@
 {% block body %}
-	{{ 'single-service-page' | bodyClass }}
+{{ 'single-service-page' | bodyClass }}
 {% endblock %}
 
 <section class="single-service">
 	<div class="container">
 		<div class="service-title">
-			<a onclick="window.history.go(-1)">Services</a>
+			<a href="{{baseUrl()}}/services">Services</a>
 			<h1>{{content.attrs.title}}</h1>
 		</div>
 		{{"frontend/UseBlocks" | vue({content:content.local.blocks })}}
