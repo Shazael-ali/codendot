@@ -116,7 +116,7 @@ class DefaultController extends Controller
         ]);
 
         $default = Content::find()->where(['type' => 'default.services', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency1)->one();
-        $services = Content::find()->where(['type' => 'global-services', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency2)->all();
+        $services = Content::find()->where(['type' => 'global-services', 'status' => ContentStatus::ACTIVE->value])->orderBy(['position' => SORT_ASC])->cache(true, $dependency2)->all();
 
         return $this->render('services.twig', [
             'default' => $default,
