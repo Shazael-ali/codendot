@@ -21,7 +21,7 @@ class ServicesSection extends Widget
             'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `type` = "global-services"',
         ]);
 
-        $content = Content::find()->where(['type' => 'global-services', 'status' => ContentStatus::ACTIVE->value])->cache(true, $dependency)->all();
+        $content = Content::find()->where(['type' => 'global-services', 'status' => ContentStatus::ACTIVE->value])->orderBy(['position' => SORT_ASC])->cache(true, $dependency)->all();
         return $content;
     }
 

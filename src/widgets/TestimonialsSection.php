@@ -20,7 +20,7 @@ class TestimonialsSection extends Widget
             'class' => 'yii\caching\DbDependency',
             'sql' => 'SELECT MAX(updated_at) FROM `content` WHERE `type` = "testimonials"',
         ]);
-        $this->testimonials = Content::find()->where(['type' => 'testimonials'])->cache(true, $dependency)->all();
+        $this->testimonials = Content::find()->where(['type' => 'testimonials'])->orderBy(['position' => SORT_ASC])->cache(true, $dependency)->all();
     }
 
     public function run()
