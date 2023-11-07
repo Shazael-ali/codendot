@@ -81,14 +81,14 @@ onMounted(() => {
                                     {{ item.label }}
                                 </h3>
                             </a>
-                            <template v-if="index == 1">
+                       <!--    <template v-if="index == 1">
                                 <a :href="teamItem.url">
                                     <p>{{ teamItem.sublabel }}</p>
                                     <h3>
                                         {{ teamItem.label }}
                                     </h3>
                                 </a>
-                            </template>
+                            </template>--> 
                         </div>
                     </div>
                     <div class="column col-4">
