@@ -21,27 +21,38 @@ const recaptchaRef = ref<any>(null);
 
 const send = () => {
     const data: any = model.value?.data
-    const recaptchaElt = document.getElementById('g-recaptcha');
-    if (recaptchaElt) {
-        const recaptchaResponse = recaptchaElt.getResponse();
-        if (!recaptchaResponse) {
-            dangerToast({
-                title: 'Please complete the reCAPTCHA challenge',
-                closable: true,
-            });
-            return;
-        }
+
+    const recaptchaResponse = grecaptcha.getResponse(recaptchaRef.value);
+
+    if (!recaptchaResponse) {
+        dangerToast({
+            title: 'Please complete the reCAPTCHA challenge',
+            closable: true,
+        });
+        return;
     }
 
+    model.value?.validate()?.then((valid: boolean) => {
+        if (valid) {
 
-    buttonElt.value.start()
-    api().track().post("/send-form", { 'data': data, 'subject': title }).then((response: any) => {
-        successToast({
-            title: `Your form has submitted successfuly`,
-            closable: false,
+            buttonElt.value.start()
+            api().track().post("/send-form", { 'data': data, 'subject': title }).then((response: any) => {
+                successToast({
+                    title: `Your form has submitted successfuly`,
+                    closable: false,
+                });
+                buttonElt.value.stop()
+            });
+
+        }else{
+            dangerToast({
+            title: "You've missed one or more required parameter",
+            closable: true,
         });
-        buttonElt.value.stop()
-    });
+        }
+    })
+
+
 }
 
 
@@ -50,7 +61,6 @@ const direct = (name: string) => {
 }
 
 onMounted(() => {
-    // Load reCAPTCHA when the component is mounted
     const script = document.createElement('script');
     script.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
     script.async = true;
@@ -58,7 +68,6 @@ onMounted(() => {
     document.head.appendChild(script);
 
     script.onload = () => {
-        // Initialize reCAPTCHA after script is loaded
         grecaptcha.ready(() => {
             recaptchaRef.value = grecaptcha.render('g-recaptcha', {
                 sitekey: '6LfRdxIpAAAAAEny8jxR5hDLx9Dww4zyVEVGAnS8',
