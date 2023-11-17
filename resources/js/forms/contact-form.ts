@@ -1,5 +1,6 @@
 import { Field } from "@/lib/form/field"
 import { Model } from "@/lib/form/model"
+import { RequiredRule } from "@/lib/form/rules/required"
 
 export class ContactForm extends Model {
 
@@ -32,6 +33,9 @@ export class ContactForm extends Model {
     }
 
     get rules(): any[] {
-        return []
+        return [
+            [[this.firstName,this.lastName,this.phoneNumber,this.workEmail,this.jobTitle,this.companyName,this.description], RequiredRule],
+
+        ]
     }
 }

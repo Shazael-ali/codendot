@@ -35,6 +35,7 @@
                                         opacity: 1;
                                     }
                                 }
+
                                 font-size: 4.5rem;
                                 color: $gray-font-2;
                                 font-weight: 700;
@@ -50,6 +51,7 @@
                                         opacity: 1;
                                     }
                                 }
+
                                 font-size: 2rem;
                                 color: $gray-font-2;
                                 font-weight: 300;
@@ -59,6 +61,7 @@
 
                             .col {
                                 display: flex;
+
                                 @include inline-animation(0.5s, 1) {
                                     from {
                                         opacity: 0;
@@ -68,6 +71,7 @@
                                         opacity: 1;
                                     }
                                 }
+
                                 .cont {
                                     width: 93%;
                                     background-color: $white;
@@ -206,6 +210,7 @@
                                         opacity: 1;
                                     }
                                 }
+
                                 font-size: 2rem;
                                 color: $gray-font-2;
                                 font-weight: 300;
@@ -224,6 +229,7 @@
                                     margin-right: 1rem;
                                 }
                             }
+
                             .form-body {
                                 background-color: $white;
                                 padding: 4.3rem 4rem;
@@ -251,11 +257,13 @@
                                         h2 {
                                             font-size: 2.5rem;
                                             font-weight: 300;
+
                                             b {
                                                 font-weight: 700;
                                                 color: $blue;
                                             }
                                         }
+
                                         .btn-close {
                                             width: 2rem;
                                             height: 2rem;
@@ -263,19 +271,23 @@
                                             transition: 0.5s;
                                         }
                                     }
+
                                     .row {
                                         .field {
                                             margin-bottom: 3rem;
                                             display: flex;
+
                                             .field-wrapper {
                                                 border: unset;
                                                 padding: unset;
                                                 background: unset;
                                                 border-radius: unset;
                                                 width: 100%;
+
                                                 .input {
                                                     position: relative;
                                                     padding-bottom: 1.5rem;
+
                                                     .form-control {
                                                         display: flex;
                                                         width: 100%;
@@ -289,10 +301,12 @@
                                                         font-weight: 400;
                                                         transition: 0.5s;
                                                         padding-left: 0.7rem;
+
                                                         &:focus {
                                                             outline: none;
                                                             box-shadow: none;
                                                         }
+
                                                         &::placeholder {
                                                             font-weight: 700;
                                                             color: $gray-font-2;
@@ -309,6 +323,7 @@
                                                         bottom: 0;
                                                         left: 0;
                                                         transition: 0.5s;
+
                                                         @include inline-animation(1s, 1) {
                                                             from {
                                                                 width: 0%;
@@ -327,11 +342,13 @@
                                                     }
                                                 }
                                             }
+
                                             &:nth-child(-n + 2) {
                                                 .field-wrapper {
                                                     width: 95%;
                                                 }
                                             }
+
                                             &:nth-child(2) {
                                                 .field-wrapper {
                                                     margin-left: auto;
@@ -344,6 +361,7 @@
                                                         width: 100%;
                                                     }
                                                 }
+
                                                 &:nth-child(2) {
                                                     .field-wrapper {
                                                         margin-left: unset;
@@ -352,42 +370,64 @@
                                             }
                                         }
                                     }
-                                    .button {
+
+                                    .feet {
                                         margin-top: 3rem;
-                                        font-size: 2rem;
-                                        color: $blue;
-                                        font-weight: 700;
-                                        width: fit-content;
                                         display: flex;
-                                        border: none;
-                                        border-bottom: 1px solid $blue;
                                         align-items: center;
-                                        padding: unset;
-                                        padding-bottom: 0.4rem;
-                                        background-color: transparent;
-                                        &::after {
-                                            content: "";
-                                            display: block;
-                                            position: relative;
-                                            transition: 0.5s;
-                                            width: 15px;
-                                            height: 15px;
-                                            margin-left: 1rem;
-                                            background: url("#{$images}/icon-arrow.svg") no-repeat center;
+                                        justify-content: space-between;
+
+                                        .button {
+                                            font-size: 2rem;
+                                            color: $blue;
+                                            font-weight: 700;
+                                            width: fit-content;
+                                            display: flex;
+                                            border: none;
+                                            border-bottom: 1px solid $blue;
+                                            align-items: center;
+                                            padding: unset;
+                                            padding-bottom: 0.4rem;
+                                            background-color: transparent;
+
+                                            &::after {
+                                                content: "";
+                                                display: block;
+                                                position: relative;
+                                                transition: 0.5s;
+                                                width: 15px;
+                                                height: 15px;
+                                                margin-left: 1rem;
+                                                background: url("#{$images}/icon-arrow.svg") no-repeat center;
+                                            }
+
+                                            &:hover {
+                                                &::after {
+                                                    transform: translate(50%, -50%);
+                                                }
+                                            }
+
+                                            @include sm() {
+                                                &::after {
+                                                    width: 12px;
+                                                    height: 12px;
+                                                }
+                                            }
                                         }
 
-                                        &:hover {
-                                            &::after {
-                                                transform: translate(50%, -50%);
-                                            }
-                                        }
+                                        .g-recaptcha {}
+
                                         @include sm() {
-                                            &::after {
-                                                width: 12px;
-                                                height: 12px;
+                                            flex-direction: column-reverse;
+                                            align-items: unset;
+
+                                            .g-recaptcha {
+                                            margin-bottom: 3rem;
                                             }
+
                                         }
                                     }
+
                                 }
                             }
                         }
@@ -395,6 +435,7 @@
 
                     .right-col {
                         padding: 12rem 0;
+
                         .branches {
                             width: 80%;
                             margin: 0 auto;

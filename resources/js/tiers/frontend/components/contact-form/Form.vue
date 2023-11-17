@@ -7,7 +7,7 @@ import TextInput from '@/components/form/inputs/TextInput.vue';
 import Button from '@/components/Button.vue';
 import { ContactForm } from '@/forms/contact-form';
 import { api } from '@/lib/api';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { dangerToast, successToast } from '@/lib/toast';
 
 const [model, newModel, destroyModel] = createModel(ContactForm)
@@ -17,19 +17,23 @@ const router = useRouter()
 const param = route.params.title
 const title = ucFirst(param.replace(/-/g, " "));
 const buttonElt = ref<any>(null)
-    const recaptchaRef = ref<any>(null);
+const recaptchaRef = ref<any>(null);
 
 const send = () => {
     const data: any = model.value?.data
-    const recaptchaResponse = recaptchaRef.value.getResponse();
+    const recaptchaElt = document.getElementById('g-recaptcha');
+    if (recaptchaElt) {
+        const recaptchaResponse = recaptchaElt.getResponse();
+        if (!recaptchaResponse) {
+            dangerToast({
+                title: 'Please complete the reCAPTCHA challenge',
+                closable: true,
+            });
+            return;
+        }
+    }
 
-    if (!recaptchaResponse) {
-    dangerToast({
-      title: 'Please complete the reCAPTCHA challenge',
-      closable: true,
-    });
-    return;
-  }
+
     buttonElt.value.start()
     api().track().post("/send-form", { 'data': data, 'subject': title }).then((response: any) => {
         successToast({
@@ -45,8 +49,26 @@ const direct = (name: string) => {
     router.push({ name, params: {} })
 }
 
+onMounted(() => {
+    // Load reCAPTCHA when the component is mounted
+    const script = document.createElement('script');
+    script.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
+
+    script.onload = () => {
+        // Initialize reCAPTCHA after script is loaded
+        grecaptcha.ready(() => {
+            recaptchaRef.value = grecaptcha.render('g-recaptcha', {
+                sitekey: '6LfRdxIpAAAAAEny8jxR5hDLx9Dww4zyVEVGAnS8',
+            });
+        });
+    };
+})
 newModel()
 </script>
+<style lang="scss"></style>
 <template>
     <div class="form-body">
         <form @submit.prevent="send" v-if="model">
@@ -79,8 +101,10 @@ newModel()
                     <TextInput noLabel :field="model?.description" :placeholder="model.description.label"></TextInput>
                 </div>
             </div>
-            <Button ref="buttonElt" :text="'SUBMIT'" :loading-text="'Sending'"></Button>
-            <div ref="recaptchaRef" class="g-recaptcha" data-sitekey="6LfRdxIpAAAAAEny8jxR5hDLx9Dww4zyVEVGAnS8"></div>
+            <div class="feet">
+                <Button ref="buttonElt" :text="'SUBMIT'" :loading-text="'Sending'"></Button>
+                <div id="g-recaptcha" ref="recaptchaRef" class="g-recaptcha"></div>
+            </div>
         </form>
     </div>
 </template>

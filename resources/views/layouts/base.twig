@@ -35,8 +35,7 @@
 		{{ html.csrfMetaTags | raw }}
 		{{ void(this.head) }}
 		<script>{{ initJavascriptData(tier()) }}</script>
-		<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-	</head>
+			</head>
 	{% block body %}
 
 		<body class="loader-init {{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}"></body>
@@ -51,4 +50,5 @@
 		<div id="install-app"></div>
 
 	</html>
+</script>
 </body>{% endblock %}</html>{{ void(this.endPage()) }}
