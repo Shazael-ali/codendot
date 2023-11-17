@@ -35,6 +35,7 @@
 		{{ html.csrfMetaTags | raw }}
 		{{ void(this.head) }}
 		<script>{{ initJavascriptData(tier()) }}</script>
+		<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 	</head>
 	{% block body %}
 

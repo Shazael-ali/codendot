@@ -8,7 +8,7 @@ import Button from '@/components/Button.vue';
 import { ContactForm } from '@/forms/contact-form';
 import { api } from '@/lib/api';
 import { ref } from 'vue';
-import { successToast } from '@/lib/toast';
+import { dangerToast, successToast } from '@/lib/toast';
 
 const [model, newModel, destroyModel] = createModel(ContactForm)
 
@@ -17,9 +17,19 @@ const router = useRouter()
 const param = route.params.title
 const title = ucFirst(param.replace(/-/g, " "));
 const buttonElt = ref<any>(null)
+    const recaptchaRef = ref<any>(null);
 
 const send = () => {
     const data: any = model.value?.data
+    const recaptchaResponse = recaptchaRef.value.getResponse();
+
+    if (!recaptchaResponse) {
+    dangerToast({
+      title: 'Please complete the reCAPTCHA challenge',
+      closable: true,
+    });
+    return;
+  }
     buttonElt.value.start()
     api().track().post("/send-form", { 'data': data, 'subject': title }).then((response: any) => {
         successToast({
@@ -29,6 +39,7 @@ const send = () => {
         buttonElt.value.stop()
     });
 }
+
 
 const direct = (name: string) => {
     router.push({ name, params: {} })
@@ -69,6 +80,7 @@ newModel()
                 </div>
             </div>
             <Button ref="buttonElt" :text="'SUBMIT'" :loading-text="'Sending'"></Button>
+            <div ref="recaptchaRef" class="g-recaptcha" data-sitekey="6LfRdxIpAAAAAEny8jxR5hDLx9Dww4zyVEVGAnS8"></div>
         </form>
     </div>
 </template>
