@@ -83,9 +83,8 @@
       "_@popperjs_core@2.11.6.js",
       "_vue-debounce@4.0.0_vue@3.2.47.js",
       "_@editorjs_checklist@1.4.0.js",
-      "_vue-demi@0.13.11_vue@3.2.47.js",
-      "_@vue_devtools-api@6.5.0.js",
-      "_@vue_devtools-api@6.4.5.js",
+      "_vue-demi@0.14.7_vue@3.2.47.js",
+      "_@vue_devtools-api@6.6.1.js",
       "_functions.js",
       "_jquery@3.6.4.js"
     ]
@@ -594,11 +593,8 @@
   "_@popperjs_core@2.11.6.js": {
     "file": "chunk/@popperjs_core@2.11.6.js"
   },
-  "_@vue_devtools-api@6.4.5.js": {
-    "file": "chunk/@vue_devtools-api@6.4.5.js"
-  },
-  "_@vue_devtools-api@6.5.0.js": {
-    "file": "chunk/@vue_devtools-api@6.5.0.js"
+  "_@vue_devtools-api@6.6.1.js": {
+    "file": "chunk/@vue_devtools-api@6.6.1.js"
   },
   "_@vue_reactivity@3.2.47.js": {
     "file": "chunk/@vue_reactivity@3.2.47.js",
@@ -671,8 +667,8 @@
   "_pinia@2.0.33_typescript@5.0.2_vue@3.2.47.js": {
     "file": "chunk/pinia@2.0.33_typescript@5.0.2_vue@3.2.47.js",
     "imports": [
-      "_vue-demi@0.13.11_vue@3.2.47.js",
-      "_@vue_devtools-api@6.5.0.js",
+      "_vue-demi@0.14.7_vue@3.2.47.js",
+      "_@vue_devtools-api@6.6.1.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_runtime-core@3.2.47.js"
     ]
@@ -707,8 +703,8 @@
       "_@editorjs_checklist@1.4.0.js"
     ]
   },
-  "_vue-demi@0.13.11_vue@3.2.47.js": {
-    "file": "chunk/vue-demi@0.13.11_vue@3.2.47.js",
+  "_vue-demi@0.14.7_vue@3.2.47.js": {
+    "file": "chunk/vue-demi@0.14.7_vue@3.2.47.js",
     "imports": [
       "_vue@3.2.47.js"
     ]
@@ -717,7 +713,7 @@
     "file": "chunk/vue-router@4.1.6_vue@3.2.47.js",
     "imports": [
       "_vue@3.2.47.js",
-      "_@vue_devtools-api@6.4.5.js",
+      "_@vue_devtools-api@6.6.1.js",
       "_@vue_reactivity@3.2.47.js",
       "_@vue_runtime-core@3.2.47.js"
     ]

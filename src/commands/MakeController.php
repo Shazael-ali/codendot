@@ -62,6 +62,25 @@ class MakeController extends Controller
         return 0;
     }
 
+    public function actionChangePassword()
+    {
+        $id = Console::prompt(Console::ansiFormat('User ID : ', [Console::FG_GREEN]), ['required' => true]);
+        $password = Console::prompt(Console::ansiFormat('Password : ', [Console::FG_RED]), ['required' => true]);
+
+        if (Console::confirm("Update user : $id |  $password ")) {
+            $user = User::find()->where(['id' => $id])->one();
+            $user->setPassword($password);
+            if ($user->save()) {
+                echo Console::ansiFormat("Password updated", [Console::FG_GREEN]) . "\n";
+            } else {
+                echo Console::ansiFormat("Password update Error : ", [Console::FG_RED]) . "\n";
+                print_r($user->errors);
+            }
+        }
+        return 0;
+    }
+
+
     public function actionCreateJwtKey()
     {
         $token = new Jwt();

@@ -1,13 +1,10 @@
 <section class="services-slider">
 	{% set words1,words2 = [
             'Quality Assurance', 'Strategy',
-            'Creative & Design', 'SEO',
-            'Developement', 'Content Creation'
+            'Creative & Design', 'Developement'
         ],[
-            'SEO', 'Creative & Design',
-            'Content Creation', 'Developement',
+             'Creative & Design', 'Developement',
             'Strategy',  'Quality Assurance'
         ] %}
-
 	{{"frontend/MarqueeSection#marquee-1" | vue({words1:words1,words2:words2}) }}
 </section>
