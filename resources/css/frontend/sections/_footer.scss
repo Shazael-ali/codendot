@@ -266,7 +266,6 @@
                             }
                         }
                     }
-
                     @include lg() {
                         &:not(:nth-child(-n + 3)) {
                             margin-top: 3rem;

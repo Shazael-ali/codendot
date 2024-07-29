@@ -37,15 +37,28 @@
 						<a class='strong' href='/contact'>GET IN TOUCH</a>
 					</div>
 				</div>
-				{% for branch in branches %}
-					<div class="cnd-links col-6 col-md-4 col-xl-2">
-						<div class="cont">
-							<h2>{{branch.local.title}}</h2>
-							<a class='mid-link' href="{{branch['attrs']['map-link']}}"  target="_blank">{{branch['attrs']['branch-adress']}}</a>
-							<a class='tel' href="tel:{{branch['attrs']['phone']}}">{{branch['attrs']['phone']}}</a>
-						</div>
-					</div>
-				{% endfor %}
+            {% for branch in branches %}
+	           <div class="cnd-links col-6 col-md-4 col-xl-2">
+	        	   <div class="cont" data-phone="{{ branch['attrs']['phone'] }}">
+			          <h2>{{ branch.local.title }}</h2>
+			          <a class='mid-link' href="{{ branch['attrs']['map-link'] }}" target="_blank">{{ branch['attrs']['branch-adress'] }}</a>
+			          <a class='tel tel-{{ loop.index }}' href="tel:{{ branch['attrs']['phone'] }}">{{ branch['attrs']['phone'] }}</a>
+			          {% if branch['attrs']['phone'] | trim == "" %}
+				      <style>
+					    .tel-{{loop.index}}::before {
+					  	   content: " " !important;
+					    }
+				      </style>
+			          {% else %}
+				      <style>
+					    .tel-{{loop.index}}::before {
+						   content: "M: ";
+					    }
+				     </style>
+			         {% endif %}
+		          </div>
+	          </div>
+            {% endfor %}
 				<div class="cnd-links col-6 col-md-4 col-xl-2">
 					<div class="cont">
 						<h2>E-Mail</h2>
