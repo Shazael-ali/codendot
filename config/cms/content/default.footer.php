@@ -23,6 +23,17 @@ return [
                 ],
             ],
         ],
+        [
+            'column' => '3',
+            'fields' => [
+                [
+                    'type' => 'file',
+                    'name' => 'pdf',
+                    'label' => 'Upload your PDF',
+                ],
+            ],
+
+        ]
     ],
 
 ];

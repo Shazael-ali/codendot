@@ -14,10 +14,12 @@
 								<div class="cont">
 									<div class="title">
 										<h2>{{branch.local.title}}</h2>
-										<a href="{{branch.attrs['map-link']}}"  target="_blank">Map</a>
+										<a href="{{branch.attrs['map-link']}}" target="_blank">Map</a>
 									</div>
 									<p>{{branch.attrs['branch-adress']}}</p>
-									<a class='tel' href="tel:{{branch.phone}}" target="_blank">{{branch.phone}}</a>
+									{% if branch.phone %}
+										<a class='tel' href="tel:{{branch.phone}}" target="_blank">{{branch.phone}}</a>
+									{% endif %}
 								</div>
 							</div>
 						{% endif %}

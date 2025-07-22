@@ -60,7 +60,7 @@
 		"lodash": "^4.17.21",
 		"mitt": "^3.0.0",
 		"outdent": "^0.8.0",
-		"pinia": "^2.0.33",
+		"pinia": "^2.3.1",
 		"prismjs": "^1.24.1",
 		"socket.io": "^4.6.1",
 		"socket.io-client": "^4.6.1",
@@ -68,7 +68,7 @@
 		"tinycrop": "^1.7.0",
 		"tslib": "^2.5.0",
 		"unique-random": "^3.0.0",
-		"vue": "^3.2.47",
+		"vue": "^3.5.11",
 		"vue-debounce": "^4.0.0",
 		"vue-router": "^4.1.6",
 		"xlsx": "^0.18.5"
